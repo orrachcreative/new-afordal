@@ -1,0 +1,707 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MORE Consumer Landing Page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..900;1,300..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap">
+<style>
+  /* Layout: MORE landing (Mutual of Omaha Mortgage) — BlueDark hero and closer bracket light content bands; one centered 1240px column. MORE brand layer below overrides these base styles. */
+  :root {
+    --navy: #003A70; --navy-2: #1d2a57; --navy-p: #003A70; --brand: #105FA8; --cyan: #00D6FF;
+    --ink: #221E1F; --ink-2: #333333; --ink-3: #595657; --line: #EEEEEE; --line-2: #DDE3EC;
+    --app: #F8F8F8; --white: #FFFFFF; --soft: #E8F1FD; --ice: #F2F8FE; --ok: #66C770; --ok-bg: #E6F7E7; --ok-ink: #03746E;
+    --gold-bg: #FFF1D6; --gold: #8A5A00;
+    --shadow-xs: 0 1px 2px rgba(0,0,0,.10); --shadow-sm: 0 2px 6px rgba(0,0,0,.10); --shadow-md: 0 6px 16px rgba(0,0,0,.16); --shadow-lg: 0 12px 32px rgba(0,0,0,.25); --shadow-brand: 0 8px 24px rgba(108,154,208,.32);
+    --display: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --body: 'Nunito Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ease: cubic-bezier(.2,.6,.2,1);
+    --gutter-l: max(16px, env(safe-area-inset-left, 0px)); --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--navy); }
+  h1, h2, h3, h4 { font-family: var(--display); margin: 0; text-wrap: balance; color: var(--navy); }
+  p { margin: 0; }
+  a { color: var(--brand); text-decoration: none; }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .ms { font-family: 'Material Symbols Rounded', sans-serif; font-weight: normal; font-style: normal; line-height: 1; display: inline-block; white-space: nowrap; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0; }
+  .ms.fill { font-variation-settings: 'FILL' 1; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+  @media (min-width: 900px) { .wrap { padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); } }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -1.1px; font-weight: 600; }
+  .lede { font-size: 17px; line-height: 1.65; color: var(--ink-3); max-width: 62ch; text-wrap: pretty; }
+  section.band { padding-block: clamp(56px, 8vw, 96px); }
+  .btn { height: 48px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 999px; background: var(--brand); color: var(--white); font-family: var(--display); font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .2s var(--ease), box-shadow .2s var(--ease); }
+  .btn:hover { background: var(--navy-p); box-shadow: var(--shadow-brand); }
+  .btn .ms { font-size: 19px; }
+
+  /* Prototype ribbon */
+  .ribbon { background: #0b1230; color: #c9d6f5; font-size: 13px; }
+  .ribbon .wrap { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; text-align: center; padding-block: 6px; }
+  .ribbon .ms { font-size: 17px; color: var(--cyan); }
+
+  /* Header */
+  header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--navy); border-bottom: 1px solid rgba(255,255,255,.08); }
+  header.top .wrap { height: 68px; display: flex; align-items: center; gap: 24px; }
+  header.top .logo svg { height: 26px; width: auto; display: block; }
+  header.top nav { display: flex; gap: 22px; margin-left: auto; align-items: center; }
+  header.top nav a { color: rgba(255,255,255,.86); font-size: 14px; font-weight: 600; white-space: nowrap; }
+  header.top nav a:hover { color: var(--white); }
+  header.top nav a.prolink { color: var(--cyan); }
+  header.top .signin { height: 38px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.4); background: transparent; color: var(--white); font-family: var(--display); font-weight: 600; font-size: 14px; cursor: pointer; }
+  @media (max-width: 980px) { header.top nav a { display: none; } }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; color: var(--white); background:
+      radial-gradient(60% 70% at 85% 15%, rgba(0,214,255,.18), transparent 60%),
+      radial-gradient(50% 60% at 10% 100%, rgba(0,99,233,.28), transparent 65%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #105EA6, var(--cyan)); }
+  .hero .wrap { padding-block: clamp(40px, 7vw, 88px) clamp(40px, 6vw, 64px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  @media (max-width: 960px) { .hero .wrap { grid-template-columns: minmax(0,1fr); } }
+  .hero h1 { color: var(--white); font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -1.6px; font-weight: 600; }
+  .hero .sub { margin-top: 18px; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.6; color: rgba(255,255,255,.86); max-width: 56ch; }
+  .askbox { margin-top: 30px; display: flex; align-items: center; gap: 10px; background: var(--white); border-radius: 16px; padding: 8px 8px 8px 16px; box-shadow: var(--shadow-lg); max-width: 640px; }
+  .askbox .ms.homai { font-size: 24px; color: var(--brand); }
+  .askbox input { flex: 1; min-width: 0; border: none; outline: none; font-family: var(--body); font-size: 16px; color: var(--ink); background: transparent; height: 44px; }
+  .askbox .mic { width: 40px; height: 40px; border: none; border-radius: 999px; background: transparent; color: var(--ink-3); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .askbox .btn { border-radius: 12px; }
+  .chipcap { margin-top: 26px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.72); }
+  .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { height: 38px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.24); color: var(--white); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .chip:hover { background: rgba(255,255,255,.16); }
+  .chip .ms { font-size: 17px; color: var(--cyan); }
+  .chip.ask { background: transparent; border-style: dashed; border-color: rgba(0,214,255,.55); }
+  .heroart { position: relative; min-height: 500px; }
+  @media (max-width: 960px) { .heroart { display: none; } }
+  .lcard { position: absolute; right: 0; top: 0; width: 330px; background: var(--white); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-lg); color: var(--ink); }
+  .house { position: relative; height: 170px; background: linear-gradient(180deg, #9cc6ff 0%, #d9ecff 62%, #b8deb4 62%, #8fc98a 100%); overflow: hidden; }
+  .house svg { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 210px; height: auto; }
+  .stat { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--white); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .stat i { width: 7px; height: 7px; border-radius: 999px; background: var(--ok); }
+  .lbody { padding: 14px 16px 16px; }
+  .pay { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .pay b { font-family: var(--display); font-size: 24px; color: var(--navy); }
+  .pay span { font-size: 13px; color: var(--ink-3); }
+  .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--brand); color: var(--white); font-size: 12px; font-weight: 700; }
+  .lmeta { margin-top: 4px; font-size: 13px; color: var(--ink-3); }
+  .lnote { margin-top: 10px; display: flex; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--soft); font-size: 13px; color: var(--navy-p); }
+  .float { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(22,31,64,.85); border: 1px solid rgba(255,255,255,.16); color: var(--white); font-size: 13px; font-weight: 700; box-shadow: var(--shadow-md); }
+  .float .ms { color: var(--cyan); font-size: 18px; }
+  .teamcard { position: absolute; left: 0; bottom: 0; width: 270px; background: var(--white); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-lg); color: var(--ink); }
+  .teamcard .k { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .faces { display: flex; }
+  .av { width: 40px; height: 40px; flex: none; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--white); box-shadow: 0 0 0 2px var(--white); }
+  .av.a { background: linear-gradient(135deg, #105EA6, #03A0AD); }
+  .av.b { background: linear-gradient(135deg, #003A70, #0A4A86); }
+  .faces .av + .av { margin-left: -10px; }
+  .trustrow { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 8px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.82); }
+  .trustrow span { display: inline-flex; align-items: center; gap: 8px; }
+  .trustrow .ms { font-size: 19px; color: var(--ok); }
+
+  /* Trust strip */
+  .strip { background: var(--soft); }
+  .strip .wrap { display: flex; align-items: center; gap: 14px 36px; flex-wrap: wrap; padding-block: 18px; }
+  .strip .cap { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--navy-p); }
+  .strip .names { display: flex; flex-wrap: wrap; gap: 10px 32px; font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--navy); }
+
+  /* Split sections */
+  .split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+  @media (max-width: 960px) { .split { grid-template-columns: minmax(0,1fr); } }
+  .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .feats { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+  .feat { display: flex; gap: 14px; }
+  .feat .ic { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--soft); color: var(--brand); display: flex; align-items: center; justify-content: center; }
+  .feat b { font-family: var(--display); font-weight: 600; font-size: 16px; color: var(--navy); display: block; }
+  .feat span { font-size: 14px; color: var(--ink-3); line-height: 1.55; }
+
+  /* Payment widget */
+  .widget { background: var(--white); border-radius: 20px; box-shadow: var(--shadow-lg); padding: 22px; min-width: 0; }
+  .wtop { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .wk { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .wrange { font-family: var(--display); font-size: clamp(24px, 3vw, 30px); font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .wrate { text-align: right; }
+  .wrate b { font-family: var(--display); font-size: 18px; color: var(--ok-ink); display: inline-flex; align-items: center; gap: 4px; }
+  .wrate b i { width: 7px; height: 7px; border-radius: 999px; background: var(--ok); }
+  .slider { margin-top: 18px; }
+  .slider input { width: 100%; accent-color: var(--brand); }
+  .ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .filters { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .fchip { height: 32px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--white); color: var(--ink-2); font-size: 13px; font-weight: 700; cursor: pointer; }
+  .fchip .ms { font-size: 16px; color: var(--brand); }
+  .fchip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--white); }
+  .fchip[aria-pressed="true"] .ms { color: var(--white); }
+  .homes { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .hrow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); transition: border-color .2s var(--ease), background .2s var(--ease); }
+  .hrow.in { border-color: rgba(0,99,233,.35); background: #F5F9FF; }
+  .hrow .thumb { width: 52px; height: 42px; flex: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--white); }
+  .hrow .t { flex: 1; min-width: 0; }
+  .hrow .t b { display: block; font-family: var(--display); font-weight: 600; font-size: 14px; color: var(--navy); }
+  .hrow .t span { font-size: 12px; color: var(--ink-3); }
+  .hrow .p { text-align: right; font-variant-numeric: tabular-nums; }
+  .hrow .p b { font-family: var(--display); font-size: 15px; color: var(--navy); display: block; }
+  .hrow .p span { font-size: 11px; font-weight: 700; }
+  .hrow.in .p span { color: var(--ok-ink); }
+  .hrow:not(.in) .p span { color: var(--ink-3); }
+  .wfoot { margin-top: 12px; font-size: 12px; color: var(--ink-3); text-align: center; }
+
+  /* AI search */
+  .ai { background: var(--app); }
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step { text-align: left; border: 1px solid var(--line); background: var(--white); border-radius: 16px; padding: 16px 18px; cursor: pointer; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 14px; transition: box-shadow .2s var(--ease), border-color .2s var(--ease); }
+  .step:hover { box-shadow: var(--shadow-sm); }
+  .step[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand), var(--shadow-sm); }
+  .step .num { grid-row: span 3; font-family: var(--display); font-weight: 700; font-size: 13px; color: var(--brand); padding-top: 2px; }
+  .step .k { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .step b { font-family: var(--display); font-weight: 600; font-size: 16px; color: var(--navy); }
+  .step span.d { font-size: 14px; color: var(--ink-3); line-height: 1.5; }
+  .step q { grid-column: 2; margin-top: 6px; font-size: 13px; color: var(--navy-p); background: var(--soft); border-radius: 10px; padding: 6px 10px; quotes: '\201C' '\201D'; }
+  .verify { display: flex; gap: 10px; font-size: 13px; color: var(--ink-3); line-height: 1.55; }
+  .verify .ms { color: var(--brand); font-size: 20px; flex: none; }
+  .console { background: linear-gradient(180deg, var(--navy) 0%, #1a2550 100%); border-radius: 20px; padding: 18px; box-shadow: var(--shadow-lg); color: var(--white); min-width: 0; }
+  .ctop { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .ctop b { color: #9EE6A6; letter-spacing: 0; text-transform: none; font-size: 12px; }
+  .cinput { margin-top: 12px; display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(0,214,255,.35); font-size: 15px; min-height: 52px; }
+  .cinput .ms.homai { color: var(--cyan); font-size: 22px; }
+  .cinput .q { flex: 1; min-width: 0; }
+  .cinput .go { width: 34px; height: 34px; flex: none; border-radius: 10px; background: var(--brand); display: flex; align-items: center; justify-content: center; }
+  .parsed { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  @media (max-width: 520px) { .parsed { grid-template-columns: minmax(0,1fr); } }
+  .pc { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .pc .ms { font-size: 18px; color: var(--cyan); }
+  .pc span { display: block; margin-top: 4px; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .pc b { display: block; font-family: var(--display); font-weight: 600; font-size: 14px; }
+  .cresult { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: rgba(102,199,112,.14); font-size: 14px; font-weight: 700; color: #BFF0C4; }
+  .cresult span.r { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.7); }
+  .clist { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  @media (max-width: 620px) { .clist { grid-template-columns: minmax(0,1fr); } }
+  .mini { background: var(--white); border-radius: 12px; overflow: hidden; color: var(--ink); }
+  .mini .ph { height: 64px; display: flex; align-items: center; justify-content: center; color: var(--white); }
+  .mini .ph .ms { font-size: 30px; opacity: .9; }
+  .mini .mb { padding: 8px 10px 10px; }
+  .mini .mb b { font-family: var(--display); font-size: 15px; color: var(--navy); }
+  .mini .mb .mo { font-size: 12px; font-weight: 700; color: var(--brand); margin-left: 6px; }
+  .mini .mb div { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+  .mini .mb .why { margin-top: 6px; font-size: 11px; color: var(--navy-p); }
+  .cnote { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,.6); line-height: 1.5; }
+
+  /* Special financing */
+  .finhead { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 32px; align-items: end; }
+  @media (max-width: 860px) { .finhead { grid-template-columns: minmax(0,1fr); } }
+  .zero { border-radius: 20px; padding: 22px 24px; color: var(--white); background: linear-gradient(135deg, var(--navy) 0%, var(--navy-p) 60%, #105EA6 100%); box-shadow: var(--shadow-md); }
+  .zero b { font-family: var(--display); font-size: 36px; font-weight: 600; letter-spacing: -1px; display: block; }
+  .zero span { font-size: 14px; color: rgba(255,255,255,.88); }
+  .progs { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .prog { background: var(--white); border: 1px solid rgba(34,30,31,.05); border-radius: 16px; box-shadow: var(--shadow-sm); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .prog .top { display: flex; align-items: center; justify-content: space-between; }
+  .prog .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--soft); color: var(--brand); display: flex; align-items: center; justify-content: center; }
+  .prog .down { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--brand); }
+  .prog .down small { font-size: 11px; font-weight: 700; color: var(--ink-3); margin-left: 4px; }
+  .prog h4 { font-size: 17px; font-weight: 600; }
+  .prog p { font-size: 14px; color: var(--ink-3); line-height: 1.55; flex: 1; }
+  .prog .foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+  .prog .foot span:first-child { color: var(--navy); }
+  .prog .foot span:last-child { color: var(--ok-ink); }
+  .finnote { margin-top: 18px; }
+
+  /* Audiences */
+  .aud { background: var(--app); }
+  .auds { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .audc { background: var(--white); border-radius: 18px; border: 1px solid rgba(34,30,31,.05); box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column; }
+  .audc .band { height: 92px; display: flex; align-items: flex-end; padding: 14px 18px; color: var(--white); }
+  .audc .band .ms { font-size: 30px; }
+  .audc .in { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .audc .k { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+  .audc h3 { font-size: 20px; font-weight: 600; }
+  .audc p { font-size: 14px; color: var(--ink-3); line-height: 1.55; }
+  .audc ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .audc li { display: flex; gap: 8px; font-size: 14px; color: var(--ink-2); }
+  .audc li .ms { font-size: 18px; color: var(--ok); }
+  .audc .go { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--brand); background: none; border: none; padding: 0; cursor: pointer; align-self: flex-start; }
+
+  /* Team */
+  .teamviz { position: relative; min-height: 420px; border-radius: 24px; overflow: hidden; background:
+      radial-gradient(70% 70% at 30% 30%, rgba(0,214,255,.25), transparent 60%),
+      linear-gradient(160deg, #EAF3FF 0%, #CFE3FF 55%, #A9CBFA 100%); box-shadow: var(--shadow-md); }
+  .teamviz .ring { position: absolute; border-radius: 999px; border: 1.5px dashed rgba(0,99,233,.35); }
+  .teamviz .big { position: absolute; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 600; color: var(--white); border-radius: 999px; box-shadow: 0 0 0 6px rgba(255,255,255,.8), var(--shadow-md); }
+  .teamviz .home { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); width: 92px; height: 92px; border-radius: 26px; background: var(--white); color: var(--brand); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); }
+  .teamviz .home .ms { font-size: 48px; }
+  .teamviz .intro { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.95); box-shadow: var(--shadow-sm); font-size: 14px; color: var(--ink); }
+  .teamviz .intro .ms { color: var(--brand); font-size: 24px; flex: none; }
+  .pros { display: flex; flex-direction: column; gap: 12px; }
+  .pro { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--white); border: 1px solid rgba(34,30,31,.05); border-radius: 16px; box-shadow: var(--shadow-sm); }
+  .pro .av { width: 56px; height: 56px; font-size: 18px; box-shadow: 0 0 0 3px var(--white), 0 0 0 5px rgba(0,214,255,.5); }
+  .pro .nm { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pro .nm b { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--navy); }
+  .feat-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: var(--gold-bg); color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .feat-badge .ms { font-size: 13px; }
+  .pro .role { font-size: 13px; font-weight: 700; color: var(--brand); margin-top: 2px; }
+  .pro .sub { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+  .disclose { display: flex; gap: 8px; font-size: 13px; color: var(--ink-3); line-height: 1.55; }
+  .disclose .ms { font-size: 18px; color: var(--ok); flex: none; }
+
+  /* Closer */
+  .closer { color: var(--white); background:
+      radial-gradient(70% 60% at 85% 10%, rgba(0,214,255,.18), transparent 62%),
+      linear-gradient(100deg, rgba(22,31,64,1) 0%, rgba(22,31,64,.95) 45%, #19517F 100%); }
+  .closer .wrap { padding-block: clamp(56px, 8vw, 96px); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,400px); gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .closer .wrap { grid-template-columns: minmax(0,1fr); } }
+  .closer h2 { color: var(--white); }
+  .closer p { margin-top: 14px; color: rgba(255,255,255,.8); font-size: 17px; line-height: 1.65; max-width: 58ch; }
+  .closer .ctas { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .closer .btn.light { background: var(--white); color: var(--navy-p); }
+  .closer .btn.light:hover { background: var(--soft); }
+  .closer .btn.line { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+  .closer .btn.line:hover { background: rgba(255,255,255,.08); }
+  .cstats { display: flex; flex-direction: column; gap: 12px; }
+  .cstat { padding: 16px 18px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+  .cstat b { font-family: var(--display); font-size: 24px; font-weight: 600; display: block; }
+  .cstat span { font-size: 13px; color: rgba(255,255,255,.72); }
+
+  footer.foot { background: var(--navy); color: rgba(255,255,255,.72); font-size: 12px; line-height: 1.6; }
+  footer.foot .wrap { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 24px; }
+  @media (max-width: 760px) { footer.foot .wrap { grid-template-columns: minmax(0,1fr); } }
+  footer.foot svg { height: 24px; width: auto; display: block; }
+  footer.foot .by { margin-top: 8px; color: rgba(255,255,255,.6); }
+  footer.foot p + p { margin-top: 6px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(140%); z-index: 50; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 12px; background: var(--navy); color: var(--white); font-size: 14px; box-shadow: var(--shadow-md); transition: transform .3s var(--ease); }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<style>
+  /* =====================================================================
+     MORE brand layer — Mutual of Omaha Mortgage. Values from
+     MORE_Design_System.md ([DS] design.mutualofomaha.com toolkit,
+     [MO] mutualofomaha.com, [MM] mutualmortgage.com).
+     ===================================================================== */
+  :root {
+    --navy: #003A70; --navy-2: #003A70; --navy-p: #003A70; --brand: #105FA8; --cyan: #FFFFFF;
+    --ink: #222222; --ink-2: #444444; --ink-3: #5D5D5D; --line: #E5E5E5; --line-2: #BABABA;
+    --app: #F7F7F7; --soft: #F2F8FE; --ice: #F2F8FE; --ok: #03A0AD; --ok-bg: #E6F6F7; --ok-ink: #03746E;
+    --heading: #444444; --teal: #03746E; --gold-fill: #F5B93C;
+    --grad: linear-gradient(90deg, #105EA6 0, #03A0AD);
+    --shadow-brand: 0 6px 6px -2px hsla(0,0%,62%,.21);
+    --display: 'Source Sans 3', 'Source Sans Pro', Helvetica, Arial, sans-serif;
+    --body: 'Source Sans 3', 'Source Sans Pro', Helvetica, Arial, sans-serif;
+  }
+  body { color: var(--ink-3); letter-spacing: .02em; font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+  body::before { background: var(--navy); }
+  h1, h2, h3, h4 { color: var(--heading); letter-spacing: normal; }
+  :focus-visible { outline: 1px dotted #222; outline-offset: 1px; }
+  .h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.25; letter-spacing: normal; font-weight: 600; }
+  .lede { font-size: 18px; line-height: 28px; color: var(--ink-3); max-width: 675px; }
+  .eyebrow { font-weight: 700; color: var(--brand); }
+
+  /* Buttons [DS .Button]: 6px corners, 16px -> 18px at 981 */
+  .btn { border-radius: 6px; font-size: 16px; height: 44px; padding: 0 24px; transition: background .4s, color .4s; }
+  @media (min-width: 981px) { .btn { font-size: 18px; } }
+  .btn:hover { background: #003A70; box-shadow: none; }
+  .btn:active { background: #002B53; }
+
+  /* Prototype ribbon: quiet gray strip */
+  .ribbon { background: var(--app); color: var(--ink-2); border-bottom: 1px solid var(--line); }
+  .ribbon .ms { color: var(--brand); }
+
+  /* Universal corporate bar [DS] + white Global Header [MM] */
+  .corpbar { background: #003A70; color: #fff; font-size: 14px; }
+  .corpbar .wrap { display: flex; justify-content: flex-end; align-items: center; gap: 6px; min-height: 40px; }
+  .corpbar a { color: #fff; }
+  @media (max-width: 760px) { .corpbar .wrap { justify-content: center; } }
+  header.top { background: #fff; border-bottom: 1px solid var(--line); }
+  header.top .wrap { height: 84px; }
+  header.top .logo img { height: 40px; width: auto; display: block; }
+  @media (max-width: 760px) { header.top .logo img { height: 30px; } }
+  header.top nav a { color: var(--ink-3); font-size: 16px; font-weight: 600; }
+  @media (min-width: 1301px) { header.top nav a { font-size: 18px; } }
+  header.top nav a:hover { color: #003A70; }
+  header.top .signin { height: 44px; border-radius: 6px; border: 1px solid var(--brand); color: var(--brand); background: #fff; font-size: 16px; padding: 0 23px; }
+  @media (min-width: 981px) { header.top .signin { font-size: 18px; } }
+  header.top .signin:hover { background: #F0F0F0; color: #003A70; border-color: #003A70; }
+
+  /* Hero: BlueDark band, signature 8px gradient bar under it [DS .Hero] */
+  .hero { background: #003A70; }
+  .hero::after { height: 8px; background: var(--grad); }
+  .hero h1 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; letter-spacing: normal; font-weight: 700; }
+  .askbox { border-radius: 8px; }
+  .askbox .btn { border-radius: 6px; }
+  .chip { border-radius: 6px; }
+  .chip.ask { border-color: rgba(255,255,255,.55); }
+  .lcard, .teamcard { border-radius: 8px; }
+  .pill, .pay .pill { border-radius: 13px; text-transform: uppercase; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: #fff; }
+  .lnote { border-radius: 6px; color: #003A70; }
+  .float { border-radius: 6px; background: rgba(0,58,112,.92); }
+  .av.a { background: #105FA8; }
+  .av.b { background: #03746E; }
+  .trustrow .ms { color: #fff; }
+
+  /* Trust strip */
+  .strip { background: var(--app); border-bottom: 1px solid var(--line); }
+  .strip .cap { color: #003A70; }
+  .strip .names { color: var(--ink-2); }
+
+  /* Features, widget, filters */
+  .feat .ic, .prog .ic { border-radius: 50%; background: #E9E9E9; color: var(--brand); }
+  .feat b, .hrow .t b, .hrow .p b, .wrange, .mini .mb b, .pro .nm b { color: var(--heading); }
+  .widget { border-radius: 8px; border: 1px solid var(--line-2); box-shadow: none; position: relative; overflow: hidden; padding-top: 32px; }
+  .widget::before, .prog::before, .audc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--grad); }
+  .fchip { border-radius: 6px; border: 1px solid var(--line-2); }
+  .fchip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); }
+  .hrow { border-radius: 6px; }
+  .hrow.in { border-color: rgba(16,95,168,.35); background: #F2F8FE; }
+  .hrow .thumb { border-radius: 4px; }
+  .slider input { accent-color: var(--brand); }
+
+  /* AI search */
+  .step { border-radius: 8px; }
+  .step q { border-radius: 6px; color: #003A70; }
+  .console { background: #003A70; border-radius: 8px; }
+  .ctop b { color: #fff; }
+  .cinput { border-radius: 6px; border-color: rgba(255,255,255,.35); }
+  .cinput .go { border-radius: 6px; }
+  .pc { border-radius: 6px; }
+  .cresult { border-radius: 6px; background: rgba(3,160,173,.2); color: #fff; }
+  .mini { border-radius: 6px; }
+  .mini .mb .why { color: #003A70; }
+
+  /* Special financing */
+  .zero { border-radius: 8px; background: linear-gradient(135deg, #19517F, #0073AD); }
+  .prog { position: relative; overflow: hidden; border-radius: 8px; border: 1px solid var(--line-2); box-shadow: none; padding-top: 30px; }
+  .prog .down { color: var(--brand); }
+  .prog h4 { font-size: 20px; }
+  .prog .foot span:first-child { color: var(--heading); }
+
+  /* Audiences */
+  .audc { position: relative; border-radius: 8px; border: 1px solid var(--line-2); box-shadow: none; }
+  .audc .band { margin-top: 10px; }
+  .audc .k { color: var(--teal); }
+  .audc li .ms { color: var(--teal); }
+  .audc .go { font-size: 18px; }
+
+  /* Team */
+  .teamviz { border-radius: 8px; background: #F2F8FE; box-shadow: none; border: 1px solid var(--line); }
+  .teamviz .ring { border-color: rgba(16,95,168,.3); }
+  .teamviz .home { border-radius: 8px; }
+  .teamviz .intro { border-radius: 6px; }
+  .pro { border-radius: 8px; border: 1px solid var(--line-2); box-shadow: none; }
+  .pro .av { box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(3,160,173,.5); }
+  .pro .role { color: var(--brand); font-weight: 600; }
+  .feat-badge { background: var(--gold-fill); color: #222; font-weight: 600; border-radius: 13px; }
+  .disclose .ms { color: var(--teal); }
+
+  /* Closer */
+  .closer { background: #003A70; }
+  .closer .btn.light { color: var(--brand); }
+  .closer .btn.light:hover { background: #fff; color: #003A70; }
+  .closer .btn.line { box-shadow: inset 0 0 0 1px #fff; }
+  .closer .btn.line:hover { background: #fff; color: #003A70; }
+  .cstat { border-radius: 8px; }
+
+  /* Footer [DS .Footer]: GrayLightest, primary logo */
+  footer.foot { background: var(--app); border-top: 1px solid var(--line); color: var(--ink-2); font-size: 15px; line-height: 21px; }
+  footer.foot .flogo { height: 32px; width: auto; display: block; }
+  footer.foot .by { color: var(--ink-3); font-size: 14px; }
+
+  .toast { border-radius: 6px; background: #003A70; visibility: hidden; }
+  .toast.show { visibility: visible; }
+</style>
+
+
+<div class="ribbon"><div class="wrap"><span class="ms">visibility</span><span>Phase 1 prototype snapshot. Sample homes and Pros; the live search, HOMAi and onboarding aren't included in this copy.</span></div></div>
+
+<div class="corpbar"><div class="wrap"><span>Contact Us:</span><a href="tel:18002472837">1-800-24-RATES</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Mutual of Omaha Mortgage home"><img src="data:image/png;base64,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" alt="Mutual of Omaha Mortgage" width="190" height="40"></a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#financing">Financing</a>
+      <a href="#your-team">Find an agent</a>
+      <a href="#top" data-demo>Just show me homes</a>
+      <!-- Phase 1: "For agents & lenders" hidden. Remove the hidden attribute to restore. -->
+      <a class="prolink" href="#top" data-demo hidden>For agents &amp; lenders</a>
+    </nav>
+    <button class="signin" type="button" data-demo>Sign In</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div style="min-width:0;">
+        <h1>The home you're picturing is closer than you think.</h1>
+        <p class="sub">Tell me where you are today. I'll show you real homes you can actually afford, wherever you want to live, then introduce the local agent and loan officer who'll get you there.</p>
+        <form class="askbox" id="ask" autocomplete="off">
+          <span class="ms homai" aria-hidden="true">real_estate_agent</span>
+          <label for="askq" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Ask HOMAi</label>
+          <input id="askq" type="text" placeholder="I pay $2,300 in rent and want something walkable">
+          <button class="mic" type="button" aria-label="Speak instead of typing" data-demo><span class="ms">mic</span></button>
+          <button class="btn" type="submit">Start<span class="ms">arrow_forward</span></button>
+        </form>
+        <div class="chipcap">Or pick where you're standing right now</div>
+        <div class="chips">
+          <button class="chip" type="button" data-demo><span class="ms">key</span>I rent and I am tired of it</button>
+          <button class="chip" type="button" data-demo><span class="ms">home_work</span>I own and want to move</button>
+          <button class="chip" type="button" data-demo><span class="ms">search</span>I know what I want, show me</button>
+          <button class="chip" type="button" data-demo><span class="ms">visibility</span>Just curious</button>
+          <button class="chip ask" type="button" data-demo><span class="ms">help</span>Which financing options do I qualify for?</button>
+          <button class="chip ask" type="button" data-demo><span class="ms">help</span>What could my monthly payment be?</button>
+          <button class="chip ask" type="button" data-demo><span class="ms">help</span>Can I buy with little or no money down?</button>
+        </div>
+      </div>
+      <div class="heroart" aria-hidden="true">
+        <div class="lcard">
+          <div class="house">
+            <span class="stat"><i></i>Active</span>
+            <svg viewBox="0 0 220 120"><rect x="30" y="50" width="160" height="66" rx="4" fill="#FFFFFF"/><path d="M18 56 L110 8 L202 56 Z" fill="#003A70"/><rect x="96" y="76" width="28" height="40" rx="3" fill="#105FA8"/><rect x="48" y="68" width="30" height="24" rx="3" fill="#F2F8FE"/><rect x="142" y="68" width="30" height="24" rx="3" fill="#F2F8FE"/><rect x="146" y="20" width="14" height="24" fill="#003A70"/></svg>
+          </div>
+          <div class="lbody">
+            <div class="pay"><b>$2,190</b><span>/mo est.</span><span class="pill">Near your rent</span></div>
+            <div class="lmeta">3 bd · 2 ba · 1,410 sqft · $268,000 · Sample listing</div>
+            <div class="lnote"><span class="ms" style="font-size:18px;">savings</span>About $110 more than your rent, with a fenced yard that's yours.</div>
+          </div>
+        </div>
+        <div class="float" style="left:0; top:110px;"><span class="ms">savings</span>$0-down options nearby</div>
+        <div class="teamcard">
+          <div class="k">Your local team</div>
+          <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
+            <div class="faces"><div class="av a">DW</div><div class="av b">MB</div></div>
+            <div><b style="font-family:var(--display); font-size:15px; color:var(--navy);">Dana &amp; Marcus</b><div style="font-size:12px; color:var(--ink-3);">Agent &amp; loan officer · near you</div></div>
+          </div>
+          <div style="margin-top:8px; font-size:12px; font-weight:700; color:var(--ok-ink); display:flex; align-items:center; gap:6px;"><span style="width:7px; height:7px; border-radius:999px; background:var(--ok);"></span>Ready when you are</div>
+        </div>
+      </div>
+      <div class="trustrow">
+        <span><span class="ms">verified_user</span>No hard credit pull</span>
+        <span><span class="ms">recent_actors</span>Licensed local agents &amp; loan officers</span>
+        <span><span class="ms">real_estate_agent</span>Powered by HomeASAP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="strip"><div class="wrap">
+    <div class="cap">Built on the rate data agents already trust</div>
+    <div class="names"><span>Redfin</span><span>RE/MAX</span><span>Keller Williams</span><span>Coldwell Banker</span><span>Century 21</span><span>Long &amp; Foster</span><span>EXIT Realty</span></div>
+  </div></div>
+
+  <!-- Search by affordability -->
+  <section class="band" id="how"><div class="wrap split">
+    <div class="stack">
+      <div class="eyebrow">Search by affordability</div>
+      <h2 class="h2">Affordability is a feature of the home.</h2>
+      <p class="lede">Anyone can show you a payment. We match every listing to the financing it actually qualifies for: lender programs, state and federal subsidies, even local city programs. So you're not just searching for three beds and two baths. You're searching for three beds, two baths, and an assumable loan at 3%.</p>
+      <div class="feats">
+        <div class="feat"><div class="ic"><span class="ms">payments</span></div><div><b>Set a payment, not a price</b><span>Every card leads with the full monthly cost: principal, interest, taxes, insurance, HOA, and mortgage insurance.</span></div></div>
+        <div class="feat"><div class="ic"><span class="ms">bolt</span></div><div><b>Live rates, not last month's</b><span>Payments recalculate against today's rates from real lenders, so the number doesn't go stale while you shop.</span></div></div>
+        <div class="feat"><div class="ic"><span class="ms">filter_alt</span></div><div><b>Filter by program, not guesswork</b><span>Screen for VA, FHA, USDA, assumable notes, and first-time buyer incentives the way you screen for bedrooms.</span></div></div>
+      </div>
+    </div>
+    <div class="widget" aria-label="Payment range demo">
+      <div class="wtop">
+        <div><div class="wk">Monthly payment range</div><div class="wrange" id="range">$2,000 – $2,400</div></div>
+        <div class="wrate"><div class="wk">Live rate</div><b><i></i>6.75%</b></div>
+      </div>
+      <div class="slider">
+        <label for="pay" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Center of monthly payment range</label>
+        <input id="pay" type="range" min="1700" max="3300" step="50" value="2200">
+        <div class="ticks"><span>$1,500</span><span>$2,500</span><span>$3,500</span></div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="fchip" type="button" aria-pressed="false" data-f="va"><span class="ms">military_tech</span>VA · 0% down</button>
+        <button class="fchip" type="button" aria-pressed="false" data-f="usda"><span class="ms">agriculture</span>USDA eligible</button>
+        <button class="fchip" type="button" aria-pressed="false" data-f="assume"><span class="ms">swap_horiz</span>Assumable</button>
+        <button class="fchip" type="button" aria-pressed="false" data-f="beds"><span class="ms">bed</span>3+ beds</button>
+      </div>
+      <div class="homes" id="homes"></div>
+      <div class="wfoot" id="wfoot"></div>
+    </div>
+  </div></section>
+
+  <!-- AI search bar -->
+  <section class="band ai"><div class="wrap split">
+    <div class="stack">
+      <div class="eyebrow">The AI search bar</div>
+      <h2 class="h2">No filters. No dropdowns. Just say what you need.</h2>
+      <p class="lede">Pick a sentence and watch it get parsed into a search: payment ceiling, must-haves, neighborhood, and the financing you qualify for.</p>
+      <div class="steps" id="steps">
+        <button class="step" type="button" aria-pressed="true" data-q="0"><span class="num">01</span><span class="k">Say it plainly</span><b>Talk in payments and places</b><span class="d">A monthly ceiling, a bedroom count, a neighborhood. We turn the sentence into a live search.</span><q>Three bedrooms under $2,300 a month near downtown, fenced yard</q></button>
+        <button class="step" type="button" aria-pressed="false" data-q="1"><span class="num">02</span><span class="k">Name your cash</span><b>Say what you actually have</b><span class="d">Down payment matters more than price. Tell it your cash and it swaps in the programs that clear it.</span><q>I only have about $8,000 saved and no VA benefit</q></button>
+        <button class="step" type="button" aria-pressed="false" data-q="2"><span class="num">03</span><span class="k">Trade what you don't need</span><b>Name the tradeoff out loud</b><span class="d">Give up ten minutes of commute, gain a workshop. Say the trade and the ranking rebuilds around it.</span><q>Something with a workshop that stays close to what I pay in rent</q></button>
+      </div>
+      <div class="verify"><span class="ms">shield_question</span><span>Every figure traces back to MLS data and live lender rates. If we can't verify something, we say so instead of guessing.</span></div>
+    </div>
+    <div class="console" aria-live="polite">
+      <div class="ctop"><span>Natural language search</span><b>Live MLS · 6.75%</b></div>
+      <div class="cinput"><span class="ms homai">real_estate_agent</span><span class="q" id="cq"></span><span class="go"><span class="ms" style="font-size:18px;">arrow_upward</span></span></div>
+      <div class="parsed" id="parsed"></div>
+      <div class="cresult"><span id="cres"></span><span class="r">Ranked by fit, not price</span></div>
+      <div class="clist" id="clist"></div>
+      <div class="cnote">Sample homes shown to illustrate how our search works. Live MLS listings, with full broker attribution, appear once you start a search. Payments at 6.75% · 30-year fixed · 10% down.</div>
+    </div>
+  </div></section>
+
+  <!-- Special financing -->
+  <section class="band" id="financing"><div class="wrap">
+    <div class="finhead">
+      <div class="stack">
+        <div class="eyebrow">Special financing</div>
+        <h2 class="h2">Find the house that comes with amazing financing.</h2>
+        <p class="lede">VA, FHA, USDA, CRA, assumable notes, and first-time buyer incentives aren't blanket programs. Eligibility is property by property. We match our loan programs and state, federal, and city subsidies to every listing, so you see which homes carry the better loan.</p>
+      </div>
+      <div class="zero"><b>$0 down</b><span>is realistic on more homes near you than most buyers are ever told.</span></div>
+    </div>
+    <div class="progs" id="progs"></div>
+    <div class="verify finnote"><span class="ms">shield_question</span><span>Eligibility depends on the property, the seller's loan, and your file. A licensed loan officer confirms every program before it becomes a number you can rely on.</span></div>
+  </div></section>
+
+  <!-- Audiences -->
+  <section class="band aud"><div class="wrap">
+    <div class="stack" style="max-width:760px;">
+      <div class="eyebrow">Where you're starting</div>
+      <h2 class="h2">Renting, owning, or just watching, the first question is the same.</h2>
+    </div>
+    <div class="auds">
+      <article class="audc"><div class="band" style="background:linear-gradient(135deg,#105FA8,#03A0AD);"><span class="ms">key</span></div><div class="in">
+        <div class="k">For renters</div><h3>Own for what rent already costs</h3><p>Your rent is a mortgage payment with someone else's name on the deed. Start there.</p>
+        <ul><li><span class="ms">check</span>See the price range your current rent buys</li><li><span class="ms">check</span>Find $0-down programs before you save for years</li><li><span class="ms">check</span>Know the real closing cash, not a guess</li></ul>
+        <button class="go" type="button" data-demo>Start from my rent<span class="ms" style="font-size:19px;">arrow_forward</span></button></div></article>
+      <article class="audc"><div class="band" style="background:linear-gradient(135deg,#003A70,#0A4A86);"><span class="ms">home_work</span></div><div class="in">
+        <div class="k">For homeowners</div><h3>Turn equity into your next house</h3><p>The question is not what you can afford. It's how much of the next home this one pays for.</p>
+        <ul><li><span class="ms">check</span>Current value and usable equity</li><li><span class="ms">check</span>Sell-first, buy-first, or leaseback compared</li><li><span class="ms">check</span>Both sides coordinated by one team</li></ul>
+        <button class="go" type="button" data-demo>Start from my equity<span class="ms" style="font-size:19px;">arrow_forward</span></button></div></article>
+      <article class="audc"><div class="band" style="background:linear-gradient(135deg,#003A70,#0A4A86);"><span class="ms">search</span></div><div class="in">
+        <div class="k">For active buyers</div><h3>Shortlist and a letter, today</h3><p>You don't need convincing. You need the homes that fit and the letter that gets your offer read.</p>
+        <ul><li><span class="ms">check</span>Ranked by fit, with the reason shown</li><li><span class="ms">check</span>Assumable and buydown opportunities flagged</li><li><span class="ms">check</span>Pre-approval letter in one business day</li></ul>
+        <button class="go" type="button" data-demo>Show me homes<span class="ms" style="font-size:19px;">arrow_forward</span></button></div></article>
+    </div>
+  </div></section>
+
+  <!-- Your local team -->
+  <section class="band" id="your-team"><div class="wrap split">
+    <div class="teamviz" aria-hidden="true">
+      <div class="ring" style="width:300px; height:300px; left:50%; top:42%; transform:translate(-50%,-50%);"></div>
+      <div class="ring" style="width:190px; height:190px; left:50%; top:42%; transform:translate(-50%,-50%);"></div>
+      <div class="home"><span class="ms fill">home</span></div>
+      <div class="big av a" style="width:76px; height:76px; font-size:24px; left:14%; top:16%;">DW</div>
+      <div class="big av b" style="width:76px; height:76px; font-size:24px; right:14%; top:30%;">MB</div>
+      <div class="intro"><span class="ms">real_estate_agent</span><span><b>HOMAi makes the introduction</b>, only when you say you're ready. Until then, it's just you and the homes.</span></div>
+    </div>
+    <div class="stack">
+      <div class="eyebrow">Your local team</div>
+      <h2 class="h2">Real people who know these streets.</h2>
+      <p class="lede">Local agents often know the sellers before a home ever lists, and which nearby banks offer CRA programs, special pricing, and flexible underwriting. Most of them live here too. When you're ready, you're matched with a local agent and loan officer by where you want to live, what you're trying to do, and the language you'd rather talk in. You decide when to reach out.</p>
+      <div class="pros">
+        <div class="pro"><div class="av a">DW</div><div style="min-width:0;"><div class="nm"><b>Dana Whitfield</b><span class="feat-badge"><span class="ms fill">star</span>Featured in your area</span></div><div class="role">Buyer's agent · License #000000 (sample)</div><div class="sub">Knows your neighborhoods · 120+ first-time buyers</div></div></div>
+        <div class="pro"><div class="av b">MB</div><div style="min-width:0;"><div class="nm"><b>Marcus Bell</b><span class="feat-badge"><span class="ms fill">star</span>Featured in your area</span></div><div class="role">Loan officer · NMLS #000000 (sample)</div><div class="sub">FHA, VA &amp; down-payment assistance · Habla español</div></div></div>
+      </div>
+      <div class="disclose"><span class="ms">verified_user</span><span>Featured agents pay HomeASAP to appear in their area. Sample Pros shown. You're never required to use the agent or lender we suggest.</span></div>
+    </div>
+  </div></section>
+
+  <!-- Closer -->
+  <div class="closer"><div class="wrap">
+    <div style="min-width:0;">
+      <h2 class="h2">Find out what you can actually afford, in one sentence.</h2>
+      <p>No account, no credit pull, no calls until you ask for one. When you're ready, a licensed agent and loan officer take it from browsing to closing.</p>
+      <div class="ctas">
+        <a class="btn light" href="#top">Start with a sentence<span class="ms">arrow_upward</span></a>
+        <button class="btn line" type="button" data-demo>Just show me homes</button>
+      </div>
+    </div>
+    <div class="cstats">
+      <div class="cstat"><b>200+ MLS</b><span>Live listing and rate coverage nationwide</span></div>
+      <div class="cstat"><b>700,000</b><span>Real estate professionals on HomeASAP technology</span></div>
+      <div class="cstat"><b>No hard pull</b><span>Pre-qualification never touches your credit score</span></div>
+    </div>
+  </div></div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><img class="flogo" src="data:image/png;base64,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" alt="Mutual of Omaha Mortgage" width="152" height="32">
+    <div class="by">NMLS ID 1025894 · Powered by HomeASAP</div></div>
+  <div>
+    <p>Homes shown on this page are illustrative samples, not live MLS listings. Live listing data, including full broker and agent attribution and each MLS's own disclaimer, appears in search results.</p>
+    <p>Payment calculation: payments are based on a 30-year fixed mortgage national average rate. Actual rates may vary depending on your situation. Current interest rate and loan program information is available when you click through to an individual property.</p>
+    <p>Special finance data uses public record data and other third-party data sources. Accuracy is not guaranteed.</p>
+    <p>Mutual of Omaha Mortgage displays listing data under IDX license agreements with each MLS and is not a real estate broker · NMLS ID 1025894 · Equal Housing Opportunity. Estimates are verified by a licensed loan officer.</p>
+  </div>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const money = n => '$' + n.toLocaleString('en-US');
+  const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); };
+  document.addEventListener('click', e => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('In the live prototype, this opens HOMAi or the home search.'); } });
+  $('ask').addEventListener('submit', e => { e.preventDefault(); toast('In the live prototype, HOMAi asks where you want to live and starts your search.'); });
+
+  // Payment range demo: sample homes (no real addresses)
+  const HOMES = [
+    { name:'Craftsman bungalow', prog:'Conventional · 10% down', pay:2190, beds:3, tags:[], color:'#105FA8' },
+    { name:'Single-story ranch', prog:'Assumable VA · 4.25%', pay:2050, beds:3, tags:['assume','va'], color:'#003A70' },
+    { name:'Garden-level condo', prog:'FHA approved condo', pay:2140, beds:2, tags:[], color:'#0A4A86' },
+    { name:'Two-story colonial', prog:'Conventional · 5% down', pay:2310, beds:3, tags:[], color:'#105EA6' },
+    { name:'Brick ranch, edge of town', prog:'USDA eligible · $0 down', pay:1980, beds:3, tags:['usda'], color:'#03746E' },
+    { name:'Four-bedroom with pool', prog:'VA eligible · 0% down', pay:2780, beds:4, tags:['va'], color:'#003A70' },
+    { name:'Townhome near transit', prog:'First-time buyer assistance', pay:2420, beds:2, tags:[], color:'#03A0AD' },
+    { name:'New build, 2023', prog:'Builder rate buydown', pay:3120, beds:4, tags:[], color:'#19517F' }
+  ];
+  const active = new Set();
+  function renderHomes() {
+    const mid = +$('pay').value, lo = mid - 200, hi = mid + 200;
+    $('range').textContent = money(lo) + ' – ' + money(hi);
+    const list = HOMES.filter(h => [...active].every(f => f === 'beds' ? h.beds >= 3 : h.tags.includes(f)));
+    const inR = list.filter(h => h.pay >= lo && h.pay <= hi);
+    const shown = (inR.length ? inR : list).slice(0, 3);
+    $('homes').innerHTML = shown.length ? shown.map(h => {
+      const ok = h.pay >= lo && h.pay <= hi;
+      return `<div class="hrow${ok ? ' in' : ''}"><div class="thumb" style="background:${h.color}"><span class="ms">home</span></div>
+        <div class="t"><b>${h.name}</b><span>${h.prog}</span></div>
+        <div class="p"><b>${money(h.pay)}/mo</b><span>${ok ? 'In range' : (h.pay < lo ? 'Under range' : 'Over range')}</span></div></div>`;
+    }).join('') : '<div class="wfoot">No sample homes match those filters.</div>';
+    $('wfoot').textContent = `${inR.length} of ${HOMES.length} sample homes fall inside this payment window`;
+  }
+  $('pay').addEventListener('input', renderHomes);
+  $('filters').addEventListener('click', e => { const b = e.target.closest('.fchip'); if (!b) return; const f = b.dataset.f; active.has(f) ? active.delete(f) : active.add(f); b.setAttribute('aria-pressed', String(active.has(f))); renderHomes(); });
+  renderHomes();
+
+  // AI search demo
+  const QUERIES = [
+    { q:'Three bedrooms under $2,300 a month near downtown, fenced yard', chips:[['payments','Payment ceiling','$2,300 / month'],['bed','Must-haves','3 bedrooms · fenced yard'],['location_on','Area','Near downtown']], res:'41 homes match · 12 carry special financing',
+      homes:[['$228,000','$2,140','2 bd · 2 ba · 1,105 sqft','FHA-approved condo','#0A4A86'],['$268,000','$2,190','3 bd · 2 ba · 1,410 sqft','Within $110 of your rent','#105FA8'],['$289,000','$2,310','3 bd · 2 ba · 1,545 sqft','Quarter-acre lot','#105EA6']] },
+    { q:'I only have about $8,000 saved and no VA benefit', chips:[['savings','Cash to close','About $8,000'],['account_balance','Programs that fit','FHA 3.5% · USDA $0 down'],['block','Ruled out','VA, not eligible']], res:'27 homes need $8,000 or less at the table',
+      homes:[['$255,000','$1,980','3 bd · 2 ba · 1,380 sqft','USDA: $0 down here','#03746E'],['$228,000','$2,140','2 bd · 2 ba · 1,105 sqft','FHA 3.5% down','#0A4A86'],['$268,000','$2,190','3 bd · 2 ba · 1,410 sqft','Down-payment assistance','#105FA8']] },
+    { q:'Something with a workshop that stays close to what I pay in rent', chips:[['handyman','Must-haves','Detached workshop'],['trending_flat','Payment target','Within $150 of rent'],['straighten','Willing to trade','Commute up to 20 min']], res:'9 homes with a workshop near your rent',
+      homes:[['$312,000','$2,420','3 bd · 2 ba · 1,690 sqft','400 sqft workshop, 240V','#19517F'],['$289,000','$2,310','3 bd · 2 ba · 1,545 sqft','Room for a workshop','#105EA6'],['$268,000','$2,190','3 bd · 2 ba · 1,410 sqft','Detached garage','#105FA8']] }
+  ];
+  function renderAI(i) {
+    const d = QUERIES[i];
+    document.querySelectorAll('#steps .step').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.q === i)));
+    $('cq').textContent = d.q;
+    $('parsed').innerHTML = d.chips.map(([ic, k, v]) => `<div class="pc"><span class="ms">${ic}</span><span>${k}</span><b>${v}</b></div>`).join('');
+    $('cres').innerHTML = `<span class="ms" style="font-size:18px; vertical-align:-4px;">check_circle</span> ${d.res}`;
+    $('clist').innerHTML = d.homes.map(([price, pay, specs, why, c]) => `<div class="mini"><div class="ph" style="background:${c}"><span class="ms">home</span></div><div class="mb"><b>${price}</b><span class="mo">${pay}/mo</span><div>${specs}</div><div class="why">${why}</div></div></div>`).join('');
+  }
+  $('steps').addEventListener('click', e => { const b = e.target.closest('.step'); if (b) renderAI(+b.dataset.q); });
+  renderAI(0);
+
+  // Special financing programs
+  const PROGS = [
+    ['military_tech','0%','VA loan','No down payment, no mortgage insurance, and an assumable note the next buyer may inherit.','318 eligible homes','Saves ~$210/mo'],
+    ['agriculture','0%','USDA rural','Whole pockets just outside most cities qualify. Most buyers never check.','142 eligible homes','$0 at closing'],
+    ['foundation','3.5%','FHA','The realistic path with fair credit, and the reason condo approval status matters.','906 eligible homes','Lower credit floor'],
+    ['swap_horiz','varies','Assumable notes',"Take over a seller's 2.9–4.25% mortgage. The cheapest money on any listing page.",'23 homes right now','Saves ~$410/mo'],
+    ['volunteer_activism','1–3%','First-time buyer','State, county, and city down-payment assistance, stacked where allowed.','Up to $35k assistance','Grants, not loans'],
+    ['percent','seller paid','Rate buydowns','A 2-1 buydown drops your payment for two years, often cheaper than a price cut.','Negotiable on 61 homes','Saves ~$290/mo yr 1']
+  ];
+  $('progs').innerHTML = PROGS.map(([ic, down, name, sub, elig, save]) => `<article class="prog">
+    <div class="top"><div class="ic"><span class="ms">${ic}</span></div><div class="down">${down}<small>down</small></div></div>
+    <h4>${name}</h4><p>${sub}</p><div class="foot"><span>${elig}</span><span>${save}</span></div></article>`).join('');
+</script>
+
+</body></html>
