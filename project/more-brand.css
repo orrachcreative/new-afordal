@@ -1,0 +1,110 @@
+/* ==========================================================================
+   MORE brand sheet — Mutual of Omaha Mortgage
+   Loaded only by "MORE Consumer Landing Page.dc.html", after the Afordal
+   design-system sheet and the page's own <style>, so everything here wins.
+
+   The page's markup uses --more-* tokens everywhere it used to hard-code
+   Afordal hex values, fonts and corner radii. Change a value here and the
+   whole page follows.
+
+   Source: computed styles and :root custom properties on mutualmortgage.com
+   (Dec 2026). Values marked "derived" are not on their site; they are tints
+   or shades built from their palette to fill roles the Afordal page needs.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand blues ------------------------------------------------------ */
+  --more-blue:            #105FA8;  /* MoO --blue: primary CTA, links */
+  --more-blue-rgb:        16, 95, 168;
+  --more-blue-dark:       #003A70;  /* MoO --blue-dark: top bar, hover */
+  --more-blue-dark-rgb:   0, 58, 112;
+  --more-blue-bright:     #3B8AD3;  /* derived: lighter blue for glows and gradient starts */
+  --more-blue-bright-rgb: 59, 138, 211;
+  --more-blue-tint:       #D6E6F5;  /* derived: soft blue fills */
+  --more-blue-wash:       #F4F9FC;  /* MoO --light-blue */
+
+  /* Dark surfaces (hero, footer, menus). MoO uses --blue-dark for these. */
+  --more-navy:            #003A70;
+  --more-navy-rgb:        0, 58, 112;
+  --more-navy-deep:       #00264A;  /* derived */
+  --more-navy-deep-rgb:   0, 38, 74;
+  --more-navy-raised:     #0A4A86;  /* derived */
+
+  /* ---- Accent: MoO gold replaces Afordal's cyan ------------------------- */
+  --more-accent:          #F5B93C;  /* MoO --gold: secondary CTA */
+  --more-accent-rgb:      245, 185, 60;
+  --more-accent-soft:     #FFD98A;  /* derived */
+  --more-gold:            #F5B93C;
+  --more-gold-rgb:        245, 185, 60;
+  --more-gold-dark:       #F99E01;  /* MoO --gold-dark */
+  --more-sand:            #FFFBF2;  /* MoO --sand */
+
+  /* ---- Status ----------------------------------------------------------- */
+  --more-success:         #2E9A8F;  /* derived from MoO --teal-dark */
+  --more-success-rgb:     46, 154, 143;
+  --more-success-dark:    #03746E;  /* MoO --teal-dark */
+  --more-error:           #C8102E;  /* derived */
+
+  /* ---- Neutrals --------------------------------------------------------- */
+  --more-ink:             #222222;  /* MoO --gray-darkest / --contrast */
+  --more-ink-rgb:         34, 34, 34;
+  --more-text:            #444444;  /* MoO --gray-darker: headings, CTA text on gold */
+  --more-text-muted:      #5D5D5D;  /* MoO --gray-dark: body copy */
+  --more-gray-light:      #BABABA;  /* MoO --gray-light */
+  --more-border:          #E5E5E5;  /* MoO --gray-lighter */
+  --more-border-cool:     #DCE3EA;  /* derived */
+  --more-bg:              #F7F8F9;  /* MoO --base-2 */
+
+  /* ---- Type: MoO runs Source Sans Pro for everything --------------------- */
+  --more-font-display: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
+  --more-font-body:    'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
+
+  /* ---- Shape: squarer than Afordal's pills and 16px cards ---------------- */
+  --more-radius-pill: 6px;   /* MoO buttons */
+  --more-radius-sm:   4px;
+  --more-radius-md:   6px;
+  --more-radius-lg:   8px;   /* cards */
+  --more-radius-xl:   12px;  /* modals, large panels */
+}
+
+/* ---- Base ----------------------------------------------------------------- */
+html, body {
+  font-family: var(--more-font-body);
+  color: var(--more-text-muted);
+  -webkit-font-smoothing: antialiased;
+}
+body { background: #FFFFFF; }
+a { color: var(--more-blue); }
+a:hover { color: var(--more-blue-dark); }
+.leaflet-container { font-family: var(--more-font-body); }
+
+/* Source Sans sets smaller and narrower than Poppins at the same size, and
+   MoO headlines are not tightly tracked: undo Afordal's negative tracking. */
+[style*="--more-font-display"] { letter-spacing: normal !important; }
+
+/* ---- Buttons -------------------------------------------------------------- */
+/* Solid blue CTAs: MoO weight and a darker hover. */
+[style*="background:var(--more-blue);"],
+[style*="background: var(--more-blue);"] {
+  font-weight: 600 !important;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+[style*="background:var(--more-blue);"][onclick]:hover,
+[style*="background:var(--more-blue);"][onClick]:hover { background: var(--more-blue-dark) !important; }
+
+/* Gold fills (accent swaps) take MoO's dark-gray text, never white. */
+[style*="background:var(--more-accent);"],
+[style*="background: var(--more-accent);"] { color: var(--more-text) !important; }
+
+/* ---- Focus ---------------------------------------------------------------- */
+:focus-visible { outline: 2px solid var(--more-blue); outline-offset: 2px; }
+
+/* ---- Composer glow: Afordal's cyan aura becomes a quiet blue/gold one ------ */
+@keyframes aiAura {
+  0%, 100% { box-shadow: 0 12px 32px rgba(0,58,112,.14), 0 0 0 1px rgba(16,95,168,.12), 0 0 20px rgba(16,95,168,.12); }
+  50%      { box-shadow: 0 12px 32px rgba(0,58,112,.16), 0 0 0 1px rgba(16,95,168,.22), 0 0 32px rgba(245,185,60,.24); }
+}
+@keyframes micRing {
+  0%   { box-shadow: 0 0 0 0 rgba(16,95,168,.34); }
+  100% { box-shadow: 0 0 0 12px rgba(16,95,168,0); }
+}
