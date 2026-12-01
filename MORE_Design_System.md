@@ -543,6 +543,11 @@ with the token, so the same map works for any other Afordal page.
 | 10–11px | `--more-radius-md` | 6px | DS |
 | 12–16px | `--more-radius-lg` | 8px | DS large items |
 | 20–24px | `--more-radius-xl` | 8px | DS modals |
+| Button `font-size` (13–16px) | `--more-btn-size` | 16px; **18px at ≥981px** | DS `.Button` |
+
+Buttons don't share a class, so each button's inline `font-size` points at `--more-btn-size`
+(HTML `style=`, JS style strings, and `fontSize:'var(--more-btn-size)'` in `h()` calls). Chips,
+choice pills and form fields keep their own sizes; they aren't buttons.
 
 Gotchas when converting:
 - Afordal's `#161F40` is used for both heading text and dark surfaces. Convert `color:` uses to
@@ -579,10 +584,10 @@ Gotchas when converting:
 | Hero H1 64px | MO home 48/52 Bold; DS mobile 32/40 | 48/52 700; 32/40 under 767px |
 | Focus ring 2px solid blue | DS `1px dotted #222` | Matched |
 | 12px modal radius | DS: 8px for modals | `--more-radius-xl: 8px` |
+| Button text 13–16px | DS `.Button` 16px, 18px at 981+ | All 39 buttons use `--more-btn-size` (16px → 18px at 981px) |
+| Swipe-card buttons 12px radius | DS: 6px small items | `--more-radius-pill` |
 
 **Known deviations still on the page** (left on purpose, revisit if it matters):
-- Many buttons and labels use 13–15px text (Afordal sizes). The toolkit button is 18px at 981+.
-  Changing it reflows the hero and cards, so it needs a design pass.
 - Cards keep Afordal's soft shadows and have no 10px gradient top bar. [DS] cards are
   bordered with the gradient bar.
 - Section eyebrows ("THE AI SEARCH BAR") are uppercase, letter-spaced labels. MoO doesn't use

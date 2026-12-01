@@ -90,6 +90,12 @@
   --more-radius-lg:   8px;   /* cards, call-outs, modals: "larger items" */
   --more-radius-xl:   8px;
   --more-radius-hero: 18px;  /* [MM] inset hero photo card */
+
+  /* ---- Button text [DS .Button]: 16px, 18px from 981px up ---------------- */
+  --more-btn-size: 16px;
+}
+@media (min-width: 981px) {
+  :root { --more-btn-size: 18px; }
 }
 
 /* ---- Base [DS body] ------------------------------------------------------ */
