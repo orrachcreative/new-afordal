@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f0eee9;font-family:'Kalam',cursive;color:#1a1a1a}
+a{color:#0063E9;text-decoration:none}a:hover{color:#07448C}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}
+.dv-group{font:700 20px/1.2 'Kalam';margin:34px 0 4px}
+.dv-gsub{font:13px/1.5 system-ui,sans-serif;color:#555;margin:0 0 16px;max-width:760px}
+.dv-opts{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:#555}
+.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;padding:22px}
+.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}
+.dv-next{margin:26px 0 0;font:12px/1.5 system-ui,sans-serif;color:#555}
+.a11y{font:12px/1.45 system-ui,sans-serif;color:#1a1a1a;background:#EAF2FF;border:1.5px solid #0063E9;border-radius:10px;padding:8px 10px;max-width:270px;margin-top:8px}
+.a11y b{color:#07448C}
+.hifi{margin-left:auto;font:700 11px system-ui;padding:3px 8px;border-radius:5px;background:#0063E9;color:#fff!important}
+.pill.dis{border-color:#999;color:#595959;background:#f1f1f1;text-decoration:line-through}
+.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:'liga';font-size:18px}
+.row{display:flex;align-items:center;gap:8px}
+.col{display:flex;flex-direction:column;gap:8px}
+.ph{width:270px;height:580px;flex:none;border:2px solid #1a1a1a;border-radius:34px;padding:12px 12px 0;background:#fff;position:relative;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.ph.wide{width:560px}
+.sb{display:flex;justify-content:space-between;font:600 10px system-ui;color:#555;padding:0 10px}
+.ln{height:7px;border-radius:4px;background:#e2e0da}
+.bx{border:1.5px solid #1a1a1a;border-radius:12px;padding:8px 10px}
+.bx.blue{border-color:#0063E9;background:rgba(0,99,233,.06)}
+.bx.dash{border-style:dashed;border-color:#999}
+.av{width:28px;height:28px;flex:none;border:1.5px solid #1a1a1a;border-radius:999px;position:relative;display:flex;align-items:center;justify-content:center;font-size:10px}
+.av.on:after{content:'';position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:9px;background:#66C770;border:2px solid #fff}
+.pill{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border:1.5px solid #1a1a1a;border-radius:999px;font-size:12px;white-space:nowrap}
+.pill.on{background:#1a1a1a;color:#fff}
+.pill.blue{background:#0063E9;border-color:#0063E9;color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:5px;height:32px;border-radius:10px;background:#0063E9;color:#fff;font-size:13px;font-weight:700}
+.btn.ghost{background:#fff;color:#1a1a1a;border:1.5px solid #1a1a1a}
+.h{font-size:17px;font-weight:700;line-height:1.1}
+.s{font-size:12px;line-height:1.3;color:#555}
+.lbl{font:700 10px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#595959}
+.tb{position:absolute;left:0;right:0;bottom:0;height:62px;border-top:1.5px solid #1a1a1a;display:flex;align-items:flex-start;justify-content:space-around;padding-top:8px;background:#fff}
+.tb>div{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;color:#595959;width:46px;min-height:44px}
+.tb>div.act{color:#0063E9;font-weight:700}
+.tb .c{width:48px;height:48px;margin-top:-26px;border-radius:999px;background:#0063E9;color:#fff;border:3px solid #fff;box-shadow:0 0 0 1.5px #1a1a1a;justify-content:center}
+.tb .c .ms{font-size:26px}
+.note{font:700 13px/1.25 'Kalam';color:#B8390A;max-width:220px}
+.note .ms{font-size:16px;vertical-align:-3px}
+.sheet{position:absolute;left:0;right:0;bottom:0;border-top:2px solid #1a1a1a;border-radius:22px 22px 0 0;background:#fff;padding:10px 14px 16px;display:flex;flex-direction:column;gap:9px}
+.grab{width:40px;height:5px;border-radius:5px;background:#bbb;align-self:center}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.blur{filter:blur(3px)}
+.story{display:flex;align-items:flex-start;gap:14px}
+.arr{align-self:center;font-size:30px;color:#d9480f;font-family:'Material Symbols Rounded'}
+.cap{font:12px/1.4 system-ui,sans-serif;color:#555;max-width:270px;margin-top:8px}
+.cap b{color:#1a1a1a}
+.hot{color:#E14664}
+.push{border:1.5px solid #1a1a1a;border-radius:16px;padding:9px 11px;background:#f6f6f6;display:flex;gap:9px}
+</style>
+  <script src="ai-brain.js"></script>
+</helmet>
+
+<section class="dv-turn" id="t7">
+  <div class="dv-thd"><a class="dv-tid" href="#t7">7</a><span class="dv-tname">Phase 4: system screens and the final audit sweep</span></div>
+  <p class="dv-gsub">Signing in with a passkey, what happens when a session expires, working offline with a queue of pending changes, and profile and preferences. After this, every row in the <a href="Pro Workspace Mobile UX Audit.dc.html">audit</a> is wireframed.</p>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="7a">
+      <div class="dv-olabel"><a class="dv-oid" href="#7a">7a</a>Sign in with a passkey, and session expired <a class="hifi" href="Pro Workspace Mobile.dc.html#signin">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="col" style="align-items:center; gap:6px; margin-top:40px;"><div class="av" style="width:56px; height:56px; border-radius:16px; background:#0063E9; color:#fff; border-color:#0063E9; font-size:20px;">A</div><div class="h" style="font-size:20px;">Afordal Pro</div><div class="s">Sign in to your workspace</div></div>
+            <div class="btn" style="height:48px; margin-top:18px;"><span class="ms">face</span>Sign in with Face ID</div>
+            <div class="row" style="gap:8px;"><div style="flex:1; height:1px; background:#ddd;"></div><span class="s">or</span><div style="flex:1; height:1px; background:#ddd;"></div></div>
+            <div class="bx row" style="min-height:48px;"><span class="s" style="flex:1;">Email</span></div>
+            <div class="btn ghost" style="height:48px;">Email me a sign-in link</div>
+            <div class="s" style="text-align:center; margin-top:auto; margin-bottom:16px;">New to Afordal? <span style="color:#0063E9;">Start free</span></div>
+          </div>
+          <div class="cap"><b>First visit:</b> passkey first, with an emailed link as backup. There are no passwords to type on a phone. Once signed in, you go to Today with your workspace already selected.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="h">Inbox</div>
+            <div class="bx"><div class="ln" style="width:70%;"></div></div>
+            <div class="bx"><div class="ln" style="width:50%;"></div></div>
+            <div class="dim"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <div class="row"><span class="ms" style="color:#96700B;">lock_clock</span><b style="font-size:15px;">Signed out for your security</b></div>
+              <div class="s" style="line-height:1.5;">It’s been 30 days. Your draft to Jordan is saved and will be here when you’re back.</div>
+              <div class="btn" style="height:48px;"><span class="ms">face</span>Continue with Face ID</div>
+              <div class="s" style="text-align:center; color:#0063E9;">Use another account</div>
+            </div>
+          </div>
+          <div class="cap"><b>Session expired:</b> signing back in happens on the screen you were on, with nothing lost. Drafts and queued changes survive.</div>
+          <div class="a11y"><b>A11y:</b> the sign-in link is the passkey fallback (no memory test, WCAG 3.3.8). Session timeouts can be extended in settings. Focus goes to the sheet heading, and returns to the page after signing in.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="7b">
+      <div class="dv-olabel"><a class="dv-oid" href="#7b">7b</a>Offline: banner, queue and sync <a class="hifi" href="Pro Workspace Mobile.dc.html#offline">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="gap:6px; padding:7px 10px; border-radius:10px; background:#1a1a1a; color:#fff; font-size:12px;"><span class="ms" style="font-size:16px;">wifi_off</span><b style="flex:1;">You’re offline</b><span>3 waiting</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av">JR</div><b style="font-size:14px;">Jordan · Tasks</b></div>
+            <div class="bx row"><span class="ms">radio_button_unchecked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Call about Ortega</b><div class="row s" style="gap:3px;"><span class="ms" style="font-size:13px;">schedule</span>Waiting to sync</div></div></div>
+            <div class="bx row"><span class="ms">edit_note</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Note: prefers mornings</b><div class="row s" style="gap:3px;"><span class="ms" style="font-size:13px;">schedule</span>Waiting to sync</div></div></div>
+            <div class="bx row" style="border-style:dashed;"><span class="ms">send</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Text Jordan</b><div class="s">Sending needs a connection. Kept as a draft.</div></div></div>
+            <div class="bx row" style="border-color:#999; background:#f4f4f4;"><span class="ms">draw</span><span class="s" style="flex:1;">E-sign and payments come back when you’re online</span></div>
+          </div>
+          <div class="cap">Offline you can still read everything and make notes, tasks, stage changes and drafts. Sending, e-sign and payments are paused, and each one says why.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="gap:6px; padding:7px 10px; border-radius:10px; background:rgba(102,199,112,.14); color:#1a1a1a; font-size:12px;"><span class="ms" style="font-size:16px; color:#3C8A46;">cloud_done</span><b style="flex:1;">Back online · 3 changes saved</b></div>
+            <div class="bx col" style="gap:6px; border-color:#FFC01C;"><div class="row"><span class="ms" style="color:#96700B;">merge</span><b style="font-size:13px;">Marcus changed Jordan’s stage too</b></div><div class="row" style="gap:6px;"><div class="bx" style="flex:1; padding:6px 8px;"><div class="s">Yours</div><b style="font-size:12px;">Showing</b></div><div class="bx" style="flex:1; padding:6px 8px;"><div class="s">Marcus · 9:30</div><b style="font-size:12px;">Pre-approval</b></div></div><div class="row" style="gap:6px;"><div class="btn ghost" style="flex:1; height:44px;">Keep his</div><div class="btn" style="flex:1; height:44px;">Keep mine</div></div></div>
+            <div class="bx row"><span class="ms">send</span><span class="s" style="flex:1; color:#1a1a1a;">Your draft to Jordan is ready to send</span><span class="s" style="color:#0063E9;">Open</span></div>
+          </div>
+          <div class="cap">Back online, changes sync quietly. If a partner changed the same thing, you choose which to keep. Nothing is overwritten silently.</div>
+          <div class="a11y"><b>A11y:</b> going offline and coming back are each announced once. "Waiting to sync" uses an icon plus words. The conflict card shows both options side by side, labeled in text, not by color.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="7c">
+      <div class="dv-olabel"><a class="dv-oid" href="#7c">7c</a>Profile and preferences <a class="hifi" href="Pro Workspace Mobile.dc.html#settings">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:15px;">Settings</b></div>
+            <div class="row" style="gap:10px;"><div class="av" style="width:48px; height:48px;">D</div><div class="col" style="gap:2px; flex:1;"><b style="font-size:15px;">Dana Whitfield</b><div class="s">Agent · Bayline Realty · Lic #SL3398421</div></div><span class="s" style="color:#0063E9;">Edit</span></div>
+            <div class="lbl">You</div>
+            <div class="bx row" style="min-height:48px;"><span class="ms">badge</span><b style="font-size:13px; flex:1;">Profile &amp; signature</b><span class="ms">chevron_right</span></div>
+            <div class="lbl">How the app works</div>
+            <div class="bx row" style="min-height:48px;"><span class="ms">chat</span><b style="font-size:13px; flex:1;">Messaging</b><span class="s">Text · SMS</span></div>
+            <div class="bx row" style="min-height:48px;"><span class="ms">smart_toy</span><b style="font-size:13px; flex:1;">AI assistant</b><span class="s">Draft</span></div>
+            <div class="bx row" style="min-height:48px;"><span class="ms">notifications</span><b style="font-size:13px; flex:1;">Notifications</b><span class="s">5 on</span></div>
+            <div class="bx row" style="min-height:48px;"><span class="ms">text_fields</span><b style="font-size:13px; flex:1;">Display &amp; motion</b><span class="ms">chevron_right</span></div>
+          </div>
+          <div class="cap">Settings are grouped into You and How the app works. Each row shows its current value, so you don't have to open it to check.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:15px;">Display &amp; motion</b></div>
+            <div class="lbl">Theme</div>
+            <div class="row" style="gap:6px;"><span class="pill" style="height:34px;">Light</span><span class="pill" style="height:34px;">Dark</span><span class="pill on" style="height:34px;">Match phone</span></div>
+            <div class="lbl">Text size</div>
+            <div class="row" style="gap:8px;"><span style="font-size:12px;">A</span><div style="flex:1; height:4px; border-radius:4px; background:#0063E9; position:relative;"><span style="position:absolute; left:40%; top:-8px; width:20px; height:20px; border-radius:20px; background:#fff; border:2px solid #0063E9;"></span></div><span style="font-size:20px;">A</span></div>
+            <div class="s">Follows the phone’s text size. This adds to it.</div>
+            <div class="row" style="min-height:44px;"><b style="font-size:13px; flex:1;">Reduce motion</b><span class="pill" style="height:26px;">Match phone</span></div>
+            <div class="row" style="min-height:44px;"><b style="font-size:13px; flex:1;">Haptics</b><span class="pill blue" style="height:26px;">On</span></div>
+            <div class="row" style="min-height:44px;"><b style="font-size:13px; flex:1;">Hold time for AI button</b><span class="s">0.4s</span></div>
+            <div class="row" style="min-height:44px;"><b style="font-size:13px; flex:1;">Stay signed in</b><span class="s">30 days</span></div>
+          </div>
+          <div class="cap">Display &amp; motion also covers motion and the AI hold time, since the next step (hi-fi with animation) depends on these.</div>
+          <div class="a11y"><b>A11y:</b> text scales to 200% without anything overlapping (WCAG 1.4.4). The long-press hold time can be changed, for people with tremors. Reduce motion, and the phone's own setting, turn off slide and parallax animations in favor of simple fades.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="a11y" style="max-width:none; margin-top:24px;"><b>Phase 4 accessibility pass:</b> Sign-in has no memory test, with a passkey and an emailed link (WCAG 3.3.8). Timeouts warn you, can be extended, and never lose work (2.2.1, 2.2.6). Offline and sync status is announced once and shown with icons plus words. Sync conflicts are resolved explicitly. Text scales to 200%. Motion and haptics follow the phone's settings, and the AI hold time can be adjusted.</div>
+
+  <div class="a11y" style="max-width:none; margin-top:14px; background:#fff; border-color:#1a1a1a;"><b style="color:#1a1a1a;">Final sweep, fixes carried across all rounds:</b> (1) Every swipe or drag has a tap alternative (tabs, reschedule, tab bar, alert snooze, list row actions through "…"). (2) Every AI action works by typing as well as voice, and needs Confirm, plus Face ID for sensitive changes. (3) Toasts and alerts are announced and stay at least 10 seconds. (4) Color never carries meaning alone: status, heat, sources and PRO tags all have text or icons. (5) Touch targets are at least 44px, including the tab bar, chips in sheets and call controls. (6) Every sheet traps focus while open and returns it when closed. (7) Blurred Pro values are hidden from screen readers and read as "Locked, Pro feature". (8) The wireframes' own contrast is fixed: labels #595959 and orange notes #B8390A.</div>
+  <p class="dv-next">Next: "move to hi-fi with the Afordal design system and full motion, starting with Today, a contact (1d) and hold-to-talk (3a)"</p>
+</section>
+
+<section class="dv-turn" id="t6">
+  <div class="dv-thd"><a class="dv-tid" href="#t6">6</a><span class="dv-tname">Phase 3: team AI limits, then Inbox, Calendar, Tasks, Documents and mobile import</span></div>
+  <p class="dv-gsub">Includes decision 6: brokers and team owners can limit the AI for individual users, with separate limits for mobile and desktop. Also covers composing messages, dragging to reschedule, directions and "I'm here", repeating tasks, reviewing client uploads, scanning documents, and a simple CSV import.</p>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="6a">
+      <div class="dv-olabel"><a class="dv-oid" href="#6a">6a</a>Team settings › AI limits per user <a class="hifi" href="Pro Workspace Mobile.dc.html#team">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:15px;">Team · AI limits</b></div>
+            <div class="s">Set the most each person’s AI may do. They can choose less, never more.</div>
+            <div class="row" style="gap:5px;"><span class="pill on">Members · 8</span><span class="pill">Defaults</span><span class="pill">AI log</span></div>
+            <div class="bx row" style="min-height:52px;"><div class="av">D</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Dana Whitfield</b><div class="s">Mobile: Act · Desktop: Act</div></div><span class="ms">chevron_right</span></div>
+            <div class="bx row blue" style="min-height:52px;"><div class="av">KT</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Kai Torres <span class="pill" style="height:16px; font-size:9.5px;">NEW</span></b><div class="s">Mobile: Ask only · Desktop: Draft</div></div><span class="ms">chevron_right</span></div>
+            <div class="bx row" style="min-height:52px;"><div class="av">RB</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Rosa Bell</b><div class="s">Mobile: Draft · Desktop: Act</div></div><span class="ms">chevron_right</span></div>
+            <div class="bx row dash" style="min-height:48px;"><span class="ms">tune</span><span class="s">Default for new members: Draft on both</span></div>
+          </div>
+          <div class="cap">For brokers and team owners only. It appears in Menu › Team when you manage other people.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av">KT</div><b style="font-size:15px;">Kai Torres</b></div>
+            <div class="row" style="gap:6px;"><span class="pill on" style="height:34px;"><span class="ms" style="font-size:15px;">smartphone</span>Mobile</span><span class="pill" style="height:34px;"><span class="ms" style="font-size:15px;">computer</span>Desktop</span></div>
+            <div class="lbl">Highest level on mobile</div>
+            <div class="row" style="gap:0; border:1.5px solid #1a1a1a; border-radius:12px; overflow:hidden;"><div style="flex:1; padding:9px 4px; text-align:center; background:#1a1a1a; color:#fff; font-size:12px; font-weight:700;">Ask only</div><div style="flex:1; padding:9px 4px; text-align:center; font-size:12px; border-left:1.5px solid #1a1a1a;">Draft</div><div style="flex:1; padding:9px 4px; text-align:center; font-size:12px; border-left:1.5px solid #1a1a1a;">Act</div></div>
+            <div class="lbl">Can use on mobile</div>
+            <div class="row"><b style="font-size:13px; flex:1;">Voice commands</b><span class="pill blue" style="height:26px;">On</span></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Message drafts</b><span class="pill" style="height:26px;">Off</span></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Tasks &amp; calendar</b><span class="pill blue" style="height:26px;">On</span></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Monthly AI actions</b><span class="s">200</span></div>
+            <div class="bx row" style="border-color:#FFC01C; background:rgba(255,192,28,.1);"><span class="ms" style="color:#96700B;">schedule</span><span class="s" style="flex:1;">Review in 30 days, then raise to Draft</span></div>
+            <div class="btn" style="height:44px; margin-top:auto; margin-bottom:14px;">Save · Kai is notified</div>
+          </div>
+          <div class="cap">Mobile and desktop are set separately. A new agent might only ask questions on the phone but draft at their desk. An optional monthly cap and a review reminder help ease people in.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="h">Today</div>
+            <div class="dim" style="background:rgba(0,99,233,.12);"></div>
+            <div class="sheet" style="border-color:#0063E9;">
+              <div class="grab"></div>
+              <div class="row"><span class="ms" style="color:#0063E9;">smart_toy</span><b style="font-size:14px;">I can’t draft messages on mobile</b></div>
+              <div class="s" style="line-height:1.5;">Your team limits AI to answering questions on this device. I can help you find what you need, or you can draft this at your desk.</div>
+              <div class="row" style="gap:6px;"><div class="btn ghost" style="flex:1; height:44px;">Write it myself</div><div class="btn" style="flex:1; height:44px;">Remind me at desk</div></div>
+            </div>
+          </div>
+          <div class="cap">What the limited user sees: a clear reason and useful next steps. It never looks like the AI simply broke.</div>
+          <div class="a11y"><b>A11y:</b> the level picker is a radio group ("Highest level on mobile: Ask only, 1 of 3"). The Mobile/Desktop switch is a tab list. The limit message is announced and doesn't disappear on its own.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="6b">
+      <div class="dv-olabel"><a class="dv-oid" href="#6b">6b</a>Inbox › compose new <a class="hifi" href="Pro Workspace Mobile.dc.html#compose">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="justify-content:space-between;"><span class="s" style="color:#0063E9;">Cancel</span><b style="font-size:15px;">New message</b><span class="s" style="color:#595959;">Send</span></div>
+            <div class="row" style="border-bottom:1px solid #eee; min-height:44px;"><span class="s" style="width:28px;">To</span><span class="pill"><span class="av" style="width:18px; height:18px; font-size:8px;">PR</span>Priya Raman<span class="ms" style="font-size:13px;">close</span></span></div>
+            <div class="row" style="gap:5px;"><span class="s">Via</span><span class="pill on">Text</span><span class="pill">Email</span><span class="pill">In-app</span><span class="s" style="margin-left:auto;">SMS</span></div>
+            <div class="bx" style="min-height:110px;"><span class="s">Write a message…</span></div>
+            <div class="lbl">Start from</div>
+            <div class="row" style="gap:5px; flex-wrap:wrap;"><span class="pill">Closing checklist</span><span class="pill">Tour follow-up</span><span class="pill"><span class="ms" style="font-size:13px;">home</span>Send listing</span><span class="pill"><span class="ms" style="font-size:13px;">smart_toy</span>Draft for me</span></div>
+            <div class="row" style="gap:14px; margin-top:auto; margin-bottom:16px; justify-content:center;"><span class="ms">attach_file</span><span class="ms">photo_camera</span><span class="ms">mic</span></div>
+          </div>
+          <div class="cap">From the center button or the Inbox pencil. The channel starts on your default (Text) or the contact's preference. Choosing Email adds a subject line.</div>
+          <div class="a11y"><b>A11y:</b> Send is disabled until there's text, and announces "Send, dimmed, add a message". Each recipient chip has a named remove button ("Remove Priya"). The bottom icons are 44px buttons with labels.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="6c">
+      <div class="dv-olabel"><a class="dv-oid" href="#6c">6c</a>Calendar: drag to reschedule, directions and "I'm here" <a class="hifi" href="Pro Workspace Mobile.dc.html#reschedule">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="justify-content:space-between;"><div class="h">Sat, Oct 3</div><span class="pill on">Day</span></div>
+            <div class="row" style="align-items:flex-start;"><span class="s" style="width:34px;">10</span><div class="bx dash" style="flex:1; height:36px;"></div></div>
+            <div class="row" style="align-items:flex-start;"><span class="s" style="width:34px;">11</span><div style="flex:1; border-top:1px solid #eee;"></div></div>
+            <div class="row" style="align-items:flex-start;"><span class="s" style="width:34px;">2 PM</span><div class="bx blue" style="flex:1; border-left:4px solid #0063E9; box-shadow:0 8px 16px rgba(0,0,0,.18); transform:rotate(-1.5deg);"><b style="font-size:12px;">Tour · 1428 Silver St</b><div class="s">Drop at 2:00</div></div></div>
+            <div class="row" style="align-items:flex-start;"><span class="s" style="width:34px;">3</span><div style="flex:1; border-top:1px solid #eee;"></div></div>
+            <div class="dim" style="top:auto; height:0;"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <b style="font-size:15px;">Move the tour to 2:00?</b>
+              <div class="row s"><span class="ms" style="color:#0063E9;">check_box</span>Text Jordan the new time</div>
+              <div class="row s"><span class="ms" style="color:#0063E9;">check_box</span>Update it in Jordan’s app</div>
+              <div class="row" style="gap:6px;"><div class="btn ghost" style="flex:1; height:44px;">Keep 10:00</div><div class="btn" style="flex:2; height:44px;">Move &amp; notify</div></div>
+            </div>
+          </div>
+          <div class="cap"><b>Drag:</b> press and hold an event, then drag it. If a client is on it, you confirm who gets told. Without dragging: open the event and use "Change time".</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:15px;">Tour · 1428 Silver St</b></div>
+            <div class="bx dash" style="height:120px; display:flex; align-items:center; justify-content:center;"><span class="s">Map · 12 min drive</span></div>
+            <div class="row" style="gap:6px;"><div class="btn" style="flex:1; height:44px;"><span class="ms">directions</span>Directions</div><div class="btn ghost" style="flex:1; height:44px;"><span class="ms">call</span>Call Jordan</div></div>
+            <div class="bx blue col" style="gap:6px;"><div class="row"><span class="ms" style="color:#0063E9;">my_location</span><b style="font-size:13px;">You’re here</b></div><div class="btn" style="height:44px;">Text Jordan “I’m here”</div></div>
+            <div class="lbl">Homes on this tour</div>
+            <div class="row"><span class="ms">home</span><b style="font-size:13px; flex:1;">1428 Silver St</b><span class="s">10:00</span></div>
+            <div class="row"><span class="ms">home</span><b style="font-size:13px; flex:1;">2117 Kingsbury</b><span class="s">10:45</span></div>
+          </div>
+          <div class="cap"><b>Event detail:</b> Directions opens Apple Maps or Google Maps. The "You're here" card appears near the address, and only if location is allowed; otherwise the button is always there.</div>
+          <div class="a11y"><b>A11y:</b> dragging has a button alternative (WCAG 2.5.7). The map is decorative and the address is written out as text. Location is optional, so nothing breaks without it.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="6d">
+      <div class="dv-olabel"><a class="dv-oid" href="#6d">6d</a>Repeating and grouped tasks <a class="hifi" href="Pro Workspace Mobile.dc.html#repeat">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="dim"></div>
+            <div class="sheet" style="height:440px;">
+              <div class="grab"></div>
+              <b style="font-size:15px;">Repeat</b>
+              <div class="row" style="gap:5px; flex-wrap:wrap;"><span class="pill" style="height:34px;">Never</span><span class="pill" style="height:34px;">Daily</span><span class="pill on" style="height:34px;">Weekly</span><span class="pill" style="height:34px;">Monthly</span><span class="pill" style="height:34px;">Custom</span></div>
+              <div class="lbl">On</div>
+              <div class="row" style="gap:5px;"><span class="pill on" style="width:34px; height:34px; justify-content:center;">M</span><span class="pill" style="width:34px; height:34px; justify-content:center;">T</span><span class="pill" style="width:34px; height:34px; justify-content:center;">W</span><span class="pill" style="width:34px; height:34px; justify-content:center;">T</span><span class="pill" style="width:34px; height:34px; justify-content:center;">F</span></div>
+              <div class="lbl">Ends</div>
+              <div class="row" style="gap:5px;"><span class="pill" style="height:34px;">Never</span><span class="pill on" style="height:34px;">When Jordan closes</span><span class="pill" style="height:34px;">On a date</span></div>
+              <div class="s">“Every Monday until Jordan closes.”</div>
+              <div class="btn" style="height:44px; margin-top:auto;">Done</div>
+            </div>
+          </div>
+          <div class="cap">One option unique to real estate: "until the contact closes", which stops the task automatically at Closed.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="h">Tasks</div></div>
+            <div class="row" style="gap:5px;"><span class="s">Group by</span><span class="pill">Due</span><span class="pill on">Contact</span><span class="pill">Owner</span></div>
+            <div class="bx col" style="gap:6px;"><div class="row"><div class="av on">JR</div><b style="font-size:13px; flex:1;">Jordan Reyes · 3</b><span class="ms">expand_less</span></div><div class="row" style="padding-left:6px;"><span class="ms">radio_button_unchecked</span><span class="s" style="flex:1; color:#1a1a1a;">Confirm Sat tour</span></div><div class="row" style="padding-left:6px;"><span class="ms">radio_button_unchecked</span><span class="s" style="flex:1; color:#1a1a1a;">Weekly check-in</span><span class="ms" style="font-size:15px;">repeat</span></div><div class="row" style="padding-left:6px;"><span class="ms">radio_button_unchecked</span><span class="s" style="flex:1; color:#1a1a1a;">Send Ortega comps</span></div></div>
+            <div class="bx row"><div class="av">PR</div><b style="font-size:13px; flex:1;">Priya Raman · 2</b><span class="ms">expand_more</span></div>
+            <div class="bx row"><div class="av">AM</div><b style="font-size:13px; flex:1;">Aria Monroe · 1</b><span class="ms">expand_more</span></div>
+          </div>
+          <div class="cap">Group by Due (the default), Contact or Owner. Groups fold away. A repeat icon marks recurring tasks, and finishing one creates the next.</div>
+          <div class="a11y"><b>A11y:</b> group headers are buttons that announce "Jordan Reyes, 3 tasks, expanded". The repeat icon has a text label ("Repeats weekly"). The day buttons are toggle buttons at least 44px.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="6e">
+      <div class="dv-olabel"><a class="dv-oid" href="#6e">6e</a>Documents: review a client upload, or scan one from the phone <a class="hifi" href="Pro Workspace Mobile.dc.html#doc">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph" style="background:#2b2f3a;">
+            <div class="sb" style="color:#ddd;"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="color:#fff;"><span class="ms">close</span><b style="font-size:14px; flex:1;">Pay stubs · Priya</b><span class="s" style="color:#ddd;">2 of 2</span></div>
+            <div style="flex:1; max-height:300px; background:#fff; border-radius:8px; padding:14px;" class="col"><div class="ln" style="width:40%;"></div><div class="ln"></div><div class="ln" style="width:80%;"></div><div class="ln"></div><div class="ln" style="width:60%;"></div></div>
+            <div class="row" style="gap:5px; color:#fff;"><span class="pill" style="border-color:#fff; color:#fff;">v2 · today</span><span class="pill" style="border-color:#888; color:#ddd;">v1 · Sep 20</span></div>
+            <div class="row" style="gap:6px; margin-top:auto; margin-bottom:16px;"><div class="btn ghost" style="flex:1; height:44px;">Ask again</div><div class="btn" style="flex:1; height:44px; background:#66C770; color:#1a1a1a;"><span class="ms">check</span>Approve</div></div>
+          </div>
+          <div class="cap"><b>Review:</b> opens from the push alert. Pinch to zoom and swipe between pages. "Ask again" sends Priya a reason. Older versions are kept.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph" style="background:#1a1a1a;">
+            <div class="sb" style="color:#ddd;"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="color:#fff;"><span class="ms">close</span><b style="font-size:14px; flex:1;">Scan document</b><span class="s" style="color:#ddd;">Auto</span></div>
+            <div style="flex:1; max-height:260px; margin:0 10px; border:2px solid #00D6FF; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px;">Edges found</div>
+            <div class="row" style="gap:6px;"><div style="width:38px; height:50px; background:#fff; border-radius:4px;"></div><div style="width:38px; height:50px; background:#fff; border-radius:4px;"></div><div style="width:38px; height:50px; border:1.5px dashed #999; border-radius:4px;"></div></div>
+            <div class="sheet">
+              <b style="font-size:14px;">Save 2 pages</b>
+              <div class="bx row"><span class="s" style="flex:1;">Name</span><b style="font-size:13px;">Inspection report</b></div>
+              <div class="bx row"><div class="av on">JR</div><span class="s" style="flex:1;">Attach to Jordan</span></div>
+              <div class="btn" style="height:44px;">Save PDF</div>
+            </div>
+          </div>
+          <div class="cap"><b>Scan:</b> multi-page capture saved as one PDF. The contact is filled in when you start from their profile. The picture library and file picker are there too.</div>
+          <div class="a11y"><b>A11y:</b> the viewer supports zoom and screen reading of text in the file. A manual shutter button always sits beside auto-capture. Page thumbnails are labeled "Page 1 of 2".</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="6f">
+      <div class="dv-olabel"><a class="dv-oid" href="#6f">6f</a>Simple CSV import on mobile <a class="hifi" href="Pro Workspace Mobile.dc.html#import">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">close</span><b style="font-size:15px;">Import contacts</b></div>
+            <div class="row" style="gap:4px;"><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span><span style="flex:1; height:4px; border-radius:4px; background:#ddd;"></span><span style="flex:1; height:4px; border-radius:4px; background:#ddd;"></span></div>
+            <div class="bx dash col" style="align-items:center; gap:8px; padding:22px 12px; text-align:center;"><span class="ms" style="font-size:34px; color:#0063E9;">upload_file</span><b style="font-size:14px;">Choose a file</b><div class="s">From Files, Google Drive or email · .csv or .xlsx</div><div class="btn" style="height:44px; padding:0 18px;">Browse</div></div>
+            <div class="s" style="color:#0063E9;">Download template</div>
+            <div class="bx row"><span class="ms">contacts</span><span class="s" style="flex:1;">Or import from phone contacts</span><span class="ms">chevron_right</span></div>
+          </div>
+          <div class="cap"><b>1.</b> Pick a file, or import straight from the phone's contacts (where the browser allows).</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:15px;">Match columns</b></div>
+            <div class="row" style="gap:4px;"><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span><span style="flex:1; height:4px; border-radius:4px; background:#ddd;"></span></div>
+            <div class="bx row" style="border-color:#66C770; background:rgba(102,199,112,.08);"><span class="ms" style="color:#3C8A46;">check_circle</span><span class="s" style="flex:1; color:#1a1a1a;">9 of 11 matched automatically</span></div>
+            <div class="lbl">Needs a look · 2</div>
+            <div class="bx col" style="gap:5px;"><div class="s">“Cell #” e.g. (904) 555-0181</div><div class="row"><b style="font-size:13px; flex:1;">Phone</b><span class="ms">expand_more</span></div></div>
+            <div class="bx col" style="gap:5px;"><div class="s">“Src” e.g. Open house</div><div class="row"><b style="font-size:13px; flex:1;">Lead source</b><span class="ms">expand_more</span></div></div>
+            <div class="s" style="color:#0063E9;">Show all 11 columns</div>
+            <div class="btn" style="height:44px; margin-top:auto; margin-bottom:14px;">Review 12 rows</div>
+          </div>
+          <div class="cap"><b>2.</b> Only the columns that need a decision are shown. The rest are folded away.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:15px;">Review</b></div>
+            <div class="row" style="gap:4px;"><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span></div>
+            <div class="row" style="gap:5px;"><span class="pill on">Ready · 9</span><span class="pill">Duplicates · 2</span><span class="pill">Fix · 1</span></div>
+            <div class="row" style="min-height:44px; border-bottom:1px solid #eee;"><span class="ms" style="color:#3C8A46;">check_circle</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Maria Lopez</b><div class="s">maria.lopez@… · Buyer</div></div></div>
+            <div class="row" style="min-height:44px; border-bottom:1px solid #eee;"><span class="ms" style="color:#3C8A46;">check_circle</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Kevin Tran</b><div class="s">kevin.tran@… · Seller</div></div></div>
+            <div class="row" style="min-height:44px;"><span class="ms" style="color:#96700B;">content_copy</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Jordan Reyes</b><div class="s">Already a contact · skip</div></div></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Enrich after import</b><span class="pill blue" style="height:24px;">On</span></div>
+            <div class="btn" style="height:44px; margin-top:auto; margin-bottom:14px;">Import 9 contacts</div>
+          </div>
+          <div class="cap"><b>3.</b> The same rules as desktop: nothing is imported until you confirm, duplicates are caught, and skipped rows can be emailed to you to fix.</div>
+          <div class="a11y"><b>A11y:</b> each step announces "Step 3 of 3". Status icons have text next to them ("Already a contact"). The file chooser is a real file input, so it works with switch control and screen readers.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="a11y" style="max-width:none; margin-top:24px;"><b>Phase 3 accessibility pass:</b> Every drag has a button alternative: rescheduling uses Change time, and the tab-bar edit uses pins. Pickers are proper radio and toggle groups with spoken positions. Limit messages explain themselves and never time out. Maps and location are optional and the address is always written out. Document viewers support zoom and screen reading. File inputs are real inputs. Touch targets are at least 44px throughout.</div>
+  <p class="dv-next">Next phase: "Phase 4: system screens (sign-in with passkey and session expired, offline banner and queue, profile and preferences), then a final audit sweep"</p>
+</section>
+
+<section class="dv-turn" id="t5">
+  <div class="dv-thd"><a class="dv-tid" href="#t5">5</a><span class="dv-tname">Phase 2: contacts and profile</span></div>
+  <p class="dv-gsub">Global search, AI summary states, viewing and editing Details with where each value came from, assigning a partner, asking about a contact, and live refresh. Contacts open as <a class="dv-oid" href="#1d">1d</a>, and edits follow <a class="dv-oid" href="#4b">4b</a>.</p>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="5a">
+      <div class="dv-olabel"><a class="dv-oid" href="#5a">5a</a>Global search <a class="hifi" href="Pro Workspace Mobile.dc.html#search">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><div class="bx row blue" style="flex:1; border-radius:999px; padding:7px 12px;"><span class="ms">search</span><span class="s" style="flex:1; color:#1a1a1a;">jor</span><span class="ms">cancel</span></div><span class="s" style="color:#0063E9;">Cancel</span></div>
+            <div class="row" style="gap:5px;"><span class="pill on">All</span><span class="pill">Contacts</span><span class="pill">Homes</span><span class="pill">Messages</span><span class="pill">Tasks</span></div>
+            <div class="lbl">Contacts · 2</div>
+            <div class="row" style="min-height:44px;"><div class="av on">JR</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;"><u>Jor</u>dan Reyes</b><div class="s">Buyer · online</div></div><span class="ms">call</span></div>
+            <div class="row" style="min-height:44px;"><div class="av">JP</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;"><u>Jor</u>dan Pike</b><div class="s">Homeowner</div></div></div>
+            <div class="lbl">Messages · 3</div>
+            <div class="row" style="min-height:44px;"><span class="ms">sms</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">“…see you Saturday, <u>Jor</u>dan”</b><div class="s">Text · 2m</div></div></div>
+            <div class="lbl">Homes · 1</div>
+            <div class="row" style="min-height:44px;"><span class="ms">home</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Saved by <u>Jor</u>dan: 1428 Silver St</b></div></div>
+            <div class="bx row blue" style="margin-top:auto; margin-bottom:14px;"><span class="ms" style="color:#0063E9;">smart_toy</span><span class="s" style="flex:1; color:#1a1a1a;">Ask AI: “What’s new with Jordan?”</span></div>
+          </div>
+          <div class="cap">Pull down on any list, or ask the AI. Results are grouped by type, with the matching letters underlined. Recent searches show before you type.</div>
+          <div class="a11y"><b>A11y:</b> the input is a search box whose result count is announced ("7 results"). Matches are underlined, not only bold. Each group heading is a real heading so screen-reader users can jump between them.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><div class="bx row" style="flex:1; border-radius:999px; padding:7px 12px;"><span class="ms">search</span><span class="s" style="flex:1; color:#1a1a1a;">zzq</span></div></div>
+            <div class="col" style="align-items:center; text-align:center; gap:8px; margin-top:60px;">
+              <span class="ms" style="font-size:40px; color:#595959;">search_off</span>
+              <b style="font-size:15px;">No matches for “zzq”</b>
+              <div class="s">Check the spelling, or search by phone, email or street.</div>
+              <div class="btn ghost" style="height:44px; padding:0 14px;"><span class="ms">person_add</span>Add “zzq” as a contact</div>
+            </div>
+          </div>
+          <div class="cap"><b>No results:</b> says why and offers to create a contact with that name.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="5b">
+      <div class="dv-olabel"><a class="dv-oid" href="#5b">5b</a>AI summary: every state <a class="hifi" href="Pro Workspace Mobile.dc.html#summary-states">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph" style="height:auto; padding-bottom:14px;">
+            <div class="lbl">Never built</div>
+            <div class="bx dash col" style="gap:6px;"><div class="row"><span class="ms" style="color:#0063E9;">smart_toy</span><b style="font-size:13px;">AI summary</b></div><div class="s">A 3-line read on Jordan: where he is, what he wants, what to do next.</div><div class="btn" style="height:44px;">Build AI summary</div></div>
+            <div class="lbl">Building</div>
+            <div class="bx blue col" style="gap:6px;"><div class="row"><span class="ms" style="color:#0063E9;">smart_toy</span><b style="font-size:13px;">Reading 42 app actions…</b></div><div class="ln" style="background:linear-gradient(90deg,#cfe0fb,#eef4fd);"></div><div class="ln" style="width:70%; background:linear-gradient(90deg,#cfe0fb,#eef4fd);"></div></div>
+            <div class="lbl">Ready</div>
+            <div class="bx blue col" style="gap:6px;"><div class="row"><span class="ms" style="color:#0063E9;">smart_toy</span><b style="font-size:13px; flex:1;">AI summary</b><span class="s">2h ago</span></div><div class="ln"></div><div class="ln" style="width:80%;"></div><div class="row s"><span class="ms" style="font-size:14px;">link</span>From 12 activities · 3 messages</div><div class="btn ghost" style="height:44px;"><span class="ms">refresh</span>Refresh summary</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="ph" style="height:auto; padding-bottom:14px;">
+            <div class="lbl">Out of date</div>
+            <div class="bx col" style="gap:6px; border-color:#FFC01C;"><div class="row"><span class="ms" style="color:#96700B;">update</span><b style="font-size:13px;">5 new actions since this summary</b></div><div class="ln"></div><div class="btn" style="height:44px;">Refresh summary</div></div>
+            <div class="lbl">Failed</div>
+            <div class="bx col" style="gap:6px; border-color:#E14664;"><div class="row"><span class="ms" style="color:#C2334F;">error</span><b style="font-size:13px;">Couldn’t build the summary</b></div><div class="s">Your connection dropped. Nothing was lost.</div><div class="btn ghost" style="height:44px;">Try again</div></div>
+            <div class="lbl">Free plan</div>
+            <div class="bx col" style="gap:6px; background:#161F40; color:#fff; border-color:#161F40;"><div class="row"><span class="pill blue" style="height:18px; font-size:10px;">PRO</span><b style="font-size:13px;">AI summaries</b></div><div class="ln blur" style="background:#555;"></div><div class="ln blur" style="width:70%; background:#555;"></div><div class="btn" style="height:44px; background:linear-gradient(90deg,#1578FF,#00D6FF);">Try Pro free</div></div>
+          </div>
+          <div class="a11y"><b>A11y:</b> the "Building" state is announced once ("Building summary"), and "Summary ready" when it finishes. The shimmer stops under reduced motion. Error and warning states pair an icon with words, never color alone.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="5c">
+      <div class="dv-olabel"><a class="dv-oid" href="#5c">5c</a>Details: where each value came from, and editing <a class="hifi" href="Pro Workspace Mobile.dc.html#edit-field">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av on">JR</div><b style="font-size:14px;">Jordan · Details</b></div>
+            <div class="row" style="gap:8px; flex-wrap:wrap;"><span class="row s" style="gap:3px;"><span class="ms" style="font-size:15px; color:#0063E9;">bolt</span>Enriched</span><span class="row s" style="gap:3px;"><span class="ms" style="font-size:15px;">person</span>Client</span><span class="row s" style="gap:3px;"><span class="ms" style="font-size:15px;">badge</span>You / team</span></div>
+            <div class="row" style="justify-content:space-between;"><span class="lbl">Contact</span><span class="s" style="color:#0063E9;">Edit</span></div>
+            <div class="row" style="min-height:40px; border-bottom:1px solid #eee;"><span class="s" style="width:84px;">Phone</span><b style="font-size:13px; flex:1;">(904) 555-0142</b><span class="ms" style="font-size:15px;">person</span></div>
+            <div class="row" style="min-height:40px; border-bottom:1px solid #eee;"><span class="s" style="width:84px;">Email</span><b style="font-size:13px; flex:1;">jordan.reyes@…</b><span class="ms" style="font-size:15px;">person</span></div>
+            <div class="row" style="justify-content:space-between;"><span class="lbl">Finances</span><span class="row s" style="gap:3px;"><span class="ms" style="font-size:14px;">lock</span>AI can’t edit</span></div>
+            <div class="row" style="min-height:40px; border-bottom:1px solid #eee;"><span class="s" style="width:84px;">Income</span><b style="font-size:13px; flex:1;">$96–104k</b><span class="ms" style="font-size:15px; color:#0063E9;">bolt</span></div>
+            <div class="row" style="min-height:40px; border-bottom:1px solid #eee;"><span class="s" style="width:84px;">Ceiling</span><b style="font-size:13px; flex:1;">$2,300/mo</b><span class="ms" style="font-size:15px;">person</span></div>
+            <div class="row" style="min-height:40px; border-bottom:1px solid #eee;"><span class="s" style="width:84px;">Pre-qual</span><b style="font-size:13px; flex:1;">$312,000</b><span class="ms" style="font-size:15px;">badge</span></div>
+            <div class="row" style="gap:5px;"><span class="ms" style="font-size:16px; color:#0063E9;">bolt</span><b style="font-size:13px; color:#07448C;">Afordal AI Enriched Data</b></div>
+            <div class="row" style="justify-content:space-between;"><span class="lbl">Afordal™ Insight</span><span class="row s" style="gap:3px;"><span class="ms" style="font-size:14px;">lock</span>Read-only</span></div>
+            <div class="row" style="min-height:36px; border-bottom:1px solid #eee;"><span class="s" style="flex:1;">Insight Score</span><b style="font-size:13px;">86° · Hot</b></div>
+            <div class="row" style="justify-content:space-between;"><span class="lbl">Personal Info · Loan Info</span><span class="s" style="color:#0063E9;">Edit</span></div>
+            <div class="row" style="justify-content:space-between;"><span class="lbl">Address · Emails · Phones</span><span class="row s" style="gap:3px;"><span class="ms" style="font-size:14px;">lock</span>Read-only</span></div>
+          </div>
+          <div class="cap">Enriched fields sit under an “Afordal AI Enriched Data” title. Insight, Address, Additional Emails and Phones are read-only; Personal Info and Loan Info can be edited. Two columns become one row per field. The source icon sits on the right, with a key at the top. Tapping a value shows where it came from.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:14px;">Jordan · Details</b></div>
+            <div class="dim"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <div class="row"><span class="ms" style="color:#0063E9;">bolt</span><b style="font-size:15px;">Income · $96–104k</b></div>
+              <div class="bx s" style="line-height:1.5;">Enriched by Afordal from employer and public records · Sep 22. Confidence: high.</div>
+              <div class="lbl">Correct it</div>
+              <div class="bx row"><span class="s" style="flex:1;">$</span><b style="font-size:13px;">98,000</b></div>
+              <div class="s">Your edit replaces the enriched value and is marked as yours (<span class="ms" style="font-size:13px;">badge</span>).</div>
+              <div class="row" style="gap:6px;"><div class="btn ghost" style="flex:1; height:44px;">Cancel</div><div class="btn" style="flex:2; height:44px;">Save</div></div>
+            </div>
+          </div>
+          <div class="cap">Fields you edit by hand save straight away, with no Face ID; that check is only for AI changes. The old value stays in history.</div>
+          <div class="a11y"><b>A11y:</b> each source icon has a text label ("Income, 96 to 104 thousand, enriched by Afordal"). The key isn't color-only; the icons differ in shape. The numeric field uses the number keyboard.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="5d">
+      <div class="dv-olabel"><a class="dv-oid" href="#5d">5d</a>Assign or invite a partner <a class="hifi" href="Pro Workspace Mobile.dc.html#partner">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:14px;">Jordan · Overview</b></div>
+            <div class="dim"></div>
+            <div class="sheet" style="height:430px;">
+              <div class="grab"></div>
+              <b style="font-size:15px;">Loan officer for Jordan</b>
+              <div class="bx row" style="border-radius:999px; padding:6px 12px;"><span class="ms">search</span><span class="s">Search your partners</span></div>
+              <div class="lbl">Your partners</div>
+              <div class="bx row blue" style="min-height:48px;"><div class="av">MT</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Marcus Tate</b><div class="s">Harbor Lending · 12 shared clients</div></div><span class="ms" style="color:#0063E9;">check_circle</span></div>
+              <div class="bx row" style="min-height:48px;"><div class="av">LS</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Lena Soto</b><div class="s">First Coast Mortgage</div></div></div>
+              <div class="bx row dash" style="min-height:48px;"><span class="ms">person_add</span><span class="s">Invite someone new by email or phone</span></div>
+              <div class="btn" style="height:44px; margin-top:auto;">Assign Marcus</div>
+            </div>
+          </div>
+          <div class="cap">Partners you work with often are listed first. An invite shows as "Pending" on the contact until it's accepted.</div>
+          <div class="a11y"><b>A11y:</b> the selected partner is marked with a check icon and the word "selected". The sheet traps focus while open and gives it back to the "Working with" row when closed.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="5e">
+      <div class="dv-olabel"><a class="dv-oid" href="#5e">5e</a>Ask about a contact <a class="hifi" href="Pro Workspace Mobile.dc.html#ask">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av on">JR</div><b style="font-size:14px;">Jordan Reyes</b></div>
+            <div class="dim"></div>
+            <div class="sheet" style="height:460px; border-color:#0063E9;">
+              <div class="grab"></div>
+              <div class="bx" style="align-self:flex-end; border-radius:14px 14px 4px 14px;"><span class="s" style="color:#1a1a1a;">What changed since Friday?</span></div>
+              <div class="row"><span class="ms" style="color:#0063E9;">smart_toy</span><b style="font-size:13px;">Since Fri, Sep 25</b></div>
+              <div class="col" style="gap:6px;">
+                <div class="row s" style="align-items:flex-start;"><b style="color:#1a1a1a;">1.</b>Raised his ceiling from $2,100 to $2,300. <span style="color:#0063E9;">[Activity]</span></div>
+                <div class="row s" style="align-items:flex-start;"><b style="color:#1a1a1a;">2.</b>Saved 5310 Ortega, $480 over the ceiling. <span style="color:#0063E9;">[Activity]</span></div>
+                <div class="row s" style="align-items:flex-start;"><b style="color:#1a1a1a;">3.</b>Asked the AI if he can afford it. <span style="color:#0063E9;">[Convo]</span></div>
+              </div>
+              <div class="row" style="gap:5px; flex-wrap:wrap;"><span class="pill"><span class="ms" style="font-size:13px;">push_pin</span>Pin to Overview</span><span class="pill">Draft a reply</span><span class="pill">Create task</span></div>
+              <div class="bx row" style="border-radius:999px; margin-top:auto;"><span class="s" style="flex:1;">Ask a follow-up…</span><span class="ms" style="color:#0063E9;">mic</span></div>
+            </div>
+          </div>
+          <div class="cap">Every point links to its source, so nothing has to be taken on trust. The follow-up chips lead into <a class="dv-oid" href="#3a">3a</a> and <a class="dv-oid" href="#3b">3b</a>.</div>
+          <div class="a11y"><b>A11y:</b> answers are built as a list, not a block of text. The source links have clear names ("Open in Activity"). A new answer is announced without taking focus away from the input.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="5f">
+      <div class="dv-olabel"><a class="dv-oid" href="#5f">5f</a>Pull to refresh and live updates <a class="hifi" href="Pro Workspace Mobile.dc.html#contacts">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="col" style="align-items:center; gap:4px; padding:6px 0;"><span class="ms" style="color:#0063E9; font-size:24px;">refresh</span><span class="s">Updated just now</span></div>
+            <div class="h">Contacts</div>
+            <div class="row"><div class="av on">JR</div><div class="ln" style="flex:1;"></div></div>
+            <div class="row"><div class="av">AM</div><div class="ln" style="flex:1;"></div></div>
+            <div class="row"><div class="av">PR</div><div class="ln" style="flex:1;"></div></div>
+          </div>
+          <div class="cap">Pull down to refresh by hand. The "Updated" time is always shown under the title.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="h">Contacts</div>
+            <div class="row" style="justify-content:center;"><span class="pill blue" style="height:32px;"><span class="ms" style="font-size:15px;">arrow_upward</span>2 new updates</span></div>
+            <div class="row"><div class="av">DC</div><div class="ln" style="flex:1;"></div></div>
+            <div class="row"><div class="av">SB</div><div class="ln" style="flex:1;"></div></div>
+            <div class="row"><div class="av">LK</div><div class="ln" style="flex:1;"></div></div>
+          </div>
+          <div class="cap">If you've scrolled down, new items wait behind a "2 new updates" pill instead of pushing the list around. Tap the pill to jump up.</div>
+          <div class="a11y"><b>A11y:</b> the page never moves on its own (WCAG 2.2.2). Screen readers are told "2 new updates" politely. Pull-to-refresh also has a Refresh button in the "…" menu for people who can't drag.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="a11y" style="max-width:none; margin-top:24px;"><b>Phase 2 accessibility pass:</b> Search results are announced, grouped under headings and underlined. AI summary states are announced once, and the shimmer stops under reduced motion. Each Details source icon has a spoken label and a distinct shape. Sheets keep focus inside and give it back on close. Live updates never move the page on their own. Every drag or swipe has a button alternative (WCAG 2.5.7), and every touch target is at least 44px.</div>
+  <p class="dv-next">Next phase: "Phase 3: Inbox, Calendar, Tasks and Documents (compose, drag to reschedule, directions and check-in, recurring tasks, reviewing client uploads, uploading from the phone)"</p>
+</section>
+
+<section class="dv-turn" id="t4">
+  <div class="dv-thd"><a class="dv-tid" href="#t4">4</a><span class="dv-tname">Phase 1: AI trust and permissions, messaging channels, bulk email, call logging and first-run setup</span></div>
+  <p class="dv-gsub">Built on your answers: every AI edit waits for confirmation and a quick sign-in check, Text is the default channel, there is no bulk texting, and bulk email is limited to Platinum. The install prompt comes right after the first sign-in. The blue boxes are accessibility notes for development.</p>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="4a">
+      <div class="dv-olabel"><a class="dv-oid" href="#4a">4a</a>Settings › AI assistant: how much the AI may do <a class="hifi" href="Pro Workspace Mobile.dc.html#ai-settings">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:15px;">AI assistant</b></div>
+            <div class="lbl">AI access level</div>
+            <div class="bx row"><span class="ms">radio_button_unchecked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Ask only</b><div class="s">Answers and finds things. Changes nothing.</div></div></div>
+            <div class="bx row"><span class="ms">radio_button_unchecked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Draft</b><div class="s">Prepares tasks and messages. You finish them.</div></div></div>
+            <div class="bx row blue"><span class="ms" style="color:#0063E9;">radio_button_checked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Act after I confirm</b><div class="s">Makes changes after you tap Confirm. Face ID is also needed for sensitive ones.</div></div></div>
+            <div class="lbl">Allowed to change</div>
+            <div class="row"><b style="font-size:13px; flex:1;">Tasks &amp; reminders</b><span class="pill blue" style="height:22px;">On</span></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Calendar events</b><span class="pill blue" style="height:22px;">On</span></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Messages (drafts only)</b><span class="pill blue" style="height:22px;">On</span></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Stage &amp; owner</b><span class="pill" style="height:22px;">Off</span></div>
+            <div class="row"><span class="ms" style="font-size:16px;">lock</span><b style="font-size:13px; flex:1;">Contact &amp; loan data</b><span class="s">Locked</span></div>
+          </div>
+          <div class="a11y"><b>A11y:</b> each level is a radio button, and each toggle is a switch with a readable state ("Tasks, on"). Locked items are text, not greyed-out controls. Each row is at least 48px tall.</div>
+        </div>
+        <div class="col" style="gap:14px; padding-top:40px;">
+          <div class="note"><span class="ms">arrow_back</span> Three levels. New users start on Draft. A broker or team owner can set a lower limit (<a class="dv-oid" href="#6a">6a</a>).</div>
+          <div class="note"><span class="ms">arrow_back</span> Contact and loan data is always locked (your answer 1). The AI can read it but never change it.</div>
+          <div class="cap">Face ID is required only for sensitive changes: stage, owner, and anything sent to another person. Everything else just needs Confirm.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="4b">
+      <div class="dv-olabel"><a class="dv-oid" href="#4b">4b</a>Confirm, check it's you, then save <a class="hifi" href="Pro Workspace Mobile.dc.html#ai-stage">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av">PR</div><b style="font-size:14px;">Priya Raman</b></div>
+            <div class="dim"></div>
+            <div class="sheet" style="border-color:#0063E9;">
+              <div class="grab"></div>
+              <div class="row"><span class="ms" style="color:#0063E9;">smart_toy</span><b style="font-size:14px;">Review this change</b></div>
+              <div class="bx col" style="gap:6px;">
+                <div class="s">Stage</div>
+                <div class="row" style="gap:6px;"><span class="pill" style="text-decoration:line-through;">Pre-approval</span><span class="ms">arrow_forward</span><span class="pill on">Under contract</span></div>
+              </div>
+              <div class="row"><b style="font-size:13px; flex:1;">Tell Marcus (LO)</b><span class="pill blue" style="height:22px;">On</span></div>
+              <div class="row"><b style="font-size:13px; flex:1;">Show on Priya’s app</b><span class="pill blue" style="height:22px;">On</span></div>
+              <div class="row" style="gap:6px;"><div class="btn ghost" style="flex:1; height:44px;">Cancel</div><div class="btn" style="flex:2; height:44px;"><span class="ms">face</span>Confirm with Face ID</div></div>
+            </div>
+          </div>
+          <div class="cap"><b>1.</b> Shows exactly what changes, before and after, and who will be told.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="dim" style="background:rgba(0,0,0,.45);"></div>
+            <div style="position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:170px; background:#fff; border:2px solid #1a1a1a; border-radius:20px; padding:18px 14px; text-align:center;" class="col">
+              <span class="ms" style="font-size:44px; align-self:center;">face</span>
+              <b style="font-size:14px;">Face ID</b>
+              <div class="s">Confirm “Move Priya to Under contract”</div>
+              <div class="s" style="color:#0063E9;">Use passcode</div>
+            </div>
+          </div>
+          <div class="cap"><b>2.</b> The phone's own passkey or Face ID check, which the web can use. Falls back to the device passcode.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av">PR</div><b style="font-size:14px;">Priya Raman</b></div>
+            <div class="bx blue"><div class="s">Stage</div><b>Under contract</b></div>
+            <div class="row" style="align-items:flex-start;"><div class="av" style="border-color:#0063E9; color:#0063E9;"><span class="ms" style="font-size:14px;">smart_toy</span></div><div class="bx" style="flex:1;"><b style="font-size:12px;">AI for Dana moved stage</b><div class="s">Confirmed with Face ID · 9:41</div></div></div>
+            <div style="position:absolute; left:12px; right:12px; bottom:20px; background:#1a1a1a; color:#fff; border-radius:12px; padding:10px 12px; font-size:13px;" class="row"><span class="ms" style="color:#66C770;">check_circle</span><span style="flex:1;">Saved · Marcus notified</span><span style="color:#7FD8FF; font-weight:700;">Undo</span></div>
+          </div>
+          <div class="cap"><b>3.</b> Saved, and recorded in Activity as done by "AI for Dana" with how it was confirmed.</div>
+          <div class="a11y"><b>A11y:</b> the toast is announced to screen readers and stays 10 seconds (it doesn't disappear while focused). Undo is a real button. The before/after is also written out in text for screen readers ("from Pre-approval to Under contract").</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="4c">
+      <div class="dv-olabel"><a class="dv-oid" href="#4c">4c</a>Settings › Messaging: default channel and texting app <a class="hifi" href="Pro Workspace Mobile.dc.html#messaging">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:15px;">Messaging</b></div>
+            <div class="lbl">Default channel</div>
+            <div class="row" style="gap:6px;"><span class="pill on" style="height:32px;">Text</span><span class="pill" style="height:32px;">Email</span><span class="pill" style="height:32px;">In-app</span></div>
+            <div class="lbl">Send texts with</div>
+            <div class="bx row blue"><span class="ms" style="color:#0063E9;">radio_button_checked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Afordal number <span class="pill blue" style="height:18px; font-size:10px;">PRO</span></b><div class="s">(904) 555-0100 · logged automatically</div></div></div>
+            <div class="bx row"><span class="ms">radio_button_unchecked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">My phone’s Messages (SMS)</b><div class="s">Opens your texting app · not logged</div></div></div>
+            <div class="bx row"><span class="ms">radio_button_unchecked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">WhatsApp</b><div class="s">Opens WhatsApp · not logged</div></div></div>
+            <div class="lbl">Per contact</div>
+            <div class="s">A contact's preferred channel (for example, Jordan prefers WhatsApp) overrides this default.</div>
+          </div>
+          <div class="a11y"><b>A11y:</b> the choice isn't shown by color alone; the radio icon and the word "selected" carry it. The "not logged" note is part of each option's accessible name.</div>
+        </div>
+        <div class="col" style="gap:14px; padding-top:40px;">
+          <div class="note"><span class="ms">arrow_back</span> Text is the default (your answer 2).</div>
+          <div class="note"><span class="ms">arrow_back</span> Only the Afordal number lets texts show up in Inbox and Activity. The other two hand off to another app. That trade-off is explained on the option itself.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="4d">
+      <div class="dv-olabel"><a class="dv-oid" href="#4d">4d</a>Bulk: email only, on higher plans <a class="hifi" href="Pro Workspace Mobile.dc.html#bulk">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">close</span><b style="font-size:14px; flex:1;">7 selected</b><span class="s" style="color:#0063E9;">Select all</span></div>
+            <div class="row"><span class="ms" style="color:#0063E9;">check_box</span><div class="av on">JR</div><div class="ln" style="flex:1;"></div></div>
+            <div class="row"><span class="ms" style="color:#0063E9;">check_box</span><div class="av">AM</div><div class="ln" style="flex:1;"></div></div>
+            <div class="row"><span class="ms" style="color:#0063E9;">check_box</span><div class="av">SB</div><div class="ln" style="flex:1;"></div></div>
+            <div class="row"><span class="ms">check_box_outline_blank</span><div class="av">DC</div><div class="ln" style="flex:1;"></div></div>
+            <div style="position:absolute; left:0; right:0; bottom:0; border-top:1.5px solid #1a1a1a; background:#fff; padding:10px 12px 16px; display:flex; justify-content:space-around;">
+              <div class="col" style="align-items:center; gap:2px;"><span class="ms">sell</span><span class="s">Tag</span></div>
+              <div class="col" style="align-items:center; gap:2px;"><span class="ms">person_pin</span><span class="s">Assign</span></div>
+              <div class="col" style="align-items:center; gap:2px; color:#0063E9;"><span class="ms">mail</span><span class="s" style="color:#0063E9;">Email</span></div>
+              <div class="col" style="align-items:center; gap:2px;"><span class="ms" style="color:#999;">sms</span><span class="s">Text</span></div>
+            </div>
+          </div>
+          <div class="cap"><b>1.</b> Long-press a row to start selecting. Text stays in the bar but explains why it's off when tapped, instead of disappearing.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="dim"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <b style="font-size:15px;">Texts go one at a time</b>
+              <div class="s" style="line-height:1.5;">To protect you and your clients, Afordal doesn’t send group texts. You can email all 7, or text them one by one from their profiles.</div>
+              <div class="btn" style="height:44px;"><span class="ms">mail</span>Email 7 instead</div>
+              <div class="btn ghost" style="height:44px;">Close</div>
+            </div>
+          </div>
+          <div class="cap"><b>2.</b> Why group texting is off, in plain words, with the email alternative one tap away.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">close</span><b style="font-size:14px; flex:1;">Email 7 contacts</b></div>
+            <div class="bx row" style="border-color:#FFC01C; background:rgba(255,192,28,.1);"><span class="ms" style="color:#96700B;">info</span><span class="s" style="flex:1;">1 skipped: Sam unsubscribed</span></div>
+            <div class="bx"><div class="s">Subject</div><b style="font-size:13px;">New homes under $2,300/mo</b></div>
+            <div class="bx s" style="line-height:1.5;">Hi {first name}, three homes just listed that fit your payment…</div>
+            <div class="row" style="gap:5px;"><span class="pill">Preview as Jordan</span><span class="pill"><span class="ms" style="font-size:13px;">smart_toy</span>Improve</span></div>
+            <div class="btn" style="margin-top:auto; margin-bottom:14px; height:44px;">Send to 6 · Face ID</div>
+          </div>
+          <div class="cap"><b>3.</b> Opted-out contacts are removed automatically and named. Sending needs Face ID.</div>
+        </div>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="dim"></div>
+            <div class="sheet" style="background:#161F40; color:#fff; border-color:#161F40;">
+              <div class="grab" style="background:#555;"></div>
+              <span class="pill blue" style="height:20px; font-size:10px; align-self:flex-start;">PLATINUM</span>
+              <b style="font-size:15px;">Bulk email is on Platinum</b>
+              <div style="font-size:12.5px; line-height:1.5; color:#ddd;">Email up to 500 contacts at once, with merge fields and open tracking.</div>
+              <div class="btn" style="height:44px; background:linear-gradient(90deg,#1578FF,#00D6FF);">See Platinum</div>
+              <div style="font-size:12.5px; text-align:center; color:#ddd;">Email them one by one instead</div>
+            </div>
+          </div>
+          <div class="cap"><b>Below Platinum:</b> this shows instead of step 3. The one-by-one path is always offered.</div>
+          <div class="a11y"><b>A11y:</b> the disabled Text action stays focusable and announces "Text, unavailable for groups". Selection mode announces "7 selected". Plan-gate text on navy is white or #DDD (at least 9:1).</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="4e">
+      <div class="dv-olabel"><a class="dv-oid" href="#4e">4e</a>Logging calls: A chosen (ask after the call)</div>
+      <div class="dv-card"><div class="story">
+        <div class="col" style="width:250px; gap:10px; padding-top:6px;">
+          <div class="lbl">Explained like you’re 10</div>
+          <div style="font:15px/1.45 'Kalam';">When you tap <b>Call</b> in a real phone app, the app can peek and see “Dana talked to Jordan for 5 minutes.”</div>
+          <div style="font:15px/1.45 'Kalam';">A website isn't allowed to peek at your phone. It knows you tapped Call, then nothing else, like dropping a letter in a mailbox without knowing if it arrived.</div>
+          <div style="font:15px/1.45 'Kalam';">So we either <b>ask you</b> how it went (A), or <b>make the call ourselves</b> so we can see it (B).</div>
+        </div>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av on">JR</div><b style="font-size:14px;">Jordan Reyes</b></div>
+            <div class="dim"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <b style="font-size:15px;">How did the call with Jordan go?</b>
+              <div class="row" style="gap:6px; flex-wrap:wrap;"><span class="pill on" style="height:34px;">Talked</span><span class="pill" style="height:34px;">Voicemail</span><span class="pill" style="height:34px;">No answer</span></div>
+              <div class="bx row"><span class="s" style="flex:1;">Quick note…</span><span class="ms" style="color:#0063E9;">mic</span></div>
+              <div class="row s"><span class="ms" style="color:#0063E9;">check_box</span>Follow up in 2 days</div>
+              <div class="row" style="gap:6px;"><div class="btn ghost" style="flex:1; height:44px;">Skip</div><div class="btn" style="flex:2; height:44px;">Log call</div></div>
+            </div>
+          </div>
+          <div class="cap"><b>A. Ask after.</b> When you come back to the app after tapping Call, this sheet appears. One tap logs it. Works today and costs nothing extra.</div>
+        </div>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="col" style="align-items:center; gap:8px; margin-top:40px;">
+              <div class="av on" style="width:72px; height:72px; font-size:22px;">JR</div>
+              <b style="font-size:18px;">Jordan Reyes</b>
+              <div class="s">Calling from your Afordal number</div>
+              <div class="s">02:14</div>
+            </div>
+            <div class="row" style="justify-content:center; gap:22px; margin-top:auto; margin-bottom:28px;">
+              <div class="av" style="width:52px; height:52px;"><span class="ms">mic_off</span></div>
+              <div class="av" style="width:52px; height:52px; background:#E14664; border-color:#E14664; color:#fff;"><span class="ms">call_end</span></div>
+              <div class="av" style="width:52px; height:52px;"><span class="ms">edit_note</span></div>
+            </div>
+          </div>
+          <div class="cap"><b>B. Afordal calling.</b> The call runs through your Afordal number, so it's logged automatically (length, optional recording). Not planned for now; ask-after (A) was chosen.</div>
+          <div class="a11y"><b>A11y:</b> the call controls are 52px with labels ("Mute", "End call", "Add note"). The timer is only announced when asked, not every second.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="4f">
+      <div class="dv-olabel"><a class="dv-oid" href="#4f">4f</a>First run: install, pick alerts, pick the AI level <a class="hifi" href="Pro Workspace Mobile.dc.html#setup">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="gap:4px;"><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span><span style="flex:1; height:4px; border-radius:4px; background:#ddd;"></span><span style="flex:1; height:4px; border-radius:4px; background:#ddd;"></span></div>
+            <div class="h" style="margin-top:14px;">Put Afordal on your home screen</div>
+            <div class="s">It opens like an app and can alert you when clients act.</div>
+            <div class="bx col" style="gap:8px; margin-top:6px;"><div class="row"><b style="width:18px;">1</b><span class="s">Tap <span class="ms" style="font-size:14px;">ios_share</span> Share below</span></div><div class="row"><b style="width:18px;">2</b><span class="s">Choose “Add to Home Screen”</span></div><div class="row"><b style="width:18px;">3</b><span class="s">Open Afordal from the new icon</span></div></div>
+            <div class="bx dash" style="height:110px; display:flex; align-items:center; justify-content:center;"><span class="s">Short looping demo</span></div>
+            <div class="btn" style="margin-top:auto; height:44px;">I’ve added it</div>
+            <div class="s" style="text-align:center; margin-bottom:14px;">Do this later</div>
+          </div>
+          <div class="cap"><b>1.</b> Right after the first sign-in and the loading screen (your answer 7). The steps shown match the phone (iOS or Android).</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="gap:4px;"><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span><span style="flex:1; height:4px; border-radius:4px; background:#ddd;"></span></div>
+            <div class="h" style="margin-top:14px;">What should buzz your phone?</div>
+            <div class="row"><b style="font-size:13px; flex:1;">Tour requests</b><span class="pill blue" style="height:26px;">Push</span></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Documents uploaded</b><span class="pill blue" style="height:26px;">Push</span></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Pre-qual finished</b><span class="pill blue" style="height:26px;">Push</span></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Client comes online</b><span class="pill" style="height:26px;">Hot only</span></div>
+            <div class="row"><b style="font-size:13px; flex:1;">Homes saved</b><span class="pill" style="height:26px;">Daily digest</span></div>
+            <div class="bx row"><span class="s" style="flex:1;">Quiet hours</span><b style="font-size:13px;">9 PM – 7 AM</b></div>
+            <div class="btn" style="margin-top:auto; margin-bottom:14px; height:44px;">Allow notifications</div>
+          </div>
+          <div class="cap"><b>2.</b> The user chooses (your answer 5). The phone's own permission prompt only appears after they tap Allow, so it's never a surprise.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="gap:4px;"><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span><span style="flex:1; height:4px; border-radius:4px; background:#0063E9;"></span></div>
+            <div class="h" style="margin-top:14px;">How much can the AI do?</div>
+            <div class="bx row"><span class="ms">radio_button_unchecked</span><b style="font-size:13px;">Ask only</b></div>
+            <div class="bx row blue"><span class="ms" style="color:#0063E9;">radio_button_checked</span><b style="font-size:13px;">Draft</b><span class="s" style="margin-left:auto;">Recommended</span></div>
+            <div class="bx row"><span class="ms">radio_button_unchecked</span><b style="font-size:13px;">Act after I confirm</b></div>
+            <div class="s">You can change this any time in Settings › AI assistant (<a class="dv-oid" href="#4a">4a</a>).</div>
+            <div class="btn" style="margin-top:auto; margin-bottom:14px; height:44px;">Finish setup</div>
+          </div>
+          <div class="cap"><b>3.</b> Three steps and every one can be skipped. It resumes where they left off.</div>
+          <div class="a11y"><b>A11y:</b> the progress bar reads "Step 2 of 3". The demo loop has a pause button and respects reduced motion (shows a still image instead). Each step's heading gets focus when the step opens.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="a11y" style="max-width:none; margin-top:24px;"><b>Phase 1 accessibility pass (WCAG 2.2 AA):</b> Text contrast on these wireframes has been fixed (labels #595959, 7:1; orange notes #B8390A, 5.6:1). Designs target 44×44px touch targets. Nothing relies on color alone. Every AI action works without voice (typing is always available). Toasts are announced and last 10 seconds. Motion follows reduced-motion settings. Focus moves into each sheet and returns to where it came from. Face ID always has a passcode fallback.</div>
+  <p class="dv-next">Next phase: "Phase 2: contacts and profile (global search, bulk select, stage, partner, AI summary states, editing Details)"</p>
+</section>
+
+<section class="dv-turn" id="t3">
+  <div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">Hold the AI button to act on your behalf: edits, messages and voice navigation. The full inventory is in the <a href="Pro Workspace Mobile UX Audit.dc.html">UX audit</a>.</span></div>
+  <p class="dv-gsub">One rule of thumb: navigating and filtering happen right away. Creating or editing shows a preview card first. Anything that goes to another person (messages, invites, documents) always waits for a Send tap.</p>
+  <div class="dv-opts">
+    <div class="dv-opt" id="3a">
+      <div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a>Hold to talk on a contact: create a task <a class="hifi" href="Pro Workspace Mobile.dc.html#ai">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av on">JR</div><b style="font-size:14px;">Jordan Reyes</b></div>
+            <div class="row" style="gap:5px;"><span class="pill on">Overview</span><span class="pill">Details</span><span class="pill">Activity</span></div>
+            <div class="bx"><div class="ln"></div><div class="ln" style="width:70%; margin-top:5px;"></div></div>
+            <div class="dim" style="background:rgba(0,99,233,.14);"></div>
+            <div class="sheet" style="border-color:#0063E9; padding-bottom:84px;">
+              <div class="row"><span class="pill" style="height:20px; font-size:11px; border-color:#0063E9; color:#0063E9;"><span class="ms" style="font-size:13px;">person</span>Talking about Jordan</span></div>
+              <div style="font-size:16px; line-height:1.3;">“Remind me to call him Friday at ten about the Ortega house…”</div>
+              <div class="row" style="gap:3px; height:26px; justify-content:center;"><div style="width:4px; height:10px; background:#0063E9; border-radius:3px;"></div><div style="width:4px; height:22px; background:#0063E9; border-radius:3px;"></div><div style="width:4px; height:14px; background:#00D6FF; border-radius:3px;"></div><div style="width:4px; height:26px; background:#0063E9; border-radius:3px;"></div><div style="width:4px; height:12px; background:#00D6FF; border-radius:3px;"></div><div style="width:4px; height:18px; background:#0063E9; border-radius:3px;"></div></div>
+              <div class="s" style="text-align:center;">Release to send · slide ← to cancel · slide ↑ to lock</div>
+            </div>
+            <div class="tb" style="background:transparent; border-color:transparent;"><div></div><div></div><div class="c" style="background:linear-gradient(90deg,#1578FF,#00D6FF); transform:scale(1.15);"><span class="ms">mic</span></div><div></div><div></div></div>
+          </div>
+          <div class="cap"><b>1. Hold.</b> A haptic buzz, the button grows and turns to the AI gradient, and the words appear live as you talk. The chip shows what "him" refers to: the contact that's open.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av on">JR</div><b style="font-size:14px;">Jordan Reyes</b></div>
+            <div class="bx"><div class="ln"></div></div>
+            <div class="dim"></div>
+            <div class="sheet" style="border-color:#0063E9;">
+              <div class="grab"></div>
+              <div class="row"><span class="ms" style="color:#0063E9;">smart_toy</span><b style="font-size:14px;">I’ll create this task</b></div>
+              <div class="bx blue col" style="gap:6px;">
+                <div class="row"><span class="ms">task_alt</span><b style="font-size:14px; flex:1;">Call Jordan about 5310 Ortega</b><span class="ms" style="font-size:16px;">edit</span></div>
+                <div class="row" style="gap:5px; flex-wrap:wrap;"><span class="pill" style="height:20px;">Fri, Oct 2 · 10:00</span><span class="pill" style="height:20px;">Owner: me</span><span class="pill" style="height:20px;">Linked: Ortega</span></div>
+              </div>
+              <div class="s">Each chip opens its own picker, so the details can be fixed without talking again.</div>
+              <div class="row" style="gap:6px;"><div class="btn ghost" style="flex:1;">Cancel</div><div class="btn" style="flex:2;"><span class="ms">check</span>Create task</div></div>
+            </div>
+          </div>
+          <div class="cap"><b>2. Preview.</b> Every field the AI understood is an editable chip. Nothing is saved until Create is tapped.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av on">JR</div><b style="font-size:14px;">Jordan Reyes</b></div>
+            <div class="row" style="gap:5px;"><span class="pill">Overview</span><span class="pill">Details</span><span class="pill on">Tasks</span></div>
+            <div class="bx row blue"><span class="ms">radio_button_unchecked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Call Jordan about 5310 Ortega</b><div class="s">Fri 10:00 · new</div></div></div>
+            <div class="bx row"><span class="ms">radio_button_unchecked</span><div class="ln" style="flex:1;"></div></div>
+            <div style="position:absolute; left:12px; right:12px; bottom:76px; background:#1a1a1a; color:#fff; border-radius:12px; padding:9px 12px; font-size:13px;" class="row"><span class="ms" style="color:#66C770;">check_circle</span><span style="flex:1;">Task created</span><span style="color:#00D6FF; font-weight:700;">Undo</span></div>
+            <div class="tb"><div><span class="ms">today</span>Today</div><div class="act"><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap"><b>3. Done.</b> The app jumps to where the new item lives and highlights it briefly. Undo stays available for 10 seconds.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="3b">
+      <div class="dv-olabel"><a class="dv-oid" href="#3b">3b</a>“Text Marcus that Jordan is pre-approved” <a class="hifi" href="Pro Workspace Mobile.dc.html#ai-message">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="h">Today</div>
+            <div class="bx"><div class="ln" style="width:70%;"></div></div>
+            <div class="dim"></div>
+            <div class="sheet" style="border-color:#0063E9;">
+              <div class="grab"></div>
+              <div class="row"><span class="ms" style="color:#0063E9;">smart_toy</span><b style="font-size:14px;">Draft message</b></div>
+              <div class="row" style="gap:5px; flex-wrap:wrap;"><span class="s">To</span><span class="pill"><span class="av" style="width:18px; height:18px; font-size:8px;">MT</span>Marcus Tate · LO</span><span class="s">via</span><span class="pill on">Text</span><span class="pill">Email</span><span class="pill">In-app</span></div>
+              <div class="bx s" style="line-height:1.5;">Hey Marcus — Jordan Reyes just finished pre-qual at $312k. He's touring 1428 Silver St Saturday. Can you get the pre-approval letter over by Friday?</div>
+              <div class="row" style="gap:5px;"><span class="pill" style="height:20px;">Shorter</span><span class="pill" style="height:20px;">More formal</span><span class="pill" style="height:20px;"><span class="ms" style="font-size:13px;">attach_file</span>Attach pre-qual</span></div>
+              <div class="row" style="gap:6px;"><div class="btn ghost" style="flex:1;">Edit</div><div class="btn" style="flex:2;"><span class="ms">send</span>Send to Marcus</div></div>
+            </div>
+          </div>
+          <div class="cap">Names are matched against contacts and team partners. The draft pulls in live facts (the pre-qual amount, the tour). A message never sends until Send is tapped.</div>
+        </div>
+        <span class="arr" style="color:#0063E9;">call_split</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="h">Today</div>
+            <div class="dim"></div>
+            <div class="sheet" style="border-color:#FFC01C;">
+              <div class="grab"></div>
+              <div class="row"><span class="ms" style="color:#96700B;">help</span><b style="font-size:14px;">Which Jordan?</b></div>
+              <div class="bx row"><div class="av on">JR</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Jordan Reyes</b><div class="s">Buyer · online now</div></div></div>
+              <div class="bx row"><div class="av">JP</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Jordan Pike</b><div class="s">Homeowner · last seen 3w</div></div></div>
+              <div class="s">Or say it again: “the buyer” or “Reyes”.</div>
+            </div>
+          </div>
+          <div class="cap"><b>If it's unclear:</b> the AI asks one question with tap targets and never guesses the person. The most recently active match is listed first.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="3c">
+      <div class="dv-olabel"><a class="dv-oid" href="#3c">3c</a>Voice navigation <a class="hifi" href="Pro Workspace Mobile.dc.html#ai-nav">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="h">Inbox</div>
+            <div class="dim" style="background:rgba(0,99,233,.14);"></div>
+            <div class="sheet" style="border-color:#0063E9; padding-bottom:84px;">
+              <div style="font-size:16px;">“Show me hot buyers who were online this week”</div>
+              <div class="s" style="text-align:center;">Release to go</div>
+            </div>
+            <div class="tb" style="background:transparent; border-color:transparent;"><div></div><div></div><div class="c" style="background:linear-gradient(90deg,#1578FF,#00D6FF);"><span class="ms">mic</span></div><div></div><div></div></div>
+          </div>
+          <div class="cap">Works from any screen.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="justify-content:space-between;"><div class="h">Contacts</div><span class="s">7</span></div>
+            <div class="bx row blue" style="border-radius:12px;"><span class="ms" style="color:#0063E9;">mic</span><span class="s" style="flex:1;">“hot buyers online this week”</span><span class="ms">close</span></div>
+            <div class="row" style="gap:5px; overflow:hidden;"><span class="pill on">Buyers</span><span class="pill on">Hot</span><span class="pill on">Active ≤ 7d</span></div>
+            <div class="row" style="padding:4px 0; border-bottom:1px solid #eee;"><div class="av on">JR</div><div class="ln" style="flex:1;"></div><b>86°</b></div>
+            <div class="row" style="padding:4px 0; border-bottom:1px solid #eee;"><div class="av on">AM</div><div class="ln" style="flex:1;"></div><b>74°</b></div>
+            <div class="row" style="padding:4px 0;"><div class="av">SB</div><div class="ln" style="flex:1;"></div><b>69°</b></div>
+            <div class="row" style="gap:5px; margin-top:4px;"><span class="pill" style="height:20px; border-color:#0063E9; color:#0063E9;"><span class="ms" style="font-size:13px;">bookmark_add</span>Save as segment</span><span class="pill" style="height:20px;">Text all 7…</span></div>
+            <div class="tb"><div><span class="ms">today</span>Today</div><div class="act"><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap">It goes straight there with no preview, and the spoken words become regular filter chips you can edit. Follow-ups suggest the next step.</div>
+        </div>
+        <div class="col" style="gap:10px; padding-top:20px; width:230px;">
+          <div class="lbl">Other voice commands</div>
+          <div class="s">“Open Jordan’s activity”</div>
+          <div class="s">“What’s on my calendar Saturday?”</div>
+          <div class="s">“Go to documents waiting on signature”</div>
+          <div class="s">“Move Priya to Under contract”</div>
+          <div class="s">“Mark the pay stubs task done”</div>
+          <div class="s">“Snooze Aria’s email till Monday”</div>
+          <div class="s">“Add an open house Sunday 1 to 4 at 88 Laura”</div>
+          <div class="s">“Send Jordan the Silver St listing”</div>
+          <div class="note" style="margin-top:6px;">Mic blocked or a noisy room? The same sheet takes typing, since the lock position opens a keyboard.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <p class="dv-next">Try next: "go through the audit's open questions" · "move to hi-fi with the Afordal system and motion"</p>
+</section>
+
+<section class="dv-turn" id="t2">
+  <div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">An editable tab bar, <a class="dv-oid" href="#1a">1a</a> revised, and Inbox, Calendar and Tasks. Contacts open as <a class="dv-oid" href="#1d">1d</a>.</span></div>
+
+  <div class="dv-group">A · Tab bar</div>
+  <p class="dv-gsub">Today and Menu stay fixed, and so does the center button. The user fills the other two slots from Menu, so an agent who lives in messages and a loan officer who lives in the calendar each get their own bar.</p>
+  <div class="dv-opts">
+    <div class="dv-opt" id="2a">
+      <div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Editable tabs, chosen from Menu <a class="hifi" href="Pro Workspace Mobile.dc.html#tabs">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="justify-content:space-between;"><div class="h">Menu</div><span class="pill" style="border-color:#0063E9; color:#0063E9;"><span class="ms" style="font-size:14px;">edit</span>Edit tabs</span></div>
+            <div class="lbl">In your tab bar</div>
+            <div class="bx row"><span class="ms">group</span><b style="font-size:13px; flex:1;">Contacts</b><span class="ms" style="color:#0063E9;">push_pin</span></div>
+            <div class="bx row"><span class="ms">inbox</span><b style="font-size:13px; flex:1;">Inbox</b><span class="ms" style="color:#0063E9;">push_pin</span></div>
+            <div class="lbl">More</div>
+            <div class="bx row"><span class="ms">calendar_month</span><b style="font-size:13px; flex:1;">Calendar</b><span class="ms" style="color:#bbb;">push_pin</span></div>
+            <div class="bx row"><span class="ms">task_alt</span><b style="font-size:13px; flex:1;">Tasks</b><span class="ms" style="color:#bbb;">push_pin</span></div>
+            <div class="bx row"><span class="ms">folder_shared</span><b style="font-size:13px; flex:1;">Documents</b><span class="ms" style="color:#bbb;">push_pin</span></div>
+            <div class="bx row"><span class="ms">credit_card</span><b style="font-size:13px; flex:1;">Plan &amp; billing</b></div>
+            <div class="tb"><div><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div class="act"><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap"><b>1.</b> Tapping a pin puts that page in the bar. Account items like Plan &amp; billing can't be pinned.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="dim"></div>
+            <div class="sheet" style="height:440px; padding-bottom:78px;">
+              <div class="grab"></div>
+              <div class="row" style="justify-content:space-between;"><b style="font-size:15px;">Edit tab bar</b><span class="s" style="color:#0063E9;">Done</span></div>
+              <div class="s">Drag a page onto a slot. Today and Menu stay put.</div>
+              <div class="row" style="justify-content:space-around; padding:8px 0; border:1.5px dashed #999; border-radius:14px;">
+                <div class="col" style="align-items:center; gap:2px; opacity:.45;"><span class="ms">today</span><span class="s">Today</span></div>
+                <div class="col" style="align-items:center; gap:2px; border:2px solid #0063E9; border-radius:10px; padding:4px 6px; background:rgba(0,99,233,.06);"><span class="ms">group</span><span class="s">Slot 1</span></div>
+                <div class="col" style="align-items:center; gap:2px; opacity:.45;"><span class="ms">add_circle</span></div>
+                <div class="col" style="align-items:center; gap:2px; border:2px dashed #0063E9; border-radius:10px; padding:4px 6px;"><span class="ms" style="color:#0063E9;">calendar_month</span><span class="s">Slot 2</span></div>
+                <div class="col" style="align-items:center; gap:2px; opacity:.45;"><span class="ms">menu</span><span class="s">Menu</span></div>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+                <div class="bx col" style="align-items:center; gap:3px;"><span class="ms">inbox</span><span class="s">Inbox</span></div>
+                <div class="bx col blue" style="align-items:center; gap:3px; transform:rotate(-4deg); box-shadow:0 6px 12px rgba(0,0,0,.15);"><span class="ms">calendar_month</span><span class="s">Calendar</span></div>
+                <div class="bx col" style="align-items:center; gap:3px;"><span class="ms">task_alt</span><span class="s">Tasks</span></div>
+                <div class="bx col" style="align-items:center; gap:3px;"><span class="ms">folder_shared</span><span class="s">Documents</span></div>
+                <div class="bx col" style="align-items:center; gap:3px;"><span class="ms">insights</span><span class="s">BSE usage</span></div>
+                <div class="bx col dash" style="align-items:center; gap:3px;"><span class="ms">restart_alt</span><span class="s">Reset</span></div>
+              </div>
+            </div>
+            <div class="tb" style="background:transparent; border-color:transparent;"></div>
+          </div>
+          <div class="cap"><b>2.</b> Or use "Edit tabs" and drag. A long-press on the tab bar itself opens the same sheet, like iOS home-screen editing.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="h">Today</div>
+            <div class="bx col" style="gap:4px; border-color:#66C770; background:rgba(102,199,112,.08);"><div class="row"><span class="ms" style="color:#3C8A46;">check_circle</span><b style="font-size:13px;">Calendar added to your tab bar</b></div><div class="s">Inbox moved to Menu · <span style="color:#0063E9;">Undo</span></div></div>
+            <div class="bx"><div class="ln" style="width:70%;"></div></div>
+            <div class="bx"><div class="ln" style="width:50%;"></div></div>
+            <div class="tb"><div class="act"><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div style="position:relative;"><span class="ms">calendar_month</span>Calendar</div><div style="position:relative;"><span class="ms">menu</span>Menu<span style="position:absolute; top:-3px; right:8px; min-width:15px; height:15px; border-radius:8px; background:#E14664; color:#fff; font:700 9px system-ui; display:flex; align-items:center; justify-content:center;">5</span></div></div>
+          </div>
+          <div class="cap"><b>3.</b> Unread counts from pages that aren't in the bar roll up to a badge on Menu, so nothing gets missed. New accounts default by role: agents get Contacts and Inbox, loan officers get Contacts and Calendar.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="2b">
+      <div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>Revised <a class="dv-oid" href="#1a">1a</a>: titled "Today", with a full-calendar link <a class="hifi" href="Pro Workspace Mobile.dc.html#today">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div class="ph">
+          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="row" style="justify-content:space-between; align-items:flex-end;"><div><div class="s">Tue, Sep 29</div><div class="h" style="font-size:22px;">Today</div></div><span class="pill" style="border-color:#0063E9; color:#0063E9;"><span class="ms" style="font-size:14px;">calendar_month</span>Full calendar</span></div>
+          <div class="row" style="gap:6px; overflow:hidden;"><div class="bx blue" style="min-width:96px; padding:6px 8px;"><div class="s">10:00 · now</div><b style="font-size:12px;">Tour · Silver St</b></div><div class="bx" style="min-width:92px; padding:6px 8px;"><div class="s">1:30</div><b style="font-size:12px;">Call Aria</b></div><div class="bx dash" style="min-width:60px; padding:6px 8px;"><div class="s">4:00</div></div></div>
+          <div class="lbl">Online now · 2</div>
+          <div class="row"><div class="av on">JR</div><div class="av on">AM</div><div class="av">PR</div><div class="av">SB</div><div class="av">+4</div></div>
+          <div class="lbl">Needs you · 3</div>
+          <div class="bx blue col" style="gap:5px;"><div class="row"><span class="ms">event</span><b style="font-size:13px;">Jordan requested a tour</b></div><div class="ln" style="width:80%;"></div><div class="row"><div class="btn" style="flex:1; height:26px;">Confirm time</div><div class="btn ghost" style="height:26px; padding:0 10px;">Later</div></div></div>
+          <div class="bx row"><span class="ms">verified</span><div class="col" style="flex:1; gap:4px;"><b style="font-size:13px;">Priya pre-qualified</b><div class="ln" style="width:60%;"></div></div></div>
+          <div class="lbl">Tasks · 4 due</div>
+          <div class="row"><span class="ms">radio_button_unchecked</span><div class="ln" style="flex:1;"></div></div>
+          <div class="tb"><div class="act"><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+        </div>
+        <div class="col" style="gap:14px; padding-top:30px;">
+          <div class="note"><span class="ms">arrow_back</span> The greeting is gone. A plain "Today" title with the date, the same pattern as the other tabs.</div>
+          <div class="note"><span class="ms">arrow_back</span> The day strip moves to the top, right under the title, since time is what Today is about. The current event is highlighted.</div>
+          <div class="note"><span class="ms">arrow_back</span> "Full calendar" opens the Calendar page (<a class="dv-oid" href="#2d">2d</a>) as a pushed screen with a back arrow.</div>
+          <div class="cap">Works with <a class="dv-oid" href="#2a">2a</a>: if the user pins Calendar to the bar, the link still works and just switches tabs.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="dv-group">C · Inbox, Calendar and Tasks</div>
+  <p class="dv-gsub">Each one can be pinned to the bar (<a class="dv-oid" href="#2a">2a</a>) or opened from Menu. Tapping a contact's name anywhere opens <a class="dv-oid" href="#1d">1d</a>.</p>
+  <div class="dv-opts">
+    <div class="dv-opt" id="2c">
+      <div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>Inbox <a class="hifi" href="Pro Workspace Mobile.dc.html#thread">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="justify-content:space-between;"><div class="h">Inbox</div><span class="ms">edit_square</span></div>
+            <div class="bx row" style="border-radius:999px; padding:6px 12px;"><span class="ms" style="color:#888;">search</span><span class="s" style="flex:1;">Search messages</span></div>
+            <div class="row" style="gap:5px; overflow:hidden;"><span class="pill on">All</span><span class="pill">Unread · 5</span><span class="pill">Texts</span><span class="pill">Email</span><span class="pill">AI</span></div>
+            <div class="row" style="padding:5px 0; border-bottom:1px solid #eee;"><div class="av on">JR</div><div class="col" style="flex:1; gap:2px;"><div class="row" style="justify-content:space-between;"><b style="font-size:13px;">Jordan Reyes</b><span class="s">2m</span></div><div class="s"><span class="ms" style="font-size:13px;">sms</span> Is Sat 10 still good?</div></div><span style="width:8px; height:8px; border-radius:8px; background:#0063E9;"></span></div>
+            <div class="row" style="padding:5px 0; border-bottom:1px solid #eee; margin-right:-70px;"><div class="av">AM</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Aria Monroe</b><div class="s"><span class="ms" style="font-size:13px;">mail</span> Re: Offer on Kingsbury</div></div><div style="width:34px; height:36px; background:#FFC01C; border-radius:8px 0 0 8px; display:flex; align-items:center; justify-content:center;"><span class="ms">schedule</span></div><div style="width:34px; height:36px; background:#999; display:flex; align-items:center; justify-content:center; color:#fff;"><span class="ms">archive</span></div></div>
+            <div class="row" style="padding:5px 0; border-bottom:1px solid #eee;"><div class="av" style="border-color:#0063E9; color:#0063E9;"><span class="ms" style="font-size:15px;">smart_toy</span></div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">AI · Priya Raman</b><div class="s">Asked about closing costs · handed to you</div></div></div>
+            <div class="row" style="padding:5px 0; border-bottom:1px solid #eee;"><div class="av">MT</div><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Marcus Tate · LO</b><div class="s"><span class="ms" style="font-size:13px;">handshake</span> Jordan's pre-approval is out</div></div></div>
+            <div class="row" style="padding:5px 0;"><div class="av">DC</div><div class="col" style="flex:1; gap:4px;"><div class="ln" style="width:50%;"></div><div class="ln" style="width:70%;"></div></div></div>
+            <div class="tb"><div><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div class="act"><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap">One list for texts, email, AI handoffs and partner messages. The chips filter by channel. Swipe left to snooze or archive, right to mark read.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av on">JR</div><div class="col" style="gap:1px; flex:1;"><b style="font-size:13px;">Jordan Reyes</b><div class="s" style="color:#3C8A46;">● Online</div></div><span class="ms">call</span></div>
+            <div class="row" style="gap:5px;"><span class="pill on">Text</span><span class="pill">Email</span><span class="pill">AI thread</span></div>
+            <div class="bx" style="align-self:flex-start; max-width:75%; border-radius:14px 14px 14px 4px;"><span class="s">Is Sat 10 still good?</span></div>
+            <div class="bx blue" style="align-self:flex-end; max-width:75%; border-radius:14px 14px 4px 14px;"><span class="s">Yes! See you out front.</span></div>
+            <div class="bx" style="align-self:center; border-style:dashed; font-size:11px; color:#888; padding:4px 10px;">Jordan saved 5310 Ortega · 1h ago</div>
+            <div style="margin-top:auto; margin-bottom:12px;" class="col">
+              <div class="row" style="gap:5px; overflow:hidden;"><span class="pill" style="border-color:#0063E9; color:#0063E9;"><span class="ms" style="font-size:13px;">smart_toy</span>Suggest a reply</span><span class="pill">Send listing</span><span class="pill">Template</span></div>
+              <div class="bx row" style="border-radius:999px; padding:6px 12px;"><span class="ms" style="color:#888;">add</span><span class="s" style="flex:1;">Text Jordan…</span><span class="ms" style="color:#0063E9;">send</span></div>
+            </div>
+          </div>
+          <div class="cap">The conversation switches between Text, Email and the AI thread. Jordan's app activity shows inline for context. Tapping his name opens <a class="dv-oid" href="#1d">1d</a>.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="2d">
+      <div class="dv-olabel"><a class="dv-oid" href="#2d">2d</a>Calendar <a class="hifi" href="Pro Workspace Mobile.dc.html#calendar">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="justify-content:space-between;"><div class="row" style="gap:4px;"><span class="ms">arrow_back_ios</span><div class="h">September</div></div><div class="row" style="gap:4px;"><span class="pill on">Day</span><span class="pill">Week</span><span class="pill">Month</span></div></div>
+            <div class="row" style="justify-content:space-between; padding:0 2px;">
+              <div class="col" style="align-items:center; gap:2px;"><span class="s">S</span><b style="font-size:13px;">27</b></div>
+              <div class="col" style="align-items:center; gap:2px;"><span class="s">M</span><b style="font-size:13px;">28</b></div>
+              <div class="col" style="align-items:center; gap:2px; background:#0063E9; color:#fff; border-radius:10px; padding:2px 7px;"><span style="font-size:12px;">T</span><b style="font-size:13px;">29</b></div>
+              <div class="col" style="align-items:center; gap:2px;"><span class="s">W</span><b style="font-size:13px;">30</b></div>
+              <div class="col" style="align-items:center; gap:2px;"><span class="s">T</span><b style="font-size:13px;">1</b></div>
+              <div class="col" style="align-items:center; gap:2px;"><span class="s">F</span><b style="font-size:13px;">2</b></div>
+              <div class="col" style="align-items:center; gap:2px;"><span class="s">S</span><b style="font-size:13px;">3</b></div>
+            </div>
+            <div class="row" style="gap:5px; overflow:hidden;"><span class="pill" style="height:20px;"><span style="width:7px; height:7px; border-radius:7px; background:#0063E9;"></span>Tours</span><span class="pill" style="height:20px;"><span style="width:7px; height:7px; border-radius:7px; background:#66C770;"></span>Open houses</span><span class="pill" style="height:20px;"><span style="width:7px; height:7px; border-radius:7px; background:#999;"></span>Tasks</span></div>
+            <div class="row" style="align-items:flex-start;"><span class="s" style="width:34px;">9 AM</span><div style="flex:1; border-top:1px solid #eee;"></div></div>
+            <div class="row" style="align-items:flex-start;"><span class="s" style="width:34px;">10</span><div class="bx blue" style="flex:1; border-left:4px solid #0063E9;"><b style="font-size:12px;">Tour · 1428 Silver St</b><div class="s">Jordan · 12 min drive · <span style="color:#0063E9;">Directions</span></div></div></div>
+            <div class="row" style="align-items:flex-start;"><span class="s" style="width:34px;">12</span><div class="bx" style="flex:1; border-left:4px solid #66C770;"><b style="font-size:12px;">Open house · 88 Laura St</b><div class="s">3 RSVPs</div></div></div>
+            <div class="row" style="align-items:flex-start;"><span class="s" style="width:34px;">1:30</span><div class="bx row" style="flex:1; border-left:4px solid #999;"><span class="ms" style="font-size:16px;">radio_button_unchecked</span><b style="font-size:12px;">Call Aria Monroe</b></div></div>
+            <div class="row" style="align-items:flex-start;"><span class="s" style="width:34px;">4</span><div class="bx dash" style="flex:1;"><span class="s">Free · tap to add</span></div></div>
+            <div class="tb"><div><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap">Opened from "Full calendar" (<a class="dv-oid" href="#2b">2b</a>). Day view by default; swipe the week strip to change day. Tours, open houses and tasks each have a color, and the chips show or hide them.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="ln" style="width:50%;"></div><div class="bx blue"><div class="ln" style="width:60%;"></div></div>
+            <div class="dim"></div>
+            <div class="sheet" style="height:430px;">
+              <div class="grab"></div>
+              <b style="font-size:15px;">New event</b>
+              <div class="row" style="gap:5px; flex-wrap:wrap;"><span class="pill on">Tour</span><span class="pill">Open house</span><span class="pill">Meeting</span><span class="pill">Call</span><span class="pill">Other</span></div>
+              <div class="bx row"><div class="av on">JR</div><span class="s" style="flex:1;">With Jordan Reyes</span><span class="ms">close</span></div>
+              <div class="bx row"><span class="ms">home</span><span class="s" style="flex:1;">1428 Silver St</span><span class="s" style="color:#0063E9;">From saved</span></div>
+              <div class="row" style="gap:6px;"><div class="bx" style="flex:1;"><div class="s">Date</div><b style="font-size:13px;">Sat, Oct 3</b></div><div class="bx" style="flex:1;"><div class="s">Time</div><b style="font-size:13px;">10:00 AM</b></div></div>
+              <div class="row s"><span class="ms" style="color:#0063E9;">check_box</span>Send invite to Jordan's app</div>
+              <div class="row s"><span class="ms" style="color:#0063E9;">check_box</span>Remind me 30 min before</div>
+              <div class="btn" style="margin-top:auto;">Add event</div>
+            </div>
+          </div>
+          <div class="cap">From the center button or by tapping a free slot. Pick a contact and the address list fills from their saved homes. The invite lands in their BSE app.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="2e">
+      <div class="dv-olabel"><a class="dv-oid" href="#2e">2e</a>Tasks <a class="hifi" href="Pro Workspace Mobile.dc.html#tasks">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="justify-content:space-between;"><div class="row" style="gap:4px;"><span class="ms">arrow_back_ios</span><div class="h">Tasks</div></div><span class="ms">tune</span></div>
+            <div class="row" style="gap:5px; overflow:hidden;"><span class="pill on">Mine · 6</span><span class="pill">Team</span><span class="pill">Assigned by me</span><span class="pill">Done</span></div>
+            <div class="lbl hot">Overdue · 1</div>
+            <div class="bx row" style="border-color:#E14664;"><span class="ms">radio_button_unchecked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Send Kingsbury comps</b><div class="s">Aria Monroe · yesterday</div></div><div class="av" style="width:22px; height:22px; font-size:9px;">D</div></div>
+            <div class="lbl">Today · 3</div>
+            <div class="bx row"><span class="ms">radio_button_unchecked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Confirm Sat tour</b><div class="s">Jordan Reyes · 10 AM</div></div><div class="av" style="width:22px; height:22px; font-size:9px;">D</div></div>
+            <div class="bx row" style="margin-left:-56px;"><div style="width:48px; height:34px; background:#66C770; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff;"><span class="ms">check</span></div><span class="ms">radio_button_unchecked</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Review pay stubs</b><div class="s">Priya Raman</div></div><div class="av" style="width:22px; height:22px; font-size:9px; border-color:#0063E9;">MT</div></div>
+            <div class="bx row"><span class="ms">radio_button_unchecked</span><div class="ln" style="flex:1;"></div></div>
+            <div class="lbl">Upcoming · 2</div>
+            <div class="row"><span class="ms" style="color:#bbb;">radio_button_unchecked</span><div class="ln" style="flex:1;"></div></div>
+            <div class="bx row" style="border-radius:999px; padding:6px 12px; position:absolute; left:12px; right:12px; bottom:74px; background:#fff;"><span class="ms" style="color:#0063E9;">add</span><span class="s" style="flex:1;">Add a task… “call Jordan Friday”</span><span class="ms" style="color:#0063E9;">mic</span></div>
+            <div class="tb"><div><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap">Grouped by Overdue, Today and Upcoming. Swipe right to complete, with a quick Undo. The avatar on the right shows the owner. The quick-add bar understands plain language: "call Jordan Friday" sets the contact and the due date.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="ln" style="width:50%;"></div><div class="bx"><div class="ln" style="width:60%;"></div></div>
+            <div class="dim"></div>
+            <div class="sheet" style="height:420px;">
+              <div class="grab"></div>
+              <div class="row"><span class="ms" style="font-size:22px;">radio_button_unchecked</span><b style="font-size:15px; flex:1;">Review pay stubs</b></div>
+              <div class="bx row"><div class="av">PR</div><span class="s" style="flex:1;">Priya Raman</span><span class="s" style="color:#0063E9;">Open ›</span></div>
+              <div class="row" style="gap:6px;"><div class="bx" style="flex:1;"><div class="s">Due</div><b style="font-size:13px;">Today</b></div><div class="bx" style="flex:1;"><div class="s">Priority</div><b style="font-size:13px;">High</b></div></div>
+              <div class="lbl">Owner</div>
+              <div class="row" style="gap:6px;"><span class="pill"><span class="av" style="width:18px; height:18px; font-size:8px;">D</span>Me</span><span class="pill on"><span class="av" style="width:18px; height:18px; font-size:8px; border-color:#fff;">MT</span>Marcus · LO</span><span class="pill">+ Team</span></div>
+              <div class="bx s">Linked: Pay stubs (2) · uploaded by Priya</div>
+              <div class="row" style="gap:6px; margin-top:auto;"><div class="btn ghost" style="flex:1;">Snooze</div><div class="btn" style="flex:2;"><span class="ms">check</span>Complete</div></div>
+            </div>
+          </div>
+          <div class="cap">Tapping a task opens this sheet: change the owner (hand it to the LO), the due date and the priority. Tasks created from client uploads link straight to the document.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <p class="dv-next">Try next: "hi-fi of <a class="dv-oid" href="#2b">2b</a> and <a class="dv-oid" href="#1d">1d</a> in a phone frame" · "show <a class="dv-oid" href="#2a">2a</a> defaults for a loan officer" · "wireframe the Details and Activity tabs on mobile"</p>
+</section>
+
+<section class="dv-turn" id="t1">
+  <div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Pro Workspace, mobile web first (installable, native feel). Low-fi.</span></div>
+  <p class="dv-gsub"><a href="Pro Workspace Mobile UX Audit.dc.html">UX audit</a> · <a href="Pro Workspace Mobile.dc.html">Hi-fi build</a>. Built for 390–440px phones, with a split view when a foldable is opened. The center button creates something on tap and opens the AI on long-press. Alerts arrive as web push once the app is added to the home screen.</p>
+
+  <div class="dv-group">A · Bottom tab directions</div>
+  <p class="dv-gsub">Each version shows the same Today feed. The difference is which of Contacts, Inbox or Calendar gets demoted, and where it goes instead.</p>
+  <div class="dv-opts">
+    <div class="dv-opt" id="1a">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Calendar folds into Today</div>
+      <div class="dv-card"><div class="story">
+        <div class="ph">
+          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="row" style="justify-content:space-between;"><div><div class="s">Tue, Sep 29</div><div class="h">Good morning, Dana</div></div><div class="av">D</div></div>
+          <div class="lbl">Online now · 2</div>
+          <div class="row"><div class="av on">JR</div><div class="av on">AM</div><div class="av">PR</div><div class="av">SB</div><div class="av">+4</div></div>
+          <div class="lbl">Needs you · 3</div>
+          <div class="bx blue col" style="gap:5px;"><div class="row"><span class="ms">event</span><b style="font-size:13px;">Jordan requested a tour</b></div><div class="ln" style="width:80%;"></div><div class="row"><div class="btn" style="flex:1;height:26px;">Confirm time</div><div class="btn ghost" style="height:26px;padding:0 10px;">Later</div></div></div>
+          <div class="bx row"><span class="ms">verified</span><div class="col" style="flex:1;gap:4px;"><b style="font-size:13px;">Priya pre-qualified</b><div class="ln" style="width:60%;"></div></div></div>
+          <div class="row" style="justify-content:space-between;"><span class="lbl">Today’s schedule</span><span class="s" style="color:#0063E9;">Calendar ›</span></div>
+          <div class="row" style="gap:6px; overflow:hidden;"><div class="bx" style="min-width:92px; padding:6px 8px;"><div class="s">10:00</div><b style="font-size:12px;">Tour · Silver St</b></div><div class="bx" style="min-width:92px; padding:6px 8px;"><div class="s">1:30</div><b style="font-size:12px;">Call Aria</b></div><div class="bx dash" style="min-width:60px; padding:6px 8px;"><div class="s">4:00</div></div></div>
+          <div class="lbl">Tasks · 4 due</div>
+          <div class="row"><span class="ms">radio_button_unchecked</span><div class="ln" style="flex:1;"></div></div>
+          <div class="tb"><div class="act"><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+        </div>
+        <div class="col" style="gap:14px; padding-top:40px;">
+          <div class="note"><span class="ms">arrow_back</span> Online row: tap a face to open the contact, long-press to text.</div>
+          <div class="note"><span class="ms">arrow_back</span> Alert cards carry the next step. Swipe to snooze.</div>
+          <div class="note"><span class="ms">arrow_back</span> Calendar is a swipeable day strip. "Calendar ›" opens the full month and week view.</div>
+          <div class="cap"><b>Best for:</b> agents living in messages. <b>Risk:</b> the full calendar is two taps away.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="1b">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Inbox moves to the header</div>
+      <div class="dv-card"><div class="story">
+        <div class="ph">
+          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="row" style="justify-content:space-between;"><div class="h">Today</div><div class="row" style="gap:12px;"><div style="position:relative;"><span class="ms" style="font-size:22px;">chat_bubble</span><span style="position:absolute; top:-4px; right:-7px; min-width:16px; height:16px; border-radius:9px; background:#E14664; color:#fff; font:700 10px system-ui; display:flex; align-items:center; justify-content:center;">5</span></div><div class="av">D</div></div></div>
+          <div class="bx row" style="gap:10px;"><div class="av on">JR</div><div class="col" style="flex:1; gap:3px;"><b style="font-size:13px;">Jordan · Viewing Silver St</b><div class="s">Online now</div></div><span class="ms" style="color:#0063E9;">call</span></div>
+          <div class="lbl">Needs you · 3</div>
+          <div class="bx blue"><b style="font-size:13px;">Tour request · Sat 10am</b><div class="ln" style="width:70%; margin-top:5px;"></div></div>
+          <div class="bx"><b style="font-size:13px;">Doc uploaded · pay stubs</b><div class="ln" style="width:50%; margin-top:5px;"></div></div>
+          <div class="lbl">Up next</div>
+          <div class="row"><div style="width:3px; height:34px; background:#0063E9; border-radius:3px;"></div><div class="col" style="gap:4px;"><b style="font-size:13px;">10:00 Tour · 1428 Silver St</b><div class="s">with Jordan · 12 min drive</div></div></div>
+          <div class="row"><div style="width:3px; height:34px; background:#999; border-radius:3px;"></div><div class="col" style="gap:4px;"><b style="font-size:13px;">1:30 Call Aria Monroe</b><div class="s">Task</div></div></div>
+          <div class="tb"><div class="act"><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">calendar_month</span>Calendar</div><div><span class="ms">menu</span>Menu</div></div>
+        </div>
+        <div class="col" style="gap:14px; padding-top:40px;">
+          <div class="note"><span class="ms">arrow_back</span> Inbox is the chat icon with an unread badge, like a native messages app.</div>
+          <div class="note"><span class="ms">arrow_back</span> The "live" card only shows while someone is online.</div>
+          <div class="cap"><b>Best for:</b> agents and loan officers who run their day from the schedule. <b>Risk:</b> the inbox is less visible, so web push has to carry it.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="1c">
+      <div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Contacts reached through search</div>
+      <div class="dv-card"><div class="story">
+        <div class="ph">
+          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="h">Today</div>
+          <div class="bx row" style="border-radius:999px; padding:7px 12px;"><span class="ms" style="color:#888;">search</span><span class="s" style="flex:1;">Search contacts, homes, notes…</span><span class="ms" style="color:#0063E9;">smart_toy</span></div>
+          <div class="row" style="gap:6px;"><span class="pill on">All</span><span class="pill">Online · 2</span><span class="pill">Hot · 5</span><span class="pill">New</span></div>
+          <div class="lbl">Needs you</div>
+          <div class="bx blue"><b style="font-size:13px;">Jordan requested a tour</b><div class="ln" style="width:70%; margin-top:5px;"></div></div>
+          <div class="bx"><b style="font-size:13px;">3 contacts went quiet</b><div class="s">No app activity in 14 days</div></div>
+          <div class="lbl">Recently active</div>
+          <div class="row"><div class="av on">JR</div><div class="col" style="flex:1; gap:4px;"><div class="ln" style="width:60%;"></div><div class="ln" style="width:40%;"></div></div><span class="s">now</span></div>
+          <div class="row"><div class="av">AM</div><div class="col" style="flex:1; gap:4px;"><div class="ln" style="width:55%;"></div><div class="ln" style="width:35%;"></div></div><span class="s">2h</span></div>
+          <div class="tb"><div class="act"><span class="ms">today</span>Today</div><div><span class="ms">inbox</span>Inbox</div><div class="c"><span class="ms">add</span></div><div><span class="ms">calendar_month</span>Calendar</div><div><span class="ms">menu</span>Menu</div></div>
+        </div>
+        <div class="col" style="gap:14px; padding-top:40px;">
+          <div class="note"><span class="ms">arrow_back</span> One search box covers contacts, listings and notes.</div>
+          <div class="note"><span class="ms">arrow_back</span> The chips act as a mini pipeline. The full contact list is under Menu.</div>
+          <div class="cap"><b>Best for:</b> fast lookup of a known name. <b>Risk:</b> browsing and bulk work move to Menu.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="dv-group">B · Opening a contact</div>
+  <p class="dv-gsub">Keeps the pill tabs from desktop (Overview · Details · Activity · Convo · Docs · Tasks). Call, Text, Email and Note stay within thumb reach.</p>
+  <div class="dv-opts">
+    <div class="dv-opt" id="1d">
+      <div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Full screen with pill tabs <a class="hifi" href="Pro Workspace Mobile.dc.html#contact-overview">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div class="ph">
+          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="row" style="justify-content:space-between;"><span class="ms">arrow_back_ios</span><span class="ms">more_horiz</span></div>
+          <div class="row" style="gap:10px;"><div class="av on" style="width:48px; height:48px; font-size:15px;">JR</div><div class="col" style="gap:3px;"><div class="h">Jordan Reyes</div><span class="pill" style="border-color:#66C770; color:#3C8A46; height:20px; font-size:11px;">● Online · Silver St</span></div></div>
+          <div class="row" style="justify-content:space-between;"><div class="col" style="align-items:center; gap:2px;"><div class="av"><span class="ms">call</span></div><span class="s">Call</span></div><div class="col" style="align-items:center; gap:2px;"><div class="av"><span class="ms">sms</span></div><span class="s">Text</span></div><div class="col" style="align-items:center; gap:2px;"><div class="av"><span class="ms">mail</span></div><span class="s">Email</span></div><div class="col" style="align-items:center; gap:2px;"><div class="av"><span class="ms">edit_note</span></div><span class="s">Note</span></div><div class="col" style="align-items:center; gap:2px;"><div class="av"><span class="ms">task_alt</span></div><span class="s">Task</span></div></div>
+          <div class="row" style="gap:5px; overflow:hidden;"><span class="pill on">Overview</span><span class="pill">Details</span><span class="pill">Activity</span><span class="pill">Convo</span></div>
+          <div class="bx blue"><div class="row"><span class="ms" style="color:#0063E9;">smart_toy</span><b style="font-size:13px;">AI summary</b></div><div class="ln" style="margin-top:6px;"></div><div class="ln" style="width:75%; margin-top:5px;"></div></div>
+          <div class="row" style="gap:8px;"><div class="bx" style="flex:1;"><div class="s">Ceiling</div><b>$2,300</b></div><div class="bx" style="flex:1;"><div class="s">Pre-qual</div><b>$312k</b></div></div>
+          <div class="lbl">Road to closing</div>
+          <div class="row" style="gap:3px;"><div class="ln" style="flex:1; background:#0063E9;"></div><div class="ln" style="flex:1; background:#0063E9;"></div><div class="ln" style="flex:1;"></div><div class="ln" style="flex:1;"></div><div class="ln" style="flex:1;"></div></div>
+          <div style="position:absolute; left:12px; right:12px; bottom:14px;" class="row"><div class="btn" style="flex:1;"><span class="ms">call</span>Call Jordan</div><div class="btn ghost" style="width:44px;"><span class="ms">sms</span></div></div>
+        </div>
+        <div class="col" style="gap:14px; padding-top:40px;">
+          <div class="note"><span class="ms">arrow_back</span> The header collapses on scroll to a small bar with the name and the online dot.</div>
+          <div class="note"><span class="ms">arrow_back</span> The tabs scroll sideways. Web: tap a tab to switch (no swiping, so it never clashes with swipe-back). Native: swipe between tabs.</div>
+          <div class="note"><span class="ms">arrow_back</span> A sticky action bar changes with the tab: Call on Overview, Reply on Convo, Upload on Docs.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="1e">
+      <div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Bottom sheet that expands to full screen <a class="hifi" href="Pro Workspace Mobile.dc.html#contact-activity">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div class="ph">
+          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="h">Contacts</div>
+          <div class="row"><div class="av on">JR</div><div class="ln" style="flex:1;"></div></div>
+          <div class="row"><div class="av">AM</div><div class="ln" style="flex:1;"></div></div>
+          <div class="row"><div class="av">PR</div><div class="ln" style="flex:1;"></div></div>
+          <div class="dim"></div>
+          <div class="sheet" style="height:360px;">
+            <div class="grab"></div>
+            <div class="row" style="gap:10px;"><div class="av on" style="width:40px; height:40px;">JR</div><div class="col" style="gap:3px; flex:1;"><b style="font-size:15px;">Jordan Reyes</b><div class="s">Buyer · Pre-approval · Online</div></div></div>
+            <div class="row" style="gap:6px;"><div class="btn" style="flex:1;"><span class="ms">call</span></div><div class="btn ghost" style="flex:1;"><span class="ms">sms</span></div><div class="btn ghost" style="flex:1;"><span class="ms">mail</span></div><div class="btn ghost" style="flex:1;"><span class="ms">edit_note</span></div></div>
+            <div class="bx blue"><b style="font-size:12px;">Latest: saved 5310 Ortega · $480 over ceiling</b></div>
+            <div class="bx"><div class="s">Next task</div><b style="font-size:13px;">Confirm Sat tour</b></div>
+            <div class="s" style="text-align:center; color:#0063E9;">Swipe up for full profile</div>
+          </div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div class="ph">
+          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="grab"></div>
+          <div class="row" style="gap:10px;"><div class="av on">JR</div><b style="font-size:15px; flex:1;">Jordan Reyes</b><span class="ms">close</span></div>
+          <div class="row" style="gap:5px; overflow:hidden;"><span class="pill">Overview</span><span class="pill">Details</span><span class="pill on">Activity</span><span class="pill">Convo</span></div>
+          <div class="row"><span class="pill" style="height:20px;">All</span><span class="pill" style="height:20px;">Homes</span><span class="pill" style="height:20px;">AI</span></div>
+          <div class="row" style="align-items:flex-start;"><div class="av" style="background:#0063E9; color:#fff; border-color:#0063E9;"><span class="ms" style="font-size:14px;">favorite</span></div><div class="bx" style="flex:1;"><b style="font-size:12px;">Saved 5310 Ortega</b><div class="ln" style="width:70%; margin-top:4px;"></div></div></div>
+          <div class="row" style="align-items:flex-start;"><div class="av"><span class="ms" style="font-size:14px;">visibility</span></div><div class="bx" style="flex:1;"><b style="font-size:12px;">Viewed Silver St · 4×</b></div></div>
+          <div class="row" style="align-items:flex-start;"><div class="av"><span class="ms" style="font-size:14px;">smart_toy</span></div><div class="bx" style="flex:1;"><b style="font-size:12px;">Asked the AI…</b></div></div>
+        </div>
+        <div class="col" style="gap:14px; padding-top:40px;">
+          <div class="note"><span class="ms">arrow_back</span> The half sheet is for quick peeks while working down the list.</div>
+          <div class="note"><span class="ms">arrow_back</span> Drag up to full screen. It's the same tabs as <a class="dv-oid" href="#1d">1d</a>, and drag down returns to the list.</div>
+          <div class="cap"><b>Best for:</b> working through a call list. <b>Risk:</b> the drag gesture can fight with scrolling inside the sheet.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="dv-group">C · Key flows</div>
+  <div class="dv-opts">
+    <div class="dv-opt" id="1f">
+      <div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>From a live alert to a response <a class="hifi" href="Pro Workspace Mobile.dc.html#tour">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph" style="background:#2b2f3a;">
+            <div class="sb" style="color:#ddd;"><span>9:41</span><span>●●● ▮</span></div>
+            <div style="text-align:center; color:#fff; font:300 48px system-ui; margin-top:18px;">9:41</div>
+            <div class="push" style="margin-top:14px;"><div class="av" style="background:#0063E9; color:#fff; border-color:#0063E9;">A</div><div class="col" style="gap:2px; flex:1;"><b style="font-size:13px;">Afordal · Jordan Reyes</b><div class="s">Requested a tour of 1428 Silver St · Sat 10am</div></div></div>
+            <div class="push"><div class="av" style="background:#0063E9; color:#fff; border-color:#0063E9;">A</div><div class="col" style="gap:2px; flex:1;"><b style="font-size:13px;">Priya uploaded pay stubs</b><div class="s">Ready for review</div></div></div>
+          </div>
+          <div class="cap"><b>1.</b> Web push arrives because the app is on the home screen. Similar alerts are grouped.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><div class="av on">JR</div><b style="font-size:14px;">Jordan · Activity</b></div>
+            <div class="bx blue col" style="gap:6px;"><div class="row"><span class="ms">event</span><b style="font-size:13px;">Tour request</b><span class="pill" style="height:18px; font-size:10px; margin-left:auto; border-color:#66C770; color:#3C8A46;">LIVE</span></div><div class="s">1428 Silver St · Sat 10:00 or 2:00</div></div>
+            <div class="row" style="align-items:flex-start;"><div class="av"><span class="ms" style="font-size:14px;">visibility</span></div><div class="bx" style="flex:1;"><div class="ln" style="width:70%;"></div></div></div>
+            <div class="row" style="align-items:flex-start;"><div class="av"><span class="ms" style="font-size:14px;">favorite</span></div><div class="bx" style="flex:1;"><div class="ln" style="width:50%;"></div></div></div>
+            <div class="dim" style="top:auto; height:0;"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <b style="font-size:15px;">Confirm a time</b>
+              <div class="row" style="gap:6px;"><span class="pill on">Sat 10:00</span><span class="pill">Sat 2:00</span><span class="pill">Other…</span></div>
+              <div class="bx s">“See you Saturday at 10! I’ll meet you out front.”  <span style="color:#0063E9;">Edit</span></div>
+              <div class="row s"><span class="ms" style="color:#0063E9;">check_box</span>Add to my calendar</div>
+              <div class="btn">Confirm &amp; text Jordan</div>
+            </div>
+          </div>
+          <div class="cap"><b>2.</b> Tapping the alert opens Jordan's Activity tab with a "Confirm a time" sheet already up. The AI has drafted the text.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="h">Today</div>
+            <div class="bx col" style="gap:4px; border-color:#66C770; background:rgba(102,199,112,.08);"><div class="row"><span class="ms" style="color:#3C8A46;">check_circle</span><b style="font-size:13px;">Tour confirmed</b></div><div class="s">Jordan was texted · added to Sat</div><div class="s" style="color:#0063E9;">Undo</div></div>
+            <div class="lbl">Needs you · 2</div>
+            <div class="bx"><div class="ln" style="width:70%;"></div></div>
+            <div class="bx"><div class="ln" style="width:50%;"></div></div>
+            <div class="tb"><div class="act"><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap"><b>3.</b> Back on Today, the alert is cleared, Jordan's app shows "Confirmed", and Undo is available for 10 seconds.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="1g">
+      <div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Center button: tap to create, long-press for AI <a class="hifi" href="Pro Workspace Mobile.dc.html#add-contact">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="ln" style="width:50%;"></div><div class="ln"></div><div class="ln" style="width:70%;"></div>
+            <div class="dim"></div>
+            <div class="sheet" style="padding-bottom:80px;">
+              <div class="grab"></div>
+              <b style="font-size:15px;">Create</b>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+                <div class="bx col" style="align-items:center; gap:3px;"><span class="ms">person_add</span><span class="s">Contact</span></div>
+                <div class="bx col blue" style="align-items:center; gap:3px;"><span class="ms">badge</span><span class="s">Scan card</span></div>
+                <div class="bx col" style="align-items:center; gap:3px;"><span class="ms">task_alt</span><span class="s">Task</span></div>
+                <div class="bx col" style="align-items:center; gap:3px;"><span class="ms">event</span><span class="s">Event</span></div>
+                <div class="bx col" style="align-items:center; gap:3px;"><span class="ms">edit_note</span><span class="s">Note</span></div>
+                <div class="bx col" style="align-items:center; gap:3px;"><span class="ms">upload_file</span><span class="s">Document</span></div>
+              </div>
+              <div class="s" style="text-align:center;">Hold <span class="ms" style="font-size:14px;">add_circle</span> to ask the AI</div>
+            </div>
+            <div class="tb" style="background:transparent; border-color:transparent;"><div></div><div></div><div class="c"><span class="ms">close</span></div><div></div><div></div></div>
+          </div>
+          <div class="cap"><b>Tap.</b> Six ways to create. Opening this from inside a contact pre-fills that contact.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph" style="background:#1a1a1a;">
+            <div class="sb" style="color:#ddd;"><span>9:41</span><span>●●● ▮</span></div>
+            <div style="flex:1; margin:20px 10px; border:2px dashed #fff; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; max-height:180px;">Line up the card</div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <b style="font-size:14px;">Found on card</b>
+              <div class="bx"><div class="s">Name</div><b>Maria Lopez</b></div>
+              <div class="row" style="gap:6px;"><div class="bx" style="flex:1;"><div class="s">Phone</div><b style="font-size:12px;">(904) 555-0181</b></div><div class="bx" style="flex:1;"><div class="s">Email</div><b style="font-size:12px;">maria@…</b></div></div>
+              <div class="row" style="gap:5px;"><span class="pill on">Buyer</span><span class="pill">Seller</span><span class="pill">Refi</span></div>
+              <div class="btn">Add &amp; enrich</div>
+            </div>
+          </div>
+          <div class="cap"><b>Scan card.</b> The camera reads the card and fills the form, which you check before saving. Bulk CSV import stays on desktop, with a "Continue on desktop" link.</div>
+        </div>
+        <span class="arr" style="color:#0063E9;">more_horiz</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="dim" style="background:rgba(0,99,233,.12);"></div>
+            <div class="sheet" style="height:420px; padding-bottom:80px; border-color:#0063E9;">
+              <div class="grab"></div>
+              <div class="row"><span class="ms" style="color:#0063E9;">smart_toy</span><b style="font-size:15px;">Ask about your pipeline</b></div>
+              <div class="bx s">Who should I call first today?</div>
+              <div class="bx s">Summarize Jordan since Friday</div>
+              <div class="bx s">Draft a follow-up to quiet leads</div>
+              <div class="bx row" style="border-radius:999px; margin-top:auto;"><span class="s" style="flex:1;">Ask anything…</span><span class="ms" style="color:#0063E9;">mic</span></div>
+            </div>
+            <div class="tb" style="background:transparent; border-color:transparent;"><div></div><div></div><div class="c" style="background:linear-gradient(90deg,#1578FF,#00D6FF);"><span class="ms">smart_toy</span></div><div></div><div></div></div>
+          </div>
+          <div class="cap"><b>Long-press.</b> A haptic buzz, then the button turns to the AI gradient. Hold and talk to dictate. The AI sees whichever contact is open.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="1h">
+      <div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>Contacts: the desktop grid as a phone list <a class="hifi" href="Pro Workspace Mobile.dc.html#filter">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="justify-content:space-between;"><div class="h">Contacts</div><span class="s">128</span></div>
+            <div class="bx row" style="border-radius:999px; padding:6px 12px;"><span class="ms" style="color:#888;">search</span><span class="s" style="flex:1;">Search</span></div>
+            <div class="row" style="gap:5px; overflow:hidden;"><span class="pill"><span class="ms" style="font-size:14px;">tune</span>2</span><span class="pill on">Buyers</span><span class="pill">Hot</span><span class="pill">Online</span></div>
+            <div class="row s"><span class="ms" style="font-size:15px;">swap_vert</span>Sorted by Insight score</div>
+            <div class="row" style="padding:4px 0; border-bottom:1px solid #eee;"><div class="av on">JR</div><div class="col" style="flex:1; gap:3px;"><b style="font-size:13px;">Jordan Reyes <span class="hot">●</span></b><div class="s">Pre-approval · saved Ortega</div></div><b>86°</b></div>
+            <div class="row" style="padding:4px 0; border-bottom:1px solid #eee; margin-left:-60px;"><div style="width:52px; height:36px; background:#66C770; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff;"><span class="ms">call</span></div><div class="av">AM</div><div class="col" style="flex:1; gap:3px;"><b style="font-size:13px;">Aria Monroe</b><div class="s">Showing · tour Sat</div></div><b>74°</b></div>
+            <div class="row" style="padding:4px 0; border-bottom:1px solid #eee;"><div class="av">PR</div><div class="col" style="flex:1; gap:3px;"><b style="font-size:13px;">Priya Raman</b><div class="s">Pre-qual · docs in</div></div><b>71°</b></div>
+            <div class="row" style="padding:4px 0;"><div class="av">DC</div><div class="col" style="flex:1; gap:3px;"><div class="ln" style="width:60%;"></div><div class="ln" style="width:40%;"></div></div></div>
+            <div class="tb"><div><span class="ms">today</span>Today</div><div class="act"><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap">Each row shows the name, the stage and latest signal, and one number picked in "Row shows". Swipe right to call or text, left to add a task or snooze.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="dim"></div>
+            <div class="sheet" style="height:470px;">
+              <div class="grab"></div>
+              <div class="row" style="justify-content:space-between;"><b style="font-size:15px;">Filter &amp; sort</b><span class="s" style="color:#0063E9;">Reset</span></div>
+              <div class="lbl">Sort by</div>
+              <div class="row" style="gap:5px; flex-wrap:wrap;"><span class="pill on">Insight</span><span class="pill">Sell score</span><span class="pill">Last active</span><span class="pill">Equity</span></div>
+              <div class="lbl">Filters</div>
+              <div class="bx row"><b style="font-size:13px; flex:1;">Segment</b><span class="s">Buyer</span><span class="ms">chevron_right</span></div>
+              <div class="bx row"><b style="font-size:13px; flex:1;">Interest rate</b><span class="s">≥ 7%</span><span class="ms">chevron_right</span></div>
+              <div class="bx row dash"><span class="ms">add</span><span class="s">Add filter (any of 70 fields)</span></div>
+              <div class="lbl">Row shows</div>
+              <div class="row" style="gap:5px;"><span class="pill on">Insight score</span><span class="pill">Equity</span><span class="pill">Rate</span></div>
+              <div class="btn" style="margin-top:auto;">Show 23 contacts</div>
+            </div>
+          </div>
+          <div class="cap">Sort, filters and the Columns menu share one sheet. The same conditions as the desktop column filters, one field at a time.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="1i">
+      <div class="dv-olabel"><a class="dv-oid" href="#1i">1i</a>Pro paywall on mobile <a class="hifi" href="Pro Workspace Mobile.dc.html#paywall">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:14px;">Jordan · Details</b></div>
+            <div class="lbl">Household</div>
+            <div class="row"><span class="s" style="width:90px;">Income</span><div class="ln blur" style="flex:1; background:#999;"></div><span class="ms" style="font-size:14px; color:#0063E9;">bolt</span></div>
+            <div class="row"><span class="s" style="width:90px;">Credit band</span><div class="ln blur" style="flex:1; background:#999;"></div><span class="ms" style="font-size:14px; color:#0063E9;">bolt</span></div>
+            <div class="row"><span class="s" style="width:90px;">Equity</span><div class="ln blur" style="flex:1; background:#999;"></div><span class="ms" style="font-size:14px; color:#0063E9;">bolt</span></div>
+            <div class="bx" style="border:none; background:#161F40; color:#fff; margin-top:6px;"><div class="row"><span class="pill blue" style="height:18px; font-size:10px;">PRO</span><b style="font-size:13px;">14 enriched fields for Jordan</b></div><div style="font-size:12px; opacity:.8; margin:4px 0 8px;">Income, credit band, equity, life events…</div><div class="btn" style="background:linear-gradient(90deg,#1578FF,#00D6FF);">Unlock · 7 days free</div></div>
+            <div class="lbl">Contact</div>
+            <div class="row"><span class="s" style="width:90px;">Email</span><div class="ln" style="flex:1;"></div></div>
+          </div>
+          <div class="cap">Field labels stay readable and the values are blurred. The upgrade card sits right in the section.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph" style="background:#161F40; color:#fff;">
+            <div class="sb" style="color:#ccc;"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="justify-content:space-between;"><span class="s" style="color:#aaa;">Step 1 of 2</span><span class="ms">close</span></div>
+            <div class="h">Choose a plan</div>
+            <div class="row" style="gap:10px; overflow:hidden;">
+              <div class="bx" style="min-width:190px; border-color:#00D6FF; background:rgba(0,214,255,.08); color:#fff;"><span class="pill blue" style="height:18px; font-size:10px;">MOST POPULAR</span><div class="h" style="margin-top:6px;">Pro</div><b style="font-size:20px;">$49<span style="font-size:12px;">/mo</span></b><div class="ln" style="background:rgba(255,255,255,.2); margin-top:8px;"></div><div class="ln" style="background:rgba(255,255,255,.2); width:70%; margin-top:6px;"></div><div class="ln" style="background:rgba(255,255,255,.2); width:80%; margin-top:6px;"></div></div>
+              <div class="bx" style="min-width:60px; border-color:#555; color:#fff;"><div class="h">Team</div></div>
+            </div>
+            <div class="row" style="justify-content:center; gap:5px;"><span style="width:6px; height:6px; border-radius:6px; background:#555;"></span><span style="width:16px; height:6px; border-radius:6px; background:#00D6FF;"></span><span style="width:6px; height:6px; border-radius:6px; background:#555;"></span></div>
+            <div class="row" style="justify-content:center; gap:6px; font-size:12px; color:#aaa;"><span class="ms" style="font-size:15px;">call</span>Talk to sales · (904) 555-0100</div>
+            <div style="position:absolute; left:12px; right:12px; bottom:14px;"><div class="btn" style="background:linear-gradient(90deg,#1578FF,#00D6FF);">Start 7-day free trial</div></div>
+          </div>
+          <div class="cap">A full-screen, two-step wizard. The plan cards swipe sideways, and Apple Pay or Google Pay sits above the card form on step 2.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="gap:6px; padding:6px 10px; border-radius:10px; background:linear-gradient(90deg,#1578FF,#00D6FF); color:#fff; font-size:12px;"><span class="ms" style="font-size:15px;">bolt</span><b>Pro trial · 6d 23h left</b><span style="margin-left:auto;">Manage</span></div>
+            <div class="h">Today</div>
+            <div class="bx"><div class="ln" style="width:70%;"></div></div>
+            <div class="bx"><div class="ln" style="width:50%;"></div></div>
+            <div class="tb"><div class="act"><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap">A slim trial countdown shows on Today only, never on contact screens. The "Plan &amp; billing" row in Menu shows it too.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="1j">
+      <div class="dv-olabel"><a class="dv-oid" href="#1j">1j</a>Foldable opened: list and detail side by side <a class="hifi" href="Pro Workspace Mobile.dc.html#foldable">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph wide" style="flex-direction:row; padding:12px 0 0; gap:0;">
+            <div class="col" style="width:210px; padding:0 12px; border-right:1.5px dashed #999; gap:8px;">
+              <div class="sb" style="padding:0;"><span>9:41</span></div>
+              <div class="h">Contacts</div>
+              <div class="bx row" style="border-radius:999px; padding:5px 10px;"><span class="ms" style="color:#888;">search</span></div>
+              <div class="row bx blue" style="padding:6px;"><div class="av on">JR</div><div class="ln" style="flex:1;"></div></div>
+              <div class="row" style="padding:6px;"><div class="av">AM</div><div class="ln" style="flex:1;"></div></div>
+              <div class="row" style="padding:6px;"><div class="av">PR</div><div class="ln" style="flex:1;"></div></div>
+              <div class="row" style="padding:6px;"><div class="av">DC</div><div class="ln" style="flex:1;"></div></div>
+            </div>
+            <div class="col" style="flex:1; padding:0 14px; gap:9px;">
+              <div class="sb" style="padding:0; justify-content:flex-end;"><span>●●● ▮</span></div>
+              <div class="row" style="gap:10px;"><div class="av on" style="width:40px; height:40px;">JR</div><div class="col" style="gap:3px; flex:1;"><b style="font-size:15px;">Jordan Reyes</b><div class="s">Online · Silver St</div></div><div class="btn" style="padding:0 12px;"><span class="ms">call</span></div></div>
+              <div class="row" style="gap:5px;"><span class="pill on">Overview</span><span class="pill">Details</span><span class="pill">Activity</span><span class="pill">Convo</span><span class="pill">Docs</span></div>
+              <div class="row" style="gap:8px;"><div class="bx blue" style="flex:1;"><b style="font-size:12px;">AI summary</b><div class="ln" style="margin-top:5px;"></div></div><div class="bx" style="flex:1;"><b style="font-size:12px;">Next task</b><div class="ln" style="margin-top:5px;"></div></div></div>
+              <div class="bx"><div class="ln"></div><div class="ln" style="width:70%; margin-top:5px;"></div></div>
+            </div>
+            <div class="tb"><div><span class="ms">today</span>Today</div><div class="act"><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap" style="max-width:560px;">The split starts at about 600px wide, the unfolded inner screen. <b>Hi-fi adds Duo-only patterns:</b> <a href="Pro Workspace Mobile.dc.html#fold-inbox">Inbox + contact context</a>, <a href="Pro Workspace Mobile.dc.html#fold-calendar">day timeline + month drop target</a>, <a href="Pro Workspace Mobile.dc.html#fold-compare">compare two contacts</a>, <a href="Pro Workspace Mobile.dc.html#fold-drag">drag across screens</a>, and the AI docking on the right screen. Contacts, Inbox and Documents become list and detail side by side. Closed again, the phone shows <a class="dv-oid" href="#1d">1d</a>. The tab bar never moves, so muscle memory survives the fold.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="1k">
+      <div class="dv-olabel"><a class="dv-oid" href="#1k">1k</a>Menu, Documents and e-sign <a class="hifi" href="Pro Workspace Mobile.dc.html#docs">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row" style="gap:10px;"><div class="av" style="width:40px; height:40px;">D</div><div class="col" style="gap:3px;"><b style="font-size:15px;">Dana Whitfield</b><div class="s">Agent · Bayline Realty</div></div></div>
+            <div class="bx row"><span class="ms">task_alt</span><b style="font-size:13px; flex:1;">Tasks</b><span class="s">4</span></div>
+            <div class="bx row"><span class="ms">calendar_month</span><b style="font-size:13px; flex:1;">Calendar</b><span class="s">tab-dependent</span></div>
+            <div class="bx row blue"><span class="ms">folder_shared</span><b style="font-size:13px; flex:1;">Documents</b><span class="s">2 to sign</span></div>
+            <div class="bx row"><span class="ms">insights</span><b style="font-size:13px; flex:1;">BSE usage</b><span class="pill blue" style="height:18px; font-size:10px;">PRO</span></div>
+            <div class="bx row"><span class="ms">credit_card</span><b style="font-size:13px; flex:1;">Plan &amp; billing</b><span class="s">Trial</span></div>
+            <div class="bx row"><span class="ms">notifications</span><b style="font-size:13px; flex:1;">Notifications</b></div>
+            <div class="bx row"><span class="ms">settings</span><b style="font-size:13px; flex:1;">Settings</b></div>
+            <div class="tb"><div><span class="ms">today</span>Today</div><div><span class="ms">group</span>Contacts</div><div class="c"><span class="ms">add</span></div><div><span class="ms">inbox</span>Inbox</div><div class="act"><span class="ms">menu</span>Menu</div></div>
+          </div>
+          <div class="cap">Menu holds whatever isn't in the tab bar (depending on <a class="dv-oid" href="#1a">1a</a>, <a class="dv-oid" href="#1b">1b</a> or <a class="dv-oid" href="#1c">1c</a>), plus account items.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:15px;">Documents</b></div>
+            <div class="row" style="gap:5px;"><span class="pill on">Needs action</span><span class="pill">Templates</span><span class="pill">From clients</span></div>
+            <div class="bx row"><span class="ms">draw</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Buyer agreement · Jordan</b><div class="s">Waiting on Jordan · sent 2d</div></div></div>
+            <div class="bx row"><span class="ms">upload_file</span><div class="col" style="flex:1; gap:2px;"><b style="font-size:13px;">Pay stubs · Priya</b><div class="s">New version · review</div></div></div>
+            <div class="dim"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <b style="font-size:15px;">Send for signature</b>
+              <div class="bx row"><div class="av on">JR</div><span class="s" style="flex:1;">Jordan Reyes</span></div>
+              <div class="lbl">Sign with</div>
+              <div class="row" style="gap:5px;"><span class="pill on">Afordal e-sign</span><span class="pill">DocuSign</span><span class="pill">Dotloop</span></div>
+              <div class="btn">Send</div>
+            </div>
+          </div>
+          <div class="cap">Same three sources as desktop. The signing tool picked last time is remembered, and connected tools show here.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dv-opt" id="1l">
+      <div class="dv-olabel"><a class="dv-oid" href="#1l">1l</a>Web first: install and allow alerts <a class="hifi" href="Pro Workspace Mobile.dc.html#install">Hi-fi ›</a></div>
+      <div class="dv-card"><div class="story">
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="h">Today</div>
+            <div class="bx"><div class="ln" style="width:70%;"></div></div>
+            <div class="bx"><div class="ln" style="width:50%;"></div></div>
+            <div class="sheet" style="border-color:#0063E9;">
+              <div class="grab"></div>
+              <div class="row"><div class="av" style="background:#0063E9; color:#fff; border-color:#0063E9; width:40px; height:40px; border-radius:10px;">A</div><div class="col" style="gap:3px;"><b style="font-size:15px;">Get alerts on this phone</b><div class="s">Know the moment a client tours, saves or uploads.</div></div></div>
+              <div class="bx s">1. Tap <span class="ms" style="font-size:14px;">ios_share</span> Share  2. “Add to Home Screen”</div>
+              <div class="btn">Show me how</div>
+              <div class="s" style="text-align:center;">Not now</div>
+            </div>
+          </div>
+          <div class="cap">Asked after the first alert the user would have missed, not on first visit. The steps differ for iOS and Android.</div>
+        </div>
+        <span class="arr">arrow_forward</span>
+        <div>
+          <div class="ph">
+            <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="row"><span class="ms">arrow_back_ios</span><b style="font-size:15px;">Notifications</b></div>
+            <div class="lbl">Push me when a client…</div>
+            <div class="bx row"><b style="font-size:13px; flex:1;">Requests a tour</b><span class="pill blue" style="height:20px;">On</span></div>
+            <div class="bx row"><b style="font-size:13px; flex:1;">Uploads a document</b><span class="pill blue" style="height:20px;">On</span></div>
+            <div class="bx row"><b style="font-size:13px; flex:1;">Finishes pre-qual</b><span class="pill blue" style="height:20px;">On</span></div>
+            <div class="bx row"><b style="font-size:13px; flex:1;">Comes online</b><span class="pill" style="height:20px;">Hot only</span></div>
+            <div class="bx row"><b style="font-size:13px; flex:1;">Saves a home</b><span class="pill" style="height:20px;">Digest</span></div>
+            <div class="lbl">Quiet hours</div>
+            <div class="bx row"><span class="s" style="flex:1;">9:00 PM – 7:00 AM</span><span class="ms">chevron_right</span></div>
+            <div class="s">No push permission? The same alerts fall back to email and SMS.</div>
+          </div>
+          <div class="cap">Each alert type can be On, Hot contacts only, a Daily digest, or Off. These settings carry over to the native app later.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <p class="dv-next">Try next: "go with <a class="dv-oid" href="#1b">1b</a> tabs and <a class="dv-oid" href="#1e">1e</a> contact sheet" · "hi-fi of <a class="dv-oid" href="#1f">1f</a> in a phone frame" · "wireframe Inbox and Calendar tabs"</p>
+</section>
+</x-dc>
+</body>
+</html>

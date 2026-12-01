@@ -1,0 +1,187 @@
+/* =========================================================================
+   Afordal — Design tokens (colors + typography)
+   Source of truth: Figma "Brand Style Card" (node 2:35) + /Colors page.
+   Fonts: Poppins (display/UI), Nunito Sans (body/labels).
+   ========================================================================= */
+
+/* @import MUST come first in the stylesheet, before any @font-face or rules. */
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap");
+
+/* -- Brand font: Poppins (local .ttf files, all 9 weights + italics) -- */
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 100; font-display: swap; src: url("fonts/Poppins-Thin.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 100; font-display: swap; src: url("fonts/Poppins-ThinItalic.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 200; font-display: swap; src: url("fonts/Poppins-ExtraLight.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 200; font-display: swap; src: url("fonts/Poppins-ExtraLightItalic.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 300; font-display: swap; src: url("fonts/Poppins-Light.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 300; font-display: swap; src: url("fonts/Poppins-LightItalic.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/Poppins-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/Poppins-Italic.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/Poppins-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 500; font-display: swap; src: url("fonts/Poppins-MediumItalic.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Poppins-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 600; font-display: swap; src: url("fonts/Poppins-SemiBoldItalic.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Poppins-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 700; font-display: swap; src: url("fonts/Poppins-BoldItalic.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/Poppins-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 800; font-display: swap; src: url("fonts/Poppins-ExtraBoldItalic.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 900; font-display: swap; src: url("fonts/Poppins-Black.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 900; font-display: swap; src: url("fonts/Poppins-BlackItalic.ttf") format("truetype"); }
+
+:root {
+  /* ---------- Neutrals (grayscale) ---------- */
+  --af-black:       #221E1F;   /* rgb(34,30,31) — primary text */
+  --af-gray-1:      #333333;   /* body text secondary */
+  --af-gray-2:      #595657;   /* muted text / captions */
+  --af-gray-3:      #BABABA;   /* disabled / hint */
+  --af-gray-4:      #EEEEEE;   /* hairline borders, dividers */
+  --af-off-white:   #F8F8F8;   /* app background, subtle sections */
+  --af-white:       #FFFFFF;
+
+  /* ---------- Brand (primary blues + cyan accent) ---------- */
+  --af-brand-1:     #0063E9;   /* Afordal Blue — primary CTA, links */
+  --af-brand-2:     #00D6FF;   /* Cyan — gradient end, highlight accent */
+  --af-navy-plus-plus: #161F40; /* deep navy — logos, dark surfaces */
+  --af-navy-plus:   #07448C;   /* mid navy — hover/pressed blue, titles */
+  --af-navy:        #3973B7;   /* muted blue — illustrations, stats */
+  --af-blue-soft:   #6C9AD0;   /* soft blue — borders on cool surfaces */
+  --af-blue-pale:   #B5D7FF;   /* pale blue — highlights, chips */
+  --af-blue-ice:    #CEE3FF;   /* lightest blue — backgrounds, chip fills */
+
+  /* ---------- Supplementary (semantic) ---------- */
+  --af-success:     #66C770;   /* success chips, positive stats */
+  --af-error:       #E14664;   /* destructive, validation errors */
+  --af-warning-1:   #E76F51;   /* warm warning (alt) */
+  --af-warning-2:   #FFC01C;   /* primary warning / "needs attention" */
+
+  /* ---------- Signature gradient ---------- */
+  --af-gradient-brand: linear-gradient(90deg, #1578FF 0%, #00D6FF 100%);
+  --af-gradient-brand-vertical: linear-gradient(180deg, #1578FF 0%, #00D6FF 100%);
+
+  /* ---------- Semantic roles ---------- */
+  --fg-1:           var(--af-black);       /* primary text */
+  --fg-2:           var(--af-gray-1);      /* body */
+  --fg-3:           var(--af-gray-2);      /* captions / muted */
+  --fg-disabled:    var(--af-gray-3);
+  --fg-on-brand:    var(--af-white);
+
+  --bg-app:         var(--af-off-white);
+  --bg-surface:     var(--af-white);
+  --bg-sunken:      var(--af-gray-4);
+  --bg-brand:       var(--af-brand-1);
+  --bg-brand-dark:  var(--af-navy-plus-plus);
+  --bg-brand-soft:  var(--af-blue-ice);
+
+  --border-hairline: #EEEEEE;
+  --border-subtle:   rgba(34,30,31,0.05);
+  --border-default:  #D4D4D4;
+  --border-strong:   #BABABA;
+  --border-focus:    var(--af-brand-1);
+
+  --link:           var(--af-brand-1);
+  --link-hover:     var(--af-navy-plus);
+
+  /* ---------- Shadow / elevation system (from Figma) ---------- */
+  /* shadows use rgba(0,0,0,.1) — .16 — .25 + a brand-blue shadow on emphasis cards */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.10);
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.10);
+  --shadow-md: 0 6px 16px rgba(0,0,0,0.16);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.25);
+  --shadow-brand: 0 8px 24px rgba(108,154,208,0.32); /* soft brand-blue glow */
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;     /* chips, small cards */
+  --radius-md: 12px;    /* inputs, buttons */
+  --radius-lg: 16px;    /* cards, modal surfaces */
+  --radius-xl: 24px;    /* pill buttons, large cards */
+  --radius-pill: 999px;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* ---------- Type families ---------- */
+  --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-body:    "Nunito Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+  /* ---------- Type scale (Figma style guide) ---------- */
+  /* Display: Poppins Bold, -1.5px tracking, 1.2 line-height */
+  --fs-display-1: 72px;   --fw-display-1: 700;
+  --fs-display-2: 56px;   --fw-display-2: 700;
+
+  /* Headings: Poppins SemiBold */
+  --fs-h1: 44px;  --fw-h1: 600;
+  --fs-h2: 36px;  --fw-h2: 600;
+  --fs-h3: 28px;  --fw-h3: 600;
+  --fs-h4: 22px;  --fw-h4: 600;
+  --fs-h5: 18px;  --fw-h5: 600;
+  --fs-h6: 16px;  --fw-h6: 600;
+
+  /* Subtitles: Poppins Medium */
+  --fs-sub-1: 18px; --fw-sub-1: 500;
+  --fs-sub-2: 16px; --fw-sub-2: 500;
+
+  /* Body (Paragraph): Nunito Sans */
+  --fs-p1: 18px; --fw-p1: 400;
+  --fs-p2: 16px; --fw-p2: 400;
+  --fs-p3: 14px; --fw-p3: 400;
+
+  /* Button: Poppins SemiBold */
+  --fs-button: 16px; --fw-button: 600;
+
+  /* Caption / overline */
+  --fs-cap-1: 13px; --fw-cap-1: 500;
+  --fs-cap-2: 12px; --fw-cap-2: 500;
+  --fs-overline: 11px; --fw-overline: 600; /* tracked + uppercase */
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-loose: 1.6;
+
+  --transition-fast: 120ms cubic-bezier(.2,.6,.2,1);
+  --transition-default: 200ms cubic-bezier(.2,.6,.2,1);
+  --transition-slow: 320ms cubic-bezier(.2,.6,.2,1);
+}
+
+/* ---------- Base ---------- */
+html, body {
+  color: var(--fg-1);
+  background: var(--bg-app);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Semantic type classes ---------- */
+.af-display-1 { font-family: var(--font-display); font-weight: var(--fw-display-1); font-size: var(--fs-display-1); line-height: var(--lh-tight); letter-spacing: -1.5px; color: var(--fg-1); }
+.af-display-2 { font-family: var(--font-display); font-weight: var(--fw-display-2); font-size: var(--fs-display-2); line-height: var(--lh-tight); letter-spacing: -1px;   color: var(--fg-1); }
+
+.af-h1 { font-family: var(--font-display); font-weight: var(--fw-h1); font-size: var(--fs-h1); line-height: var(--lh-tight); letter-spacing: -0.5px; color: var(--fg-1); }
+.af-h2 { font-family: var(--font-display); font-weight: var(--fw-h2); font-size: var(--fs-h2); line-height: var(--lh-tight); letter-spacing: -0.3px; color: var(--fg-1); }
+.af-h3 { font-family: var(--font-display); font-weight: var(--fw-h3); font-size: var(--fs-h3); line-height: var(--lh-tight); color: var(--fg-1); }
+.af-h4 { font-family: var(--font-display); font-weight: var(--fw-h4); font-size: var(--fs-h4); line-height: var(--lh-normal); color: var(--fg-1); }
+.af-h5 { font-family: var(--font-display); font-weight: var(--fw-h5); font-size: var(--fs-h5); line-height: var(--lh-normal); color: var(--fg-1); }
+.af-h6 { font-family: var(--font-display); font-weight: var(--fw-h6); font-size: var(--fs-h6); line-height: var(--lh-normal); color: var(--fg-1); }
+
+.af-sub-1 { font-family: var(--font-display); font-weight: var(--fw-sub-1); font-size: var(--fs-sub-1); line-height: var(--lh-loose); color: var(--fg-2); }
+.af-sub-2 { font-family: var(--font-display); font-weight: var(--fw-sub-2); font-size: var(--fs-sub-2); line-height: var(--lh-loose); color: var(--fg-2); }
+
+.af-p1 { font-family: var(--font-body); font-size: var(--fs-p1); line-height: var(--lh-loose); color: var(--fg-2); }
+.af-p2 { font-family: var(--font-body); font-size: var(--fs-p2); line-height: var(--lh-loose); color: var(--fg-2); }
+.af-p3 { font-family: var(--font-body); font-size: var(--fs-p3); line-height: var(--lh-loose); color: var(--fg-3); }
+
+.af-button-label { font-family: var(--font-display); font-weight: var(--fw-button); font-size: var(--fs-button); line-height: 1; letter-spacing: 0.01em; }
+
+.af-cap-1 { font-family: var(--font-body); font-weight: var(--fw-cap-1); font-size: var(--fs-cap-1); line-height: var(--lh-normal); color: var(--fg-3); }
+.af-cap-2 { font-family: var(--font-body); font-weight: var(--fw-cap-2); font-size: var(--fs-cap-2); line-height: var(--lh-normal); color: var(--fg-3); }
+.af-overline { font-family: var(--font-display); font-weight: var(--fw-overline); font-size: var(--fs-overline); line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }

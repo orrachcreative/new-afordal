@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+<style>
+body { margin:0; background:#F8F8F8; font-family:'Nunito Sans', sans-serif; color:#221E1F; }
+a { color:#0063E9; text-decoration:none; } a:hover { color:#07448C; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; display:inline-block; -webkit-font-feature-settings:'liga'; }
+</style>
+</helmet>
+<div style="min-height:100vh;">
+  <div style="position:sticky; top:0; z-index:5; background:rgba(255,255,255,.95); backdrop-filter:blur(12px); border-bottom:1px solid #EEEEEE;">
+    <div style="max-width:1440px; margin:0 auto; padding:16px clamp(16px,3vw,40px); display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
+      <div style="display:flex; flex-direction:column; gap:2px; margin-right:auto;">
+        <span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">Landing photo picker · Round 6</span>
+        <span style="font-size:13px; color:#595657;">{{ keptCount }} kept · {{ newCount }} new iStock homes (exteriors + interiors) · Yes / No each new one.</span>
+      </div>
+      <div style="display:flex; gap:14px; align-items:center; font-size:13px; font-weight:700;">
+        <span style="color:#2E7D3A;">{{ yesCount }} yes</span><span style="color:#B3243F;">{{ noCount }} no</span><span style="color:#595657;">{{ leftCount }} left</span>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <sc-for list="{{ views }}" as="v" hint-placeholder-count="4">
+          <span onClick="{{ v.pick }}" style="cursor:pointer; font-family:Poppins; font-size:12.5px; font-weight:500; border-radius:999px; padding:7px 13px; background:{{ v.bg }}; color:{{ v.fg }}; border:1px solid {{ v.bd }};">{{ v.label }}</span>
+        </sc-for>
+      </div>
+      <div onClick="{{ copyYes }}" style="cursor:pointer; height:40px; padding:0 16px; display:flex; align-items:center; gap:6px; border-radius:12px; background:#0063E9; color:#FFFFFF; font-family:Poppins; font-size:13px; font-weight:600;" style-hover="background:#07448C;"><span class="ms" style="font-size:18px;">content_copy</span>{{ copyLabel }}</div>
+    </div>
+    <div style="max-width:1440px; margin:0 auto; padding:0 clamp(16px,3vw,40px) 12px; display:flex; gap:6px; flex-wrap:wrap;">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+        <span onClick="{{ c.pick }}" style="cursor:pointer; font-size:12px; font-weight:700; border-radius:8px; padding:4px 10px; background:{{ c.bg }}; color:{{ c.fg }};">{{ c.label }} · {{ c.n }}</span>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="max-width:1440px; margin:0 auto; padding:24px clamp(16px,3vw,40px) 80px; display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px;">
+    <sc-for list="{{ photos }}" as="p" hint-placeholder-count="12">
+      <div style="background:#FFFFFF; border-radius:16px; overflow:hidden; border:{{ p.border }}; box-shadow:0 2px 6px rgba(0,0,0,.10); display:flex; flex-direction:column; opacity:{{ p.op }};">
+        <div style="position:relative; aspect-ratio:4 / 3; background:#EEEEEE;">
+          <img src="{{ p.src }}" alt="{{ p.cap }}" loading="lazy" onError="{{ p.onErr }}" style="width:100%; height:100%; object-fit:cover; display:block;">
+          <span style="position:absolute; top:10px; left:10px; font-size:11px; font-weight:800; color:#161F40; background:rgba(255,255,255,.92); border-radius:999px; padding:3px 9px;">{{ p.num }} · {{ p.cat }}</span>
+          <span style="position:absolute; top:10px; right:10px; font-size:11px; font-weight:800; color:#FFFFFF; background:{{ p.srcBg }}; border-radius:999px; padding:3px 9px;">{{ p.srcLabel }}</span>
+        </div>
+        <div style="padding:12px 14px; display:flex; flex-direction:column; gap:10px; flex:1;">
+          <a href="{{ p.page }}" target="_blank" rel="noopener" style="font-size:13px; line-height:1.45; color:#333333; text-wrap:pretty;">{{ p.cap }}</a>
+          <div style="margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div onClick="{{ p.no }}" style="cursor:pointer; height:40px; display:flex; align-items:center; justify-content:center; gap:6px; border-radius:12px; font-family:Poppins; font-size:13px; font-weight:600; background:{{ p.noBg }}; color:{{ p.noFg }}; border:1px solid {{ p.noBd }};"><span class="ms" style="font-size:18px;">close</span>No</div>
+            <div onClick="{{ p.yes }}" style="cursor:pointer; height:40px; display:flex; align-items:center; justify-content:center; gap:6px; border-radius:12px; font-family:Poppins; font-size:13px; font-weight:600; background:{{ p.yesBg }}; color:{{ p.yesFg }}; border:1px solid {{ p.yesBd }};"><span class="ms" style="font-size:18px;">check</span>Yes</div>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="max-width:1440px; margin:0 auto; padding:0 clamp(16px,3vw,40px) 48px; font-size:12px; color:#595657;">iStock previews are watermarked comps; click a caption to open it on iStock. License the final picks before launch.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const U = id => 'https://images.unsplash.com/' + id + '?w=720&q=70&auto=format&fit=crop';
+const KEPT = [
+ ['Homes','photo-1568605114967-8130f3a36994','Home lit up at dusk'],
+ ['Homes','photo-1564013799919-ab600027ffc6','Modern home with pool'],
+ ['Homes','photo-1512917774080-9991f1c4c750','White home, palm landscaping'],
+ ['Homes','photo-1449844908441-8829872d2607','Home at twilight'],
+ ['Interiors','photo-1502672260266-1c1ef2d93688','Cozy living space'],
+ ['Interiors','photo-1484154218962-a197022b5858','Bright open kitchen'],
+ ['Families at home','photo-1609220136736-443140cffec6','Parents and kids laughing'],
+ ['Families at home','photo-1476703993599-0035a21b17a9','Kids running, summer day'],
+ ['Backyard life','photo-1491438590914-bc09fcaaf77a','Group laughing together'],
+ ['Backyard life','photo-1528605248644-14dd04022da1','Friends at an outdoor table'],
+ ['Searching on devices','photo-1512941937669-90a1b58e7e9c','Phone in hand'],
+ ['Searching on devices','photo-1525547719571-a2d4ac8945e2','Laptop at home'],
+ ['Searching on devices','https://unsplash.com/photos/h2z7CB0its4/download?w=720','Phone in hand, living room'],
+ ['Searching on devices','https://unsplash.com/photos/qAuSGkePHV0/download?w=720','Young woman on phone'],
+ ['Faces','photo-1500648767791-00dcc994a43e','Man, friendly portrait'],
+ ['Faces','photo-1573497019940-1c28c88b4f3e','Professional woman smiling'],
+ ['Faces','photo-1507003211169-0a1dd7228f2d','Man, warm portrait'],
+ ['Faces','photo-1522529599102-193c0d76b5b6','Man, bright smile'],
+ ['Faces','photo-1494790108377-be9c29b29330','Woman, bright smile']
+];
+const IS = {
+ 'Families at home': [
+  [2110510132,'young-family-enjoying-in-sunny-day','Young family on a flower-lined porch'],
+  [2159512911,'portrait-of-parents-holding-their-two-kids-in-front-of-the-house','Multiracial parents holding kids outside home'],
+  [1565954977,'family-with-a-mother-father-son-and-daughter-sitting-outside-on-the-steps-of-a-front','Family on front steps of a brick house'],
+  [2187734607,'mature-latin-couple-proudly-posing-in-front-of-newly-bought-house','Mature Latin couple at their new house'],
+  [2076454229,'happy-woman-and-man-holding-keys-from-new-first-house-young-family-celebrating','Couple holding keys to first home'],
+  [2190577388,'portrait-of-happy-multigenerational-family-in-front-of-their-house','Multigenerational family outside home'],
+  [2189460456,'grandparents-holding-their-grandson-in-front-of-the-house','Grandparents with grandson at home'],
+  [1416869312,'welcome-to-our-home','Multiracial family with dog in front garden'],
+  [1756140433,'big-happy-family-at-the-door-of-their-new-house','Big family at the door of new house'],
+  [1798297610,'happy-young-family-showing-keys-of-their-new-home','Young family showing new-home keys'],
+  [1265643895,'an-asian-chinese-family-moving-into-new-house-having-portrait-in-front-of-their-house','Asian family moving into new house'],
+  [1139540524,'mixed-race-girl-with-parents-outside-home','Hispanic and Black parents with daughter'],
+  [1451153884,'happy-family-enjoying-a-summer-day-at-the-front-yard','Family and dog in the front yard'],
+  [2195608996,'diverse-family-portrait-in-front-of-home','Same-sex parents with baby outside home'],
+  [2190577806,'married-couple-posing-for-camera-while-sitting-in-front-of-their-home','Couple sitting in front of their home'],
+  [1473453596,'two-parents-cuddling-young-daughter-and-baby-son-outdoors-on-the-porch','Parents with two kids on the porch']
+ ],
+ 'Agents & handshakes': [
+  [1294144619,'were-sure-that-youll-get-us-the-best-deal','Dad shaking hands with advisor at home'],
+  [2139010213,'real-estate-agent-showing-a-young-couple-a-new-house','Agent greets couple at front door'],
+  [1449713294,'real-estate-agent-meeting-prospective-buyers','Agent welcomes a multi-ethnic family'],
+  [1497209456,'real-estate-agent-meeting-a-couple-for-a-house-showing','Handshake at a house showing'],
+  [2241521467,'real-estate-agent-handshaking-with-a-couple-after-buying-a-house','Handshake while couple holds new keys'],
+  [1425136817,'young-couple-just-aquired-a-new-property','Agent with couple in their front yard'],
+  [1393885905,'real-estate-agent-showing-a-mature-couple-a-new-house','Agent and mature couple shake hands'],
+  [1706989494,'real-estate-family-home-and-senior-couple-doing-handshake-with-agent-to-sell-house','Senior sellers shake hands with agent'],
+  [1337141339,'real-estate-agent-meeting-with-a-client','Agent meets young man outside a house'],
+  [2162651071,'hispanic-real-estate-professional-sealing-deal-with-handshake','Hispanic agent, handshake on a patio'],
+  [1490765650,'real-estate-agent-handshaking-with-a-couple-outside-a-house','Agent and couple outside a house'],
+  [1265643738,'an-asian-chinese-family-moving-into-new-house-and-received-the-house-key-from-real','Asian family receives keys from agent'],
+  [2160534812,'happy-hispanic-real-estate-agent-shows-house-to-young-latinx-couple-on-laptop','Agent shows Latinx couple a home on laptop'],
+  [1200912156,'househunt','Young family touring with an agent'],
+  [2151118674,'real-estate-agent-selling-house-to-a-young-multiracial-couple','Agent tours a multiracial couple'],
+  [1367817335,'senior-couple-consults-with-female-real-estate-agent','Senior couple consults with agent'],
+  [2152093435,'real-estate-or-insurance-agent-or-lawyer-shaking-hands-with-couple-they-are-signing','Signing at the kitchen table']
+ ],
+ 'Searching on devices': [
+  [2172316146,'multiethnic-couple-using-laptop-at-home','Multiethnic couple on laptop, sofa'],
+  [1048466846,'amily-couple-choosing-new-home-online-search-real-estate','Couple choosing a home online'],
+  [2231674912,'mature-couple-using-laptop-and-drinking-coffee-at-home','Mature couple, laptop and coffee'],
+  [2165986710,'young-couple-sitting-on-sofa-using-laptop-and-smartphone-for-online-shopping','Couple on sofa, laptop and phone'],
+  [2171402746,'couple-family-searching-real-estate-online','Couple searching real estate online'],
+  [2227739002,'happy-couple-browsing-internet-on-laptop-in-new-home','Couple on laptop among moving boxes'],
+  [1328351961,'happy-mature-middle-aged-family-couple-parents-husband-and-wife-checking-emails','Middle-aged couple on tablet at breakfast'],
+  [2270100609,'happy-couple-planning-new-home-with-digital-tablet','Couple planning new home on tablet'],
+  [1490487309,'african-couple-searching-real-estate-apartment-property','Black couple searching homes on phone'],
+  [1440151009,'happy-couple-and-laptop-working-with-technology-on-living-room-sofa-at-home-in','Couple reviewing budget on laptop'],
+  [1316202319,'senior-couple-using-digital-tablet-for-a-video-call-with-family','Senior couple on tablet'],
+  [1199863515,'happy-young-mixed-race-married-spouse-making-purchases-online','Mixed-race couple at kitchen laptop']
+ ],
+ 'Backyard life': [
+  [1320053834,'barbecue-party-in-backyard','Young family barbecue in backyard'],
+  [1045348096,'multi-generation-black-family-barbecue-grandad-grilling','Multi-generation family BBQ'],
+  [867612754,'happy-family-cooking-a-barbecue-outdoors','Latin American family grilling'],
+  [1131804628,'couple-standing-with-their-kids-in-their-backyard-making-barbeque','Parents and kids at the grill'],
+  [1133424052,'happy-family-having-a-barbecue-in-their-garden-in-summer','Three generations around the grill'],
+  [1045349018,'couple-laughing-at-a-multi-generation-family-barbecue','Couple laughing at family BBQ'],
+  [1353460496,'young-adult-man-barbecuing-while-his-wife-and-daughter-is-playing-with-dog','Dad grills, mom and kid play with dog'],
+  [2263078772,'carefree-extended-family-preparing-food-on-barbecue-in-the-backyard','Extended family toasting by the grill'],
+  [2204491625,'happy-family-having-barbecue-party-in-backyard','Evening backyard BBQ, kids playing'],
+  [1550792427,'toasting-with-skewers','Friends toasting at a garden table'],
+  [1407145747,'grandfather-and-grandchildren-make-a-barbeque-in-the-backyard','Grandfather grilling with grandkids']
+ ]
+};
+const HOUSES = {
+ 'Round 6 homes': [
+  [182786914,'arts-and-crafts-bungelow-house-residential-exterior-facade-midwest-usa','1920s Arts & Crafts bungalow, red door'],
+  [1415886887,'freshly-painted-craftsman-bungalow-house','Freshly painted craftsman bungalow'],
+  [1367773801,'beautiful-craftsman-bungalow-home-in-los-angeles-california','Craftsman bungalow, Los Angeles'],
+  [579409714,'cozy-covered-porch-with-white-columns-in-american-craftsman-house','Covered porch, white columns'],
+  [174767378,'suburban-family-home','Single-story family home, landscaped'],
+  [1332179910,'a-front-view-of-an-acadian-renovated-home-with-columns-sidewalks-and-a-colorful','Acadian home, colorful front door'],
+  [179998030,'suburban-bungalow-cottage-style-home','Cottage-style bungalow, front lawn'],
+  [1188457556,'craftsman-bungalow-house','1923 craftsman bungalow'],
+  [178776489,'house','Bungalow-style house, landscaped'],
+  [2265982093,'small-house-charlotte-north-carolina-usa','Small house, Charlotte NC'],
+  [1269776313,'suburban-house','Suburban house'],
+  [174764619,'modern-family-home-front-with-clear-blue-sky-copyspace','White single-story, blue sky'],
+  [1367774907,'beautiful-craftsman-bungalow-home-in-los-angeles-california','LA craftsman, street view'],
+  [153967550,'suburban-home-cottage-front-yard-lawn','Cottage with front-yard lawn'],
+  [1165153574,'typical-white-urban-bungalow-logan-utah','White bungalow under a shade tree'],
+  [177558376,'crafstman-style-house','Craftsman-style house'],
+  [479767332,'idyllic-home-with-covered-porch','Idyllic home, covered porch'],
+  [173426398,'family-home-front','Family home front'],
+  [1415886888,'freshly-painted-craftsman-bungalow-house','Craftsman bungalow, porch detail'],
+  [482113762,'detached-house-at-sunny-day','Detached house, sunny day'],
+  [2175973649,'modern-luxury-house-exterior','Modern home, evening lighting'],
+  [1054759884,'beautiful-luxury-home-exterior-at-sunset','Home at sunset, dark blue sky']
+ ],
+ 'Exteriors': [
+  [576716086,'large-luxury-blue-craftsman-classic-american-house-exterior','Blue craftsman, brick walkway'],
+  [576716250,'large-luxury-blue-craftsman-classic-american-house-exterior','Blue craftsman entry porch'],
+  [598133752,'small-green-american-craftsman-house-exterior','Small green craftsman, column porch'],
+  [598163398,'single-family-american-craftsman-house-exterior','Craftsman, trimmed front yard'],
+  [603910732,'craftsman-style-american-house-exterior-with-white-and-blue-trim','Craftsman with white and blue trim'],
+  [579409628,'american-craftsman-house-exterior-cozy-covered-porch-with-white-columns','Covered porch, white columns, flowers'],
+  [477898615,'small-green-house-front-exterior-with-car','Small green house with porch'],
+  [592030952,'american-craftsman-house-exterior-view-of-entry-door-and-porch','Craftsman entry and porch steps'],
+  [604361474,'classic-large-craftsman-old-american-house-exterior-in-blue-tones','Large blue craftsman, garden'],
+  [545787794,'large-luxury-craftsman-classic-american-house-exterior','Beige craftsman from the garden'],
+  [598163858,'small-patio-area-with-wooden-table-set-and-umbrella','Craftsman backyard patio'],
+  [1455373967,'luxury-single-story-home-exterior-surrounded-by-trees','Single-story among trees'],
+  [968025444,'beautiful-luxury-home-exterior-on-bright-sunny-day-with-green-grass-and-blue-sky','Two-story, bright day'],
+  [1223016829,'beautiful-luxury-home-exterior-at-sunset-features-three-car-garage-and-manicured-lawn','Home at sunset, manicured lawn'],
+  [154961473,'exterior-residential-house','Home exterior at sunset'],
+  [157649292,'home-exterior','Classic front facade'],
+  [162264365,'winter-snow-craftman-cape-cod-style-home','Cape Cod home in snow'],
+  [108268586,'house-exterior-with-lights','House glowing at dusk'],
+  [1211174464,'beautiful-residential-home-exterior-on-bright-sunny-day-with-green-grass-and-blue-sky','Residential home, sunny day, green lawn'],
+  [1026205392,'beautiful-luxury-home-exterior-at-twilight','Home glowing at twilight'],
+  [856794670,'beautiful-luxury-home-exterior-with-green-grass-and-landscaped-yard','Covered entry with columns, landscaped yard'],
+  [590062066,'american-house-exterior-with-double-garage-and-well-kept-lawn','American house, double garage'],
+  [1222625117,'beautiful-craftsman-home-exterior-on-bright-sunny-day-with-green-grass-and-blue-sky','Craftsman home, bright day'],
+  [472018064,'beautiful-new-england-style-home-exterior-at-night','New England style home at night'],
+  [598163194,'single-family-american-craftsman-house-exterior','Single-family craftsman, trimmed yard'],
+  [2221899261,'suburban-home-exterior-in-summer','Suburban home in summer'],
+  [1208206114,'beautiful-luxury-home-exterior-at-sunset-featuring-large-covered-patio-with-outdoor','Back patio with outdoor kitchen at sunset'],
+  [1455375812,'luxury-single-story-home-exterior-surrounded-by-trees','Single-story home among trees'],
+  [547435398,'beige-siding-house-exterior-with-covered-porch-and-blue-staircase','Covered porch, blue steps'],
+  [2221899281,'suburban-home-exterior-three-quarter-view','Suburban home, three-quarter view'],
+  [1223022362,'beautiful-luxury-home-exterior-on-bright-sunny-day-with-green-grass-and-blue-sky','Covered porch with gables, sunny day'],
+  [2175972607,'modern-luxury-home-with-geometric-driveway-and-sunset-sky','Modern home, driveway at sunset'],
+  [1209941784,'beautiful-residential-home-exterior-on-bright-sunny-day-with-green-grass-and-blue-sky','Two-story home, manicured lawn'],
+  [2170833139,'northern-california-home-exterior','Coastal Northern California home'],
+  [453944565,'home-exterior','Front elevation with lawn'],
+  [2181671690,'modern-house-exterior-with-wooden-garage-door-at-dusk','Modern house, wood garage door at dusk'],
+  [1312027174,'beautiful-suburban-home-exterior-on-bright-sunny-day-with-green-grass-and-blue-sky','Suburban home, sunny day'],
+  [2186896400,'modern-home-exterior-at-sunset','Modern single-story at sunset'],
+  [155370759,'suburban-home-exterior','Large contemporary suburban home'],
+  [545789892,'home-exterior-with-garage-and-driveway','Garage and landscaped driveway'],
+  [590051094,'luxury-house-with-brick-and-siding-trim-and-double-garage','Brick and siding, double garage'],
+  [471104670,'beautiful-home-exterior-at-night','Front elevation in the evening'],
+  [1211174516,'beautiful-large-luxury-home-exterior-on-bright-sunny-day-with-green-grass-and-blue','Large home, blue sky'],
+  [165776872,'beautiful-luxury-home-exterior','Home on a suburban street'],
+  [1409181133,'large-home-exterior-nevada','Desert-area residential home'],
+  [1066000176,'beautiful-luxury-home-exterior-at-twilight','Home with trees at twilight'],
+  [185113676,'white-colonial-style-house-with-landscaping-on-a-clear-day','White colonial with landscaping'],
+  [579777794,'classic-craftsman-old-american-house-exterior-in-red-and-white','Red-and-white craftsman in autumn'],
+  [2256598548,'charming-traditional-suburban-house','Traditional suburban house'],
+  [682432560,'stunning-luxury-home-exterior-at-sunset','Glowing home, three-car garage'],
+  [592031050,'american-craftsman-house-exterior-view-of-entry-door-and-porch','Craftsman entry door and porch'],
+  [604359930,'craftsman-american-house-with-garage-and-concrete-floor-porch','Stone-trim craftsman with porch'],
+  [1455367315,'modern-american-suburban-home-exterior-in-winter','Two-story home in snow'],
+  [512801313,'clapboard-siding-house-exterior-large-entance-porch-with-brick','Clapboard house, brick porch'],
+  [528443755,'small-coutnryside-house-exterior-in-bright-red-color-with-white','Small red house, white trim'],
+  [503371143,'house-exterior-with-curb-appeal','Front-yard curb appeal'],
+  [1455374627,'single-story-suburban-home-exterior-with-large-driveway','Single-story with long driveway'],
+  [1698842242,'large-rural-single-family-home-exterior','Rural ranch on acreage'],
+  [856794610,'beautiful-luxury-home-exterior-with-green-grass-and-landscaped-yard-colorful-forest','Covered entry, fall foliage'],
+  [2175973722,'modern-luxury-home-exterior-at-sunset','Modern home, large windows at sunset'],
+  [2175973016,'modern-luxury-home-exterior-at-sunset','Stone-facade modern home at sunset']
+ ],
+ 'Interiors': [
+  [1263682795,'front-door-of-home-with-beautiful-floor-plan-design','Front door, new-build entry'],
+  [1988455322,'a-cozy-entryway-with-brown-walls-and-a-white-front-door','Cozy entry, white front door'],
+  [1446556581,'an-open-large-and-wide-interior-front-door-hallway-foyer-with-transom-hanging-light','Wide foyer, coastal colors'],
+  [1276724613,'front-entryway-with-partially-carpeted-stairs','Entry with stairs and console'],
+  [1404563557,'long-hallway-in-new-home','Bright hallway, white trim'],
+  [1392468316,'modern-take-on-a-classic-entry-hall-design','Entry hall with metal railing'],
+  [980134608,'modern-home-front-door-and-entrance-hallway-foyer-interior-design','Contemporary entry hallway'],
+  [1647109652,'front-door-of-a-family-home','Family home front door'],
+  [157674310,'beautiful-entry','Beautiful entry'],
+  [2191580086,'narrow-hallway-with-white-door-and-decorative-carpet','Hallway with runner rug'],
+  [673898858,'bright-white-contemporary-new-home-entrance-hall-to-living-room','White entry into living room'],
+  [1469475664,'a-cozy-entryway-with-decorations-on-a-green-console-table','Entry with green console'],
+  [1338879297,'front-door-entrance-to-house-with-white-cabinets-and-coat-hanger-in-corridor','Entry with white cabinets'],
+  [1249283367,'long-corridor-leading-to-front-entrance','Shiplap corridor to front door'],
+  [1451110082,'a-beautiful-foyer-with-dark-wood-floors-and-a-ship-lap-wall-behind-a-bench','Foyer with shiplap and bench'],
+  [184942419,'elegant-white-hallway-with-hardwood-floor','White hallway with archway'],
+  [1453318152,'an-entryway-with-a-wood-and-glass-front-door','Wood-and-glass front door'],
+  [1658318562,'front-entrance-that-opens-up-to-stairs-and-great-room','Entry opening to great room'],
+  [1023592832,'modern-home-front-door-and-entrance-hallway-foyer-interior-design','Modern entry with wood floors'],
+  [157402519,'interior-architecture-luxury-foyer-with-beautiful-hardwood-floors-house','Foyer with hardwood floors'],
+  [1216196648,'view-of-the-interior-front-door-from-a-hallway-corridor-entrance-of-a-new','New-build entry, pendant light'],
+  [2021090100,'exterior-and-interior-photography-of-a-modern-farmhouse-residential-home','Modern farmhouse foyer'],
+  [1647109635,'front-door-of-a-family-home','Front door, family home'],
+  [510394870,'home-reception-hall','Reception hall, wood floors'],
+  [1456467039,'beautiful-living-room-and-kitchen-in-new-luxury-home-with-white-cabinets-wood-beams','Open living room and kitchen, wood beams'],
+  [2184806120,'modern-contemporary-home-interiors-living-room-dining-room-kitchen-bathroom-bedroom','Staged open-concept kitchen'],
+  [1497488019,'beautiful-living-room-interior-with-hardwood-floors-and-fireplace-in-new-luxury-home','Living room, fireplace, wall of windows'],
+  [2160784472,'modern-living-room-with-white-furniture-wooden-floor-and-large-windows-overlooking-a','Bright living room facing backyard'],
+  [2150332004,'residential-home-interiors','Family room with sectional and fireplace'],
+  [1990444472,'scandinavian-style-cozy-living-room-interior','Cozy Scandinavian living room'],
+  [1333060261,'modern-living-room-interior-design','Living room with parquet floor'],
+  [2184731620,'open-plan-living-room-interior-design','Open-plan living with large kitchen'],
+  [1421422160,'interior-of-living-room','Simple living room sitting area'],
+  [2229409033,'modern-living-room-with-large-windows-and-neutral-decor','Living room, floor-to-ceiling windows'],
+  [2209779864,'new-contruction-family-home-kitchen-interior','New-construction kitchen with bar stools'],
+  [1456467041,'beautiful-kitchen-in-new-farmhouse-style-luxury-home-with-island-pendant-lights-and','Farmhouse kitchen with island'],
+  [1398692686,'kitchen-and-living-room-interior-in-new-farmhouse-style-luxury-home-with-open','Open farmhouse kitchen and living room'],
+  [1494221275,'open-plan-living-room-with-white-kitchen','Open plan with white kitchen'],
+  [1768884488,'modern-kitchen','Modern kitchen'],
+  [2185699089,'modern-kitchen-interior-with-wooden-cabinets-and-island','Wood cabinets and island'],
+  [2204604388,'luxurious-and-elegant-living-room-interior','Living room with leather sofa, fireplace'],
+  [2181669261,'modern-living-room-with-elegant-decor','Living room with marble fireplace'],
+  [2204604350,'front-entry-hall-foyer-of-a-luxurious-and-elegant-home-interior','Front entry foyer'],
+  [2113098380,'elegant-foyer-with-wooden-floors-and-a-grand-entrance','Foyer with wood floors'],
+  [2218503637,'interior-photographs-of-residential-waterfront-home','Waterfront home, vaulted ceiling'],
+  [2198530469,'modern-interior-design-sofa-in-a-living-room','Light, minimal living room']
+ ]
+};
+const YES_IS = new Set([1449713294,2139010213,2159512911,1320053834,2110510132,2172316146,2187734607,2241521467,2165986710,1497209456,1425136817,1393885905,1416869312,2270100609,1756140433,1337141339,1316202319,1265643895,2162651071,1798297610,2231674912,1490765650]);
+const NEW_MAX = 112;
+const KEY = 'afordal_photo_picks';
+function interleave(groups) {
+  const keys = Object.keys(groups), out = []; let i = 0, added = true;
+  while (added) { added = false; keys.forEach(k => { const r = groups[k][i]; if (r) { out.push({ c: k, r }); added = true; } }); i++; }
+  return out;
+}
+const toIS = ({ c, r: [id, slug, cap] }) => ({ id: 'is-' + id, c, cap, src: 'https://media.istockphoto.com/id/' + id + '/photo/' + slug + '.jpg', page: 'https://www.istockphoto.com/photo/' + slug + '-gm' + id, istock: true });
+const KEPT_IS = Object.keys(IS).flatMap(c => IS[c].filter(r => YES_IS.has(r[0])).map(r => toIS({ c, r })));
+const NEW = interleave(HOUSES).map(({ c, r: [id, slug, cap] }) => ({ id: 'is-' + id, c, cap, src: 'https://media.istockphoto.com/id/' + id + '/photo/' + slug + '.jpg', page: 'https://www.istockphoto.com/photo/' + slug + '-gm' + id, istock: true }));
+const KEEP = [...KEPT.map(([c, id, cap]) => ({ id, c, cap, src: id.startsWith('http') ? id : U(id), page: id.startsWith('http') ? id : 'https://unsplash.com/photos/' + id, istock: false })), ...KEPT_IS.map(p => ({ ...p, kept: true }))];
+class Component extends DCLogic {
+  state = { picks: {}, broken: {}, view: 'Undecided', cat: 'Round 6 homes', copied: false };
+  componentDidMount() {
+    let picks = {}; try { picks = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    KEEP.forEach(p => { picks[p.id] = 'yes'; });
+    this.setState({ picks }); try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {}
+  }
+  set(id, v) {
+    const picks = { ...this.state.picks }; if (picks[id] === v) delete picks[id]; else picks[id] = v;
+    this.setState({ picks }); try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {}
+  }
+  renderVals() {
+    const { picks, broken, view, cat } = this.state;
+    const fresh = NEW.filter(p => !broken[p.id]).slice(0, NEW_MAX);
+    const all = [...fresh, ...KEEP];
+    const inView = p => view === 'All' || (view === 'Undecided' ? !picks[p.id] : picks[p.id] === view.toLowerCase());
+    const yes = all.filter(p => picks[p.id] === 'yes');
+    const chip = (label, on, pick) => ({ label, pick, bg: on ? '#0063E9' : '#FFFFFF', fg: on ? '#FFFFFF' : '#333333', bd: on ? '#0063E9' : '#EEEEEE' });
+    const catNames = ['All', ...Array.from(new Set(all.map(p => p.c)))];
+    return {
+      keptCount: KEEP.length, newCount: fresh.length,
+      yesCount: yes.length, noCount: all.filter(p => picks[p.id] === 'no').length, leftCount: all.filter(p => !picks[p.id]).length,
+      views: ['Undecided', 'Yes', 'No', 'All'].map(v => chip(v, view === v, () => this.setState({ view: v }))),
+      cats: catNames.map(c => ({ label: c, n: c === 'All' ? all.length : all.filter(p => p.c === c).length, bg: cat === c ? '#161F40' : 'rgba(0,99,233,.06)', fg: cat === c ? '#FFFFFF' : '#07448C', pick: () => this.setState({ cat: c }) })),
+      copyLabel: this.state.copied ? 'Copied' : 'Copy ' + yes.length + ' yes',
+      copyYes: () => { const txt = yes.map(p => p.page + '  ·  ' + p.cap).join('\n'); try { navigator.clipboard.writeText(txt); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1500); },
+      photos: all.map((p, i) => ({ ...p, num: i + 1 })).filter(p => (cat === 'All' || p.c === cat) && inView(p)).map(p => {
+        const v = picks[p.id];
+        return { ...p, cat: p.c, srcLabel: p.kept || !p.istock ? 'Kept' : 'New', srcBg: p.kept || !p.istock ? '#2E7D3A' : '#161F40',
+          onErr: () => this.setState(s => ({ broken: { ...s.broken, [p.id]: true } })),
+          border: v === 'yes' ? '2px solid #66C770' : v === 'no' ? '2px solid #E14664' : '1px solid rgba(34,30,31,.05)', op: v === 'no' ? 0.55 : 1,
+          yes: () => this.set(p.id, 'yes'), no: () => this.set(p.id, 'no'),
+          yesBg: v === 'yes' ? '#66C770' : '#FFFFFF', yesFg: v === 'yes' ? '#FFFFFF' : '#2E7D3A', yesBd: v === 'yes' ? '#66C770' : '#EEEEEE',
+          noBg: v === 'no' ? '#E14664' : '#FFFFFF', noFg: v === 'no' ? '#FFFFFF' : '#B3243F', noBd: v === 'no' ? '#E14664' : '#EEEEEE' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

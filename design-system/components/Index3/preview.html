@@ -1,0 +1,185 @@
+<!-- @dsCard group="UI Kit — Nurture" height=900 subtitle="My Home dashboard — stats, finance options, equity, agent" page -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Afordal — Nurture (Buyer app)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-app);font-family:var(--font-body);color:var(--fg-1)}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+
+/* Side nav */
+.side{background:#fff;border-right:1px solid var(--border-hairline);padding:24px 16px;display:flex;flex-direction:column;gap:4px}
+.side .logo{height:28px;padding:0 8px;margin-bottom:24px}
+.side .sec{font-family:var(--font-display);font-weight:600;font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.1em;padding:14px 12px 6px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-family:var(--font-display);font-weight:500;font-size:14px;color:var(--fg-2);text-decoration:none;cursor:pointer}
+.nav-item:hover{background:var(--bg-sunken);color:var(--fg-1)}
+.nav-item.active{background:var(--af-blue-ice);color:var(--af-brand-1);font-weight:600}
+.nav-item .material-symbols-rounded{font-size:20px}
+
+/* Top bar */
+.top{background:#fff;border-bottom:1px solid var(--border-hairline);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.search{flex:1;max-width:480px;display:flex;align-items:center;gap:8px;background:var(--bg-sunken);border-radius:999px;padding:10px 16px}
+.search input{background:transparent;border:0;outline:none;flex:1;font:inherit;color:var(--fg-1)}
+.top .user{display:flex;align-items:center;gap:12px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--af-gradient-brand);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700}
+
+/* Page */
+.page{padding:32px}
+.page h1{font-family:var(--font-display);font-weight:700;font-size:32px;letter-spacing:-.4px;margin:0 0 4px;color:var(--af-navy-plus-plus)}
+.page .subh{color:var(--fg-3);margin:0 0 28px;font-size:15px}
+
+/* Stat cards */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid rgba(34,30,31,.05);border-radius:16px;padding:20px;box-shadow:var(--shadow-xs)}
+.stat .lbl{font-size:12px;color:var(--fg-3);font-family:var(--font-display);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.stat .val{font-family:var(--font-display);font-weight:700;font-size:28px;color:var(--af-navy-plus-plus);margin-top:4px;letter-spacing:-.3px}
+.stat .delta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;margin-top:6px}
+.stat .delta.up{color:var(--af-success)}
+.stat .delta.down{color:var(--af-error)}
+.stat .delta .material-symbols-rounded{font-size:16px}
+
+/* Grid content */
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid rgba(34,30,31,.05);border-radius:16px;padding:22px;box-shadow:var(--shadow-xs)}
+.card h3{font-family:var(--font-display);font-weight:600;font-size:18px;margin:0 0 16px;color:var(--af-navy-plus-plus);display:flex;justify-content:space-between;align-items:center}
+.card h3 a{font-size:13px;color:var(--af-brand-1);text-decoration:none;font-weight:500}
+
+/* Finance options list */
+.fo{display:flex;flex-direction:column;gap:10px}
+.fo-row{display:flex;align-items:center;gap:14px;padding:14px;border-radius:12px;border:1px solid var(--border-hairline);cursor:pointer;transition:all 160ms cubic-bezier(.2,.6,.2,1)}
+.fo-row:hover{border-color:var(--af-brand-1);box-shadow:var(--shadow-sm)}
+.fo-row .tag{width:54px;padding:4px 0;border-radius:999px;text-align:center;font-family:var(--font-display);font-weight:700;font-size:11px;color:#fff;background:var(--af-brand-1);letter-spacing:.04em;flex:none}
+.fo-row .tag.warm{background:#E76F51}
+.fo-row .tag.green{background:var(--af-success)}
+.fo-row .t{font-family:var(--font-display);font-weight:600;font-size:14px;margin:0}
+.fo-row .s{font-size:12px;color:var(--fg-3);margin-top:2px}
+.fo-row .pay{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--af-navy-plus-plus);text-align:right;margin-left:auto}
+.fo-row .pay .per{font-size:11px;color:var(--fg-3);font-weight:500;display:block}
+
+/* Agent card */
+.agent{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.agent .ava{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#6C9AD0,#3973B7);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.agent .name{font-family:var(--font-display);font-weight:600;font-size:15px;margin:0}
+.agent .role{font-size:12px;color:var(--fg-3)}
+.btn{font-family:var(--font-display);font-weight:600;font-size:14px;line-height:1;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;width:100%;transition:all 200ms cubic-bezier(.2,.6,.2,1);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-primary{background:var(--af-brand-1);color:#fff}
+.btn-primary:hover{background:var(--af-navy-plus);box-shadow:var(--shadow-brand)}
+.btn-outline{background:#fff;color:var(--af-brand-1);border:1.5px solid var(--af-brand-1)}
+
+.equity-chart{height:160px;display:flex;align-items:flex-end;gap:6px;padding:12px 0;border-bottom:1px solid var(--border-hairline);margin-bottom:12px}
+.bar{flex:1;background:linear-gradient(180deg,#00D6FF,#0063E9);border-radius:4px 4px 0 0;min-height:10%;position:relative}
+.bar.curr{background:var(--af-navy-plus-plus)}
+.eq-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--fg-3)}
+</style>
+</head><body>
+
+<div class="app">
+  <aside class="side">
+    <img class="logo" src="../../assets/logos/afordal-horizontal-v1.svg">
+    <div class="sec">Home</div>
+    <a class="nav-item active"><span class="material-symbols-rounded">home</span>My Home</a>
+    <a class="nav-item"><span class="material-symbols-rounded">trending_up</span>My Equity</a>
+    <a class="nav-item"><span class="material-symbols-rounded">receipt_long</span>My Mortgage</a>
+    <div class="sec">Explore</div>
+    <a class="nav-item"><span class="material-symbols-rounded">search</span>Search For Homes</a>
+    <a class="nav-item"><span class="material-symbols-rounded">calculate</span>Calculators</a>
+    <a class="nav-item"><span class="material-symbols-rounded">tune</span>Finance Options</a>
+    <a class="nav-item"><span class="material-symbols-rounded">paid</span>Est. Cash Out</a>
+    <div class="sec">People</div>
+    <a class="nav-item"><span class="material-symbols-rounded">handshake</span>My Agent</a>
+    <a class="nav-item"><span class="material-symbols-rounded">account_circle</span>My Loan Officer</a>
+    <a class="nav-item"><span class="material-symbols-rounded">help</span>Help Center</a>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div class="search"><span class="material-symbols-rounded" style="color:var(--fg-3)">search</span><input placeholder="Search address, agent, or topic…"></div>
+      <div class="user">
+        <span class="material-symbols-rounded" style="color:var(--fg-3)">notifications</span>
+        <div class="avatar">JM</div>
+      </div>
+    </div>
+
+    <div class="page">
+      <h1>Good afternoon, Jamie.</h1>
+      <p class="subh">Here's the latest on your home at 2431 Fulton Street.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="lbl">Est. home value</div>
+          <div class="val">$842,300</div>
+          <div class="delta up"><span class="material-symbols-rounded">trending_up</span>+2.4% · 30d</div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Home equity</div>
+          <div class="val">$318,600</div>
+          <div class="delta up"><span class="material-symbols-rounded">trending_up</span>+$54,200 · 12mo</div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Current mortgage</div>
+          <div class="val">$523,700</div>
+          <div class="delta"><span style="color:var(--fg-3)">6.75% · 28 yr left</span></div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Monthly payment</div>
+          <div class="val">$4,128<span style="font-size:16px;color:var(--fg-3);font-weight:500">/mo</span></div>
+          <div class="delta up"><span class="material-symbols-rounded">savings</span>Could save $312/mo</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Finance options for you <a href="#">See all →</a></h3>
+          <div class="fo">
+            <div class="fo-row">
+              <div class="tag warm">LOW</div>
+              <div><p class="t">Lower My Monthly Payment</p><div class="s">Refinance at today's 5.9% rate · 30-yr fixed</div></div>
+              <div class="pay">$3,816<span class="per">/mo saved $312</span></div>
+            </div>
+            <div class="fo-row">
+              <div class="tag">FAST</div>
+              <div><p class="t">Pay Off My Home Faster</p><div class="s">Refinance to 15-yr fixed at 5.4%</div></div>
+              <div class="pay">$4,920<span class="per">paid off 12 yrs sooner</span></div>
+            </div>
+            <div class="fo-row">
+              <div class="tag green">CASH</div>
+              <div><p class="t">Cash-Out Refinance</p><div class="s">Tap up to $80K from equity for renovations</div></div>
+              <div class="pay">$4,402<span class="per">/mo · +$80K cash</span></div>
+            </div>
+            <div class="fo-row">
+              <div class="tag">2ND</div>
+              <div><p class="t">Buy a Second Home</p><div class="s">Use equity as down payment on investment</div></div>
+              <div class="pay">Est.<span class="per">See details</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Your equity <a href="#">Details →</a></h3>
+          <div class="equity-chart">
+            <div class="bar" style="height:30%"></div>
+            <div class="bar" style="height:38%"></div>
+            <div class="bar" style="height:44%"></div>
+            <div class="bar" style="height:52%"></div>
+            <div class="bar" style="height:60%"></div>
+            <div class="bar" style="height:68%"></div>
+            <div class="bar" style="height:72%"></div>
+            <div class="bar curr" style="height:82%"></div>
+          </div>
+          <div class="eq-labels"><span>2018</span><span>2020</span><span>2022</span><span>Today</span></div>
+          <div style="margin-top:24px">
+            <div class="agent">
+              <div class="ava">SP</div>
+              <div><p class="name">Sara Peralta</p><div class="role">Your agent · Compass SF</div></div>
+            </div>
+            <button class="btn btn-primary"><span class="material-symbols-rounded" style="font-size:16px">chat</span>Message Sara</button>
+            <div style="height:8px"></div>
+            <button class="btn btn-outline">Schedule a call</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body></html>

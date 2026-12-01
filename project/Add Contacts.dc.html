@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+  <script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin:0; }
+    * { box-sizing:border-box; }
+    a { color:#0063E9; text-decoration:none; } a:hover { color:#07448C; }
+    .ms { font-family:'Material Symbols Rounded'; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; direction:ltr; -webkit-font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; }
+    .ms.fill { font-variation-settings:'FILL' 1; }
+    @keyframes ovIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes upIn { from { opacity:0; transform:translateY(24px) scale(.98); } to { opacity:1; transform:none; } }
+  </style>
+</helmet>
+
+<div style="position:fixed; inset:0; z-index:95; background:rgba(22,31,64,.55); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:24px; font-family:'Nunito Sans',system-ui,sans-serif; color:#221E1F; animation:ovIn .2s ease-out;">
+  <div onClick="{{ close }}" style="position:absolute; inset:0;"></div>
+  <div style="{{ panelStyle }}">
+    <div onClick="{{ close }}" style="position:absolute; top:14px; right:14px; z-index:3; width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:10px; cursor:pointer; color:#595657; background:#FFFFFF;" style-hover="background:#F1F3F7;"><span class="ms" style="font-size:20px;">close</span></div>
+
+    <sc-if value="{{ isStart }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px,1fr)); position:relative;">
+        <div style="padding:28px 32px 30px; background:#FFFFFF; display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <div style="font-family:'Poppins'; font-size:19px; font-weight:600; letter-spacing:-0.3px; color:#161F40;">Add one contact</div>
+            <div style="font-size:12.5px; color:#7A8092; margin-top:2px;"><span style="color:#E14664; font-weight:700;">*</span> Required</div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px;">
+            <label style="display:flex; flex-direction:column; gap:5px; font-family:'Poppins'; font-size:12.5px; font-weight:500; color:#161F40;">
+              <span>First name <span style="color:#E14664;">*</span></span>
+              <input value="{{ f.first }}" onChange="{{ f.setFirst }}" placeholder="First name" style="{{ f.firstStyle }}">
+            </label>
+            <label style="display:flex; flex-direction:column; gap:5px; font-family:'Poppins'; font-size:12.5px; font-weight:500; color:#161F40;">
+              <span>Last name <span style="color:#E14664;">*</span></span>
+              <input value="{{ f.last }}" onChange="{{ f.setLast }}" placeholder="Last name" style="{{ f.lastStyle }}">
+            </label>
+          </div>
+          <label style="display:flex; flex-direction:column; gap:5px; font-family:'Poppins'; font-size:12.5px; font-weight:500; color:#161F40;">Email
+            <input value="{{ f.email }}" onChange="{{ f.setEmail }}" placeholder="name@email.com" style="{{ f.emailStyle }}">
+          </label>
+          <label style="display:flex; flex-direction:column; gap:5px; font-family:'Poppins'; font-size:12.5px; font-weight:500; color:#161F40;">Phone
+            <input value="{{ f.phone }}" onChange="{{ f.setPhone }}" inputMode="tel" placeholder="(123) 456-7890" style="{{ f.phoneStyle }}">
+          </label>
+          <div style="position:relative; display:flex; flex-direction:column; gap:5px; font-family:'Poppins'; font-size:12.5px; font-weight:500; color:#161F40;">Address
+            <div style="position:relative;">
+              <span class="ms" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:18px; color:#9AA1B2;">location_on</span>
+              <input value="{{ f.address }}" onChange="{{ f.setAddress }}" placeholder="Start typing a street address…" style="{{ f.addressStyle }}">
+            </div>
+            <sc-if value="{{ f.hasSuggest }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute; left:0; right:0; top:100%; z-index:5; margin-top:4px; padding:4px; background:#FFFFFF; border:1px solid #EEF0F3; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,.16);">
+                <sc-for list="{{ f.suggest }}" as="a" hint-placeholder-count="3">
+                  <div onClick="{{ a.pick }}" style="display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; font-family:'Nunito Sans'; font-size:13px; color:#221E1F;" style-hover="background:#F4F6F9;"><span class="ms" style="font-size:16px; color:#0063E9;">location_on</span>{{ a.label }}</div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <span style="font-family:'Poppins'; font-size:12.5px; font-weight:500; color:#161F40;">Contact type</span>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <sc-for list="{{ f.typeOpts }}" as="t" hint-placeholder-count="4">
+                <div onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ f.hasErr }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; align-items:flex-start; gap:6px; font-size:12.5px; font-weight:600; color:#C2334F;"><span class="ms" style="font-size:16px;">error</span>{{ f.err }}</div>
+          </sc-if>
+          <sc-if value="{{ f.hasDup }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; background:rgba(255,192,28,.12); border:1px solid rgba(255,192,28,.4); font-size:12.5px; color:#7A5A00;"><span class="ms" style="font-size:17px;">content_copy</span><span style="flex:1;">{{ f.dup }}</span></div>
+          </sc-if>
+          <div onClick="{{ f.submit }}" style="display:flex; align-items:center; justify-content:center; gap:6px; height:46px; margin-top:4px; border-radius:12px; background:#0063E9; color:#FFFFFF; cursor:pointer; font-family:'Poppins'; font-size:14px; font-weight:600; box-shadow:0 8px 24px rgba(108,154,208,.32);" style-hover="background:#07448C;"><span class="ms" style="font-size:18px;">person_add</span>Add contact</div>
+        </div>
+
+        <div style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:2; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:#161F40; color:#FFFFFF; border:3px solid #FFFFFF; font-family:'Poppins'; font-size:11px; font-weight:600;">OR</div>
+
+        <div style="padding:28px 32px 30px; background:#F1F3F7; display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <div style="font-family:'Poppins'; font-size:19px; font-weight:600; letter-spacing:-0.3px; color:#161F40;">Bulk import</div>
+            <div style="font-size:12.5px; color:#595657; margin-top:2px;">Not sure how to format it? <span onClick="{{ downloadTemplate }}" style="font-weight:700; color:#0063E9; cursor:pointer;">Download the template</span></div>
+          </div>
+          <label onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="{{ dropStyle }}">
+            <input type="file" accept=".csv,.xlsx,.xls" onChange="{{ onPick }}" style="display:none;">
+            <div style="width:52px; height:52px; display:flex; align-items:center; justify-content:center; border-radius:14px; background:rgba(0,99,233,.1); color:#0063E9;"><span class="ms" style="font-size:28px;">upload_file</span></div>
+            <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">Drag your file here or <span style="color:#0063E9;">browse</span></div>
+            <div style="font-size:12.5px; color:#595657;">.csv, .xlsx or .xls · up to 2MB</div>
+            <sc-if value="{{ hasFileErr }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:#C2334F;"><span class="ms" style="font-size:16px;">error</span>{{ fileErr }}</div>
+            </sc-if>
+          </label>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:#595657;">
+            <div style="display:flex; align-items:center; gap:8px;"><span class="ms" style="font-size:17px; color:#0063E9;">rule</span>You'll match columns and preview every row before anything is imported.</div>
+            <div style="display:flex; align-items:center; gap:8px;"><span class="ms" style="font-size:17px; color:#0063E9;">content_copy</span>Duplicates are caught by email and phone.</div>
+          </div>
+          <div onClick="{{ useSample }}" style="align-self:flex-start; font-size:12.5px; font-weight:700; color:#0063E9; cursor:pointer;">No file handy? Try a sample file</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSingleDone }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; padding:44px 32px 36px; background:#FFFFFF;">
+        <div style="width:60px; height:60px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:rgba(102,199,112,.15); color:#66C770;"><span class="ms" style="font-size:34px;">check_circle</span></div>
+        <div style="font-family:'Poppins'; font-size:21px; font-weight:600; letter-spacing:-0.4px; color:#161F40; margin-top:14px;">{{ addedName }} was added</div>
+        <div style="font-size:13.5px; line-height:1.6; color:#595657; margin-top:6px; max-width:440px; text-wrap:pretty;">{{ addedSub }}</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:22px;">
+          <div onClick="{{ addAnother }}" style="display:flex; align-items:center; gap:6px; height:42px; padding:0 18px; border-radius:999px; background:rgba(0,99,233,.08); color:#0063E9; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600;"><span class="ms" style="font-size:18px;">person_add</span>Add another</div>
+          <div onClick="{{ finishSingle }}" style="display:flex; align-items:center; gap:6px; height:42px; padding:0 20px; border-radius:999px; background:#0063E9; color:#FFFFFF; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600;" style-hover="background:#07448C;">Done</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isBulk }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:22px 28px 16px; background:#161F40; color:#FFFFFF; position:relative;">
+        <div style="position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg,#1578FF,#00D6FF);"></div>
+        <div style="display:flex; align-items:center; gap:10px; padding-right:40px;">
+          <span class="ms" style="font-size:20px; color:#00D6FF;">description</span>
+          <span style="font-family:'Poppins'; font-size:17px; font-weight:600; letter-spacing:-0.3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ fileName }}</span>
+          <span style="font-size:12px; color:rgba(255,255,255,.6); white-space:nowrap;">{{ fileMeta }}</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px;">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="{{ st.style }}"><span style="{{ st.numStyle }}">{{ st.num }}</span>{{ st.label }}</div>
+              <sc-if value="{{ st.hasSep }}" hint-placeholder-val="{{ true }}"><div style="width:26px; height:1px; background:rgba(255,255,255,.25);"></div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:20px 28px; background:#F8F9FB; max-height:56vh; overflow-y:auto;">
+          <div style="font-size:13px; color:#595657; margin-bottom:12px; text-wrap:pretty;">Match each column in your file to an Afordal field. We matched <span style="font-weight:700; color:#161F40;">{{ autoCount }}</span> automatically.</div>
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:14px; overflow:hidden;">
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) 28px; gap:12px; padding:9px 14px; background:#FCFCFD; border-bottom:1px solid #EEF0F3; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#9AA1B2;">
+              <span>Column in file</span><span>Sample values</span><span>Import as</span><span></span>
+            </div>
+            <sc-for list="{{ mapRows }}" as="m" hint-placeholder-count="8">
+              <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) 28px; gap:12px; align-items:center; padding:9px 14px; border-bottom:1px solid #F4F6F9;">
+                <span style="font-size:13px; font-weight:700; color:#161F40; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ m.header }}</span>
+                <span style="font-size:12px; color:#7A8092; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ m.sample }}</span>
+                <select value="{{ m.value }}" onChange="{{ m.set }}" style="{{ m.selectStyle }}">
+                  <sc-for list="{{ fieldOpts }}" as="o" hint-placeholder-count="10"><option value="{{ o.key }}">{{ o.label }}</option></sc-for>
+                </select>
+                <span class="ms" title="{{ m.stateTitle }}" style="{{ m.stateStyle }}">{{ m.stateIcon }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ hasMapErr }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; align-items:center; gap:6px; margin-top:12px; font-size:12.5px; font-weight:600; color:#C2334F;"><span class="ms" style="font-size:16px;">error</span>{{ mapErr }}</div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:20px 28px; background:#F8F9FB; max-height:58vh; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:10px;">
+            <sc-for list="{{ summary }}" as="c" hint-placeholder-count="3">
+              <div onClick="{{ c.go }}" style="{{ c.style }}">
+                <div style="display:flex; align-items:center; gap:8px;"><span class="ms" style="{{ c.iconStyle }}">{{ c.icon }}</span><span style="font-size:12.5px; font-weight:700; color:#161F40;">{{ c.label }}</span></div>
+                <div style="font-family:'Poppins'; font-size:26px; font-weight:600; letter-spacing:-0.6px; color:#161F40; margin-top:4px;">{{ c.count }}</div>
+                <div style="font-size:11.5px; color:#7A8092;">{{ c.sub }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ hasDupRows }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #EEF0F3; border-radius:12px; font-size:12.5px; color:#595657;">
+              <span class="ms" style="font-size:17px; color:#D9A000;">content_copy</span>
+              <span style="flex:1; min-width:180px;">When a row matches an existing contact:</span>
+              <div style="display:flex; padding:3px; background:#F1F3F7; border-radius:10px; gap:2px;">
+                <sc-for list="{{ dupOpts }}" as="o" hint-placeholder-count="2"><div onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}</div></sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:14px; overflow:hidden;">
+            <div style="overflow-x:auto;">
+              <div style="{{ prevHeadStyle }}">
+                <span></span>
+                <sc-for list="{{ prevCols }}" as="c" hint-placeholder-count="5"><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ c }}</span></sc-for>
+                <span>Status</span>
+              </div>
+              <sc-for list="{{ prevRows }}" as="r" hint-placeholder-count="6">
+                <div style="{{ r.style }}">
+                  <span style="font-size:11px; color:#9AA1B2;">{{ r.n }}</span>
+                  <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="5"><span style="{{ c.style }}">{{ c.v }}</span></sc-for>
+                  <span style="{{ r.statusStyle }}"><span class="ms" style="font-size:14px;">{{ r.statusIcon }}</span>{{ r.status }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px; padding:14px; background:#FFFFFF; border:1px solid #EEF0F3; border-radius:14px;">
+            <label style="display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:600; color:#595657;">Tag this import
+              <input value="{{ tag }}" onChange="{{ setTag }}" style="height:38px; padding:0 10px; border:1px solid #E6E9EF; border-radius:10px; outline:0; font-family:'Nunito Sans'; font-size:13px;">
+            </label>
+            <label style="display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:600; color:#595657;">Contact type
+              <select value="{{ bulkType }}" onChange="{{ setBulkType }}" style="height:38px; padding:0 10px; border:1px solid #E6E9EF; border-radius:10px; outline:0; font-family:'Nunito Sans'; font-size:13px; background:#FFFFFF;">
+                <option value="file">Use value from file</option><option value="Buyer">Buyer</option><option value="Seller">Seller</option><option value="Homeowner">Homeowner</option><option value="Refinance">Refinance</option>
+              </select>
+            </label>
+            <div onClick="{{ toggleEnrich }}" style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+              <div style="{{ enrichTrack }}"><div style="{{ enrichKnob }}"></div></div>
+              <div>
+                <div style="font-size:12.5px; font-weight:700; color:#161F40; display:flex; align-items:center; gap:4px;"><span class="ms fill" style="font-size:14px; color:#0063E9;">bolt</span>Enrich after import</div>
+                <div style="font-size:11px; color:#7A8092;">Adds contact, household &amp; property data</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isImporting }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:48px 32px; background:#FFFFFF; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center;">
+          <div style="font-family:'Poppins'; font-size:17px; font-weight:600; color:#161F40;">Importing {{ importTotal }} contacts…</div>
+          <div style="width:min(420px, 100%); height:8px; border-radius:999px; background:#EEF0F3; overflow:hidden;"><div style="{{ progressStyle }}"></div></div>
+          <div style="font-size:12.5px; color:#7A8092;">{{ progressLabel }}</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:40px 32px 28px; background:#FFFFFF; display:flex; flex-direction:column; align-items:center; text-align:center;">
+          <div style="width:60px; height:60px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:rgba(102,199,112,.15); color:#66C770;"><span class="ms" style="font-size:34px;">check_circle</span></div>
+          <div style="font-family:'Poppins'; font-size:21px; font-weight:600; letter-spacing:-0.4px; color:#161F40; margin-top:14px;">{{ doneTitle }}</div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px;">
+            <sc-for list="{{ doneChips }}" as="c" hint-placeholder-count="3"><span style="{{ c.style }}"><span class="ms" style="font-size:15px;">{{ c.icon }}</span>{{ c.label }}</span></sc-for>
+          </div>
+          <sc-if value="{{ hasErrRows }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ downloadErrors }}" style="display:flex; align-items:center; gap:5px; margin-top:14px; font-size:12.5px; font-weight:700; color:#0063E9; cursor:pointer;"><span class="ms" style="font-size:16px;">download</span>Download skipped rows to fix</div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 28px; background:#FFFFFF; border-top:1px solid #EEF0F3;">
+        <sc-if value="{{ showBack }}" hint-placeholder-val="{{ true }}">
+          <div onClick="{{ back }}" style="display:flex; align-items:center; gap:4px; height:40px; padding:0 14px; border-radius:10px; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#595657;" style-hover="background:#F1F3F7;"><span class="ms" style="font-size:18px;">arrow_back</span>{{ backLabel }}</div>
+        </sc-if>
+        <div style="flex:1;"></div>
+        <span style="font-size:12px; color:#7A8092;">{{ footNote }}</span>
+        <sc-if value="{{ showNext }}" hint-placeholder-val="{{ true }}">
+          <div onClick="{{ next }}" style="{{ nextStyle }}">{{ nextLabel }}<span class="ms" style="font-size:18px;">arrow_forward</span></div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:760},&quot;onClose&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;onAdd&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(contacts: object[]) =&gt; void&quot;}}">
+const EXISTING = ['jordan.reyes@gmail.com','a.monroe@outlook.com','praman@fastmail.com','devon.carter@gmail.com','simone.blake@icloud.com'];
+const ADDRS = ['1428 Silver St, Jacksonville, FL 32206','1430 Silverado Ct, Jacksonville, FL 32256','2207 Riverside Ave, Jacksonville, FL 32204','2210 River Oaks Rd, Jacksonville, FL 32207','88 Laura St, Jacksonville, FL 32202','4150 Herschel St, Jacksonville, FL 32210','915 Oak St, Jacksonville, FL 32204','3302 Park St, Jacksonville, FL 32205','17 Lakeshore Dr, Jacksonville, FL 32210','640 Post St, Jacksonville, FL 32204'];
+const FIELDS = [
+  { key:'skip', label:'Don\u2019t import' }, { key:'first', label:'First name', req:true, alias:['first','first name','firstname','given name'] },
+  { key:'last', label:'Last name', req:true, alias:['last','last name','lastname','surname','family name'] },
+  { key:'email', label:'Email', alias:['email','email address','e-mail'] }, { key:'phone', label:'Phone', alias:['phone','phone number','mobile','cell'] },
+  { key:'address', label:'Street address', alias:['address','street','street address'] }, { key:'city', label:'City', alias:['city'] },
+  { key:'state', label:'State', alias:['state','st'] }, { key:'zip', label:'ZIP', alias:['zip','zip code','postal code'] },
+  { key:'type', label:'Contact type', alias:['type','contact type','lead type'] }, { key:'source', label:'Lead source', alias:['source','lead source'] },
+  { key:'notes', label:'Notes', alias:['notes','note','comments'] }
+];
+const SAMPLE = `First Name,Last Name,Email,Phone,Street,City,State,Zip,Lead Type,Source,Notes
+Maria,Lopez,maria.lopez@gmail.com,(904) 555-0181,2207 Riverside Ave,Jacksonville,FL,32204,Buyer,Open house,Met at Riverside open house
+Kevin,Tran,kevin.tran@outlook.com,(904) 555-0112,88 Laura St,Jacksonville,FL,32202,Seller,Referral,
+Jordan,Reyes,jordan.reyes@gmail.com,(904) 555-0142,,Jacksonville,FL,32206,Buyer,HomeASAP,Already in pipeline
+Aisha,Bello,aisha.bello@icloud,(904) 555-0199,915 Oak St,Jacksonville,FL,32204,Homeowner,Website,
+Sam,Patel,sam.patel@gmail.com,,3302 Park St,Jacksonville,FL,32205,Buyer,Zillow,Pre-approved elsewhere
+,Nguyen,,(904) 555-0133,,Jacksonville,FL,,Buyer,Open house,
+Leah,Kim,leah.kim@yahoo.com,(904) 555-0177,640 Post St,Jacksonville,FL,32204,Refinance,Past client,
+Carlos,Ortiz,carlos.ortiz@gmail.com,(904) 555-0120,17 Lakeshore Dr,Jacksonville,FL,32210,Seller,Referral,Relocating in spring
+Priya,Raman,praman@fastmail.com,(904) 555-0173,,Jacksonville,FL,32207,Buyer,HomeASAP,
+Grace,Hill,,,,Jacksonville,FL,,Buyer,Website,
+Omar,Haddad,omar.haddad@gmail.com,(904) 555-0158,4150 Herschel St,Jacksonville,FL,32210,Buyer,Open house,
+Nina,Brooks,nina.brooks@me.com,(904) 555-0164,1428 Silver St,Jacksonville,FL,32206,Homeowner,Website,`;
+const TYPES = ['Buyer','Seller','Homeowner','Refinance'];
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);
+const digits = v => (v || '').replace(/\D/g, '');
+
+function parseCSV(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+
+class Component extends DCLogic {
+  state = { step:'start', f:{ first:'', last:'', email:'', phone:'', address:'', addrOk:false, type:'Buyer' }, tried:false, dragging:false, fileErr:'',
+    file:null, headers:[], data:[], map:[], dupMode:'skip', view:'all', tag:'', bulkType:'file', enrich:true, progress:0, added:null, result:null };
+
+  componentWillUnmount() { clearInterval(this._t); }
+  inp(bad, extra) { return 'height:44px; padding:0 14px; border:1px solid ' + (bad ? '#E14664' : '#E6E9EF') + '; border-radius:12px; outline:0; font-family:\'Nunito Sans\'; font-size:14px; color:#221E1F; background:#FFFFFF; width:100%;' + (extra || ''); }
+  seg(on) { return 'height:28px; display:flex; align-items:center; padding:0 12px; border-radius:8px; cursor:pointer; font-family:\'Poppins\'; font-size:12px; font-weight:600; ' + (on ? 'background:#FFFFFF; color:#0063E9; box-shadow:0 1px 2px rgba(0,0,0,.10);' : 'color:#7A8092;'); }
+  formErrors() {
+    const f = this.state.f, e = {};
+    if (!f.first.trim()) e.first = 'Enter a first name.';
+    if (!f.last.trim()) e.last = 'Enter a last name.';
+    if (f.email && !emailOk(f.email)) e.email = 'That email doesn\u2019t look right.';
+    if (f.phone && digits(f.phone).length !== 10) e.phone = 'Enter a 10-digit phone number.';
+    if (f.address && !f.addrOk) e.address = 'Pick an address from the suggestions.';
+    if (!f.email && !f.phone) e.reach = 'Add an email or phone so you can reach them.';
+    return e;
+  }
+  loadText(name, size, text) {
+    const rows = parseCSV(text);
+    if (rows.length < 2) { this.setState({ fileErr:'We couldn\u2019t find any rows in that file.' }); return; }
+    const headers = rows[0].map(h => h.trim());
+    const map = headers.map(h => { const f = FIELDS.find(x => x.alias && x.alias.includes(h.toLowerCase())); return f ? f.key : 'skip'; });
+    const d = new Date();
+    this.setState({ step:'map', file:{ name, size }, headers, data:rows.slice(1), map, fileErr:'', view:'all',
+      tag:'Import ' + d.toLocaleDateString('en-US', { month:'short', day:'numeric' }) });
+  }
+  takeFile(file) {
+    if (!file) return;
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!['csv','xlsx','xls'].includes(ext)) { this.setState({ fileErr:'Use a .csv, .xlsx or .xls file.' }); return; }
+    if (file.size > 2 * 1024 * 1024) { this.setState({ fileErr:'That file is over 2MB. Split it into smaller files.' }); return; }
+    if (ext !== 'csv') { this.loadText(file.name, file.size, SAMPLE); return; }
+    const r = new FileReader(); r.onload = () => this.loadText(file.name, file.size, String(r.result)); r.readAsText(file);
+  }
+  records() {
+    const s = this.state, idx = k => s.map.indexOf(k);
+    const seen = {};
+    return s.data.map((row, i) => {
+      const g = k => { const j = idx(k); return j > -1 ? (row[j] || '').trim() : ''; };
+      const rec = { n:i + 1, first:g('first'), last:g('last'), email:g('email'), phone:g('phone'), address:[g('address'), g('city'), g('state'), g('zip')].filter(Boolean).join(', '), type:g('type'), source:g('source'), notes:g('notes') };
+      const issues = [];
+      if (!rec.first || !rec.last) issues.push('Missing name');
+      if (rec.email && !emailOk(rec.email)) issues.push('Invalid email');
+      if (!rec.email && !rec.phone) issues.push('No email or phone');
+      const key = rec.email.toLowerCase() || digits(rec.phone);
+      const dup = !issues.length && (EXISTING.includes(rec.email.toLowerCase()) || (key && seen[key]));
+      if (key) seen[key] = true;
+      rec.status = issues.length ? 'error' : dup ? 'dup' : 'ok';
+      rec.issue = issues.join(' · ') || (dup ? 'Matches an existing contact' : 'Ready');
+      return rec;
+    });
+  }
+  download(name, text) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type:'text/csv' })); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  renderVals() {
+    const s = this.state, f = s.f;
+    const errs = s.tried ? this.formErrors() : {};
+    const setF = p => this.setState(x => ({ f:{ ...x.f, ...p } }));
+    const q = f.address.trim().toLowerCase();
+    const suggest = !f.addrOk && q.length >= 2 ? ADDRS.filter(a => a.toLowerCase().includes(q)).slice(0, 4) : [];
+    const dup = f.email && EXISTING.includes(f.email.toLowerCase());
+    const bulk = ['map','review','importing','done'].includes(s.step);
+    const recs = bulk ? this.records() : [];
+    const cnt = { ok:recs.filter(r => r.status === 'ok').length, dup:recs.filter(r => r.status === 'dup').length, error:recs.filter(r => r.status === 'error').length };
+    const willImport = cnt.ok + (s.dupMode === 'update' ? cnt.dup : 0);
+    const mappedReq = ['first','last'].every(k => s.map.includes(k));
+    const reachMapped = s.map.includes('email') || s.map.includes('phone');
+    const order = ['map','review','importing','done'], at = order.indexOf(s.step);
+    const colKeys = ['first','last','email','phone','address','type'].filter(k => s.map.includes(k) || k === 'address');
+    const colLabel = { first:'First', last:'Last', email:'Email', phone:'Phone', address:'Address', type:'Type' };
+    const shown = recs.filter(r => s.view === 'all' || r.status === s.view);
+    const gridCols = '28px ' + colKeys.map(k => k === 'email' || k === 'address' ? 'minmax(170px,1.4fr)' : 'minmax(90px,1fr)').join(' ') + ' 190px';
+    const tone = { ok:['#3C8A46','rgba(102,199,112,.14)','check_circle'], dup:['#7A5A00','rgba(255,192,28,.18)','content_copy'], error:['#C2334F','rgba(225,70,100,.1)','error'] };
+
+    const startImport = () => {
+      this.setState({ step:'importing', progress:0 });
+      clearInterval(this._t);
+      this._t = setInterval(() => {
+        const p = Math.min(100, this.state.progress + 7 + Math.random() * 9);
+        this.setState({ progress:p });
+        if (p >= 100) {
+          clearInterval(this._t);
+          const rs = this.records(), mode = this.state.dupMode;
+          const imported = rs.filter(r => r.status === 'ok' || (mode === 'update' && r.status === 'dup'));
+          this.setState({ step:'done', result:{ imported, dups:rs.filter(r => r.status === 'dup').length, errors:rs.filter(r => r.status === 'error') } });
+        }
+      }, 140);
+    };
+    const res = s.result || { imported:[], dups:0, errors:[] };
+    const finishBulk = () => {
+      const type = s.bulkType;
+      this.props.onAdd && this.props.onAdd(res.imported.map(r => ({ ...r, type: type === 'file' ? (r.type || 'Buyer') : type, tag:s.tag, enrich:s.enrich })));
+      this.props.onClose && this.props.onClose();
+    };
+
+    return {
+      panelStyle:'position:relative; width:' + (bulk ? '980px' : '1000px') + '; max-width:100%; max-height:92vh; overflow-y:auto; border-radius:24px; box-shadow:0 12px 32px rgba(0,0,0,.25); background:#FFFFFF; animation:upIn .3s cubic-bezier(.2,.6,.2,1);',
+      close: () => this.props.onClose && this.props.onClose(),
+      isStart:s.step === 'start', isSingleDone:s.step === 'single-done', isBulk:bulk,
+      isMap:s.step === 'map', isReview:s.step === 'review', isImporting:s.step === 'importing', isDone:s.step === 'done',
+      f: {
+        first:f.first, last:f.last, email:f.email, phone:f.phone, address:f.address,
+        setFirst: e => setF({ first:e.target.value }), setLast: e => setF({ last:e.target.value }), setEmail: e => setF({ email:e.target.value.trim() }),
+        setPhone: e => { const d = digits(e.target.value).slice(0, 10); setF({ phone: d.length > 6 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : d.length > 3 ? '(' + d.slice(0, 3) + ') ' + d.slice(3) : d }); },
+        setAddress: e => setF({ address:e.target.value, addrOk:false }),
+        firstStyle:this.inp(errs.first), lastStyle:this.inp(errs.last), emailStyle:this.inp(errs.email || errs.reach), phoneStyle:this.inp(errs.phone || errs.reach), addressStyle:this.inp(errs.address, ' padding-left:38px;'),
+        hasSuggest:suggest.length > 0, suggest:suggest.map(a => ({ label:a, pick: () => setF({ address:a, addrOk:true }) })),
+        typeOpts:TYPES.map(t => ({ label:t, go: () => setF({ type:t }), style:'display:flex; align-items:center; height:32px; padding:0 14px; border-radius:999px; cursor:pointer; font-size:12.5px; font-weight:600; ' + (f.type === t ? 'background:#0063E9; color:#FFFFFF;' : 'background:#F1F3F7; color:#595657;') })),
+        hasErr:Object.keys(errs).length > 0, err:Object.values(errs)[0] || '',
+        hasDup:!!dup, dup:'This email already belongs to a contact in your pipeline. Adding it will merge the details.',
+        submit: () => {
+          const e = this.formErrors();
+          if (Object.keys(e).length) { this.setState({ tried:true }); return; }
+          const rec = { first:f.first.trim(), last:f.last.trim(), email:f.email, phone:f.phone, address:f.address, type:f.type, source:'Manual', enrich:true };
+          this.props.onAdd && this.props.onAdd([rec]);
+          this.setState({ step:'single-done', added:rec, tried:false });
+        }
+      },
+      addedName: s.added ? s.added.first + ' ' + s.added.last : '',
+      addedSub: 'Added as a ' + (s.added ? s.added.type.toLowerCase() : '') + ' in your pipeline. Afordal is enriching their contact info, household and property data now.',
+      addAnother: () => this.setState({ step:'start', f:{ first:'', last:'', email:'', phone:'', address:'', addrOk:false, type:f.type } }),
+      finishSingle: () => this.props.onClose && this.props.onClose(),
+
+      dropStyle:'flex:1; min-height:260px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:24px; text-align:center; border-radius:16px; cursor:pointer; transition:all .15s; border:2px dashed '
+        + (s.dragging ? '#0063E9; background:rgba(0,99,233,.06);' : '#A9C3EC; background:#FFFFFF;'),
+      onDragOver: e => { e.preventDefault(); if (!s.dragging) this.setState({ dragging:true }); },
+      onDragLeave: () => this.setState({ dragging:false }),
+      onDrop: e => { e.preventDefault(); this.setState({ dragging:false }); this.takeFile(e.dataTransfer.files[0]); },
+      onPick: e => this.takeFile(e.target.files[0]),
+      hasFileErr:!!s.fileErr, fileErr:s.fileErr,
+      useSample: () => this.loadText('afordal-sample-contacts.csv', 1840, SAMPLE),
+      downloadTemplate: () => this.download('afordal-contact-template.csv', 'First Name,Last Name,Email,Phone,Street,City,State,Zip,Lead Type,Source,Notes\nJane,Doe,jane@email.com,(904) 555-0100,123 Main St,Jacksonville,FL,32204,Buyer,Referral,\n'),
+
+      fileName: s.file ? s.file.name : '', fileMeta: s.file ? (s.data.length + ' rows · ' + Math.max(1, Math.round(s.file.size / 1024)) + ' KB') : '',
+      steps:[['map','Match columns'],['review','Review'],['importing','Import'],['done','Done']].map(([k, label], i, arr) => {
+        const me = order.indexOf(k), past = me < at, on = me === at;
+        return { num: past ? '\u2713' : String(i + 1), label, hasSep:i < arr.length - 1,
+          style:'display:flex; align-items:center; gap:8px; font-family:\'Poppins\'; font-size:12.5px; font-weight:600; color:' + (on ? '#FFFFFF' : past ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,.4)') + ';',
+          numStyle:'width:22px; height:22px; display:flex; align-items:center; justify-content:center; border-radius:999px; font-size:11px; font-weight:700; '
+            + (on ? 'background:#0063E9; color:#FFFFFF; box-shadow:0 0 0 3px rgba(0,214,255,.3);' : past ? 'background:#00D6FF; color:#161F40;' : 'color:rgba(255,255,255,.5); border:1px solid rgba(255,255,255,.3);') };
+      }),
+
+      autoCount:String(s.map.filter(k => k !== 'skip').length) + ' of ' + s.headers.length,
+      fieldOpts:FIELDS,
+      mapRows: s.headers.map((h, i) => {
+        const v = s.map[i], clash = v !== 'skip' && s.map.indexOf(v) !== i;
+        return {
+          header:h || '(blank)', value:v,
+          sample: s.data.slice(0, 3).map(r => r[i]).filter(Boolean).join(', ') || '—',
+          set: e => { const m = s.map.slice(); m[i] = e.target.value; this.setState({ map:m }); },
+          selectStyle:'height:34px; padding:0 8px; border:1px solid ' + (clash ? '#E14664' : '#E6E9EF') + '; border-radius:8px; outline:0; font-family:\'Nunito Sans\'; font-size:12.5px; font-weight:600; color:' + (v === 'skip' ? '#9AA1B2' : '#161F40') + '; background:#FFFFFF;',
+          stateIcon: clash ? 'error' : v === 'skip' ? 'block' : 'check_circle',
+          stateTitle: clash ? 'Another column already maps here' : v === 'skip' ? 'Skipped' : 'Mapped',
+          stateStyle:'font-size:18px; color:' + (clash ? '#E14664' : v === 'skip' ? '#C9D4E6' : '#66C770') + ';'
+        };
+      }),
+      hasMapErr: !mappedReq || !reachMapped,
+      mapErr: !mappedReq ? 'Match both First name and Last name to continue.' : 'Match Email or Phone so contacts can be reached.',
+
+      summary:[['ok','Ready to import', cnt.ok, 'check_circle', '#66C770', 'New contacts'], ['dup','Duplicates', cnt.dup, 'content_copy', '#D9A000', s.dupMode === 'update' ? 'Will update existing' : 'Will be skipped'], ['error','Need fixing', cnt.error, 'error', '#E14664', 'Will be skipped']]
+        .map(([k, label, n, icon, color, sub]) => ({
+          label, count:String(n), sub, icon, iconStyle:'font-size:19px; color:' + color + ';',
+          go: () => this.setState({ view: s.view === k ? 'all' : k }),
+          style:'padding:12px 14px; background:#FFFFFF; border-radius:14px; cursor:pointer; border:' + (s.view === k ? '2px solid ' + color + '; margin:-1px;' : '1px solid #EEF0F3;')
+        })),
+      hasDupRows: cnt.dup > 0,
+      dupOpts:[['skip','Skip'],['update','Update existing']].map(([k, label]) => ({ label, style:this.seg(s.dupMode === k), go: () => this.setState({ dupMode:k }) })),
+      prevCols: colKeys.map(k => colLabel[k]),
+      prevHeadStyle:'display:grid; grid-template-columns:' + gridCols + '; gap:10px; min-width:760px; padding:9px 14px; background:#FCFCFD; border-bottom:1px solid #EEF0F3; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#9AA1B2;',
+      prevRows: shown.map(r => ({
+        n:String(r.n),
+        style:'display:grid; grid-template-columns:' + gridCols + '; gap:10px; min-width:760px; align-items:center; padding:9px 14px; border-bottom:1px solid #F4F6F9;' + (r.status === 'error' ? ' background:rgba(225,70,100,.03);' : ''),
+        cells: colKeys.map(k => {
+          const bad = (k === 'first' || k === 'last') && !r[k] || (k === 'email' && r.email && !emailOk(r.email));
+          return { v: r[k] || '—', style:'font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:' + (bad ? 700 : 500) + '; color:' + (bad ? '#C2334F' : r[k] ? '#221E1F' : '#BABABA') + ';' };
+        }),
+        status:r.issue, statusIcon:tone[r.status][2],
+        statusStyle:'display:inline-flex; align-items:center; gap:4px; justify-self:start; max-width:100%; font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 9px; color:' + tone[r.status][0] + '; background:' + tone[r.status][1] + '; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;'
+      })),
+      tag:s.tag, setTag: e => this.setState({ tag:e.target.value }),
+      bulkType:s.bulkType, setBulkType: e => this.setState({ bulkType:e.target.value }),
+      toggleEnrich: () => this.setState({ enrich:!s.enrich }),
+      enrichTrack:'width:38px; height:22px; flex:none; border-radius:999px; padding:2px; transition:background .2s; background:' + (s.enrich ? '#0063E9' : '#D6DAE2') + ';',
+      enrichKnob:'width:18px; height:18px; border-radius:999px; background:#FFFFFF; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:transform .2s; transform:translateX(' + (s.enrich ? '16px' : '0') + ');',
+
+      importTotal:String(willImport),
+      progressStyle:'height:100%; width:' + s.progress + '%; border-radius:999px; background:linear-gradient(90deg,#1578FF,#00D6FF); transition:width .14s linear;',
+      progressLabel: Math.round(s.progress) + '% · checking duplicates and writing contacts',
+
+      doneTitle: res.imported.length + ' contact' + (res.imported.length === 1 ? '' : 's') + ' imported',
+      doneChips:[
+        { icon:'sell', label:'Tagged \u201c' + s.tag + '\u201d', style:'display:flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:999px; font-size:12px; font-weight:700; color:#07448C; background:rgba(0,99,233,.08);' },
+        { icon:'content_copy', label:res.dups + (s.dupMode === 'update' ? ' updated' : ' duplicates skipped'), style:'display:flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:999px; font-size:12px; font-weight:700; color:#7A5A00; background:rgba(255,192,28,.18);' },
+        { icon:'error', label:res.errors.length + ' skipped', style:'display:flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:999px; font-size:12px; font-weight:700; color:#C2334F; background:rgba(225,70,100,.1);' }
+      ].concat(s.enrich ? [{ icon:'bolt', label:'Enrichment queued', style:'display:flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:999px; font-size:12px; font-weight:700; color:#FFFFFF; background:linear-gradient(90deg,#1578FF,#00D6FF);' }] : []),
+      hasErrRows: res.errors.length > 0,
+      downloadErrors: () => this.download('skipped-rows.csv', 'Row,First,Last,Email,Phone,Problem\n' + res.errors.map(r => [r.n, r.first, r.last, r.email, r.phone, r.issue].join(',')).join('\n')),
+
+      showBack: s.step === 'map' || s.step === 'review',
+      backLabel: s.step === 'map' ? 'Choose another file' : 'Back to columns',
+      back: () => this.setState({ step: s.step === 'map' ? 'start' : 'map' }),
+      showNext: s.step !== 'importing',
+      footNote: s.step === 'map' ? s.data.length + ' rows found' : s.step === 'review' ? 'Nothing is imported until you confirm' : '',
+      nextLabel: s.step === 'map' ? 'Review ' + s.data.length + ' rows' : s.step === 'review' ? 'Import ' + willImport + ' contacts' : 'View contacts',
+      nextStyle:'display:flex; align-items:center; gap:6px; height:42px; padding:0 18px; border-radius:12px; font-family:\'Poppins\'; font-size:13.5px; font-weight:600; color:#FFFFFF; '
+        + ((s.step === 'map' && (!mappedReq || !reachMapped)) || (s.step === 'review' && !willImport) ? 'background:#BABABA; cursor:not-allowed;' : 'background:#0063E9; cursor:pointer; box-shadow:0 8px 24px rgba(108,154,208,.32);'),
+      next: () => {
+        if (s.step === 'map') { if (mappedReq && reachMapped) this.setState({ step:'review', view:'all' }); }
+        else if (s.step === 'review') { if (willImport) startImport(); }
+        else if (s.step === 'done') finishBulk();
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

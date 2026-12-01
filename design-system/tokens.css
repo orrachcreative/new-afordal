@@ -1,0 +1,343 @@
+/* Afordal Design System — generated from tokens.json */
+:root, [data-theme="default"] {
+  --af-black: #221e1f;
+  --af-gray-1: #333333;
+  --af-gray-2: #595657;
+  --af-gray-3: #bababa;
+  --af-gray-4: #eeeeee;
+  --af-off-white: #f8f8f8;
+  --af-white: #ffffff;
+  --af-brand-1: #0063e9;
+  --af-brand-2: #00d6ff;
+  --af-navy-plus-plus: #161f40;
+  --af-navy-plus: #07448c;
+  --af-navy: #3973b7;
+  --af-blue-soft: #6c9ad0;
+  --af-blue-pale: #b5d7ff;
+  --af-blue-ice: #cee3ff;
+  --af-success: #66c770;
+  --af-error: #e14664;
+  --af-warning-1: #e76f51;
+  --af-warning-2: #ffc01c;
+  --fg-1: var(--af-black);
+  --fg-2: var(--af-gray-1);
+  --fg-3: var(--af-gray-2);
+  --fg-disabled: var(--af-gray-3);
+  --fg-on-brand: var(--af-white);
+  --bg-app: var(--af-off-white);
+  --bg-surface: var(--af-white);
+  --bg-sunken: var(--af-gray-4);
+  --bg-brand: var(--af-brand-1);
+  --bg-brand-dark: var(--af-navy-plus-plus);
+  --bg-brand-soft: var(--af-blue-ice);
+  --border-hairline: #eeeeee;
+  --border-subtle: rgba(34,30,31,0.05);
+  --border-default: #d4d4d4;
+  --border-strong: #bababa;
+  --border-focus: var(--af-brand-1);
+  --link: var(--af-brand-1);
+  --link-hover: var(--af-navy-plus);
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.10);
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.10);
+  --shadow-md: 0 6px 16px rgba(0,0,0,0.16);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.25);
+  --shadow-brand: 0 8px 24px rgba(108,154,208,0.32);
+}
+:root {
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --af-gradient-brand: linear-gradient(90deg, #1578FF 0%, #00D6FF 100%);
+  --af-gradient-brand-vertical: linear-gradient(180deg, #1578FF 0%, #00D6FF 100%);
+  --transition-fast: 120ms cubic-bezier(.2,.6,.2,1);
+  --transition-default: 200ms cubic-bezier(.2,.6,.2,1);
+  --transition-slow: 320ms cubic-bezier(.2,.6,.2,1);
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-loose: 1.6;
+  --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-body: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --text-fs-display-1: 700 72px/1.4 var(--font-body);
+  --text-fs-display-2: 700 56px/1.4 var(--font-body);
+  --text-fs-h1: 600 44px/1.4 var(--font-body);
+  --text-fs-h2: 600 36px/1.4 var(--font-body);
+  --text-fs-h3: 600 28px/1.4 var(--font-body);
+  --text-fs-h4: 600 22px/1.4 var(--font-body);
+  --text-fs-h5: 600 18px/1.4 var(--font-body);
+  --text-fs-h6: 600 16px/1.4 var(--font-body);
+  --text-fs-sub-1: 500 18px/1.4 var(--font-body);
+  --text-fs-sub-2: 500 16px/1.4 var(--font-body);
+  --text-fs-p1: 400 18px/1.4 var(--font-body);
+  --text-fs-p2: 400 16px/1.4 var(--font-body);
+  --text-fs-p3: 400 14px/1.4 var(--font-body);
+  --text-fs-button: 600 16px/1.4 var(--font-body);
+  --text-fs-cap-1: 500 13px/1.4 var(--font-body);
+  --text-fs-cap-2: 500 12px/1.4 var(--font-body);
+  --text-fs-overline: 600 11px/1.4 var(--font-body);
+  --text-body: 400 16px/1.5 var(--font-body); /* From `html, body` in colors_and_type.css. */
+}
+.fs-display-1 {
+  font-family: var(--font-body);
+  font-size: 72px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.fs-display-2 {
+  font-family: var(--font-body);
+  font-size: 56px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.fs-h1 {
+  font-family: var(--font-body);
+  font-size: 44px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.fs-h2 {
+  font-family: var(--font-body);
+  font-size: 36px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.fs-h3 {
+  font-family: var(--font-body);
+  font-size: 28px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.fs-h4 {
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.fs-h5 {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.fs-h6 {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.fs-sub-1 {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.fs-sub-2 {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.fs-p1 {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.fs-p2 {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.fs-p3 {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.fs-button {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.fs-cap-1 {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.fs-cap-2 {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.fs-overline {
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-ThinItalic.ttf") format("truetype");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-ExtraLightItalic.ttf") format("truetype");
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-LightItalic.ttf") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-MediumItalic.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-SemiBoldItalic.ttf") format("truetype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-ExtraBoldItalic.ttf") format("truetype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-BlackItalic.ttf") format("truetype");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}

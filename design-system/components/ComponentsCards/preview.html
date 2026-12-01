@@ -1,0 +1,27 @@
+<!-- @dsCard group="Components" height=320 subtitle="Default + brand-glow variants" page -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:24px;background:var(--bg-app);font-family:var(--font-body)}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid rgba(34,30,31,.05);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)}
+.card.hero{box-shadow:var(--shadow-brand)}
+.addr{font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--fg-1);margin:0 0 4px}
+.price{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--af-brand-1);margin:0}
+.meta{font-family:var(--font-body);font-size:12px;color:var(--fg-3);margin-top:6px}
+.img{height:86px;border-radius:10px;background:linear-gradient(135deg,#6C9AD0,#3973B7);margin-bottom:12px;position:relative}
+.tag{position:absolute;top:8px;left:8px;font-family:var(--font-display);font-weight:700;font-size:10px;padding:4px 8px;border-radius:999px;background:#B8F0BE;color:#1B5E23;letter-spacing:.04em}
+</style></head><body>
+<div class="wrap">
+  <div class="card">
+    <div class="img"><span class="tag">NEW</span></div>
+    <p class="addr">2431 Fulton Street</p>
+    <p class="price">$825,000</p>
+    <div class="meta">3 bed · 2 bath · 1,620 sqft</div>
+  </div>
+  <div class="card hero">
+    <div class="img" style="background:linear-gradient(135deg,#1578FF,#00D6FF)"><span class="tag" style="background:#fff;color:#07448C">OPEN HOUSE</span></div>
+    <p class="addr">88 Hill Crest Ave</p>
+    <p class="price">$1,240,000</p>
+    <div class="meta">4 bed · 3 bath · 2,340 sqft · Sun 1-4pm</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,696 @@
+{
+  "manifestVersion": 3,
+  "name": "Afordal Design System",
+  "namespace": "AfordalDesignSystem_4b46a4",
+  "files": [
+    "Afordal Type Families.html",
+    "assets/notes/MIGRATION-REPORT.md",
+    "assets/notes/SKILL.from-standalone.md",
+    "components/ComponentsBadges/README.md",
+    "components/ComponentsButtons/README.md",
+    "components/ComponentsCards/README.md",
+    "components/ComponentsInputs/README.md",
+    "components/Index/README.md",
+    "components/Index2/README.md",
+    "components/Index3/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/lib/react-dom.production.min.js",
+    "components/lib/react.production.min.js",
+    "docs/_ds_bundle.js",
+    "docs/_ds_manifest.json",
+    "fonts/Poppins-Black.ttf",
+    "fonts/Poppins-BlackItalic.ttf",
+    "fonts/Poppins-Bold.ttf",
+    "fonts/Poppins-BoldItalic.ttf",
+    "fonts/Poppins-ExtraBold.ttf",
+    "fonts/Poppins-ExtraBoldItalic.ttf",
+    "fonts/Poppins-ExtraLight.ttf",
+    "fonts/Poppins-ExtraLightItalic.ttf",
+    "fonts/Poppins-Italic.ttf",
+    "fonts/Poppins-Light.ttf",
+    "fonts/Poppins-LightItalic.ttf",
+    "fonts/Poppins-Medium.ttf",
+    "fonts/Poppins-MediumItalic.ttf",
+    "fonts/Poppins-Regular.ttf",
+    "fonts/Poppins-SemiBold.ttf",
+    "fonts/Poppins-SemiBoldItalic.ttf",
+    "fonts/Poppins-Thin.ttf",
+    "fonts/Poppins-ThinItalic.ttf",
+    "preview/colors-brand.html",
+    "preview/colors-gradient.html",
+    "preview/colors-neutrals.html",
+    "preview/colors-semantic.html",
+    "preview/icons.html",
+    "preview/logos.html",
+    "preview/spacing-radii.html",
+    "preview/spacing-scale.html",
+    "preview/spacing-shadows.html",
+    "preview/type-display.html",
+    "preview/type-families-export.html",
+    "preview/type-families.html",
+    "preview/type-scale.html",
+    "preview/type-weights.html",
+    "tokens.css",
+    "ui_kits/leads_dashboard/README.md",
+    "ui_kits/marketing/README.md",
+    "ui_kits/nurture/README.md"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "global": "React",
+      "file": "components/lib/react.production.min.js"
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "global": "ReactDOM",
+      "file": "components/lib/react-dom.production.min.js"
+    }
+  ],
+  "components": [
+    {
+      "name": "ComponentsBadges",
+      "group": "Components",
+      "summary": "Lead status, listing chips",
+      "page": true
+    },
+    {
+      "name": "ComponentsButtons",
+      "group": "Components",
+      "summary": "Size × radius matrix with default pairings",
+      "page": true
+    },
+    {
+      "name": "ComponentsCards",
+      "group": "Components",
+      "summary": "Default + brand-glow variants",
+      "page": true
+    },
+    {
+      "name": "ComponentsInputs",
+      "group": "Components",
+      "summary": "Text inputs, select, error state",
+      "page": true
+    },
+    {
+      "name": "Index",
+      "group": "UI Kit — Leads Dashboard",
+      "summary": "Agent/LO leads manager — table, status chips",
+      "page": true
+    },
+    {
+      "name": "Index2",
+      "group": "UI Kit — Marketing",
+      "summary": "afordal.com hero, pillars, CTA band",
+      "page": true
+    },
+    {
+      "name": "Index3",
+      "group": "UI Kit — Nurture",
+      "summary": "My Home dashboard — stats, finance options, equity, agent",
+      "page": true
+    }
+  ],
+  "lastChange": {
+    "by": "Migration",
+    "via": "standalone export",
+    "at": "2026-09-17T14:33:49.504Z",
+    "note": "migrated from the standalone version",
+    "source": "claude-design",
+    "authoredIn": "spa"
+  },
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "files": [
+        {
+          "path": "assets/Logos/afordal-ai-widget-white.svg",
+          "id": "b0aed87373de52ee14ec8492ffd9da0d"
+        },
+        {
+          "path": "assets/Logos/afordal-horizontal-v1.svg",
+          "id": "1cc04ff5d0e5196db3f805f03e1f545f"
+        },
+        {
+          "path": "assets/Logos/afordal-horizontal-v2.svg",
+          "id": "0facb2d98beeb903ad3636f5a6dd8561"
+        },
+        {
+          "path": "assets/Logos/afordal-horizontal-v3.svg",
+          "id": "19d2d8bb277184dac35015567aa32ac2"
+        },
+        {
+          "path": "assets/Logos/afordal-logomark-2.svg",
+          "id": "7740acba47a544b8b51f5f1144b3c3f5"
+        },
+        {
+          "path": "assets/Logos/afordal-vertical-v1.svg",
+          "id": "56c94bfe6ff32708259884bb7859a6b8"
+        }
+      ]
+    },
+    {
+      "name": "Uploads",
+      "files": [
+        {
+          "path": "assets/Uploads/Afordal-Logomark-v1.jpg",
+          "id": "c51a9113e241e2a180dd9bb4f2993775"
+        },
+        {
+          "path": "assets/Uploads/Afordal-Logomark-v2.jpg",
+          "id": "db7ca22b88d5ecd34ad17ce1ed64ad91"
+        },
+        {
+          "path": "assets/Uploads/Afordal-Logomark-v3.jpg",
+          "id": "690a524f6292b7d421853a6d6ba88d05"
+        },
+        {
+          "path": "assets/Uploads/Afordal-Logomark-v4.jpg",
+          "id": "5ccfd8df50f745696446c69cf91209aa"
+        },
+        {
+          "path": "assets/Uploads/Afordal-Logomark-v5.jpg",
+          "id": "ff93be40998d0e778ce6d7ddb3f00a77"
+        },
+        {
+          "path": "assets/Uploads/Afordal-Logomark-v6.jpg",
+          "id": "ac02cdd79087c1732737ef7ac6d8da90"
+        },
+        {
+          "path": "assets/Uploads/Afordal-Logomark-v7.jpg",
+          "id": "cd4fb9de662e31b1301e0f86a73bc21f"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-AI_widget-White_bg.svg",
+          "id": "c9f4dabfcf006c73c5ae7ca4e7462f91"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-AI_widget-White_logo.svg",
+          "id": "b0aed87373de52ee14ec8492ffd9da0d"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-AI_widget-dark_blue_bg.png",
+          "id": "ca529532df4400d3d51bb810137c6ec8"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-AI_widget-light_blue_bg.png",
+          "id": "f2ebee0985715884d3520a4d1a5e8fec"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-AI_widget.svg",
+          "id": "0ea3a2de095f4b7574224b860c32dc4f"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-Horizontal-Powered_by_HomeASAP.svg",
+          "id": "61ef2cec16999d47c231ad2e08abe9c1"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-Horizontal-v1.svg",
+          "id": "1cc04ff5d0e5196db3f805f03e1f545f"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-Horizontal-v2.svg",
+          "id": "0facb2d98beeb903ad3636f5a6dd8561"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-Horizontal-v3.svg",
+          "id": "19d2d8bb277184dac35015567aa32ac2"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-Vertical-v1.svg",
+          "id": "56c94bfe6ff32708259884bb7859a6b8"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-Vertical-v2.svg",
+          "id": "bcf76be6488b2cd7e7563f67e132f09f"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logo-Vertical-v3.svg",
+          "id": "b8edfb311311c75e03a2258951b9a897"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logomark_2.svg",
+          "id": "7740acba47a544b8b51f5f1144b3c3f5"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logomark_3.svg",
+          "id": "68756b11bc6984e9dd2b829cee2374ca"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logomark_4.svg",
+          "id": "3e5730dcf83e96ca18db68c3095c4cb7"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logomark_5.svg",
+          "id": "1415d193f3f8f4c0c2ffa25f4030cd3c"
+        },
+        {
+          "path": "assets/Uploads/Afordal_Logomark_6.svg",
+          "id": "b26b30d92bd9e200909060a2ce95d45e"
+        },
+        {
+          "path": "assets/Uploads/Screenshot 2026-04-20 at 8.46.11 AM.png",
+          "id": "5ec75df2c05155d091f8664af8d56e9a"
+        }
+      ]
+    },
+    {
+      "name": "logos",
+      "files": [
+        {
+          "path": "assets/logos/afordal-ai-widget.svg",
+          "id": "0ea3a2de095f4b7574224b860c32dc4f"
+        },
+        {
+          "path": "assets/logos/afordal-horizontal-powered-by.svg",
+          "id": "61ef2cec16999d47c231ad2e08abe9c1"
+        },
+        {
+          "path": "assets/logos/afordal-logomark-3.svg",
+          "id": "68756b11bc6984e9dd2b829cee2374ca"
+        },
+        {
+          "path": "assets/logos/afordal-logomark-4.svg",
+          "id": "3e5730dcf83e96ca18db68c3095c4cb7"
+        },
+        {
+          "path": "assets/logos/afordal-logomark-5.svg",
+          "id": "1415d193f3f8f4c0c2ffa25f4030cd3c"
+        },
+        {
+          "path": "assets/logos/afordal-logomark-6.svg",
+          "id": "b26b30d92bd9e200909060a2ce95d45e"
+        },
+        {
+          "path": "assets/logos/afordal-vertical-v2.svg",
+          "id": "bcf76be6488b2cd7e7563f67e132f09f"
+        },
+        {
+          "path": "assets/logos/afordal-vertical-v3.svg",
+          "id": "b8edfb311311c75e03a2258951b9a897"
+        }
+      ]
+    },
+    {
+      "name": "notes"
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/afordal-ai-widget-white.svg": {
+        "store": "blob",
+        "id": "b0aed87373de52ee14ec8492ffd9da0d",
+        "sha256": "4a420fa5a8f06e9e1d960dee38ceafdd09cdd81bd04e2c6cc1a1a220455b509f",
+        "bytes": 1900,
+        "type": "image/svg+xml",
+        "name": "afordal-ai-widget-white.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Logos/afordal-horizontal-v1.svg": {
+        "store": "blob",
+        "id": "1cc04ff5d0e5196db3f805f03e1f545f",
+        "sha256": "3e982cf0d02eb2bbef41549f29771a794ec08c764a56121d60fbdadfbb56e676",
+        "bytes": 7006,
+        "type": "image/svg+xml",
+        "name": "afordal-horizontal-v1.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Logos/afordal-horizontal-v2.svg": {
+        "store": "blob",
+        "id": "0facb2d98beeb903ad3636f5a6dd8561",
+        "sha256": "40f4aa56c70fc779a3e88a3fd2ac3f44345ea9e0c63478bd5715d0f8f45fbb48",
+        "bytes": 6990,
+        "type": "image/svg+xml",
+        "name": "afordal-horizontal-v2.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Logos/afordal-horizontal-v3.svg": {
+        "store": "blob",
+        "id": "19d2d8bb277184dac35015567aa32ac2",
+        "sha256": "5a7edc2d8269a3040d05e9ccb9bebd742a6f1767c4028ce12ea3b678c6805535",
+        "bytes": 6989,
+        "type": "image/svg+xml",
+        "name": "afordal-horizontal-v3.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Logos/afordal-logomark-2.svg": {
+        "store": "blob",
+        "id": "7740acba47a544b8b51f5f1144b3c3f5",
+        "sha256": "2d9fac0f17c485c916e3cef5a63c40856d19d3d6660190ac0b5cd3148f82c8ce",
+        "bytes": 1582,
+        "type": "image/svg+xml",
+        "name": "afordal-logomark-2.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Logos/afordal-vertical-v1.svg": {
+        "store": "blob",
+        "id": "56c94bfe6ff32708259884bb7859a6b8",
+        "sha256": "220593d58ec9335025d3e98ce1a7e5b49179394a99dc87e41612af0b46248d38",
+        "bytes": 7080,
+        "type": "image/svg+xml",
+        "name": "afordal-vertical-v1.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal-Logomark-v1.jpg": {
+        "store": "blob",
+        "id": "c51a9113e241e2a180dd9bb4f2993775",
+        "sha256": "49a3184bd0cd416378a3c98b1891299e3001e55400945c30fd7a73f928005f93",
+        "bytes": 183078,
+        "type": "image/jpeg",
+        "name": "Afordal-Logomark-v1.jpg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal-Logomark-v2.jpg": {
+        "store": "blob",
+        "id": "db7ca22b88d5ecd34ad17ce1ed64ad91",
+        "sha256": "18440b5015af68138aed3dab6e57e0e6ede077cf672d3b822507bc1f32ac1cc8",
+        "bytes": 155615,
+        "type": "image/jpeg",
+        "name": "Afordal-Logomark-v2.jpg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal-Logomark-v3.jpg": {
+        "store": "blob",
+        "id": "690a524f6292b7d421853a6d6ba88d05",
+        "sha256": "deaf73c5fdc27cd4290560e410daee9401a32adc067f171412a96149845c1d0a",
+        "bytes": 169477,
+        "type": "image/jpeg",
+        "name": "Afordal-Logomark-v3.jpg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal-Logomark-v4.jpg": {
+        "store": "blob",
+        "id": "5ccfd8df50f745696446c69cf91209aa",
+        "sha256": "2256f71e659df0abbea4bd0a567d236ae2cb30e5a213e2e2aee42e7724594372",
+        "bytes": 162365,
+        "type": "image/jpeg",
+        "name": "Afordal-Logomark-v4.jpg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal-Logomark-v5.jpg": {
+        "store": "blob",
+        "id": "ff93be40998d0e778ce6d7ddb3f00a77",
+        "sha256": "72ea03aa301e0c514150b8c5337fe364818e9e7190766773f089deca804766eb",
+        "bytes": 172246,
+        "type": "image/jpeg",
+        "name": "Afordal-Logomark-v5.jpg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal-Logomark-v6.jpg": {
+        "store": "blob",
+        "id": "ac02cdd79087c1732737ef7ac6d8da90",
+        "sha256": "5c4c35f26ed5331e2405297f6c44cfad3c2921475e7946ae21aba90505b717f0",
+        "bytes": 191299,
+        "type": "image/jpeg",
+        "name": "Afordal-Logomark-v6.jpg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal-Logomark-v7.jpg": {
+        "store": "blob",
+        "id": "cd4fb9de662e31b1301e0f86a73bc21f",
+        "sha256": "5690f3fa2816529d56a638dcab799449fa40e66f585fa4873d922b04dd04a377",
+        "bytes": 148941,
+        "type": "image/jpeg",
+        "name": "Afordal-Logomark-v7.jpg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-AI_widget-White_bg.svg": {
+        "store": "blob",
+        "id": "c9f4dabfcf006c73c5ae7ca4e7462f91",
+        "sha256": "96e05702f5818a16f1c93a2434675cc8892c93ea668403401200ba6799cdf0fd",
+        "bytes": 1651,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logo-AI_widget-White_bg.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-AI_widget-White_logo.svg": {
+        "store": "blob",
+        "id": "b0aed87373de52ee14ec8492ffd9da0d",
+        "sha256": "4a420fa5a8f06e9e1d960dee38ceafdd09cdd81bd04e2c6cc1a1a220455b509f",
+        "bytes": 1900,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logo-AI_widget-White_logo.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-AI_widget-dark_blue_bg.png": {
+        "store": "blob",
+        "id": "ca529532df4400d3d51bb810137c6ec8",
+        "sha256": "7c521d57d1a7b3e0815451a56fed7ceed6c7a9c070952268af097ed21af26b1d",
+        "bytes": 94930,
+        "type": "image/png",
+        "name": "Afordal_Logo-AI_widget-dark_blue_bg.png",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-AI_widget-light_blue_bg.png": {
+        "store": "blob",
+        "id": "f2ebee0985715884d3520a4d1a5e8fec",
+        "sha256": "00c3acb6094e8c4de01be6421470ef4bd561195bbeeda997ee5244f50356e458",
+        "bytes": 66230,
+        "type": "image/png",
+        "name": "Afordal_Logo-AI_widget-light_blue_bg.png",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-AI_widget.svg": {
+        "store": "blob",
+        "id": "0ea3a2de095f4b7574224b860c32dc4f",
+        "sha256": "088bd6eaa087300369ca9a22a8508362a52e72f0140de2fefef1c49448e39831",
+        "bytes": 2163,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logo-AI_widget.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-Horizontal-Powered_by_HomeASAP.svg": {
+        "store": "blob",
+        "id": "61ef2cec16999d47c231ad2e08abe9c1",
+        "sha256": "19fbab59fa9402c9826328674c12915d32ea67ab12c53cff0dce8de8b95980f5",
+        "bytes": 21645,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logo-Horizontal-Powered_by_HomeASAP.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-Horizontal-v1.svg": {
+        "store": "blob",
+        "id": "1cc04ff5d0e5196db3f805f03e1f545f",
+        "sha256": "3e982cf0d02eb2bbef41549f29771a794ec08c764a56121d60fbdadfbb56e676",
+        "bytes": 7006,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logo-Horizontal-v1.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-Horizontal-v2.svg": {
+        "store": "blob",
+        "id": "0facb2d98beeb903ad3636f5a6dd8561",
+        "sha256": "40f4aa56c70fc779a3e88a3fd2ac3f44345ea9e0c63478bd5715d0f8f45fbb48",
+        "bytes": 6990,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logo-Horizontal-v2.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-Horizontal-v3.svg": {
+        "store": "blob",
+        "id": "19d2d8bb277184dac35015567aa32ac2",
+        "sha256": "5a7edc2d8269a3040d05e9ccb9bebd742a6f1767c4028ce12ea3b678c6805535",
+        "bytes": 6989,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logo-Horizontal-v3.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-Vertical-v1.svg": {
+        "store": "blob",
+        "id": "56c94bfe6ff32708259884bb7859a6b8",
+        "sha256": "220593d58ec9335025d3e98ce1a7e5b49179394a99dc87e41612af0b46248d38",
+        "bytes": 7080,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logo-Vertical-v1.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-Vertical-v2.svg": {
+        "store": "blob",
+        "id": "bcf76be6488b2cd7e7563f67e132f09f",
+        "sha256": "2f6f3922551c3ec6b7b4f4f5a986d18a4a351abdd4c8dfbf0c0befcf1445a23d",
+        "bytes": 7080,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logo-Vertical-v2.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logo-Vertical-v3.svg": {
+        "store": "blob",
+        "id": "b8edfb311311c75e03a2258951b9a897",
+        "sha256": "ab1c18f95909a3ba50340a55a83be80d26ff5daa9ece73215f3c0bb0870f6548",
+        "bytes": 7102,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logo-Vertical-v3.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logomark_2.svg": {
+        "store": "blob",
+        "id": "7740acba47a544b8b51f5f1144b3c3f5",
+        "sha256": "2d9fac0f17c485c916e3cef5a63c40856d19d3d6660190ac0b5cd3148f82c8ce",
+        "bytes": 1582,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logomark_2.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logomark_3.svg": {
+        "store": "blob",
+        "id": "68756b11bc6984e9dd2b829cee2374ca",
+        "sha256": "772cb727b4e465ae82c40c380e59ceff18b8a9f2c56a8d9f497846df28ffadbf",
+        "bytes": 1582,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logomark_3.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logomark_4.svg": {
+        "store": "blob",
+        "id": "3e5730dcf83e96ca18db68c3095c4cb7",
+        "sha256": "87c4d24c1a0f883f8f4e58f1b478923bac03bd12f53045740fa5f35ce151018e",
+        "bytes": 1582,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logomark_4.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logomark_5.svg": {
+        "store": "blob",
+        "id": "1415d193f3f8f4c0c2ffa25f4030cd3c",
+        "sha256": "676058be80184d8e45ab383d54a4dc6959c127b48ac4fae19a6d20c11f2d4b57",
+        "bytes": 1584,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logomark_5.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Afordal_Logomark_6.svg": {
+        "store": "blob",
+        "id": "b26b30d92bd9e200909060a2ce95d45e",
+        "sha256": "b8f5e4568ff90cb46a9f41b5e7812bd020be5c09b32cda0937837b1292429367",
+        "bytes": 1580,
+        "type": "image/svg+xml",
+        "name": "Afordal_Logomark_6.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/Uploads/Screenshot 2026-04-20 at 8.46.11 AM.png": {
+        "store": "blob",
+        "id": "5ec75df2c05155d091f8664af8d56e9a",
+        "sha256": "444da2e09cacc7f7d1a73ff56ca1335f96366cee2b09e6ccf7ddf7c8cdc436c2",
+        "bytes": 46993,
+        "type": "image/png",
+        "name": "Screenshot 2026-04-20 at 8.46.11 AM.png",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/logos/afordal-ai-widget.svg": {
+        "store": "blob",
+        "id": "0ea3a2de095f4b7574224b860c32dc4f",
+        "sha256": "088bd6eaa087300369ca9a22a8508362a52e72f0140de2fefef1c49448e39831",
+        "bytes": 2163,
+        "type": "image/svg+xml",
+        "name": "afordal-ai-widget.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/logos/afordal-horizontal-powered-by.svg": {
+        "store": "blob",
+        "id": "61ef2cec16999d47c231ad2e08abe9c1",
+        "sha256": "19fbab59fa9402c9826328674c12915d32ea67ab12c53cff0dce8de8b95980f5",
+        "bytes": 21645,
+        "type": "image/svg+xml",
+        "name": "afordal-horizontal-powered-by.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/logos/afordal-logomark-3.svg": {
+        "store": "blob",
+        "id": "68756b11bc6984e9dd2b829cee2374ca",
+        "sha256": "772cb727b4e465ae82c40c380e59ceff18b8a9f2c56a8d9f497846df28ffadbf",
+        "bytes": 1582,
+        "type": "image/svg+xml",
+        "name": "afordal-logomark-3.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/logos/afordal-logomark-4.svg": {
+        "store": "blob",
+        "id": "3e5730dcf83e96ca18db68c3095c4cb7",
+        "sha256": "87c4d24c1a0f883f8f4e58f1b478923bac03bd12f53045740fa5f35ce151018e",
+        "bytes": 1582,
+        "type": "image/svg+xml",
+        "name": "afordal-logomark-4.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/logos/afordal-logomark-5.svg": {
+        "store": "blob",
+        "id": "1415d193f3f8f4c0c2ffa25f4030cd3c",
+        "sha256": "676058be80184d8e45ab383d54a4dc6959c127b48ac4fae19a6d20c11f2d4b57",
+        "bytes": 1584,
+        "type": "image/svg+xml",
+        "name": "afordal-logomark-5.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/logos/afordal-logomark-6.svg": {
+        "store": "blob",
+        "id": "b26b30d92bd9e200909060a2ce95d45e",
+        "sha256": "b8f5e4568ff90cb46a9f41b5e7812bd020be5c09b32cda0937837b1292429367",
+        "bytes": 1580,
+        "type": "image/svg+xml",
+        "name": "afordal-logomark-6.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/logos/afordal-vertical-v2.svg": {
+        "store": "blob",
+        "id": "bcf76be6488b2cd7e7563f67e132f09f",
+        "sha256": "2f6f3922551c3ec6b7b4f4f5a986d18a4a351abdd4c8dfbf0c0befcf1445a23d",
+        "bytes": 7080,
+        "type": "image/svg+xml",
+        "name": "afordal-vertical-v2.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      },
+      "assets/logos/afordal-vertical-v3.svg": {
+        "store": "blob",
+        "id": "b8edfb311311c75e03a2258951b9a897",
+        "sha256": "ab1c18f95909a3ba50340a55a83be80d26ff5daa9ece73215f3c0bb0870f6548",
+        "bytes": 7102,
+        "type": "image/svg+xml",
+        "name": "afordal-vertical-v3.svg",
+        "addedAt": "2026-09-17T14:33:49.504Z",
+        "via": "standalone export"
+      }
+    },
+    "blobBytesUsed": 1468690
+  }
+}

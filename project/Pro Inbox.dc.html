@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+  <script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin:0; background:#F8F9FB; }
+    * { box-sizing:border-box; }
+    a { color:#0063E9; text-decoration:none; } a:hover { color:#07448C; }
+    .ms { font-family:'Material Symbols Rounded'; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; direction:ltr; -webkit-font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; }
+    .ms.fill { font-variation-settings:'FILL' 1; }
+  </style>
+  <script src="ai-brain.js"></script>
+</helmet>
+
+<div style="height:100%; min-height:0; display:flex; flex-direction:column; font-family:'Nunito Sans',system-ui,sans-serif; color:#221E1F; background:#F8F9FB;">
+
+  <div style="flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; min-height:62px; padding:11px 20px; background:#FFFFFF; border-bottom:1px solid #EEF0F3;">
+    <div style="flex:1 1 200px; min-width:160px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-family:'Poppins'; font-size:17px; font-weight:600; letter-spacing:-0.3px; color:#161F40;">Inbox</span>
+        <span style="font-size:12px; font-weight:700; color:#0063E9; background:rgba(0,99,233,.1); border-radius:999px; padding:2px 8px;">{{ unreadCount }} unread</span>
+      </div>
+      <div style="font-size:11.5px; color:#7A8092; margin-top:1px;">Texts, email and in-app messages with contacts and partners</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; height:36px; padding:0 12px; flex:0 1 300px; min-width:160px; background:#F8F9FB; border:1px solid #EEF0F3; border-radius:10px;">
+      <span class="ms" style="font-size:18px; color:#9AA1B2;">search</span>
+      <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Search people, subjects, messages" style="flex:1; min-width:0; border:0; outline:0; background:transparent; font-family:'Nunito Sans'; font-size:13px; color:#221E1F;">
+    </div>
+    <div style="display:flex; align-items:center; gap:7px; height:36px; padding:0 15px; background:#0063E9; border-radius:10px; cursor:pointer; color:#FFFFFF; font-family:'Poppins'; font-size:13px; font-weight:600; box-shadow:0 8px 24px rgba(108,154,208,.32);" style-hover="background:#07448C;">
+      <span class="ms" style="font-size:18px;">edit_square</span>New message
+    </div>
+  </div>
+
+  <div style="flex:1; min-height:0; display:flex;">
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+    <div style="width:210px; flex:none; padding:14px 10px; background:#FFFFFF; border-right:1px solid #EEF0F3; overflow-y:auto; display:flex; flex-direction:column; gap:2px;">
+      <sc-for list="{{ folders }}" as="f" hint-placeholder-count="4">
+        <div onClick="{{ f.go }}" style="{{ f.style }}" style-hover="background:#F4F6F9;">
+          <span class="ms" style="font-size:18px;">{{ f.icon }}</span>
+          <span style="flex:1;">{{ f.label }}</span>
+          <span style="font-size:11px; font-weight:700; opacity:.7;">{{ f.count }}</span>
+        </div>
+      </sc-for>
+      <div style="font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#9AA1B2; padding:16px 10px 6px;">From</div>
+      <sc-for list="{{ kinds }}" as="f" hint-placeholder-count="4">
+        <div onClick="{{ f.go }}" style="{{ f.style }}" style-hover="background:#F4F6F9;">
+          <span class="ms" style="font-size:18px;">{{ f.icon }}</span>
+          <span style="flex:1;">{{ f.label }}</span>
+          <span style="font-size:11px; font-weight:700; opacity:.7;">{{ f.count }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    </sc-if>
+    <div style="flex:0 1 380px; min-width:280px; display:flex; flex-direction:column; border-right:1px solid #EEF0F3; background:#FFFFFF;">
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex; gap:8px; padding:10px 12px 0;">
+          <select value="{{ folderVal }}" onChange="{{ setFolder }}" style="flex:1; min-width:0; height:32px; padding:0 8px; border:1px solid #E6E9EF; border-radius:8px; font-family:'Nunito Sans'; font-size:12.5px; font-weight:600; color:#161F40; background:#FFFFFF; outline:0;">
+            <sc-for list="{{ folders }}" as="f" hint-placeholder-count="4"><option value="{{ f.key }}">{{ f.label }} ({{ f.count }})</option></sc-for>
+          </select>
+          <select value="{{ kindVal }}" onChange="{{ setKind }}" style="flex:1; min-width:0; height:32px; padding:0 8px; border:1px solid #E6E9EF; border-radius:8px; font-family:'Nunito Sans'; font-size:12.5px; font-weight:600; color:#161F40; background:#FFFFFF; outline:0;">
+            <sc-for list="{{ kinds }}" as="f" hint-placeholder-count="4"><option value="{{ f.key }}">{{ f.label }} ({{ f.count }})</option></sc-for>
+          </select>
+        </div>
+      </sc-if>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:10px 12px; border-bottom:1px solid #EEF0F3;">
+        <sc-for list="{{ channels }}" as="c" hint-placeholder-count="4">
+          <div onClick="{{ c.go }}" style="{{ c.style }}"><span class="ms" style="font-size:14px;">{{ c.icon }}</span>{{ c.label }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; min-height:44px; padding:6px 12px; border-bottom:1px solid #EEF0F3; background:#FCFCFD;">
+        <div onClick="{{ toggleAll }}" style="{{ allBoxStyle }}"><span class="ms" style="{{ allBoxIconStyle }}">{{ allBoxIcon }}</span></div>
+        <sc-if value="{{ hasPicked }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:12px; font-weight:700; color:#161F40;">{{ pickedCount }} selected</span>
+          <div style="flex:1;"></div>
+          <sc-for list="{{ bulk }}" as="b" hint-placeholder-count="4">
+            <div onClick="{{ b.go }}" title="{{ b.label }}" style="width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer; color:#595657;" style-hover="background:#EEF0F3; color:#0063E9;"><span class="ms" style="font-size:18px;">{{ b.icon }}</span></div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ noPicked }}" hint-placeholder-val="{{ true }}">
+          <span style="font-size:12px; color:#7A8092;">{{ listLabel }}</span>
+          <div style="flex:1;"></div>
+          <div onClick="{{ toggleSort }}" style="display:flex; align-items:center; gap:4px; font-size:12px; font-weight:600; color:#595657; cursor:pointer;"><span class="ms" style="font-size:16px;">swap_vert</span>{{ sortLabel }}</div>
+        </sc-if>
+      </div>
+      <div style="flex:1; min-height:0; overflow-y:auto;">
+        <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:40px 20px; text-align:center; font-size:12.5px; color:#7A8092;">No conversations match.</div>
+        </sc-if>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+          <div onClick="{{ r.open }}" style="{{ r.rowStyle }}">
+            <div onClick="{{ r.pick }}" style="{{ r.boxStyle }}"><span class="ms" style="{{ r.boxIconStyle }}">check</span></div>
+            <div style="position:relative; flex:none;">
+              <div style="{{ r.avatarStyle }}">{{ r.initials }}</div>
+              <span style="{{ r.chanStyle }}"><span class="ms" style="font-size:11px;">{{ r.chanIcon }}</span></span>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="{{ r.nameStyle }}">{{ r.name }}</span>
+                <span style="{{ r.kindStyle }}">{{ r.kind }}</span>
+                <div style="flex:1;"></div>
+                <span style="font-size:11px; color:#9AA1B2; white-space:nowrap;">{{ r.when }}</span>
+              </div>
+              <div style="{{ r.subjectStyle }}">{{ r.subject }}</div>
+              <div style="font-size:12px; color:#7A8092; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:1px;">{{ r.snippet }}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px; flex:none;">
+              <span style="{{ r.dotStyle }}"></span>
+              <span onClick="{{ r.star }}" class="ms" style="{{ r.starStyle }}">star</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="flex:1; min-width:360px; display:flex; flex-direction:column; background:#F8F9FB;">
+      <sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px 18px; background:#FFFFFF; border-bottom:1px solid #EEF0F3;">
+          <div style="{{ o.avatarStyle }}">{{ o.initials }}</div>
+          <div style="flex:1; min-width:160px;">
+            <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">{{ o.name }}</div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#7A8092;"><span class="ms" style="font-size:14px;">{{ o.chanIcon }}</span>{{ o.meta }}</div>
+          </div>
+          <sc-for list="{{ o.actions }}" as="a" hint-placeholder-count="4">
+            <div onClick="{{ a.go }}" title="{{ a.label }}" style="{{ a.style }}" style-hover="background:#F1F3F7;"><span class="ms" style="{{ a.iconStyle }}">{{ a.icon }}</span>{{ a.text }}</div>
+          </sc-for>
+        </div>
+        <div style="flex:none; padding:10px 18px; font-size:13px; font-weight:700; color:#161F40; background:#FFFFFF; border-bottom:1px solid #EEF0F3;">{{ o.subject }}</div>
+        <div style="flex:1; min-height:0; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:12px;">
+          <sc-for list="{{ o.msgs }}" as="m" hint-placeholder-count="4">
+            <div style="{{ m.wrapStyle }}">
+              <div style="{{ m.metaStyle }}">{{ m.who }} · {{ m.when }}</div>
+              <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:none; padding:12px 18px 14px; background:#FFFFFF; border-top:1px solid #EEF0F3;">
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+            <span style="font-size:11.5px; color:#7A8092;">Reply via</span>
+            <sc-for list="{{ replyVia }}" as="v" hint-placeholder-count="3">
+              <div onClick="{{ v.go }}" style="{{ v.style }}"><span class="ms" style="font-size:14px;">{{ v.icon }}</span>{{ v.label }}</div>
+            </sc-for>
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:8px;">
+            <textarea value="{{ draft }}" onChange="{{ setDraft }}" rows="2" placeholder="{{ o.placeholder }}" style="flex:1; min-width:0; resize:none; padding:10px 12px; border:1px solid #E6E9EF; border-radius:12px; outline:0; font-family:'Nunito Sans'; font-size:13px; line-height:1.5; color:#221E1F;"></textarea>
+            <div onClick="{{ send }}" style="{{ sendStyle }}"><span class="ms" style="font-size:19px;">send</span></div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#7A8092; font-size:13px;">
+          <span class="ms" style="font-size:36px; color:#C9D4E6;">forum</span>Select a conversation
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1300,&quot;height&quot;:860},&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;agent&quot;,&quot;options&quot;:[&quot;agent&quot;,&quot;loan-officer&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+const THREADS = [
+  { id:'m1', name:'Jordan Reyes', initials:'JR', kind:'Contact', chan:'text', subject:'Saturday tour', unread:true, starred:true, mins:12,
+    msgs:[{ side:'out', who:'Dana Whitfield', when:'Yesterday 4:02 PM', text:'Saturday 10am works for 1428 Silver St and two more on the same street. Want me to lock it in?' },
+          { side:'in', who:'Jordan', when:'Today 9:48 AM', text:'Yes please! Can we add the one on Laura St too if it fits?' }] },
+  { id:'m2', name:'Marcus Oyelaran', initials:'MO', kind:'Partner', chan:'app', subject:'Jordan — 15% down scenario', unread:true, starred:false, mins:38,
+    msgs:[{ side:'in', who:'Marcus', when:'Today 9:22 AM', text:'Ran Ortega at 15% down. Payment lands at $2,290 with no HOA surprises. Sending him the sheet now.' }] },
+  { id:'m3', name:'Afordal AI', initials:'AI', kind:'AI handoff', chan:'app', subject:'Priya asked for a human', unread:true, starred:false, mins:95,
+    msgs:[{ side:'in', who:'Afordal AI', when:'Today 8:05 AM', text:'Priya Raman asked whether USDA covers closing costs. I explained the basics and she asked to talk to her loan officer. Suggested reply drafted below.' }] },
+  { id:'m4', name:'Alicia Monroe', initials:'AM', kind:'Contact', chan:'email', subject:'Re: Appraisal timing', unread:false, starred:false, mins:180,
+    msgs:[{ side:'in', who:'Alicia', when:'Today 6:40 AM', text:'Any update on the appraisal? My rate lock is up on the 3rd.' },
+          { side:'out', who:'Marcus Oyelaran', when:'Today 7:15 AM', text:'Ordering today — I\u2019ll confirm the slot by noon.' }] },
+  { id:'m5', name:'Devon Carter', initials:'DC', kind:'Contact', chan:'text', subject:'Repair addendum', unread:false, starred:true, mins:300,
+    msgs:[{ side:'in', who:'Devon', when:'Today 4:10 AM', text:'Seller agreed to the roof but not HVAC. Thoughts?' }] },
+  { id:'m6', name:'Renata Cole', initials:'RC', kind:'Partner', chan:'email', subject:'Referral: Simone Blake', unread:false, starred:false, mins:1500,
+    msgs:[{ side:'in', who:'Renata', when:'Yesterday 11:02 AM', text:'Simone is renting at $2,100 and wants to be in a home by spring. Happy to co-work her file.' }] },
+  { id:'m7', name:'Nora Feldman', initials:'NF', kind:'Contact', chan:'app', subject:'Walkthrough Thursday', unread:false, starred:false, mins:2900,
+    msgs:[{ side:'in', who:'Nora', when:'Tue 3:18 PM', text:'Thursday at 5 works for the walkthrough. Is my husband needed there too?' }] },
+  { id:'m8', name:'Tomas Vega', initials:'TV', kind:'Contact', chan:'email', subject:'Annual equity review', unread:false, starred:false, mins:8000, archived:true,
+    msgs:[{ side:'in', who:'Tomas', when:'Sep 19', text:'Thanks for the review — let\u2019s revisit after the new year.' }] }
+];
+const CHAN = { text:{ icon:'sms', label:'Text' }, email:{ icon:'mail', label:'Email' }, app:{ icon:'smartphone', label:'In-app' } };
+const KIND_TINT = { 'Contact':['rgba(0,99,233,.1)','#07448C'], 'Partner':['rgba(4,108,128,.12)','#046C80'], 'AI handoff':['rgba(0,214,255,.16)','#046C80'] };
+
+class Component extends DCLogic {
+  componentDidMount() { this._r = () => this.setState({ vw: window.innerWidth }); this._r(); window.addEventListener('resize', this._r); }
+  componentWillUnmount() { window.removeEventListener('resize', this._r); }
+  state = { vw: 1600, threads: THREADS, folder:'all', kind:'all', chan:'all', q:'', openId:'m1', picked:{}, draft:'', via:null, sort:'new' };
+
+  ago(m) { return m < 60 ? m + 'm' : m < 1440 ? Math.round(m / 60) + 'h' : Math.round(m / 1440) + 'd'; }
+  patch(ids, fn) { this.setState(s => ({ threads: s.threads.map(t => ids.includes(t.id) ? fn(t) : t) })); }
+  rail(on) {
+    return 'display:flex; align-items:center; gap:10px; height:36px; padding:0 10px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600; '
+      + (on ? 'background:rgba(0,99,233,.1); color:#0063E9;' : 'color:#595657;');
+  }
+  chip(on) {
+    return 'display:flex; align-items:center; gap:5px; height:28px; padding:0 10px; border-radius:999px; cursor:pointer; font-size:12px; font-weight:600; '
+      + (on ? 'background:#0063E9; color:#FFFFFF;' : 'background:#F1F3F7; color:#595657;');
+  }
+  av(initials, kind, size) {
+    const bg = kind === 'Partner' ? '#046C80' : kind === 'AI handoff' ? 'linear-gradient(135deg,#1578FF,#00D6FF)' : '#161F40';
+    return 'width:' + size + 'px; height:' + size + 'px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:' + bg + '; color:#FFFFFF; font-size:' + Math.round(size * .36) + 'px; font-weight:700;';
+  }
+
+  renderVals() {
+    const s = this.state, agent = (this.props.role ?? 'agent') === 'agent';
+    const q = s.q.trim().toLowerCase();
+    const inFolder = t => s.folder === 'archived' ? t.archived : !t.archived && (s.folder === 'all' || (s.folder === 'unread' && t.unread) || (s.folder === 'starred' && t.starred));
+    const live = s.threads.filter(t => !t.archived);
+    const list = s.threads.filter(t => inFolder(t)
+      && (s.kind === 'all' || t.kind === s.kind)
+      && (s.chan === 'all' || t.chan === s.chan)
+      && (!q || (t.name + ' ' + t.subject + ' ' + t.msgs.map(m => m.text).join(' ')).toLowerCase().includes(q)))
+      .sort((a, b) => s.sort === 'new' ? a.mins - b.mins : (b.unread - a.unread) || a.mins - b.mins);
+    const ids = list.map(t => t.id);
+    const pickedIds = ids.filter(id => s.picked[id]);
+    const allOn = ids.length && pickedIds.length === ids.length;
+    const openT = s.threads.find(t => t.id === s.openId);
+    const via = s.via || (openT ? openT.chan : 'text');
+
+    const rows = list.map(t => {
+      const last = t.msgs[t.msgs.length - 1];
+      const on = s.openId === t.id, pk = !!s.picked[t.id];
+      const [kb, kf] = KIND_TINT[t.kind];
+      return {
+        name:t.name, initials:t.initials, kind:t.kind, subject:t.subject, when:this.ago(t.mins),
+        snippet:(last.side === 'out' ? 'You: ' : '') + last.text,
+        rowStyle:'display:flex; align-items:flex-start; gap:10px; padding:12px; border-bottom:1px solid #F4F6F9; cursor:pointer; border-left:3px solid ' + (on ? '#0063E9' : 'transparent') + '; background:' + (on ? 'rgba(0,99,233,.05)' : '#FFFFFF') + ';',
+        boxStyle:'width:18px; height:18px; flex:none; margin-top:10px; display:flex; align-items:center; justify-content:center; border-radius:5px; cursor:pointer; ' + (pk ? 'background:#0063E9; border:1.5px solid #0063E9;' : 'border:1.5px solid #C9D4E6; background:#FFFFFF;'),
+        boxIconStyle:'font-size:13px; color:' + (pk ? '#FFFFFF' : 'transparent') + ';',
+        avatarStyle:this.av(t.initials, t.kind, 36),
+        chanIcon:CHAN[t.chan].icon,
+        chanStyle:'position:absolute; right:-3px; bottom:-3px; width:17px; height:17px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:#FFFFFF; color:#595657; box-shadow:0 1px 2px rgba(0,0,0,.2);',
+        nameStyle:'font-size:13px; font-weight:' + (t.unread ? 700 : 600) + '; color:#161F40; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;',
+        kindStyle:'flex:none; font-size:9.5px; font-weight:700; letter-spacing:.04em; border-radius:999px; padding:2px 6px; background:' + kb + '; color:' + kf + ';',
+        subjectStyle:'font-size:12.5px; font-weight:' + (t.unread ? 700 : 500) + '; color:' + (t.unread ? '#161F40' : '#333333') + '; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;',
+        dotStyle:'width:8px; height:8px; border-radius:999px; margin-top:6px; background:' + (t.unread ? '#0063E9' : 'transparent') + ';',
+        starStyle:'font-size:18px; cursor:pointer; color:' + (t.starred ? '#FFC01C' : '#C9D4E6') + ';' + (t.starred ? " font-variation-settings:'FILL' 1;" : ''),
+        open: () => { this.setState({ openId:t.id, via:null }); if (t.unread) this.patch([t.id], x => ({ ...x, unread:false })); },
+        pick: e => { e.stopPropagation(); this.setState(p => ({ picked:{ ...p.picked, [t.id]: !p.picked[t.id] } })); },
+        star: e => { e.stopPropagation(); this.patch([t.id], x => ({ ...x, starred:!x.starred })); }
+      };
+    });
+
+    const count = f => live.filter(f).length;
+    const folders = [['all','inbox','All messages', count(() => true)], ['unread','mark_email_unread','Unread', count(t => t.unread)], ['starred','star','Starred', count(t => t.starred)], ['archived','archive','Archived', s.threads.filter(t => t.archived).length]]
+      .map(([k, icon, label, n]) => ({ key:k, icon, label, count:String(n), style:this.rail(s.folder === k), go: () => this.setState({ folder:k, picked:{} }) }));
+    const kinds = [['all','group','Everyone'], ['Contact','person','Contacts'], ['Partner','handshake','Partners'], ['AI handoff','smart_toy','AI handoffs']]
+      .map(([k, icon, label]) => ({ key:k, icon, label, count:String(k === 'all' ? live.length : count(t => t.kind === k)), style:this.rail(s.kind === k), go: () => this.setState({ kind:k }) }));
+
+    const act = (fn) => () => { fn(pickedIds); this.setState({ picked:{} }); };
+    const o = openT ? (() => {
+      const me = agent ? 'Dana Whitfield' : 'Marcus Oyelaran';
+      return {
+        name:openT.name, initials:openT.initials, subject:openT.subject, avatarStyle:this.av(openT.initials, openT.kind, 38),
+        chanIcon:CHAN[openT.chan].icon, meta:openT.kind + ' · via ' + CHAN[openT.chan].label,
+        placeholder:'Reply to ' + openT.name.split(' ')[0] + '\u2026',
+        actions:[
+          { icon:'star', label:'Star', text:'', go: () => this.patch([openT.id], x => ({ ...x, starred:!x.starred })), iconStyle:'font-size:19px; color:' + (openT.starred ? '#FFC01C' : '#595657') + ';' + (openT.starred ? " font-variation-settings:'FILL' 1;" : '') },
+          { icon:'mark_email_unread', label:'Mark unread', text:'', go: () => { this.patch([openT.id], x => ({ ...x, unread:true })); this.setState({ openId:null }); }, iconStyle:'font-size:19px; color:#595657;' },
+          { icon: openT.archived ? 'unarchive' : 'archive', label: openT.archived ? 'Move to inbox' : 'Archive', text:'', go: () => { this.patch([openT.id], x => ({ ...x, archived:!x.archived })); this.setState({ openId:null }); }, iconStyle:'font-size:19px; color:#595657;' },
+          { icon:'open_in_new', label:'Open contact', text:'Contact', go: () => {}, iconStyle:'font-size:17px; color:#0063E9;' }
+        ].map(a => ({ ...a, style:'display:flex; align-items:center; gap:5px; height:32px; padding:0 ' + (a.text ? '10px' : '0') + '; min-width:32px; justify-content:center; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#0063E9;' })),
+        msgs: openT.msgs.map(m => {
+          const out = m.side === 'out';
+          return {
+            who:m.who, when:m.when, text:m.text,
+            wrapStyle:'display:flex; flex-direction:column; max-width:72%; ' + (out ? 'align-self:flex-end; align-items:flex-end;' : 'align-self:flex-start;'),
+            metaStyle:'font-size:11px; color:#9AA1B2; margin-bottom:4px;',
+            bubbleStyle:'padding:10px 13px; border-radius:14px; font-size:13px; line-height:1.55; text-wrap:pretty; '
+              + (out ? 'background:#0063E9; color:#FFFFFF; border-bottom-right-radius:4px;' : 'background:#FFFFFF; color:#221E1F; border:1px solid #EEF0F3; border-bottom-left-radius:4px;')
+          };
+        }),
+        me
+      };
+    })() : {};
+
+    const wide = s.vw >= 1340;
+    return {
+      wide, narrow: !wide, folderVal:s.folder, kindVal:s.kind,
+      setFolder: e => this.setState({ folder:e.target.value, picked:{} }), setKind: e => this.setState({ kind:e.target.value }),
+      unreadCount:String(count(t => t.unread)),
+      q:s.q, setQ: e => this.setState({ q:e.target.value }),
+      folders, kinds,
+      channels:[['all','all_inbox','All'], ['text','sms','Text'], ['email','mail','Email'], ['app','smartphone','In-app']].map(([k, icon, label]) => ({ icon, label, style:this.chip(s.chan === k), go: () => this.setState({ chan:k }) })),
+      rows, isEmpty:!rows.length,
+      hasPicked: pickedIds.length > 0, noPicked: pickedIds.length === 0, pickedCount:String(pickedIds.length),
+      listLabel: list.length + ' conversation' + (list.length === 1 ? '' : 's'),
+      sortLabel: s.sort === 'new' ? 'Newest' : 'Unread first',
+      toggleSort: () => this.setState({ sort: s.sort === 'new' ? 'unread' : 'new' }),
+      allBoxStyle:'width:18px; height:18px; display:flex; align-items:center; justify-content:center; border-radius:5px; cursor:pointer; ' + (pickedIds.length ? 'background:#0063E9; border:1.5px solid #0063E9;' : 'border:1.5px solid #C9D4E6; background:#FFFFFF;'),
+      allBoxIcon: allOn ? 'check' : 'remove', allBoxIconStyle:'font-size:13px; color:' + (pickedIds.length ? '#FFFFFF' : 'transparent') + ';',
+      toggleAll: () => this.setState({ picked: allOn ? {} : Object.fromEntries(ids.map(id => [id, true])) }),
+      bulk:[
+        { icon:'drafts', label:'Mark read', go: act(p => this.patch(p, x => ({ ...x, unread:false }))) },
+        { icon:'mark_email_unread', label:'Mark unread', go: act(p => this.patch(p, x => ({ ...x, unread:true }))) },
+        { icon:'star', label:'Star', go: act(p => this.patch(p, x => ({ ...x, starred:true }))) },
+        { icon: s.folder === 'archived' ? 'unarchive' : 'archive', label: s.folder === 'archived' ? 'Move to inbox' : 'Archive', go: act(p => this.patch(p, x => ({ ...x, archived: s.folder !== 'archived' }))) }
+      ],
+      hasOpen:!!openT, noOpen:!openT, o,
+      replyVia: ['text','email','app'].map(k => ({ icon:CHAN[k].icon, label:CHAN[k].label, style:this.chip(via === k).replace('height:28px', 'height:24px'), go: () => this.setState({ via:k }) })),
+      draft:s.draft, setDraft: e => this.setState({ draft:e.target.value }),
+      sendStyle:'width:42px; height:42px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:12px; color:#FFFFFF; ' + (s.draft.trim() ? 'background:#0063E9; cursor:pointer;' : 'background:#BABABA; cursor:not-allowed;'),
+      send: () => {
+        if (!s.draft.trim() || !openT) return;
+        const text = s.draft.trim();
+        this.patch([openT.id], x => ({ ...x, mins:0, chan:via, msgs:[...x.msgs, { side:'out', who:o.me, when:'Just now', text }] }));
+        this.setState({ draft:'' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

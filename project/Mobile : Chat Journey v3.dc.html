@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+  <script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin:0; padding:0; background:#EEEEEE; }
+    * { box-sizing:border-box; }
+    a { color:#0063E9; text-decoration:none; }
+    a:hover { color:#07448C; }
+    .ms { font-family:'Material Symbols Rounded'; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; -webkit-font-smoothing:antialiased; }
+    .ms.fill { font-variation-settings:'FILL' 1; }
+    .noscroll { scrollbar-width:none; }
+    .noscroll::-webkit-scrollbar { display:none; }
+    @keyframes riseIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    @keyframes meterFill { from { width:38%; } to { width:74%; } }
+    /* Standalone the shell is a 393px mockup; on a real phone viewport it fills
+       the device, so 393 / 412 / 430 each exercise their true width. */
+    .m-phone { width:393px; height:852px; border-radius:38px; border:1px solid rgba(34,30,31,0.05); box-shadow:0 12px 32px rgba(0,0,0,.25); }
+    .m-phonepad { padding:32px 40px 48px; }
+    @media (max-width:520px) {
+      .m-phone { width:100% !important; height:100vh !important; height:100dvh !important;
+        border-radius:0 !important; border:0 !important; box-shadow:none !important; }
+      .m-phonepad { padding:0 !important; }
+    }
+    /* home indicator / notch clearance on real hardware */
+    .m-safetop { padding-top:calc(11px + env(safe-area-inset-top)); }
+    .m-safebottom { padding-bottom:calc(12px + env(safe-area-inset-bottom)); }
+  </style>
+</helmet>
+
+<section class="m-phonepad" style="font-family:'Nunito Sans',system-ui,sans-serif; color:#221E1F;">
+
+  <div style="display:flex; align-items:flex-start;">
+
+    <div style="flex:none;">
+      <div class="m-phone" style="position:relative; background:#F8F8F8; overflow:hidden; display:flex; flex-direction:column;">
+
+        <!-- anchored summary: compact, criteria never scroll away -->
+        <div class="m-safetop" style="flex:none; padding:11px 16px 10px; background:#161F40;">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <img src="assets/afordal-ai-widget-white.svg" alt="Afordal AI" style="width:24px; height:24px; flex:none; display:block;">
+            <span style="font-family:'Poppins'; font-size:19px; font-weight:600; letter-spacing:-0.4px; color:#FFFFFF; line-height:1;">74<span style="font-size:12px; font-weight:500; color:rgba(255,255,255,.55);">% match</span></span>
+            <span style="font-size:11px; font-weight:700; color:#00D6FF;">+12</span>
+            <div style="flex:1; min-width:20px; height:4px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden;"><div style="height:100%; width:74%; border-radius:999px; background:linear-gradient(90deg,#1578FF,#00D6FF); animation:meterFill 1.1s cubic-bezier(.2,.6,.2,1);"></div></div>
+            <div title="Edit your search" style="width:44px; height:44px; margin:-8px -8px -8px 0; flex:none; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+              <div style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:rgba(255,255,255,.1);"><span class="ms" style="font-size:16px; color:#00D6FF;">tune</span></div>
+            </div>
+          </div>
+          <div class="noscroll" style="display:flex; gap:6px; margin-top:9px; overflow-x:auto;">
+            <sc-for list="{{ criteria }}" as="cr" hint-placeholder-count="4">
+              <div style="flex:none; display:flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:999px; background:rgba(255,255,255,.1); font-size:12px; font-weight:600; color:#FFFFFF; white-space:nowrap;">
+                <span class="ms" style="font-size:15px; color:#00D6FF;">{{ cr.icon }}</span>{{ cr.label }}
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- ============ SCREEN: CHAT ============ -->
+        <sc-if value="{{ onChat }}" hint-placeholder-val="{{ true }}">
+        <div class="noscroll" style="flex:1; min-height:0; overflow-y:auto; padding:16px 0 18px;">
+
+          <div style="padding:0 16px 14px;">
+            <div style="max-width:290px; padding:13px 15px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px 16px 16px 5px; box-shadow:0 1px 2px rgba(0,0,0,.10);">
+              <div style="font-size:14px; line-height:1.6; color:#333333; text-wrap:pretty;">Three Springfield homes came on this week. React to these and I'll get sharper — no questionnaire.</div>
+            </div>
+          </div>
+
+          <!-- CARD: listing carousel, the cold-start reaction surface -->
+          <div class="noscroll" style="display:flex; gap:12px; padding:0 16px 10px; overflow-x:auto; scroll-snap-type:x mandatory;">
+              <div style="flex:none; width:244px; scroll-snap-align:start; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden;">
+                <div style="position:relative; height:142px; background:#EEEEEE; background-image:url('https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=700&q=70&auto=format&fit=crop'); background-size:cover; background-position:center;">
+                  <div style="position:absolute; left:10px; top:10px; display:flex; align-items:center; gap:5px; height:26px; padding:0 10px; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); font-size:11px; font-weight:700; color:var(--fg-2);"><span style="width:6px; height:6px; border-radius:999px; background:#66C770;"></span>Active</div>
+                  <div style="position:absolute; right:6px; top:6px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); cursor:pointer;"><span class="ms" style="font-size:18px; color:#595657;">favorite_border</span></div>
+                </div>
+                <div style="padding:13px 14px 14px;">
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
+                    <span style="font-family:'Poppins'; font-size:18px; font-weight:600; letter-spacing:-0.5px; color:#161F40;">$268,000</span>
+                    <span style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#0063E9;">$2,253<span style="font-size:10px; font-weight:500; color:#595657;">/mo</span></span>
+                  </div>
+                  <div style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#221E1F; margin-top:4px;">1428 Silver St</div>
+                  <div style="font-size:12px; color:#595657; margin-top:2px;">3 bd · 2 ba · 1,410 sqft</div>
+                  <div style="font-size:11px; line-height:1.45; color:#595657; margin-top:9px; padding-top:9px; border-top:1px solid #EEEEEE; text-wrap:pretty;">Courtesy of Coastal Key Realty · NEFAR MLS #2418833</div>
+                  <div style="display:flex; gap:7px; margin-top:11px;">
+                    <div style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; gap:5px; background:rgba(0,99,233,.07); border-radius:11px; cursor:pointer; font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#0063E9;"><span class="ms" style="font-size:17px;">thumb_up</span>More like this</div>
+                    <div style="width:48px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid #EEEEEE; border-radius:11px; cursor:pointer; color:#595657;"><span class="ms" style="font-size:18px;">thumb_down</span></div>
+                  </div>
+                </div>
+              </div>
+              <div style="flex:none; width:244px; scroll-snap-align:start; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden;">
+                <div style="position:relative; height:142px; background:#EEEEEE; background-image:url('https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=700&q=70&auto=format&fit=crop'); background-size:cover; background-position:center;">
+                  <div style="position:absolute; left:10px; top:10px; display:flex; align-items:center; gap:5px; height:26px; padding:0 10px; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); font-size:11px; font-weight:700; color:var(--fg-2);"><span style="width:6px; height:6px; border-radius:999px; background:#66C770;"></span>Active</div>
+                  <div style="position:absolute; right:6px; top:6px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); cursor:pointer;"><span class="ms" style="font-size:18px; color:#595657;">favorite_border</span></div>
+                </div>
+                <div style="padding:13px 14px 14px;">
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
+                    <span style="font-family:'Poppins'; font-size:18px; font-weight:600; letter-spacing:-0.5px; color:#161F40;">$279,000</span>
+                    <span style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#0063E9;">$2,345<span style="font-size:10px; font-weight:500; color:#595657;">/mo</span></span>
+                  </div>
+                  <div style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#221E1F; margin-top:4px;">2117 Kingsbury St</div>
+                  <div style="font-size:12px; color:#595657; margin-top:2px;">3 bd · 2 ba · 1,545 sqft</div>
+                  <div style="font-size:11px; line-height:1.45; color:#595657; margin-top:9px; padding-top:9px; border-top:1px solid #EEEEEE; text-wrap:pretty;">Courtesy of Riverbend Properties · NEFAR MLS #2417290</div>
+                  <div style="display:flex; gap:7px; margin-top:11px;">
+                    <div style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; gap:5px; background:rgba(0,99,233,.07); border-radius:11px; cursor:pointer; font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#0063E9;"><span class="ms" style="font-size:17px;">thumb_up</span>More like this</div>
+                    <div style="width:48px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid #EEEEEE; border-radius:11px; cursor:pointer; color:#595657;"><span class="ms" style="font-size:18px;">thumb_down</span></div>
+                  </div>
+                </div>
+              </div>
+              <div style="flex:none; width:244px; scroll-snap-align:start; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden;">
+                <div style="position:relative; height:142px; background:#EEEEEE; background-image:url('https://images.unsplash.com/photo-1508330570239-ce7cabceee22?w=700&q=70&auto=format&fit=crop'); background-size:cover; background-position:center;">
+                  <div style="position:absolute; left:10px; top:10px; display:flex; align-items:center; gap:5px; height:26px; padding:0 10px; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); font-size:11px; font-weight:700; color:var(--fg-2);"><span style="width:6px; height:6px; border-radius:999px; background:#66C770;"></span>Active</div>
+                  <div style="position:absolute; right:6px; top:6px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); cursor:pointer;"><span class="ms" style="font-size:18px; color:#595657;">favorite_border</span></div>
+                </div>
+                <div style="padding:13px 14px 14px;">
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
+                    <span style="font-family:'Poppins'; font-size:18px; font-weight:600; letter-spacing:-0.5px; color:#161F40;">$262,500</span>
+                    <span style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#0063E9;">$2,206<span style="font-size:10px; font-weight:500; color:#595657;">/mo</span></span>
+                  </div>
+                  <div style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#221E1F; margin-top:4px;">1719 Perry St</div>
+                  <div style="font-size:12px; color:#595657; margin-top:2px;">3 bd · 1.5 ba · 1,340 sqft</div>
+                  <div style="font-size:11px; line-height:1.45; color:#595657; margin-top:9px; padding-top:9px; border-top:1px solid #EEEEEE; text-wrap:pretty;">Courtesy of Coastal Key Realty · NEFAR MLS #2418102</div>
+                  <div style="display:flex; gap:7px; margin-top:11px;">
+                    <div style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; gap:5px; background:rgba(0,99,233,.07); border-radius:11px; cursor:pointer; font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#0063E9;"><span class="ms" style="font-size:17px;">thumb_up</span>More like this</div>
+                    <div style="width:48px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid #EEEEEE; border-radius:11px; cursor:pointer; color:#595657;"><span class="ms" style="font-size:18px;">thumb_down</span></div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; padding:2px 16px 16px;">
+            <span style="width:18px; height:4px; border-radius:999px; background:#0063E9;"></span>
+            <span style="width:4px; height:4px; border-radius:999px; background:var(--af-gray-3);"></span>
+            <span style="width:4px; height:4px; border-radius:999px; background:var(--af-gray-3);"></span>
+            <span style="font-size:11px; color:#595657; margin-left:6px;">Swipe · 3 of 12 new</span>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; padding:0 16px 14px;">
+            <div style="max-width:250px; padding:12px 15px; background:#0063E9; border-radius:16px 16px 5px 16px;">
+              <div style="font-size:14px; line-height:1.55; color:#FFFFFF;">Love the first one. The third is too close to the highway.</div>
+            </div>
+          </div>
+
+          <!-- CARD: match quality climbs — the reward beat, in-conversation -->
+          <div style="padding:0 16px 14px;">
+            <div style="padding:15px 16px; background:linear-gradient(135deg,rgba(21,120,255,.08),rgba(0,214,255,.10)); border:1px solid rgba(0,99,233,.18); border-radius:16px; animation:riseIn .35s cubic-bezier(.2,.6,.2,1);">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="ms fill" style="font-size:19px; color:#0063E9;">trending_up</span>
+                <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40; flex:1;">Match sharpened</span>
+                <span style="font-family:'Poppins'; font-size:13px; font-weight:700; color:#0063E9;">+12%</span>
+              </div>
+              <div style="font-size:12.5px; line-height:1.6; color:#333333; margin-top:8px; text-wrap:pretty;">Noted: quiet streets matter more than square footage. I dropped 4 highway-adjacent homes and found 2 you haven't seen.</div>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:12px;">
+                <div style="flex:1; height:6px; border-radius:999px; background:rgba(255,255,255,.6); overflow:hidden;"><div style="height:100%; width:74%; border-radius:999px; background:linear-gradient(90deg,#1578FF,#00D6FF);"></div></div>
+                <span style="font-family:'Poppins'; font-size:11px; font-weight:600; color:#595657;">62 → 74</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD: single listing, full attribution -->
+          <div style="padding:0 16px 14px;">
+            <div style="display:flex; align-items:center; gap:7px; margin-bottom:9px;">
+              <span class="ms" style="font-size:15px; color:#0063E9;">auto_awesome</span>
+              <span style="font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#0063E9;">Best match today</span>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 8px 24px rgba(108,154,208,.32); overflow:hidden;">
+              <div style="position:relative; height:186px; background:#EEEEEE; background-image:url('https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=700&q=70&auto=format&fit=crop'); background-size:cover; background-position:center;">
+                <div style="position:absolute; left:12px; top:12px; display:flex; gap:7px;">
+                  <div style="display:flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); font-size:11.5px; font-weight:700; color:var(--fg-2);"><span style="width:6px; height:6px; border-radius:999px; background:#66C770;"></span>Active</div>
+                  <div style="display:flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); font-size:11.5px; font-weight:700; color:#E14664;">$5K cut</div>
+                </div>
+                <div style="position:absolute; right:7px; top:7px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); cursor:pointer;"><span class="ms fill" style="font-size:19px; color:#E14664;">favorite</span></div>
+              </div>
+              <div style="padding:15px 16px 16px;">
+                <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px;">
+                  <span style="font-family:'Poppins'; font-size:23px; font-weight:600; letter-spacing:-0.6px; color:#161F40;">$268,000</span>
+                  <div style="text-align:right;">
+                    <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#0063E9;">$2,253<span style="font-size:10.5px; font-weight:500; color:#595657;">/mo</span></div>
+                    <div style="font-size:10px; font-weight:600; color:#595657;">Not MLS data</div>
+                  </div>
+                </div>
+                <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#221E1F; margin-top:5px;">1428 Silver St</div>
+                <div style="font-size:12.5px; color:#595657; margin-top:2px;">3 bd · 2 ba · 1,410 sqft · Springfield</div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:11px;">
+                  <span style="font-size:11.5px; font-weight:600; color:#07448C; background:rgba(0,99,233,.08); border-radius:999px; padding:4px 10px;">Quiet street</span>
+                  <span style="font-size:11.5px; font-weight:600; color:#07448C; background:rgba(0,99,233,.08); border-radius:999px; padding:4px 10px;">Fenced yard</span>
+                  <span style="font-size:11.5px; font-weight:600; color:#07448C; background:rgba(0,99,233,.08); border-radius:999px; padding:4px 10px;">Under ceiling</span>
+                </div>
+                <div style="font-size:11.5px; line-height:1.5; color:#595657; margin-top:12px; padding-top:11px; border-top:1px solid #EEEEEE; text-wrap:pretty;">Courtesy of Coastal Key Realty · NEFAR MLS #2418833</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD: affordability verdict -->
+          <div style="padding:0 16px 14px;">
+            <div style="padding:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="ms fill" style="font-size:20px; color:#66C770;">check_circle</span>
+                <span style="font-family:'Poppins'; font-size:14.5px; font-weight:600; color:#161F40; flex:1;">Fits your ceiling</span>
+                <span style="flex:none; font-size:10px; font-weight:700; letter-spacing:.07em; color:#595657;">NOT MLS DATA</span>
+              </div>
+              <div style="display:flex; align-items:baseline; gap:8px; margin-top:12px;">
+                <span style="font-family:'Poppins'; font-size:28px; font-weight:600; letter-spacing:-0.8px; color:#161F40;">$2,253</span>
+                <span style="font-size:12.5px; color:#595657;">of your $2,300 ceiling</span>
+              </div>
+              <div style="height:8px; border-radius:999px; background:#EEEEEE; margin-top:11px; overflow:hidden;"><div style="height:100%; width:98%; border-radius:999px; background:linear-gradient(90deg,#1578FF,#00D6FF);"></div></div>
+              <div style="font-size:12.5px; line-height:1.6; color:#333333; margin-top:11px; text-wrap:pretty;">$47/mo of headroom at 10% down and 6.75%. Insurance is the risk here — a real quote could move it.</div>
+              <div style="display:flex; gap:8px; margin-top:13px;">
+                <div style="flex:1; height:40px; display:flex; align-items:center; justify-content:center; background:#0063E9; border-radius:12px; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#FFFFFF;">See breakdown</div>
+                <div style="height:40px; padding:0 14px; display:flex; align-items:center; border:1px solid #EEEEEE; border-radius:12px; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#595657;">Change ceiling</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD: payment breakdown -->
+          <div style="padding:0 16px 14px;">
+            <div style="padding:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px;">
+                <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">What makes up $2,253</span>
+                <span style="flex:none; font-size:10px; font-weight:700; letter-spacing:.07em; color:#595657;">NOT MLS DATA</span>
+              </div>
+              <div style="display:flex; height:10px; border-radius:999px; overflow:hidden; margin-top:13px;">
+                <div style="width:62%; background:#0063E9;"></div>
+                <div style="width:17%; background:var(--af-navy);"></div>
+                <div style="width:14%; background:#66C770;"></div>
+                <div style="width:7%; background:#FFC01C;"></div>
+              </div>
+              <div style="display:flex; flex-direction:column; margin-top:12px;">
+                <sc-for list="{{ payRows }}" as="p" hint-placeholder-count="4">
+                  <div style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--border-hairline);">
+                    <span style="{{ p.dotStyle }}"></span>
+                    <span style="font-size:13px; color:#333333; flex:1; min-width:0;">{{ p.label }}</span>
+                    <span style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#161F40;">{{ p.value }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <!-- user turn -->
+          <div style="display:flex; justify-content:flex-end; padding:0 16px 14px;">
+            <div style="max-width:250px; padding:12px 15px; background:#0063E9; border-radius:16px 16px 5px 16px;">
+              <div style="font-size:14px; line-height:1.55; color:#FFFFFF;">Would FHA get my payment down?</div>
+            </div>
+          </div>
+
+          <!-- CARD: program comparison -->
+          <div style="padding:0 16px 14px;">
+            <div style="padding:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px;">
+                <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">FHA vs conventional at $268,000</span>
+                <span style="flex:none; font-size:10px; font-weight:700; letter-spacing:.07em; color:#595657;">NOT MLS DATA</span>
+              </div>
+              <div style="display:flex; gap:10px; margin-top:13px;">
+                <sc-for list="{{ programs }}" as="pg" hint-placeholder-count="2">
+                  <div style="{{ pg.style }}">
+                    <div style="font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:{{ pg.tint }};">{{ pg.name }}</div>
+                    <div style="font-family:'Poppins'; font-size:20px; font-weight:600; letter-spacing:-0.5px; color:#161F40; margin-top:6px;">{{ pg.pay }}</div>
+                    <div style="font-size:11px; color:#595657; margin-top:1px;">{{ pg.down }} down</div>
+                    <div style="font-size:11.5px; line-height:1.5; color:#595657; margin-top:9px; padding-top:9px; border-top:1px solid #EEEEEE; text-wrap:pretty;">{{ pg.note }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex; gap:9px; align-items:flex-start; margin-top:13px; padding:11px 13px; background:rgba(255,192,28,.08); border-radius:12px;">
+                <span class="ms" style="font-size:17px; color:var(--fg-2);">info</span>
+                <div style="font-size:11.5px; line-height:1.55; color:#333333; text-wrap:pretty;">FHA saves $84/mo now but carries mortgage insurance for the life of the loan. Marcus can price both.</div>
+              </div>
+              <div style="height:40px; margin-top:12px; display:flex; align-items:center; justify-content:center; gap:6px; background:#0063E9; border-radius:12px; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#FFFFFF;"><span class="ms" style="font-size:17px;">forum</span>Ask Marcus for real numbers</div>
+            </div>
+          </div>
+
+          <!-- CARD: map with pins -->
+          <div style="padding:0 16px 14px;">
+            <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden;">
+              <div style="position:relative; height:172px; background:linear-gradient(135deg,var(--af-blue-ice),var(--af-blue-pale));">
+                <sc-for list="{{ pins }}" as="pin" hint-placeholder-count="4">
+                  <div style="{{ pin.style }}">{{ pin.price }}</div>
+                </sc-for>
+                <div style="position:absolute; right:10px; bottom:10px; display:flex; align-items:center; gap:5px; height:44px; padding:0 16px; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); cursor:pointer; font-size:12px; font-weight:600; color:#0063E9;"><span class="ms" style="font-size:16px;">open_in_full</span>Full map</div>
+              </div>
+              <div style="padding:13px 15px;">
+                <div style="font-size:13px; line-height:1.6; color:#333333; text-wrap:pretty;">All four sit inside your quiet-street filter. The two on the left are walkable to Klutho Park.</div>
+                <div style="font-size:11px; line-height:1.5; color:#595657; margin-top:9px; text-wrap:pretty;">Listings courtesy of Coastal Key Realty, Riverbend Properties and Duval Home Group · NEFAR MLS</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD: the agent speaks in-thread, clearly attributed -->
+          <div style="padding:0 16px 14px;">
+            <div style="padding:15px 16px; background:#FFFFFF; border:1px solid rgba(0,99,233,.18); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+              <div style="display:flex; align-items:center; gap:11px;">
+                <div style="width:42px; height:42px; flex:none; border-radius:999px; background:#161F40; display:flex; align-items:center; justify-content:center; font-family:'Poppins'; font-size:14px; font-weight:600; color:#FFFFFF;">DW</div>
+                <div style="min-width:0; flex:1;">
+                  <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">Dana Whitfield</div>
+                  <div style="font-size:11.5px; color:#595657;">Your agent · Bayline Realty Group · BK3241887</div>
+                </div>
+                <span style="flex:none; font-size:9.5px; font-weight:700; letter-spacing:.07em; color:var(--fg-2); background:rgba(102,199,112,.16); border-radius:999px; padding:4px 8px;">JOINED</span>
+              </div>
+              <div style="font-size:13px; line-height:1.65; color:#333333; margin-top:12px; padding:12px 13px; background:#F8F8F8; border-radius:12px; text-wrap:pretty;">I can get you into all three Saturday morning. Silver St first — it shows best in the light. Marcus is pricing the FHA version so you'll have a real number before we go.</div>
+              <div style="display:flex; gap:8px; margin-top:12px;">
+                <div style="flex:1; height:40px; display:flex; align-items:center; justify-content:center; gap:6px; background:rgba(0,99,233,.07); border-radius:12px; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#0063E9;"><span class="ms" style="font-size:17px;">reply</span>Reply to Dana</div>
+                <div style="width:44px; height:40px; display:flex; align-items:center; justify-content:center; border:1px solid #EEEEEE; border-radius:12px; cursor:pointer; color:#595657;"><span class="ms" style="font-size:19px;">call</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD: tour scheduler -->
+          <div style="padding:0 16px 14px;">
+            <div style="padding:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="ms" style="font-size:19px; color:#0063E9;">event_available</span>
+                <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40; flex:1;">See it in person</span>
+              </div>
+              <div style="font-size:12.5px; color:#595657; margin-top:4px;">Dana confirms within the hour. Free, no obligation.</div>
+              <div class="noscroll" style="display:flex; gap:7px; margin-top:13px; overflow-x:auto;">
+                <sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+                  <div style="{{ d.style }}">
+                    <div style="font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; opacity:.7;">{{ d.dow }}</div>
+                    <div style="font-family:'Poppins'; font-size:16px; font-weight:600; margin-top:3px;">{{ d.num }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex; gap:7px; margin-top:11px;">
+                <sc-for list="{{ times }}" as="tm" hint-placeholder-count="3">
+                  <div style="{{ tm.style }}">{{ tm.label }}</div>
+                </sc-for>
+              </div>
+              <div style="height:42px; margin-top:13px; display:flex; align-items:center; justify-content:center; gap:7px; background:#0063E9; border-radius:12px; cursor:pointer; font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#FFFFFF; box-shadow:0 8px 24px rgba(108,154,208,.32);">Request Saturday 10:00 AM</div>
+            </div>
+          </div>
+
+          <!-- CARD: neighborhood snapshot -->
+          <div style="padding:0 16px 14px;">
+            <div style="padding:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+              <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">Springfield at a glance</div>
+              <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 0; margin-top:14px;">
+                <sc-for list="{{ hood }}" as="h" hint-placeholder-count="6">
+                  <div style="{{ h.style }}">
+                    <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#221E1F;">{{ h.value }}</div>
+                    <div style="font-size:11px; color:#595657; margin-top:2px;">{{ h.label }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="font-size:12.5px; line-height:1.6; color:#333333; margin-top:14px; padding-top:13px; border-top:1px solid #EEEEEE; text-wrap:pretty;">Historic district with the strictest exterior rules in Duval — worth knowing before you plan changes.</div>
+              <div style="font-size:11px; line-height:1.5; color:#595657; margin-top:9px; text-wrap:pretty;">School, walkability and flood data from public and third-party sources, not the MLS. School assignment can change — verify with the district.</div>
+            </div>
+          </div>
+
+          <!-- CARD: price history chart -->
+          <div style="padding:0 16px 14px;">
+            <div style="padding:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+              <div style="display:flex; align-items:baseline; justify-content:space-between;">
+                <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">Price history</span>
+                <span style="font-size:11.5px; font-weight:700; color:var(--fg-2);">−$5,000 since list</span>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:8px; height:78px; margin-top:14px;">
+                <sc-for list="{{ bars }}" as="b" hint-placeholder-count="6">
+                  <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+                    <div style="{{ b.style }}"></div>
+                    <div style="font-size:10.5px; color:#595657;">{{ b.label }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="font-size:11px; line-height:1.5; color:#595657; margin-top:12px; padding-top:11px; border-top:1px solid #EEEEEE; text-wrap:pretty;">Source: NEFAR MLS. Deemed reliable but not guaranteed.</div>
+            </div>
+          </div>
+
+          <!-- CARD: rate alert -->
+          <div style="padding:0 16px 14px;">
+            <div style="padding:15px 16px; background:rgba(102,199,112,.08); border:1px solid rgba(102,199,112,.3); border-radius:16px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="ms fill" style="font-size:19px; color:var(--fg-2);">trending_down</span>
+                <span style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#161F40; flex:1;">Rates moved in your favor</span>
+                <span style="font-size:10.5px; color:#595657;">2h ago</span>
+              </div>
+              <div style="font-size:12.5px; line-height:1.6; color:#333333; margin-top:8px; text-wrap:pretty;">6.75% → 6.50% takes <strong>$44/mo</strong> off 1428 Silver St. Your headroom is now $91.</div>
+              <div style="font-size:11px; line-height:1.5; color:#595657; margin-top:8px;">Rate and payment estimates are not MLS data. Not a commitment to lend.</div>
+            </div>
+          </div>
+
+          <!-- CARD: document request -->
+          <div style="padding:0 16px 14px;">
+            <div style="padding:15px 16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+              <div style="display:flex; align-items:center; gap:11px;">
+                <div style="width:38px; height:38px; flex:none; border-radius:11px; background:rgba(0,99,233,.09); display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:20px; color:#0063E9;">upload_file</span></div>
+                <div style="min-width:0; flex:1;">
+                  <div style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#161F40;">Marcus needs 2 years of W-2s</div>
+                  <div style="font-size:11.5px; color:#595657; margin-top:1px;">1 of 2 received · unlocks your letter</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; margin-top:12px;">
+                <div style="flex:1; height:40px; display:flex; align-items:center; justify-content:center; gap:6px; background:#0063E9; border-radius:12px; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#FFFFFF;"><span class="ms" style="font-size:17px;">photo_camera</span>Take a photo</div>
+                <div style="height:40px; padding:0 14px; display:flex; align-items:center; border:1px solid #EEEEEE; border-radius:12px; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#595657;">Files</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:2px 16px 0;">
+            <div style="font-size:11px; line-height:1.6; color:#595657; text-wrap:pretty;">Listing data © 2026 NEFAR MLS — all rights reserved. Information deemed reliable but not guaranteed and should be independently verified. Data last updated Aug 21, 2026 9:42 AM. Payment, match and affordability figures are Afordal estimates, not MLS data. Listings courtesy of the participating brokers named on each card.</div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ============ SCREEN: MAP ============ -->
+        <sc-if value="{{ onMap }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <div class="noscroll" style="flex:none; display:flex; gap:6px; padding:10px 16px; background:#FFFFFF; border-bottom:1px solid #EEEEEE; overflow-x:auto;">
+            <div style="flex:none; display:flex; align-items:center; gap:5px; height:44px; padding:0 14px; background:#0063E9; border-radius:999px; cursor:pointer; font-size:12.5px; font-weight:600; color:#FFFFFF; white-space:nowrap;"><span class="ms" style="font-size:16px;">check</span>Under $2,300/mo</div>
+            <div style="flex:none; display:flex; align-items:center; gap:5px; height:44px; padding:0 14px; background:#F8F8F8; border-radius:999px; cursor:pointer; font-size:12.5px; font-weight:600; color:#595657; white-space:nowrap;">3+ beds</div>
+            <div style="flex:none; display:flex; align-items:center; gap:5px; height:44px; padding:0 14px; background:#F8F8F8; border-radius:999px; cursor:pointer; font-size:12.5px; font-weight:600; color:#595657; white-space:nowrap;">Quiet street</div>
+            <div style="flex:none; display:flex; align-items:center; gap:5px; height:44px; padding:0 14px; border:1px dashed var(--af-gray-3); border-radius:999px; cursor:pointer; font-size:12.5px; font-weight:600; color:#595657; white-space:nowrap;"><span class="ms" style="font-size:16px;">gesture</span>Draw area</div>
+          </div>
+
+          <div style="flex:1; min-height:0; position:relative; background:linear-gradient(135deg,var(--af-blue-ice),var(--af-blue-pale));">
+            <sc-for list="{{ mapPins }}" as="mp" hint-placeholder-count="6">
+              <div style="{{ mp.style }}">{{ mp.price }}</div>
+            </sc-for>
+            <div style="position:absolute; left:14px; top:12px; display:flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:999px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:12px; font-weight:700; color:#161F40;"><span class="ms" style="font-size:16px; color:#0063E9;">home_work</span>14 homes here</div>
+            <div style="position:absolute; right:14px; top:12px; display:flex; flex-direction:column; gap:8px;">
+              <div style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); box-shadow:0 2px 6px rgba(0,0,0,.10); cursor:pointer;"><span class="ms" style="font-size:20px; color:#595657;">layers</span></div>
+              <div style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); box-shadow:0 2px 6px rgba(0,0,0,.10); cursor:pointer;"><span class="ms" style="font-size:20px; color:#595657;">my_location</span></div>
+            </div>
+            <div style="position:absolute; left:0; right:0; bottom:0; padding:0 0 10px;">
+              <div class="noscroll" style="display:flex; gap:10px; padding:0 14px 8px; overflow-x:auto; scroll-snap-type:x mandatory;">
+                <sc-for list="{{ mapCards }}" as="mc" hint-placeholder-count="3">
+                  <div style="flex:none; width:262px; scroll-snap-align:start; display:flex; gap:11px; padding:10px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:14px; box-shadow:0 6px 16px rgba(0,0,0,.16);">
+                    <div style="{{ mc.photoStyle }}"></div>
+                    <div style="min-width:0; flex:1;">
+                      <div style="display:flex; align-items:baseline; justify-content:space-between; gap:6px;">
+                        <span style="font-family:'Poppins'; font-size:15.5px; font-weight:600; letter-spacing:-0.3px; color:#161F40;">{{ mc.price }}</span>
+                        <span style="{{ mc.statusStyle }}">{{ mc.status }}</span>
+                      </div>
+                      <div style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#221E1F; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ mc.address }}</div>
+                      <div style="font-size:11px; color:#595657; margin-top:1px;">{{ mc.specs }}</div>
+                      <div style="font-size:11px; font-weight:600; color:#0063E9; margin-top:3px;">{{ mc.pay }}<span style="font-weight:400; color:#595657;">/mo est.</span></div>
+                      <div style="font-size:10.5px; line-height:1.4; color:#595657; margin-top:5px; text-wrap:pretty;">{{ mc.attrib }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="margin:0 14px; padding:8px 12px; border-radius:12px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px);">
+                <div style="font-size:10.5px; line-height:1.5; color:#595657; text-wrap:pretty;">Listing data © 2026 NEFAR MLS — all rights reserved. Deemed reliable but not guaranteed. Updated Aug 21, 2026 9:42 AM. Payments are Afordal estimates, not MLS data.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ============ SCREEN: MY TEAM ============ -->
+        <sc-if value="{{ onTeam }}" hint-placeholder-val="{{ false }}">
+        <div class="noscroll" style="flex:1; min-height:0; overflow-y:auto; padding:14px 16px 18px;">
+
+          <div style="display:flex; gap:10px;">
+            <sc-for list="{{ team }}" as="tm" hint-placeholder-count="2">
+              <div style="flex:1; min-width:0; padding:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+                <div style="display:flex; align-items:center; gap:9px;">
+                  <div style="{{ tm.avatarStyle }}">{{ tm.initials }}</div>
+                  <span style="{{ tm.onlineStyle }}"></span>
+                </div>
+                <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40; margin-top:10px;">{{ tm.name }}</div>
+                <div style="font-size:11.5px; line-height:1.45; color:#595657; margin-top:2px; text-wrap:pretty;">{{ tm.role }}</div>
+                <div style="font-size:10.5px; line-height:1.45; color:#595657; margin-top:4px;">{{ tm.license }}</div>
+                <div style="display:flex; gap:6px; margin-top:11px;">
+                  <div style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:rgba(0,99,233,.07); cursor:pointer;"><span class="ms" style="font-size:18px; color:#0063E9;">forum</span></div>
+                  <div style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:rgba(0,99,233,.07); cursor:pointer;"><span class="ms" style="font-size:18px; color:#0063E9;">call</span></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="margin-top:14px; padding:15px 16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="ms" style="font-size:19px; color:#0063E9;">route</span>
+              <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40; flex:1;">Road to closing</span>
+              <span style="font-size:11px; font-weight:700; color:#0063E9;">Step 4 of 10</span>
+            </div>
+            <div style="display:flex; gap:3px; margin-top:12px;">
+              <sc-for list="{{ steps }}" as="st" hint-placeholder-count="10">
+                <div style="{{ st.style }}"></div>
+              </sc-for>
+            </div>
+            <div style="font-size:12.5px; line-height:1.6; color:#333333; margin-top:11px; text-wrap:pretty;">Actively touring. Next: see the three Springfield homes Saturday, then Marcus reissues your letter if you write.</div>
+          </div>
+
+          <div style="margin-top:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden;">
+            <div style="display:flex; align-items:center; gap:8px; padding:13px 16px; border-bottom:1px solid #EEEEEE;">
+              <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40; flex:1;">Working together</span>
+              <span style="font-size:10.5px; font-weight:700; letter-spacing:.06em; color:var(--fg-2); background:rgba(102,199,112,.16); border-radius:999px; padding:4px 9px;">ALL THREE</span>
+            </div>
+            <div style="padding:14px 16px; display:flex; flex-direction:column; gap:12px;">
+              <sc-for list="{{ teamMsgs }}" as="m" hint-placeholder-count="3">
+                <div style="{{ m.wrapStyle }}">
+                  <div style="font-size:10.5px; font-weight:700; color:#595657;">{{ m.who }} · {{ m.when }}</div>
+                  <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden;">
+            <div style="display:flex; align-items:center; gap:8px; padding:13px 16px; border-bottom:1px solid #EEEEEE;">
+              <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40; flex:1;">Shared documents</span>
+              <span style="font-size:11.5px; font-weight:700; color:#0063E9; cursor:pointer;">Upload</span>
+            </div>
+            <sc-for list="{{ docs }}" as="d" hint-placeholder-count="4">
+              <div style="display:flex; align-items:center; gap:11px; padding:12px 16px; border-bottom:1px solid var(--border-hairline);">
+                <div style="{{ d.iconWrapStyle }}"><span class="ms" style="font-size:19px;">{{ d.icon }}</span></div>
+                <div style="min-width:0; flex:1;">
+                  <div style="font-size:13px; font-weight:600; color:#161F40;">{{ d.title }}</div>
+                  <div style="font-size:11px; color:#595657; margin-top:1px;">{{ d.meta }}</div>
+                </div>
+                <span style="{{ d.statusStyle }}">{{ d.status }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ============ SCREEN: SAVED ============ -->
+        <sc-if value="{{ onSaved }}" hint-placeholder-val="{{ false }}">
+        <div class="noscroll" style="flex:1; min-height:0; overflow-y:auto; padding:14px 0 18px;">
+
+          <div style="padding:0 16px 12px;">
+            <div style="padding:14px 16px; background:linear-gradient(135deg,rgba(21,120,255,.08),rgba(0,214,255,.10)); border:1px solid rgba(0,99,233,.18); border-radius:16px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="ms fill" style="font-size:18px; color:#0063E9;">bolt</span>
+                <span style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#161F40; flex:1;">While you were away</span>
+              </div>
+              <div style="font-size:12.5px; line-height:1.6; color:#333333; margin-top:7px; text-wrap:pretty;">1428 Silver St dropped $5,000 and Perry St went pending. Your ceiling still clears three of the four.</div>
+            </div>
+          </div>
+
+          <sc-for list="{{ savedGroups }}" as="g" hint-placeholder-count="3">
+            <div style="padding:0 16px 6px;">
+              <div style="display:flex; align-items:center; gap:7px; margin:8px 0 9px;">
+                <span class="ms" style="{{ g.iconStyle }}">{{ g.icon }}</span>
+                <span style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#161F40; flex:1;">{{ g.title }}</span>
+                <span style="font-size:11px; font-weight:700; color:#595657;">{{ g.count }}</span>
+              </div>
+              <sc-for list="{{ g.homes }}" as="h" hint-placeholder-count="2">
+                <div style="display:flex; gap:12px; padding:11px; margin-bottom:9px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:14px; box-shadow:0 1px 2px rgba(0,0,0,.10);">
+                  <div style="{{ h.photoStyle }}"></div>
+                  <div style="min-width:0; flex:1;">
+                    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:7px;">
+                      <span style="font-family:'Poppins'; font-size:16px; font-weight:600; letter-spacing:-0.3px; color:#161F40;">{{ h.price }}</span>
+                      <span style="{{ h.tagStyle }}">{{ h.tag }}</span>
+                    </div>
+                    <div style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#221E1F; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ h.address }}</div>
+                    <div style="font-size:11px; color:#595657; margin-top:1px;">{{ h.specs }}</div>
+                    <div style="font-size:11.5px; line-height:1.5; color:#333333; margin-top:6px; padding:7px 9px; background:#F8F8F8; border-radius:9px; text-wrap:pretty;">{{ h.note }}</div>
+                    <div style="font-size:10.5px; line-height:1.4; color:#595657; margin-top:6px; text-wrap:pretty;">{{ h.attrib }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+
+          <div style="padding:6px 16px 0;">
+            <div style="display:flex; align-items:center; justify-content:center; gap:7px; height:44px; border:1px dashed var(--af-gray-3); border-radius:14px; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#0063E9;"><span class="ms" style="font-size:18px;">compare_arrows</span>Compare all four side by side</div>
+            <div style="font-size:11px; line-height:1.6; color:#595657; margin-top:14px; text-wrap:pretty;">Listing data © 2026 NEFAR MLS — all rights reserved. Information deemed reliable but not guaranteed and should be independently verified. Data last updated Aug 21, 2026 9:42 AM. Payment figures are Afordal estimates, not MLS data.</div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- composer + tab bar -->
+        <div style="flex:none; background:#FFFFFF; border-top:1px solid #EEEEEE;">
+          <sc-if value="{{ showComposer }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:11px 16px 10px;">
+            <div class="noscroll" style="display:flex; gap:6px; margin-bottom:9px; overflow-x:auto;">
+              <sc-for list="{{ chipsB }}" as="ch" hint-placeholder-count="4">
+                <div style="flex:none; height:40px; padding:0 15px; display:flex; align-items:center; background:rgba(0,99,233,.07); border-radius:999px; cursor:pointer; font-size:12.5px; font-weight:600; color:#0063E9; white-space:nowrap;">{{ ch }}</div>
+              </sc-for>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; height:46px; padding:0 6px 0 14px; background:#F8F8F8; border:1px solid #EEEEEE; border-radius:999px;">
+              <span class="ms" style="font-size:20px; color:var(--fg-3);">add_a_photo</span>
+              <span style="flex:1; min-width:0; font-size:13.5px; color:var(--fg-3);">{{ composerHint }}</span>
+              <div title="Voice input" style="width:44px; height:44px; flex:none; display:flex; align-items:center; justify-content:center; cursor:pointer;"><span class="ms" style="font-size:20px; color:#595657;">mic</span></div>
+              <div style="width:44px; height:44px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:999px; background:#0063E9; cursor:pointer;"><span class="ms" style="font-size:19px; color:#FFFFFF;">arrow_upward</span></div>
+            </div>
+          </div>
+          </sc-if>
+          <div style="display:flex; padding:4px 16px 12px; border-top:1px solid var(--border-hairline);">
+            <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="4">
+              <div onClick="{{ tb.go }}" style="{{ tb.style }}">
+                <span class="{{ tb.cls }}" style="font-size:22px;">{{ tb.icon }}</span>
+                <span style="font-family:'Poppins'; font-size:10.5px; font-weight:600;">{{ tb.label }}</span>
+                <sc-if value="{{ tb.hasCount }}" hint-placeholder-val="{{ false }}">
+                  <span style="position:absolute; top:2px; left:calc(50% + 7px); min-width:16px; height:16px; padding:0 4px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:var(--bg-brand-dark); color:#FFFFFF; font-size:10px; font-weight:700;">{{ tb.count }}</span>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { tab:'chat' };
+
+  renderVals() {
+    const tab = this.state.tab;
+    const thumb = (id, w, h) => 'width:' + w + 'px; height:' + h + 'px; flex:none; border-radius:10px; background:#EEEEEE;'
+      + ' background-image:url(\'https://images.unsplash.com/photo-' + id + '?w=400&q=70&auto=format&fit=crop\');'
+      + ' background-size:cover; background-position:center;';
+    const statusPill = tone => {
+      const c = tone === 'pending' ? ['rgba(255,192,28,.2)','var(--fg-2)'] : tone === 'contingent' ? ['rgba(231,111,81,.18)','var(--fg-2)'] : ['rgba(102,199,112,.16)','var(--fg-2)'];
+      return 'flex:none; font-size:10px; font-weight:700; color:' + c[1] + '; background:' + c[0] + '; border-radius:999px; padding:3px 8px; white-space:nowrap;';
+    };
+    return {
+      chipsB: ['What about schools?', 'Lower my payment', 'Compare these two', 'Is this a good deal?'],
+
+      payRows: [
+        { color:'#0063E9', label:'Principal & interest', value:'$1,398' },
+        { color:'var(--af-navy)', label:'Property taxes',       value:'$383'   },
+        { color:'#66C770', label:'Insurance',            value:'$315'   },
+        { color:'#FFC01C', label:'Mortgage insurance',   value:'$157'   }
+      ].map(p => ({ label:p.label, value:p.value,
+        dotStyle:'width:9px; height:9px; flex:none; border-radius:3px; background:' + p.color + ';' })),
+      pins: [
+        { price:'$268K', left:28, top:38, on:true  },
+        { price:'$279K', left:52, top:26, on:false },
+        { price:'$262K', left:68, top:58, on:false },
+        { price:'$255K', left:41, top:70, on:false }
+      ].map(p => ({ price:p.price,
+        style:'position:absolute; left:' + p.left + '%; top:' + p.top + '%; transform:translate(-50%,-50%);'
+          + ' height:26px; padding:0 10px; display:flex; align-items:center; border-radius:999px; cursor:pointer;'
+          + ' font-family:\'Poppins\'; font-size:11.5px; font-weight:600; box-shadow:0 2px 6px rgba(0,0,0,.16); '
+          + (p.on ? 'background:#0063E9; color:#FFFFFF;' : 'background:#FFFFFF; color:#161F40;') })),
+      onChat:  tab === 'chat',
+      onMap:   tab === 'map',
+      onTeam:  tab === 'team',
+      onSaved: tab === 'saved',
+      showComposer: tab === 'chat' || tab === 'team',
+      composerHint: tab === 'team' ? 'Message Dana and Marcus\u2026' : 'Ask anything, or paste an address',
+
+      // ── MAP screen
+      mapPins: [
+        { price:'$268K', left:26, top:30, on:true  },
+        { price:'$279K', left:54, top:20, on:false },
+        { price:'$262K', left:70, top:44, on:false },
+        { price:'$255K', left:38, top:52, on:false },
+        { price:'$288K', left:60, top:63, on:false },
+        { price:'$249K', left:20, top:62, on:false }
+      ].map(p => ({ price:p.price,
+        style:'position:absolute; left:' + p.left + '%; top:' + p.top + '%; transform:translate(-50%,-50%);'
+          + ' height:28px; padding:0 11px; display:flex; align-items:center; border-radius:999px; cursor:pointer;'
+          + ' font-family:\'Poppins\'; font-size:12px; font-weight:600; box-shadow:0 2px 6px rgba(0,0,0,.16); '
+          + (p.on ? 'background:#0063E9; color:#FFFFFF;' : 'background:#FFFFFF; color:#161F40;') })),
+      mapCards: [
+        { photo:'1572120360610-d971b9d7767c', price:'$268,000', address:'1428 Silver St', specs:'3 bd · 2 ba · 1,410 sqft',
+          pay:'$2,253', status:'Active', tone:'active', attrib:'Courtesy of Coastal Key Realty · NEFAR MLS #2418833' },
+        { photo:'1480074568708-e7b720bb3f09', price:'$279,000', address:'2117 Kingsbury St', specs:'3 bd · 2 ba · 1,545 sqft',
+          pay:'$2,345', status:'Active', tone:'active', attrib:'Courtesy of Riverbend Properties · NEFAR MLS #2417290' },
+        { photo:'1508330570239-ce7cabceee22', price:'$262,500', address:'1719 Perry St', specs:'3 bd · 1.5 ba · 1,340 sqft',
+          pay:'$2,206', status:'Pending', tone:'pending', attrib:'Courtesy of Coastal Key Realty · NEFAR MLS #2418102' }
+      ].map(m => ({ ...m, photoStyle: thumb(m.photo, 72, 72), statusStyle: statusPill(m.tone) })),
+
+      // ── MY TEAM screen
+      team: [
+        { name:'Dana Whitfield', role:'Real estate agent · Bayline Realty Group', license:'License BK3241887', initials:'DW', tone:'dark', online:true },
+        { name:'Marcus Oyelaran', role:'Loan officer · Afordal Lending', license:'NMLS #1884210', initials:'MO', tone:'lo', online:false }
+      ].map(p => ({ ...p,
+        avatarStyle:'width:40px; height:40px; flex:none; border-radius:999px; background:' + (p.tone === 'lo' ? 'var(--af-navy-plus)' : '#161F40')
+          + '; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-family:\'Poppins\'; font-size:14px; font-weight:600;',
+        onlineStyle:'width:8px; height:8px; border-radius:999px; background:' + (p.online ? '#66C770' : 'var(--af-gray-3)') + ';' })),
+      steps: Array.from({ length:10 }, (_, i) => ({
+        style:'flex:1; height:5px; border-radius:999px; background:' + (i < 4 ? '#0063E9' : i === 4 ? 'rgba(0,99,233,.35)' : '#EEEEEE') + ';' })),
+      teamMsgs: [
+        { who:'Marcus Oyelaran', when:'9:04 AM', side:'in',  text:'Letter reissued at $268K, valid 90 days. It is in your documents.' },
+        { who:'You',             when:'9:20 AM', side:'out', text:'Thanks. Does Saturday still work if I want to write on Silver St?' },
+        { who:'Dana Whitfield',  when:'9:31 AM', side:'in',  text:'Yes — I have 10, 10:45 and 11:30 held. Marcus can turn an offer around same day.' }
+      ].map(m => ({ who:m.who, when:m.when, text:m.text,
+        wrapStyle:'display:flex; flex-direction:column; gap:4px; max-width:86%; ' + (m.side === 'out' ? 'align-self:flex-end; align-items:flex-end;' : 'align-self:flex-start;'),
+        bubbleStyle:'padding:10px 13px; border-radius:14px; font-size:13px; line-height:1.6; text-wrap:pretty; '
+          + (m.side === 'out' ? 'background:#0063E9; color:#FFFFFF; border-bottom-right-radius:5px;' : 'background:#F8F8F8; color:#333333; border-bottom-left-radius:5px;') })),
+      docs: [
+        { icon:'verified_user', title:'Pre-approval letter', meta:'$268,000 · valid through Nov 6 · Marcus', status:'Ready', tone:'good' },
+        { icon:'description',   title:'W-2 — 2025',          meta:'Requested Aug 17 · Marcus needs this', status:'Waiting', tone:'warn' },
+        { icon:'description',   title:'W-2 — 2024',          meta:'Uploaded Aug 18 · 1.2 MB',            status:'Received', tone:'good' },
+        { icon:'gavel',         title:'Buyer agreement',     meta:'Sent by Dana · awaiting signature',   status:'Sign',     tone:'idle' }
+      ].map(d => ({ ...d,
+        iconWrapStyle:'width:36px; height:36px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:10px; background:rgba(0,99,233,.09); color:#0063E9;',
+        statusStyle:'flex:none; font-size:10.5px; font-weight:700; border-radius:999px; padding:4px 9px; white-space:nowrap; '
+          + (d.tone === 'good' ? 'color:var(--fg-2); background:rgba(102,199,112,.16);'
+            : d.tone === 'warn' ? 'color:var(--fg-2); background:rgba(255,192,28,.2);' : 'color:#595657; background:var(--border-hairline);') })),
+
+      // ── SAVED screen
+      savedGroups: [
+        { title:'Touring Saturday', icon:'event_available', tint:'#0063E9', count:'2 homes', homes:[
+          { photo:'1572120360610-d971b9d7767c', price:'$268,000', address:'1428 Silver St', specs:'3 bd · 2 ba · 1,410 sqft',
+            tag:'−$5,000', tagTone:'good', note:'You came back to this one four times. Dana shows it first.',
+            attrib:'Courtesy of Coastal Key Realty · NEFAR MLS #2418833' },
+          { photo:'1480074568708-e7b720bb3f09', price:'$279,000', address:'2117 Kingsbury St', specs:'3 bd · 2 ba · 1,545 sqft',
+            tag:'Over ceiling', tagTone:'warn', note:'$45/mo above your ceiling — worth seeing to compare.',
+            attrib:'Courtesy of Riverbend Properties · NEFAR MLS #2417290' }
+        ]},
+        { title:'Needs a decision', icon:'pending_actions', tint:'var(--fg-2)', count:'1 home', homes:[
+          { photo:'1508330570239-ce7cabceee22', price:'$262,500', address:'1719 Perry St', specs:'3 bd · 1.5 ba · 1,340 sqft',
+            tag:'Pending', tagTone:'pending', note:'Went pending this morning. Want me to watch for a fall-through?',
+            attrib:'Courtesy of Coastal Key Realty · NEFAR MLS #2418102' }
+        ]},
+        { title:'Quietly watching', icon:'visibility', tint:'#595657', count:'1 home', homes:[
+          { photo:'1618179452798-125f6706ba56', price:'$288,000', address:'640 E 9th St', specs:'4 bd · 2 ba · 1,620 sqft',
+            tag:'Watching', tagTone:'idle', note:'Saved three weeks ago, no movement. Still $118/mo over.',
+            attrib:'Courtesy of Riverbend Properties · NEFAR MLS #2416883' }
+        ]}
+      ].map(g => ({ title:g.title, icon:g.icon, count:g.count,
+        iconStyle:'font-size:18px; color:' + g.tint + ';',
+        homes: g.homes.map(h => ({ ...h,
+          photoStyle: thumb(h.photo, 78, 78),
+          tagStyle:'flex:none; font-size:10px; font-weight:700; border-radius:999px; padding:3px 8px; white-space:nowrap; '
+            + (h.tagTone === 'good' ? 'color:var(--fg-2); background:rgba(102,199,112,.16);'
+              : h.tagTone === 'warn' ? 'color:var(--fg-2); background:rgba(255,192,28,.2);'
+              : h.tagTone === 'pending' ? 'color:var(--fg-2); background:rgba(231,111,81,.18);' : 'color:#595657; background:var(--border-hairline);') })) })),
+
+      criteria: [
+        { icon:'location_on',  label:'Springfield + 2'   },
+        { icon:'payments',     label:'Under $2,300/mo'   },
+        { icon:'bed',          label:'3+ beds'           },
+        { icon:'volume_off',   label:'Quiet street'      },
+        { icon:'yard',         label:'Fenced yard'       }
+      ],
+      programs: [
+        { name:'FHA', pay:'$2,169', down:'3.5%', tint:'#0063E9', note:'Lower cash to close, insurance for the life of the loan.',
+          style:'flex:1; min-width:0; padding:13px; background:rgba(0,99,233,.05); border:1px solid rgba(0,99,233,.2); border-radius:13px;' },
+        { name:'Conventional', pay:'$2,253', down:'10%', tint:'#595657', note:'More cash up front, insurance drops off at 20% equity.',
+          style:'flex:1; min-width:0; padding:13px; background:var(--af-off-white); border:1px solid #EEEEEE; border-radius:13px;' }
+      ],
+      days: ['TODAY 21','SAT 22','SUN 23','MON 24','TUE 25'].map((d, i) => {
+        const on = i === 1, parts = d.split(' ');
+        return { dow: parts[0], num: parts[1],
+          style:'flex:none; width:54px; padding:9px 0; text-align:center; border-radius:12px; cursor:pointer; '
+            + (on ? 'background:#0063E9; color:#FFFFFF;' : 'background:#F8F8F8; color:#595657;') };
+      }),
+      times: ['10:00 AM','1:30 PM','4:00 PM'].map((t, i) => ({
+        label: t,
+        style:'flex:1; height:36px; display:flex; align-items:center; justify-content:center; border-radius:11px; cursor:pointer;'
+          + ' font-family:\'Poppins\'; font-size:12.5px; font-weight:600; '
+          + (i === 0 ? 'background:rgba(0,99,233,.08); border:1.5px solid #0063E9; color:#0063E9;' : 'background:#F8F8F8; color:#595657;')
+      })),
+      hood: [
+        { value:'8 min',  label:'to downtown'   },
+        { value:'74',     label:'walk score'    },
+        { value:'B+',     label:'schools'       },
+        { value:'X',      label:'flood zone'    },
+        { value:'1908',   label:'median build'  },
+        { value:'$0',     label:'HOA'           }
+      ].map((h, i) => ({ ...h,
+        style:'min-width:0; padding:0 10px; ' + (i % 3 === 0 ? 'padding-left:0; ' : '')
+          + (i % 3 === 2 ? '' : 'border-right:1px solid #EEEEEE;') })),
+      bars: [
+        { label:'Mar', h:44, on:false }, { label:'Apr', h:52, on:false },
+        { label:'May', h:60, on:false }, { label:'Jun', h:74, on:false },
+        { label:'Jul', h:78, on:false }, { label:'Aug', h:66, on:true  }
+      ].map(b => ({ label:b.label,
+        style:'width:100%; height:' + b.h + 'px; border-radius:6px 6px 3px 3px; background:'
+          + (b.on ? 'linear-gradient(180deg,#1578FF,#00D6FF)' : 'var(--af-blue-ice)') + ';' })),
+      tabs: [
+        { key:'chat',  icon:'forum',    label:'Chat'    },
+        { key:'map',   icon:'map',      label:'Map'     },
+        { key:'team',  icon:'diversity_3', label:'My Team', count:'2' },
+        { key:'saved', icon:'favorite', label:'Saved',  count:'4' }
+      ].map(x => {
+        const on = tab === x.key;
+        return { icon:x.icon, label:x.label, count:x.count, hasCount: !!x.count,
+          cls: 'ms' + (on ? ' fill' : ''),
+          go: () => this.setState({ tab:x.key }),
+          style:'position:relative; flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px;'
+            + ' padding:7px 0 3px; cursor:pointer; color:' + (on ? '#0063E9' : 'var(--fg-3)') + ';' };
+      })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

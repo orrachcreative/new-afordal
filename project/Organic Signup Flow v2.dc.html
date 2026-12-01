@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+<script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;display=swap">
+<script src="home-ai.js"></script>
+<style>
+body{margin:0;background:#EEF1F6;font-family:'Nunito Sans',sans-serif;color:#221E1F;}
+a{color:#0063E9;text-decoration:none;} a:hover{color:#07448C;}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';}
+</style>
+</helmet>
+
+<div style="padding:72px 80px 96px; display:flex; flex-direction:column; gap:40px; width:max-content;">
+
+  <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px;">
+    <div style="display:flex; flex-direction:column; gap:10px; max-width:900px;">
+      <img src="assets/logos/afordal-horizontal-v1.svg" alt="Afordal" style="height:40px; width:auto; align-self:flex-start;">
+      <h1 style="margin:8px 0 0; font-family:Poppins; font-size:44px; font-weight:600; letter-spacing:-1px; color:#161F40;">Organic visitor → account → matched team</h1>
+      <p style="margin:0; font-size:18px; line-height:1.55; color:#595657; text-wrap:pretty;">Turn an anonymous visitor into an account that's paired with a local agent and loan officer, who are paying Afordal Pros. Each step HOMAi takes the user through makes their affordability estimate more accurate and the lead more valuable. Users who skip onboarding still get listings right away, and a team.</p>
+    </div>
+    <div style="display:flex; gap:20px; font-size:14px; color:#595657;">
+      <div style="display:flex; align-items:center; gap:8px;"><span style="width:28px; height:3px; background:#0063E9; border-radius:2px;"></span>Guided path</div>
+      <div style="display:flex; align-items:center; gap:8px;"><span style="width:28px; height:0; border-top:3px dashed #E76F51;"></span>Skip path</div>
+      <div style="display:flex; align-items:center; gap:8px;"><span style="width:28px; height:0; border-top:3px dotted #66C770;"></span>Re-entry</div>
+    </div>
+  </div><div style="display:grid; grid-template-columns:680px 88px 680px 88px 680px 88px 680px 88px 680px 88px 680px; grid-template-rows:auto 120px auto auto auto; align-items:start;">
+
+    <!-- 01 LANDING -->
+    <div data-screen-label="01 Landing" style="grid-column:1; grid-row:1; display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:4px 10px;">01</span>
+        <span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">Landing page</span>
+        <span style="font-size:13px; color:#595657;">Anonymous · no account</span>
+      </div>
+      <div style="width:680px; height:440px; background:#FFFFFF; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.10); overflow:hidden; display:flex; flex-direction:column;">
+        <div style="height:48px; flex:none; display:flex; align-items:center; gap:18px; padding:0 22px; border-bottom:1px solid #EEEEEE;">
+          <img src="assets/logos/afordal-horizontal-v1.svg" alt="" style="height:22px;">
+          <div style="display:flex; gap:16px; font-size:12px; font-weight:600; color:#333333; margin-left:10px;"><span>Buy</span><span>Sell</span><span>Own</span><span>Calculators</span></div>
+          <div style="flex:1;"></div>
+          <span style="font-size:12px; font-weight:600; color:#0063E9;">Sign In</span>
+          <span style="font-family:Poppins; font-size:11px; font-weight:600; color:#FFFFFF; background:#0063E9; border-radius:999px; padding:7px 14px;">Get Started</span>
+        </div>
+        <div style="flex:1; display:grid; grid-template-columns:1.1fr 1fr; gap:20px; padding:26px 22px 16px;">
+          <div style="display:flex; flex-direction:column; gap:12px; justify-content:center;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:1.2px; color:#0063E9;">POWERED BY HOMEASAP</span>
+            <div style="font-family:Poppins; font-size:30px; line-height:1.1; font-weight:600; letter-spacing:-1px; color:#161F40;">See what you can really afford.</div>
+            <div style="font-size:13px; line-height:1.5; color:#595657;">Search homes with real monthly payments, not just list prices.</div>
+            <div style="display:flex; align-items:center; gap:8px; height:40px; border:1px solid #EEEEEE; border-radius:12px; padding:0 4px 0 12px; box-shadow:0 2px 6px rgba(0,0,0,.08);">
+              <span class="ms" style="font-size:18px; color:#595657;">location_on</span>
+              <span style="flex:1; font-size:12px; color:#595657;">Austin, TX</span>
+              <span style="font-family:Poppins; font-size:11px; font-weight:600; color:#FFFFFF; background:#0063E9; border-radius:9px; padding:8px 12px;">Search Homes</span>
+            </div>
+            <div style="font-size:11px; color:#595657;">or <span style="color:#0063E9; font-weight:700;">Get Started</span>. It's free and takes 1 minute.</div>
+          </div>
+          <div style="position:relative; border-radius:14px; overflow:hidden; background:#CEE3FF;">
+            <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=800&amp;q=70&amp;auto=format&amp;fit=crop" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+            <div style="position:absolute; left:12px; bottom:12px; background:rgba(255,255,255,.94); border-radius:12px; padding:10px 12px; box-shadow:0 6px 16px rgba(0,0,0,.16); display:flex; flex-direction:column; gap:2px;">
+              <span style="font-size:10px; color:#595657;">Est. payment</span>
+              <span style="font-family:Poppins; font-size:16px; font-weight:600; color:#161F40;">$2,146/mo</span>
+            </div>
+          </div>
+        </div>
+        <div style="flex:none; display:flex; align-items:center; gap:10px; padding:0 22px 18px;">
+          <span style="font-size:11px; font-weight:700; color:#333333; white-space:nowrap;">Homes near you</span>
+          <div style="flex:1; display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
+            <div style="height:44px; border-radius:8px; overflow:hidden; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=300&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
+            <div style="height:44px; border-radius:8px; overflow:hidden; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1574259392081-dbe3c19cd15e?w=300&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
+            <div style="height:44px; border-radius:8px; overflow:hidden; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1492889971304-ac16ab4a4a5a?w=300&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
+            <div style="height:44px; border-radius:8px; overflow:hidden; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1508330570239-ce7cabceee22?w=300&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.5; color:#333333;">
+          <div><b>Entry:</b> ads, SEO, shared listing links, the blog, or a <b>Pro's own Afordal Home Search</b>, which is co-branded and skips matching in <a href="#s05">05</a>.</div>
+          <div><b>Goes to 02:</b> clicking Get Started, saving a home, viewing a 3rd listing, or asking HOMAi.</div>
+          <div><b>Search Homes</b> works without an account: the listings in <a href="#s07">07</a> show right away, and the account gate only appears on a save.</div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="grid-column:2; grid-row:1; height:440px; margin-top:40px; display:flex; align-items:center; justify-content:center;">
+      <div style="flex:1; height:3px; background:#0063E9; margin-left:12px;"></div><span class="ms" style="font-size:28px; color:#0063E9; margin-left:-10px;">chevron_right</span>
+    </div>
+
+    <!-- 02 SIGN UP -->
+    <div data-screen-label="02 Create account" style="grid-column:3; grid-row:1; display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:4px 10px;">02</span>
+        <span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">Create account</span>
+        <span style="font-size:13px; color:#595657;">One step, social first</span>
+      </div>
+      <div style="width:680px; height:440px; background:#161F40; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.10); overflow:hidden; display:grid; grid-template-columns:1fr 1.15fr;">
+        <div style="position:relative; padding:28px 24px; display:flex; flex-direction:column; gap:16px; color:#FFFFFF;">
+          <img src="assets/logos/afordal-horizontal-v3.svg" alt="" style="height:22px; align-self:flex-start;">
+          <div style="font-family:Poppins; font-size:22px; line-height:1.2; font-weight:600; letter-spacing:-.4px; margin-top:12px;">Your free home plan starts here.</div>
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:12px;">
+            <div style="display:flex; gap:8px; align-items:center;"><span class="ms" style="font-size:18px; color:#00D6FF;">favorite</span>Save homes and searches</div>
+            <div style="display:flex; gap:8px; align-items:center;"><span class="ms" style="font-size:18px; color:#00D6FF;">calculate</span>See your real monthly payment</div>
+            <div style="display:flex; gap:8px; align-items:center;"><span class="ms" style="font-size:18px; color:#00D6FF;">forum</span>Ask HOMAi anything, 24/7</div>
+          </div>
+          <div style="flex:1;"></div>
+          <div style="font-size:11px; color:#BABABA;">No credit pull. No commitment.</div>
+        </div>
+        <div style="background:#FFFFFF; margin:12px; border-radius:14px; padding:22px 22px; display:flex; flex-direction:column; gap:10px;">
+          <div style="font-family:Poppins; font-size:17px; font-weight:600; color:#161F40;">Create your free account</div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:8px; height:36px; border:1px solid #EEEEEE; border-radius:10px; font-size:12px; font-weight:700; color:#221E1F;"><span style="font-family:Poppins; font-weight:700; color:#0063E9;">G</span>Continue with Google</div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:8px; height:36px; border-radius:10px; font-size:12px; font-weight:700; color:#FFFFFF; background:#221E1F;"><span class="ms" style="font-size:16px;">phone_iphone</span>Continue with Apple</div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:10px; color:#595657;"><span style="flex:1; height:1px; background:#EEEEEE;"></span>or<span style="flex:1; height:1px; background:#EEEEEE;"></span></div>
+          <div style="display:flex; flex-direction:column; gap:4px;"><span style="font-size:10px; font-weight:700; color:#333333;">Email</span><div style="height:34px; border:1px solid #0063E9; border-radius:10px; display:flex; align-items:center; padding:0 10px; font-size:12px; color:#221E1F;">jordan.reyes@gmail.com</div></div>
+          <div style="height:38px; border-radius:999px; background:#0063E9; color:#FFFFFF; font-family:Poppins; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:4px;">Continue with Email</div>
+          <div style="font-size:10px; line-height:1.4; color:#595657; text-align:center;">We'll email a 6-digit code. No password needed.</div>
+          <div style="flex:1;"></div>
+          <div style="font-size:11px; color:#595657; text-align:center;">Already have an account? <span style="color:#0063E9; font-weight:700;">Sign In</span></div>
+        </div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.5; color:#333333;">
+          <div><b>Passwordless:</b> email code, Google or Apple. Name comes from SSO or is asked in 03.</div>
+          <div><b>Context carries over:</b> a saved home, a search or a HOMAi question is completed right after signup.</div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="grid-column:4; grid-row:1; height:440px; margin-top:40px; display:flex; align-items:center; justify-content:center;">
+      <div style="flex:1; height:3px; background:#0063E9; margin-left:12px;"></div><span class="ms" style="font-size:28px; color:#0063E9; margin-left:-10px;">chevron_right</span>
+    </div>
+
+    <!-- 03 GOAL -->
+    <div data-screen-label="03 Goal" style="grid-column:5; grid-row:1; display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:4px 10px;">03</span>
+        <span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">Pick a goal</span>
+        <span style="font-size:13px; color:#595657;">Step 1 of 2 · skippable</span>
+      </div>
+      <div style="width:680px; height:440px; background:#FFFFFF; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.10); overflow:hidden; display:flex; flex-direction:column;">
+        <div style="height:4px; background:#EEEEEE;"><div style="width:50%; height:100%; background:linear-gradient(90deg,#1578FF 0%,#00D6FF 100%);"></div></div>
+        <div style="height:44px; flex:none; display:flex; align-items:center; padding:0 22px;">
+          <img src="assets/logos/afordal-horizontal-v1.svg" alt="" style="height:20px;">
+          <div style="flex:1;"></div>
+          <span style="font-size:12px; font-weight:700; color:#595657; border:1px dashed #E76F51; border-radius:999px; padding:4px 10px;">Skip for now</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:16px; padding:10px 40px 22px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <home-ai state="answering" size="44" variant="disc"></home-ai>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <span style="font-family:Poppins; font-size:20px; font-weight:600; letter-spacing:-.3px; color:#161F40;">Hi Jordan, I'm HOMAi.</span>
+              <span style="font-size:13px; color:#595657;">What brings you to Afordal?</span>
+            </div>
+          </div>
+          <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="border:2px solid #0063E9; background:rgba(0,99,233,.06); border-radius:14px; padding:14px; display:flex; gap:10px; align-items:flex-start;"><span class="ms" style="font-size:24px; color:#0063E9;">home</span><div style="display:flex; flex-direction:column; gap:2px;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#161F40;">Buy a home</span><span style="font-size:11px; color:#595657;">Find what fits my budget</span></div></div>
+            <div style="border:1px solid #EEEEEE; border-radius:14px; padding:14px; display:flex; gap:10px; align-items:flex-start;"><span class="ms" style="font-size:24px; color:#07448C;">sell</span><div style="display:flex; flex-direction:column; gap:2px;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#161F40;">Sell my home</span><span style="font-size:11px; color:#595657;">What's it worth today?</span></div></div>
+            <div style="border:1px solid #EEEEEE; border-radius:14px; padding:14px; display:flex; gap:10px; align-items:flex-start;"><span class="ms" style="font-size:24px; color:#07448C;">swap_horiz</span><div style="display:flex; flex-direction:column; gap:2px;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#161F40;">Buy and sell</span><span style="font-size:11px; color:#595657;">Move up or downsize</span></div></div>
+            <div style="border:1px solid #EEEEEE; border-radius:14px; padding:14px; display:flex; gap:10px; align-items:flex-start;"><span class="ms" style="font-size:24px; color:#07448C;">savings</span><div style="display:flex; flex-direction:column; gap:2px;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#161F40;">Own: equity and refi</span><span style="font-size:11px; color:#595657;">Lower my payment</span></div></div>
+          </div>
+          <div style="flex:1;"></div>
+          <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:12px; color:#595657;">Not sure yet? <span style="color:#0063E9; font-weight:700;">Just show me homes</span></span>
+            <span style="font-family:Poppins; font-size:12px; font-weight:600; color:#FFFFFF; background:#0063E9; border-radius:999px; padding:10px 22px;">Continue</span>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.5; color:#333333;">
+          <div><b>Preselected</b> if the visitor came in from a listing or search (Buy) or a home value page (Sell).</div>
+          <div><b>Skip</b> or <b>Just show me homes</b> sets the goal to Buy (inferred) and opens <a href="#s07">07</a>.</div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="grid-column:6; grid-row:1; height:440px; margin-top:40px; display:flex; align-items:center; justify-content:center;">
+      <div style="flex:1; height:3px; background:#0063E9; margin-left:12px;"></div><span class="ms" style="font-size:28px; color:#0063E9; margin-left:-10px;">chevron_right</span>
+    </div>
+
+    <!-- 04 TAILOR -->
+    <div id="s04" data-screen-label="04 Tailor" style="grid-column:7; grid-row:1; display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:4px 10px;">04</span>
+        <span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">Tailor the goal</span>
+        <span style="font-size:13px; color:#595657;">Step 2 of 2 · Buy shown</span>
+      </div>
+      <div style="width:680px; height:440px; background:#FFFFFF; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.10); overflow:hidden; display:flex; flex-direction:column;">
+        <div style="height:4px; background:linear-gradient(90deg,#1578FF 0%,#00D6FF 100%);"></div>
+        <div style="height:44px; flex:none; display:flex; align-items:center; gap:10px; padding:0 22px;">
+          <span class="ms" style="font-size:20px; color:#333333;">arrow_back</span>
+          <div style="flex:1;"></div>
+          <span style="font-size:12px; font-weight:700; color:#595657;">Skip for now</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; gap:16px; padding:4px 48px 22px;">
+          <div style="font-family:Poppins; font-size:20px; font-weight:600; letter-spacing:-.3px; color:#161F40;">Let's find homes that fit.</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <span style="font-size:11px; font-weight:700; color:#333333;">Where are you looking?</span>
+            <div style="height:36px; border:1px solid #EEEEEE; border-radius:10px; display:flex; align-items:center; gap:6px; padding:0 8px;">
+              <span style="font-size:11px; font-weight:700; color:#0063E9; background:rgba(0,99,233,.08); border-radius:999px; padding:4px 10px;">Austin, TX ×</span>
+              <span style="font-size:11px; font-weight:700; color:#0063E9; background:rgba(0,99,233,.08); border-radius:999px; padding:4px 10px;">Round Rock ×</span>
+              <span style="font-size:11px; color:#595657;">Add a city or ZIP</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between;"><span style="font-size:11px; font-weight:700; color:#333333;">Comfortable monthly payment</span><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#161F40;">$2,400/mo</span></div>
+            <div style="position:relative; height:6px; border-radius:999px; background:#EEEEEE;"><div style="width:48%; height:100%; border-radius:999px; background:#0063E9;"></div><div style="position:absolute; left:48%; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:#FFFFFF; border:3px solid #0063E9; box-sizing:border-box;"></div></div>
+            <span style="font-size:10px; color:#595657;">About a $385,000 home with 10% down. You can fine-tune this later.</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <span style="font-size:11px; font-weight:700; color:#333333;">When do you want to move?</span>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+              <span style="text-align:center; font-size:11px; font-weight:700; color:#595657; border:1px solid #EEEEEE; border-radius:10px; padding:8px 0;">ASAP</span>
+              <span style="text-align:center; font-size:11px; font-weight:700; color:#0063E9; border:2px solid #0063E9; background:rgba(0,99,233,.06); border-radius:10px; padding:7px 0;">3–6 months</span>
+              <span style="text-align:center; font-size:11px; font-weight:700; color:#595657; border:1px solid #EEEEEE; border-radius:10px; padding:8px 0;">6–12 months</span>
+              <span style="text-align:center; font-size:11px; font-weight:700; color:#595657; border:1px solid #EEEEEE; border-radius:10px; padding:8px 0;">Exploring</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#333333;"><span style="width:28px; height:16px; border-radius:999px; background:#0063E9; position:relative;"><span style="position:absolute; right:2px; top:2px; width:12px; height:12px; border-radius:50%; background:#FFFFFF;"></span></span>This is my first home</div>
+          <div style="flex:1;"></div>
+          <span style="align-self:flex-end; font-family:Poppins; font-size:12px; font-weight:600; color:#FFFFFF; background:#0063E9; border-radius:999px; padding:10px 22px;">Show My Matches</span>
+        </div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.5; color:#333333;">
+          <div><b>Questions change by goal.</b> Sell: address and home value. Own: rate, balance and equity. Buy and sell: both, in sequence.</div>
+          <div><b>All fields are optional.</b> Location is prefilled from IP. Payment comes first, then price is derived from it.</div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="grid-column:8; grid-row:1; height:440px; margin-top:40px; display:flex; align-items:center; justify-content:center;">
+      <div style="flex:1; height:3px; background:#0063E9; margin-left:12px;"></div><span class="ms" style="font-size:28px; color:#0063E9; margin-left:-10px;">chevron_right</span>
+    </div>
+
+    <!-- 05 TEAM -->
+    <div id="s05" data-screen-label="05 Meet your team" style="grid-column:9; grid-row:1; display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:4px 10px;">05</span>
+        <span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">Meet your team</span>
+        <span style="font-size:13px; color:#595657;">Local agent and loan officer</span>
+      </div>
+      <div style="width:680px; height:440px; background:#FFFFFF; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.10); overflow:hidden; display:flex; flex-direction:column;">
+        <div style="height:4px; background:linear-gradient(90deg,#1578FF 0%,#00D6FF 100%);"></div>
+        <div style="flex:1; display:flex; flex-direction:column; gap:16px; padding:26px 40px 22px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <home-ai state="success" size="44" variant="disc"></home-ai>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <span style="font-family:Poppins; font-size:20px; font-weight:600; letter-spacing:-.3px; color:#161F40;">I paired you with a local team.</span>
+              <span style="font-size:13px; color:#595657;">They know Austin and work with first-time buyers.</span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div style="border:1px solid #EEEEEE; border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+              <div style="display:flex; align-items:center; gap:10px;"><span style="width:48px; height:48px; border-radius:50%; background:#07448C; color:#FFFFFF; font-family:Poppins; font-size:16px; font-weight:600; display:flex; align-items:center; justify-content:center;">MD</span><div style="display:flex; flex-direction:column; gap:1px;"><span style="font-size:10px; font-weight:700; letter-spacing:.8px; color:#0063E9;">YOUR AGENT</span><span style="font-family:Poppins; font-size:14px; font-weight:600; color:#161F40;">Maria Delgado</span><span style="font-size:11px; color:#595657;">Keller Williams Austin</span></div></div>
+              <div style="display:flex; flex-direction:column; gap:4px; font-size:11px; color:#333333;"><span>Specializes in first-time buyers</span><span>Speaks English and Spanish</span></div>
+              <span style="text-align:center; font-size:11px; font-weight:700; color:#0063E9; border:1px solid #0063E9; border-radius:999px; padding:6px 0;">Say Hi</span>
+            </div>
+            <div style="border:1px solid #EEEEEE; border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+              <div style="display:flex; align-items:center; gap:10px;"><span style="width:48px; height:48px; border-radius:50%; background:#0063E9; color:#FFFFFF; font-family:Poppins; font-size:16px; font-weight:600; display:flex; align-items:center; justify-content:center;">CP</span><div style="display:flex; flex-direction:column; gap:1px;"><span style="font-size:10px; font-weight:700; letter-spacing:.8px; color:#0063E9;">YOUR LOAN OFFICER</span><span style="font-family:Poppins; font-size:14px; font-weight:600; color:#161F40;">Chris Patel</span><span style="font-size:11px; color:#595657;">NMLS #1234567 · HomeASAP Lending</span></div></div>
+              <div style="display:flex; flex-direction:column; gap:4px; font-size:11px; color:#333333;"><span>Can pre-qualify you today</span><span>No hard credit pull</span></div>
+              <span style="text-align:center; font-size:11px; font-weight:700; color:#0063E9; border:1px solid #0063E9; border-radius:999px; padding:6px 0;">Say Hi</span>
+            </div>
+          </div>
+          <div style="flex:1;"></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+            <span style="font-size:11px; color:#595657;">Already working with someone? <span style="color:#0063E9; font-weight:700;">Add my agent</span></span>
+            <span style="font-family:Poppins; font-size:12px; font-weight:600; color:#FFFFFF; background:#0063E9; border-radius:999px; padding:10px 22px;">Continue</span>
+          </div>
+          <span style="font-size:10px; line-height:1.4; color:#595657;">Agents and loan officers on Afordal are paid members. You're matched by location and goal, and you can change your team anytime.</span>
+        </div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.5; color:#333333;">
+          <div><b>Matching:</b> market, goal, language, then the Pro's plan tier and capacity. Agent and LO are paired as a partnered team when one exists.</div>
+          <div><b>From a Pro's Home Search:</b> no matching. "Your agent" is that Pro, and their partnered LO fills the second card.</div>
+          <div><b>Paid-membership disclosure</b> is shown in plain language. "Add my agent" invites their own agent to join Afordal.</div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="grid-column:10; grid-row:1; height:440px; margin-top:40px; display:flex; align-items:center; justify-content:center;">
+      <div style="flex:1; height:3px; background:#0063E9; margin-left:12px;"></div><span class="ms" style="font-size:28px; color:#0063E9; margin-left:-10px;">chevron_right</span>
+    </div>
+
+    <!-- 06 GOAL HOME -->
+    <div data-screen-label="06 Goal home" style="grid-column:11; grid-row:1; display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#0063E9; border-radius:999px; padding:4px 10px;">06</span>
+        <span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">&nbsp;BSE&nbsp;App</span>
+        <span style="font-size:13px; color:#595657;">Focused on: Buy in Austin</span>
+      </div>
+      <div style="width:680px; height:440px; background:#F8F8F8; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.10); overflow:hidden; display:flex; flex-direction:column;">
+        <div style="height:48px; flex:none; display:flex; align-items:center; gap:18px; padding:0 20px; background:#FFFFFF; border-bottom:1px solid #EEEEEE;">
+          <img src="assets/logos/afordal-horizontal-v1.svg" alt="" style="height:20px;">
+          <div style="display:flex; gap:14px; font-size:12px; font-weight:700; color:#595657; margin-left:6px;"><span style="color:#0063E9;">My Plan</span><span>Search</span><span>Saved</span></div>
+          <div style="flex:1;"></div>
+          <span style="width:26px; height:26px; border-radius:50%; background:#07448C; color:#FFFFFF; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">JR</span>
+        </div>
+        <div style="flex:1; display:grid; grid-template-columns:230px minmax(0,1fr); gap:14px; padding:16px;">
+          <div style="background:#FFFFFF; border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+            <span style="font-size:10px; font-weight:700; letter-spacing:1px; color:#0063E9;">YOUR PLAN</span>
+            <span style="font-family:Poppins; font-size:15px; font-weight:600; line-height:1.25; color:#161F40;">Buy your first home in 3–6 months</span>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:12px;">
+              <div style="display:flex; gap:8px; align-items:center; color:#333333;"><span class="ms" style="font-size:18px; color:#66C770;">check_circle</span>Set your budget</div>
+              <div style="display:flex; gap:8px; align-items:center; color:#161F40; font-weight:700;"><span class="ms" style="font-size:18px; color:#0063E9;">radio_button_checked</span>Get pre-qualified</div>
+              <div style="display:flex; gap:8px; align-items:center; color:#595657;"><span class="ms" style="font-size:18px; color:#BABABA;">radio_button_unchecked</span>Tour homes</div>
+              <div style="display:flex; gap:8px; align-items:center; color:#595657;"><span class="ms" style="font-size:18px; color:#BABABA;">radio_button_unchecked</span>Make an offer</div>
+            </div>
+            <div style="flex:1;"></div>
+            <span style="text-align:center; font-family:Poppins; font-size:11px; font-weight:600; color:#FFFFFF; background:#0063E9; border-radius:999px; padding:9px 0;">Get Pre-Qualified</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
+            <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:10px;">
+              <div style="background:#FFFFFF; border-radius:12px; padding:10px 12px; box-shadow:0 2px 6px rgba(0,0,0,.06); display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:10px; font-weight:700; letter-spacing:.8px; color:#595657;">BUYING POWER</span><span style="font-size:10px; font-weight:700; color:#E76F51;">Rough</span></div>
+                <span style="font-family:Poppins; font-size:15px; font-weight:600; color:#161F40;">$350K – $420K</span>
+                <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:3px;"><span style="height:4px; border-radius:2px; background:#0063E9;"></span><span style="height:4px; border-radius:2px; background:#0063E9;"></span><span style="height:4px; border-radius:2px; background:#EEEEEE;"></span><span style="height:4px; border-radius:2px; background:#EEEEEE;"></span><span style="height:4px; border-radius:2px; background:#EEEEEE;"></span></div>
+                <span style="font-size:10px; color:#0063E9; font-weight:700;">Add income to narrow this ›</span>
+              </div>
+              <div style="background:#FFFFFF; border-radius:12px; padding:10px 12px; box-shadow:0 2px 6px rgba(0,0,0,.06); display:flex; flex-direction:column; gap:8px;">
+                <span style="font-size:10px; font-weight:700; letter-spacing:.8px; color:#595657;">YOUR TEAM</span>
+                <div style="display:flex; align-items:center; gap:8px;"><div style="display:flex;"><span style="width:26px; height:26px; border-radius:50%; background:#07448C; color:#FFFFFF; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; border:2px solid #FFFFFF;">MD</span><span style="width:26px; height:26px; border-radius:50%; background:#0063E9; color:#FFFFFF; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; border:2px solid #FFFFFF; margin-left:-8px;">CP</span></div><span style="font-size:11px; color:#333333; line-height:1.3;">Maria and Chris</span></div>
+                <span style="font-size:10px; color:#0063E9; font-weight:700;">Message your team ›</span>
+              </div>
+            </div>
+            <div style="flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;">
+              <div style="background:#FFFFFF; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 6px rgba(0,0,0,.06);"><div style="flex:1; min-height:0; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1574259392081-dbe3c19cd15e?w=400&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover; display:block;"></div><div style="padding:8px 10px; display:flex; flex-direction:column; gap:2px;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#161F40;">$2,180/mo</span><span style="font-size:10px; color:#595657;">$362,000 · 3 bd · 2 ba</span></div></div>
+              <div style="background:#FFFFFF; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 6px rgba(0,0,0,.06);"><div style="flex:1; min-height:0; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1722020287826-130aac89df7b?w=400&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover; display:block;"></div><div style="padding:8px 10px; display:flex; flex-direction:column; gap:2px;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#161F40;">$2,295/mo</span><span style="font-size:10px; color:#595657;">$379,900 · 3 bd · 2 ba</span></div></div>
+              <div style="background:#FFFFFF; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 6px rgba(0,0,0,.06);"><div style="flex:1; min-height:0; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1618179452798-125f6706ba56?w=400&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover; display:block;"></div><div style="padding:8px 10px; display:flex; flex-direction:column; gap:2px;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#161F40;">$2,360/mo</span><span style="font-size:10px; color:#595657;">$389,000 · 4 bd · 2 ba</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.5; color:#333333;">
+          <div><b>The goal, the team and buying power</b> all sit above the fold. The next plan step is the one primary CTA, and it's owned by the LO (pre-qual).</div>
+          <div><b>Other goals:</b> Sell opens home value and the listing plan. Own opens equity and refi options.</div>
+        </div>
+      </sc-if>
+    </div>
+
+    <!-- CONNECTORS -->
+    <div style="grid-column:5; grid-row:2; display:flex; flex-direction:column; align-items:center; padding-top:16px;">
+      <div style="display:flex; align-items:center; gap:12px; height:100%;">
+        <div style="display:flex; flex-direction:column; align-items:center; height:100%;"><div style="flex:1; border-left:3px dashed #E76F51;"></div><span class="ms" style="font-size:28px; color:#E76F51; margin-top:-12px;">keyboard_arrow_down</span></div>
+        <span style="font-family:Poppins; font-size:14px; font-weight:600; color:#E76F51; background:#FFFFFF; border-radius:999px; padding:6px 14px; box-shadow:0 1px 2px rgba(0,0,0,.1);">Skip for now / Just show me homes</span>
+      </div>
+    </div>
+    <div style="grid-column:7; grid-row:2; display:flex; flex-direction:column; align-items:center; padding-top:16px;">
+      <div style="display:flex; align-items:center; gap:12px; height:100%;">
+        <div style="display:flex; flex-direction:column; align-items:center; height:100%;"><span class="ms" style="font-size:28px; color:#66C770; margin-bottom:-12px;">keyboard_arrow_up</span><div style="flex:1; border-left:3px dotted #66C770;"></div></div>
+        <span style="font-family:Poppins; font-size:14px; font-weight:600; color:#2E7D36; background:#FFFFFF; border-radius:999px; padding:6px 14px; box-shadow:0 1px 2px rgba(0,0,0,.1);">Personalize → resumes at step 2, goal = Buy</span>
+      </div>
+    </div>
+
+    <!-- LEGEND / RULES -->
+    <div style="grid-column:1 / span 3; grid-row:3; padding-top:40px; padding-right:40px;">
+      <div style="background:#FFFFFF; border-radius:16px; padding:28px 32px; display:flex; flex-direction:column; gap:16px; box-shadow:0 2px 6px rgba(0,0,0,.06); max-width:1100px;">
+        <span style="font-size:12px; font-weight:700; letter-spacing:1.2px; color:#E76F51;">SKIP PATH RULES</span>
+        <div style="font-family:Poppins; font-size:24px; font-weight:600; letter-spacing:-.3px; color:#161F40;">No goal? Show listings right away and personalize later.</div>
+        <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 32px; font-size:15px; line-height:1.5; color:#333333;">
+          <div><b>Default goal is Buy (inferred).</b> It's stored as <i>inferred</i>, not <i>chosen</i>, so the Pro Workspace can tell them apart.</div>
+          <div><b>Location:</b> IP city, else the last search, else the agent's market (referral).</div>
+          <div><b>No budget filter.</b> Cards still show an estimated payment based on market defaults.</div>
+          <div><b>One nudge, once:</b> after 3 listing views or the first save. If dismissed, it waits 7 days.</div>
+          <div><b>Nothing is lost:</b> saves and searches made before setting a goal stay in the account.</div>
+          <div><b>Always reachable:</b> the "Personalize" chip in search and "Set my goal" in the profile menu.</div><div><b>Team still assigned:</b> skipping the goal never skips matching. Every account has a Pro owner.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 07 DEFAULT BUYER -->
+    <div id="s07" data-screen-label="07 Default buyer" style="grid-column:5; grid-row:3; display:flex; flex-direction:column; gap:14px; padding-top:8px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#E76F51; border-radius:999px; padding:4px 10px;">07</span>
+        <span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">Listings right away</span>
+        <span style="font-size:13px; color:#595657;">Default buyer view</span>
+      </div>
+      <div style="width:680px; height:440px; background:#FFFFFF; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.10); overflow:hidden; display:flex; flex-direction:column;">
+        <div style="height:48px; flex:none; display:flex; align-items:center; gap:14px; padding:0 20px; border-bottom:1px solid #EEEEEE;">
+          <img src="assets/logos/afordal-horizontal-v1.svg" alt="" style="height:20px;">
+          <div style="flex:1; height:30px; border:1px solid #EEEEEE; border-radius:999px; display:flex; align-items:center; gap:6px; padding:0 12px; font-size:11px; color:#333333;"><span class="ms" style="font-size:16px; color:#595657;">search</span>Austin, TX</div>
+          <span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#333333; border:1px solid #EEEEEE; border-radius:999px; padding:3px 10px 3px 3px;"><span style="width:22px; height:22px; border-radius:50%; background:#07448C; color:#FFFFFF; font-size:9px; display:flex; align-items:center; justify-content:center;">MD</span>Your local agent</span>
+          <span style="width:26px; height:26px; border-radius:50%; background:#07448C; color:#FFFFFF; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">JR</span>
+        </div>
+        <div style="flex:none; display:flex; align-items:center; gap:6px; padding:10px 20px;">
+          <span style="display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700; color:#FFFFFF; background:linear-gradient(90deg,#1578FF 0%,#00D6FF 100%); border-radius:999px; padding:5px 10px;"><span class="ms" style="font-size:14px;">tune</span>Personalize</span>
+          <span style="font-size:11px; font-weight:700; color:#333333; border:1px solid #EEEEEE; border-radius:999px; padding:4px 10px;">Price</span>
+          <span style="font-size:11px; font-weight:700; color:#333333; border:1px solid #EEEEEE; border-radius:999px; padding:4px 10px;">Beds</span>
+          <span style="font-size:11px; font-weight:700; color:#333333; border:1px solid #EEEEEE; border-radius:999px; padding:4px 10px;">Home type</span>
+          <div style="flex:1;"></div>
+          <span style="font-size:11px; color:#595657;">209 homes · Newest</span>
+        </div>
+        <div style="flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:1fr 1fr; gap:10px; padding:0 20px 16px; min-height:0;">
+          <div style="border-radius:12px; overflow:hidden; display:flex; flex-direction:column; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.06);"><div style="position:relative; flex:1; min-height:0; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=400&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover; display:block;"><span class="ms" style="position:absolute; top:6px; right:6px; font-size:18px; color:#FFFFFF;">favorite</span></div><div style="padding:6px 10px; display:flex; justify-content:space-between; align-items:baseline;"><span style="font-family:Poppins; font-size:12px; font-weight:600; color:#161F40;">$415,000</span><span style="font-size:10px; color:#595657;">~$2,520/mo</span></div></div>
+          <div style="border-radius:12px; overflow:hidden; display:flex; flex-direction:column; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.06);"><div style="position:relative; flex:1; min-height:0; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=400&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover; display:block;"><span class="ms" style="position:absolute; top:6px; right:6px; font-size:18px; color:#FFFFFF;">favorite</span></div><div style="padding:6px 10px; display:flex; justify-content:space-between; align-items:baseline;"><span style="font-family:Poppins; font-size:12px; font-weight:600; color:#161F40;">$549,000</span><span style="font-size:10px; color:#595657;">~$3,310/mo</span></div></div>
+          <div style="border-radius:12px; overflow:hidden; display:flex; flex-direction:column; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.06);"><div style="position:relative; flex:1; min-height:0; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1492889971304-ac16ab4a4a5a?w=400&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover; display:block;"><span class="ms" style="position:absolute; top:6px; right:6px; font-size:18px; color:#FFFFFF;">favorite</span></div><div style="padding:6px 10px; display:flex; justify-content:space-between; align-items:baseline;"><span style="font-family:Poppins; font-size:12px; font-weight:600; color:#161F40;">$362,000</span><span style="font-size:10px; color:#595657;">~$2,180/mo</span></div></div>
+          <div style="border-radius:12px; overflow:hidden; display:flex; flex-direction:column; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.06);"><div style="position:relative; flex:1; min-height:0; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1508330570239-ce7cabceee22?w=400&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover; display:block;"><span class="ms" style="position:absolute; top:6px; right:6px; font-size:18px; color:#FFFFFF;">favorite</span></div><div style="padding:6px 10px; display:flex; justify-content:space-between; align-items:baseline;"><span style="font-family:Poppins; font-size:12px; font-weight:600; color:#161F40;">$298,500</span><span style="font-size:10px; color:#595657;">~$1,840/mo</span></div></div>
+          <div style="border-radius:12px; overflow:hidden; display:flex; flex-direction:column; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.06);"><div style="position:relative; flex:1; min-height:0; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1590354893781-90ed27ce7ce9?w=400&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover; display:block;"><span class="ms" style="position:absolute; top:6px; right:6px; font-size:18px; color:#FFFFFF;">favorite</span></div><div style="padding:6px 10px; display:flex; justify-content:space-between; align-items:baseline;"><span style="font-family:Poppins; font-size:12px; font-weight:600; color:#161F40;">$639,000</span><span style="font-size:10px; color:#595657;">~$3,850/mo</span></div></div>
+          <div style="border-radius:12px; overflow:hidden; display:flex; flex-direction:column; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.06);"><div style="position:relative; flex:1; min-height:0; background:#CEE3FF;"><img src="https://images.unsplash.com/photo-1722020287826-130aac89df7b?w=400&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="width:100%; height:100%; object-fit:cover; display:block;"><span class="ms" style="position:absolute; top:6px; right:6px; font-size:18px; color:#FFFFFF;">favorite</span></div><div style="padding:6px 10px; display:flex; justify-content:space-between; align-items:baseline;"><span style="font-family:Poppins; font-size:12px; font-weight:600; color:#161F40;">$379,900</span><span style="font-size:10px; color:#595657;">~$2,295/mo</span></div></div>
+        </div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.5; color:#333333;">
+          <div><b>No empty state, no extra steps.</b> Nearby homes, newest first, with an estimated payment on every card.</div>
+          <div><b>A team is still matched</b> by location and shown in the header. The lead goes to the Pros flagged <i>Browsing</i>, so they nurture lightly instead of calling.</div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="grid-column:6; grid-row:3; height:440px; margin-top:48px; display:flex; align-items:center; justify-content:center;">
+      <div style="flex:1; border-top:3px dashed #E76F51; margin-left:12px;"></div><span class="ms" style="font-size:28px; color:#E76F51; margin-left:-10px;">chevron_right</span>
+    </div>
+
+    <!-- 08 NUDGE -->
+    <div data-screen-label="08 HOMAi nudge" style="grid-column:7; grid-row:3; display:flex; flex-direction:column; gap:14px; padding-top:8px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#E76F51; border-radius:999px; padding:4px 10px;">08</span>
+        <span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">HOMAi nudge</span>
+        <span style="font-size:13px; color:#595657;">After 3 views or the first save</span>
+      </div>
+      <div style="position:relative; width:680px; height:440px; background:#FFFFFF; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.10); overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=900&amp;q=60&amp;auto=format&amp;fit=crop" alt="" style="position:absolute; left:0; top:0; width:100%; height:250px; object-fit:cover;">
+        <div style="position:absolute; left:20px; top:266px; display:flex; flex-direction:column; gap:4px;">
+          <span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">$549,000</span>
+          <span style="font-size:12px; color:#595657;">4 bd · 3 ba · 2,410 sqft · 1208 Larkwood Dr, Austin</span>
+        </div>
+        <div style="position:absolute; right:16px; bottom:16px; width:330px; background:#FFFFFF; border-radius:16px; box-shadow:0 12px 32px rgba(0,0,0,.25); padding:16px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <home-ai state="listening" size="36" variant="disc"></home-ai>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-family:Poppins; font-size:14px; font-weight:600; color:#161F40;">Saved! Want homes that fit your budget?</span>
+              <span style="font-size:12px; line-height:1.45; color:#595657;">Answer 3 quick questions and I'll rank homes by what you can comfortably pay.</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end;">
+            <span style="font-size:12px; font-weight:700; color:#595657; padding:8px 12px;">Not Now</span>
+            <span style="font-family:Poppins; font-size:12px; font-weight:600; color:#FFFFFF; background:#0063E9; border-radius:999px; padding:8px 16px;">Personalize</span>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.5; color:#333333;">
+          <div><b>A card, not a modal.</b> It never blocks the listing.</div>
+          <div><b>Personalize</b> goes to <a href="#s04">04</a> with Buy preset (step 1 is skipped). <b>Not Now</b> snoozes it for 7 days.</div><div>This is rung 1 of the nudge ladder below. Each next action unlocks the next rung.</div>
+        </div>
+      </sc-if>
+    </div>
+
+
+    <!-- NUDGE LADDER -->
+    <div data-screen-label="HOMAi nudge ladder" style="grid-column:1 / -1; grid-row:4; padding-top:96px; display:flex; flex-direction:column; gap:24px;">
+      <div style="display:flex; flex-direction:column; gap:8px; max-width:1200px;">
+        <span style="font-size:12px; font-weight:700; letter-spacing:1.2px; color:#0063E9;">AFTER ONBOARDING · HOMAi NUDGE LADDER</span>
+        <span style="font-family:Poppins; font-size:32px; font-weight:600; letter-spacing:-.6px; color:#161F40;">Every new action earns the next question, and a sharper estimate.</span>
+        <span style="font-size:17px; line-height:1.55; color:#595657; text-wrap:pretty;">HOMAi asks for one thing at a time, tied to what the user just did, and teaches the idea behind it. Each rung narrows the buying-power range, raises the lead's readiness in the Pro Workspace, and hands off to the agent or LO at the right moment.</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px;">
+        <div style="background:#FFFFFF; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:12px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:3px 10px;">1</span><span style="font-size:12px; font-weight:700; color:#E76F51;">Rough</span></div>
+          <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:3px;"><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span></div>
+          <span style="font-family:Poppins; font-size:17px; font-weight:600; letter-spacing:-.2px; color:#161F40;">Location</span>
+          <span style="font-size:13px; color:#595657;"><b style="color:#333333;">When:</b> First search, or skipped onboarding</span>
+          <div style="display:flex; gap:10px; align-items:flex-start; background:rgba(0,99,233,.06); border-radius:12px; padding:12px;"><home-ai state="answering" size="26" variant="disc"></home-ai><span style="font-size:13px; line-height:1.45; color:#161F40;">"Homes here average $410K. Want to see what that means per month?"</span></div>
+          <span style="font-size:13px; color:#333333; display:flex; gap:6px; align-items:center;"><span class="ms" style="font-size:18px; color:#0063E9;">school</span>How a monthly payment is built</span>
+          <div style="flex:1;"></div>
+          <span style="font-size:12px; line-height:1.45; color:#07448C; border-top:1px solid #EEEEEE; padding-top:10px;"><b>Pro sees:</b> New lead · Browsing</span>
+        </div>
+        <div style="background:#FFFFFF; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:12px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:3px 10px;">2</span><span style="font-size:12px; font-weight:700; color:#E76F51;">Rough</span></div>
+          <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:3px;"><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span></div>
+          <span style="font-family:Poppins; font-size:17px; font-weight:600; letter-spacing:-.2px; color:#161F40;">Comfortable payment</span>
+          <span style="font-size:13px; color:#595657;"><b style="color:#333333;">When:</b> 3rd listing view or first save</span>
+          <div style="display:flex; gap:10px; align-items:flex-start; background:rgba(0,99,233,.06); border-radius:12px; padding:12px;"><home-ai state="answering" size="26" variant="disc"></home-ai><span style="font-size:13px; line-height:1.45; color:#161F40;">"What monthly payment feels comfortable? I'll rank homes by it."</span></div>
+          <span style="font-size:13px; color:#333333; display:flex; gap:6px; align-items:center;"><span class="ms" style="font-size:18px; color:#0063E9;">school</span>Renting vs. owning: the real math</span>
+          <div style="flex:1;"></div>
+          <span style="font-size:12px; line-height:1.45; color:#07448C; border-top:1px solid #EEEEEE; padding-top:10px;"><b>Pro sees:</b> Budget set · matches shared with agent</span>
+        </div>
+        <div style="background:#FFFFFF; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:12px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:3px 10px;">3</span><span style="font-size:12px; font-weight:700; color:#C98A00;">Close</span></div>
+          <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:3px;"><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span></div>
+          <span style="font-family:Poppins; font-size:17px; font-weight:600; letter-spacing:-.2px; color:#161F40;">Income and debts</span>
+          <span style="font-size:13px; color:#595657;"><b style="color:#333333;">When:</b> Saves a home above their range</span>
+          <div style="display:flex; gap:10px; align-items:flex-start; background:rgba(0,99,233,.06); border-radius:12px; padding:12px;"><home-ai state="answering" size="26" variant="disc"></home-ai><span style="font-size:13px; line-height:1.45; color:#161F40;">"This one's a stretch. Add your income and I'll check if it fits."</span></div>
+          <span style="font-size:13px; color:#333333; display:flex; gap:6px; align-items:center;"><span class="ms" style="font-size:18px; color:#0063E9;">school</span>What DTI means and why lenders use it</span>
+          <div style="flex:1;"></div>
+          <span style="font-size:12px; line-height:1.45; color:#07448C; border-top:1px solid #EEEEEE; padding-top:10px;"><b>Pro sees:</b> Range narrowed · LO alerted</span>
+        </div>
+        <div style="background:#FFFFFF; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:12px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:3px 10px;">4</span><span style="font-size:12px; font-weight:700; color:#C98A00;">Close</span></div>
+          <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:3px;"><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span></div>
+          <span style="font-family:Poppins; font-size:17px; font-weight:600; letter-spacing:-.2px; color:#161F40;">Down payment and credit range</span>
+          <span style="font-size:13px; color:#595657;"><b style="color:#333333;">When:</b> Views a first-time buyer program</span>
+          <div style="display:flex; gap:10px; align-items:flex-start; background:rgba(0,99,233,.06); border-radius:12px; padding:12px;"><home-ai state="answering" size="26" variant="disc"></home-ai><span style="font-size:13px; line-height:1.45; color:#161F40;">"Buyers here can get up to $15K in help. Want to see if you qualify?"</span></div>
+          <span style="font-size:13px; color:#333333; display:flex; gap:6px; align-items:center;"><span class="ms" style="font-size:18px; color:#0063E9;">school</span>Down payment assistance, explained</span>
+          <div style="flex:1;"></div>
+          <span style="font-size:12px; line-height:1.45; color:#07448C; border-top:1px solid #EEEEEE; padding-top:10px;"><b>Pro sees:</b> Program interest · LO task created</span>
+        </div>
+        <div style="background:#FFFFFF; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:12px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:3px 10px;">5</span><span style="font-size:12px; font-weight:700; color:#2E7D36;">Sharp</span></div>
+          <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:3px;"><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#EEEEEE;"></span></div>
+          <span style="font-family:Poppins; font-size:17px; font-weight:600; letter-spacing:-.2px; color:#161F40;">Pre-qualified by the LO</span>
+          <span style="font-size:13px; color:#595657;"><b style="color:#333333;">When:</b> Requests a tour, or plan step 2</span>
+          <div style="display:flex; gap:10px; align-items:flex-start; background:rgba(0,99,233,.06); border-radius:12px; padding:12px;"><home-ai state="answering" size="26" variant="disc"></home-ai><span style="font-size:13px; line-height:1.45; color:#161F40;">"Sellers take pre-qualified buyers seriously. Chris can do it today with no hard pull."</span></div>
+          <span style="font-size:13px; color:#333333; display:flex; gap:6px; align-items:center;"><span class="ms" style="font-size:18px; color:#0063E9;">school</span>Pre-qual vs. pre-approval</span>
+          <div style="flex:1;"></div>
+          <span style="font-size:12px; line-height:1.45; color:#07448C; border-top:1px solid #EEEEEE; padding-top:10px;"><b>Pro sees:</b> Hot lead · LO owns the next step</span>
+        </div>
+        <div style="background:#FFFFFF; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:12px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-family:Poppins; font-size:13px; font-weight:600; color:#FFFFFF; background:#161F40; border-radius:999px; padding:3px 10px;">6</span><span style="font-size:12px; font-weight:700; color:#2E7D36;">Verified</span></div>
+          <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:3px;"><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span><span style="height:5px; border-radius:2px; background:#0063E9;"></span></div>
+          <span style="font-family:Poppins; font-size:17px; font-weight:600; letter-spacing:-.2px; color:#161F40;">Pre-approved</span>
+          <span style="font-size:13px; color:#595657;"><b style="color:#333333;">When:</b> Agent schedules showings</span>
+          <div style="display:flex; gap:10px; align-items:flex-start; background:rgba(0,99,233,.06); border-radius:12px; padding:12px;"><home-ai state="answering" size="26" variant="disc"></home-ai><span style="font-size:13px; line-height:1.45; color:#161F40;">"You're ready to make an offer. Maria will walk you through it."</span></div>
+          <span style="font-size:13px; color:#333333; display:flex; gap:6px; align-items:center;"><span class="ms" style="font-size:18px; color:#0063E9;">school</span>How offers and contingencies work</span>
+          <div style="flex:1;"></div>
+          <span style="font-size:12px; line-height:1.45; color:#07448C; border-top:1px solid #EEEEEE; padding-top:10px;"><b>Pro sees:</b> Ready to offer · agent owns the next step</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRO HANDOFF -->
+    <div data-screen-label="Pro handoff" style="grid-column: 1 / -1; grid-row: 5; padding-top: 96px; display: flex; grid-template-columns: minmax(0,1fr) 1240px; gap: 64px; align-items: start; justify-content: space-between; width: 2600px; height: 605px">
+      <div style="display: flex; flex-direction: column; gap: 20px; width: 1590px; height: 315px">
+        <span style="font-size:12px; font-weight:700; letter-spacing:1.2px; color:#0063E9;">WHERE THE LEAD GOES</span>
+        <span style="font-family:Poppins; font-size:32px; font-weight:600; letter-spacing:-.6px; color:#161F40;">The account becomes a lead in the Pro Workspace, and both sides work together in the BSE Dashboard/App.</span>
+        <div style="display:flex; flex-direction:column; gap:16px; font-size:16px; line-height:1.55; color:#333333;">
+          <div style="display:flex; gap:14px;"><span style="font-family:Poppins; font-weight:600; color:#0063E9;">1</span><div><b>Routing.</b> A visitor from a Pro's Home Search goes to that Pro. Everyone else is matched by market, goal and plan tier. Higher tiers get more matched leads.</div></div>
+          <div style="display:flex; gap:14px;"><span style="font-family:Poppins; font-weight:600; color:#0063E9;">2</span><div><b>Notify both Pros.</b> The agent and LO get the lead with the goal, timeline, buying power, confidence level and every HOMAi answer so far.</div></div>
+          <div style="display:flex; gap:14px;"><span style="font-family:Poppins; font-weight:600; color:#0063E9;">3</span><div><b>Nurture.</b> Ladder events show up live in the activity feed. The AI suggests the next touch, and the Pro sends it into the user's BSE app.</div></div>
+          <div style="display:flex; gap:14px;"><span style="font-family:Poppins; font-weight:600; color:#0063E9;">4</span><div><b>Close the loop.</b> Messages, tours, documents and pre-qual all happen inside the buyer/seller dashboard, so the relationship stays on Afordal.</div></div>
+        </div>
+      </div>
+      <div style="height:560px; background:#F8F8F8; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.10); overflow:hidden; display:grid; grid-template-columns:200px minmax(0,1fr);">
+        <div style="background:#161F40; padding:20px 16px; display:flex; flex-direction:column; gap:14px;">
+          <img src="assets/afordal-logo-on-dark.svg" alt="" style="height:22px; align-self:flex-start;">
+          <span style="font-size:10px; font-weight:700; letter-spacing:1px; color:#BABABA; margin-top:8px;">PRO WORKSPACE</span>
+          <div style="display:flex; flex-direction:column; gap:4px; font-size:13px; color:#FFFFFF;"><span style="padding:8px 10px; border-radius:8px;">Today</span><span style="padding:8px 10px; border-radius:8px; background:rgba(255,255,255,.12); font-weight:700;">Contacts</span><span style="padding:8px 10px; border-radius:8px;">Inbox</span><span style="padding:8px 10px; border-radius:8px;">Calendar</span></div>
+        </div>
+        <div style="padding:24px; display:flex; flex-direction:column; gap:16px; min-width:0;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span style="width:52px; height:52px; border-radius:50%; background:#CEE3FF; color:#07448C; font-family:Poppins; font-size:18px; font-weight:600; display:flex; align-items:center; justify-content:center;">JR</span>
+            <div style="display:flex; flex-direction:column; gap:2px;"><span style="font-family:Poppins; font-size:20px; font-weight:600; color:#161F40;">Jordan Reyes</span><span style="font-size:13px; color:#595657;">Buy · Austin, Round Rock · 3–6 months · First-time buyer</span></div>
+            <div style="flex:1;"></div>
+            <span style="font-size:12px; font-weight:700; color:#0063E9; background:rgba(0,99,233,.08); border-radius:999px; padding:6px 12px;">Matched by Afordal</span>
+            <span style="font-size:12px; font-weight:700; color:#FFFFFF; background:#E14664; border-radius:999px; padding:6px 12px;">NEW</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;">
+            <div style="background:#FFFFFF; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 1px 2px rgba(0,0,0,.08);"><span style="font-size:11px; font-weight:700; letter-spacing:.8px; color:#595657;">BUYING POWER</span><span style="font-family:Poppins; font-size:18px; font-weight:600; color:#161F40;">$350K – $420K</span><span style="font-size:12px; color:#E76F51; font-weight:700;">Rough · rung 2 of 6</span></div>
+            <div style="background:#FFFFFF; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 1px 2px rgba(0,0,0,.08);"><span style="font-size:11px; font-weight:700; letter-spacing:.8px; color:#595657;">TEAM</span><span style="font-family:Poppins; font-size:15px; font-weight:600; color:#161F40;">You + Chris Patel (LO)</span><span style="font-size:12px; color:#595657;">Partnered team</span></div>
+            <div style="background:#FFFFFF; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 1px 2px rgba(0,0,0,.08);"><span style="font-size:11px; font-weight:700; letter-spacing:.8px; color:#595657;">BSE ACTIVITY</span><span style="font-family:Poppins; font-size:15px; font-weight:600; color:#161F40;">6 views · 2 saves</span><span style="font-size:12px; color:#595657;">Active now</span></div>
+          </div>
+          <div style="background:#FFFFFF; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px; box-shadow:0 1px 2px rgba(0,0,0,.08);">
+            <span style="font-size:11px; font-weight:700; letter-spacing:.8px; color:#595657;">LIVE FEED</span>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:#333333;">
+              <div style="display:flex; gap:10px; align-items:center;"><span class="ms" style="font-size:18px; color:#0063E9;">favorite</span>Saved 1208 Larkwood Dr ($549,000), above their range<span style="flex:1;"></span><span style="color:#595657;">2m</span></div>
+              <div style="display:flex; gap:10px; align-items:center;"><span class="ms" style="font-size:18px; color:#0063E9;">tune</span>Set a comfortable payment of $2,400/mo<span style="flex:1;"></span><span style="color:#595657;">6m</span></div>
+              <div style="display:flex; gap:10px; align-items:center;"><span class="ms" style="font-size:18px; color:#0063E9;">person_add</span>Created an account from Afordal search<span style="flex:1;"></span><span style="color:#595657;">9m</span></div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; background:#161F40; border-radius:12px; padding:14px 16px;">
+            <span style="flex:none; width:34px; height:34px; border-radius:50%; background:#00D6FF; display:flex; align-items:center; justify-content:center;"><img src="assets/ai-brain.svg" alt="" style="width:22px; height:22px;"></span>
+            <span style="flex:1; font-size:13px; line-height:1.45; color:#FFFFFF;"><b>Suggested:</b> Jordan saved a home above their range. Send a short "here's what fits" note and loop in Chris for pre-qual.</span>
+            <span style="font-family:Poppins; font-size:12px; font-weight:600; color:#161F40; background:#00D6FF; border-radius:999px; padding:8px 16px;">Send to BSE App</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { showNotes: this.props.showNotes ?? true };
+  }
+}
+</script>
+</body>
+</html>

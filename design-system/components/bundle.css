@@ -1,0 +1,100 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap");
+
+/* ── colors_and_type.css ── */
+/* =========================================================================
+   Afordal — Design tokens (colors + typography)
+   Source of truth: Figma "Brand Style Card" (node 2:35) + /Colors page.
+   Fonts: Poppins (display/UI), Nunito Sans (body/labels).
+   ========================================================================= */
+
+/* @import MUST come first in the stylesheet, before any @font-face or rules. */
+
+
+/* -- Brand font: Poppins (local .ttf files, all 9 weights + italics) -- */
+/* @font-face Poppins 100 normal: declared by tokens.json (fonts/Poppins-Thin.ttf) */
+/* @font-face Poppins 100 italic: declared by tokens.json (fonts/Poppins-ThinItalic.ttf) */
+/* @font-face Poppins 200 normal: declared by tokens.json (fonts/Poppins-ExtraLight.ttf) */
+/* @font-face Poppins 200 italic: declared by tokens.json (fonts/Poppins-ExtraLightItalic.ttf) */
+/* @font-face Poppins 300 normal: declared by tokens.json (fonts/Poppins-Light.ttf) */
+/* @font-face Poppins 300 italic: declared by tokens.json (fonts/Poppins-LightItalic.ttf) */
+/* @font-face Poppins 400 normal: declared by tokens.json (fonts/Poppins-Regular.ttf) */
+/* @font-face Poppins 400 italic: declared by tokens.json (fonts/Poppins-Italic.ttf) */
+/* @font-face Poppins 500 normal: declared by tokens.json (fonts/Poppins-Medium.ttf) */
+/* @font-face Poppins 500 italic: declared by tokens.json (fonts/Poppins-MediumItalic.ttf) */
+/* @font-face Poppins 600 normal: declared by tokens.json (fonts/Poppins-SemiBold.ttf) */
+/* @font-face Poppins 600 italic: declared by tokens.json (fonts/Poppins-SemiBoldItalic.ttf) */
+/* @font-face Poppins 700 normal: declared by tokens.json (fonts/Poppins-Bold.ttf) */
+/* @font-face Poppins 700 italic: declared by tokens.json (fonts/Poppins-BoldItalic.ttf) */
+/* @font-face Poppins 800 normal: declared by tokens.json (fonts/Poppins-ExtraBold.ttf) */
+/* @font-face Poppins 800 italic: declared by tokens.json (fonts/Poppins-ExtraBoldItalic.ttf) */
+/* @font-face Poppins 900 normal: declared by tokens.json (fonts/Poppins-Black.ttf) */
+/* @font-face Poppins 900 italic: declared by tokens.json (fonts/Poppins-BlackItalic.ttf) */
+
+:root {
+
+  /* ---------- Type scale (Figma style guide) ---------- */
+  /* Display: Poppins Bold, -1.5px tracking, 1.2 line-height */
+  --fs-display-1: 72px;   --fw-display-1: 700; /* @kind font */
+  --fs-display-2: 56px;   --fw-display-2: 700; /* @kind font */
+
+  /* Headings: Poppins SemiBold */
+  --fs-h1: 44px;  --fw-h1: 600; /* @kind font */
+  --fs-h2: 36px;  --fw-h2: 600; /* @kind font */
+  --fs-h3: 28px;  --fw-h3: 600; /* @kind font */
+  --fs-h4: 22px;  --fw-h4: 600; /* @kind font */
+  --fs-h5: 18px;  --fw-h5: 600; /* @kind font */
+  --fs-h6: 16px;  --fw-h6: 600; /* @kind font */
+
+  /* Subtitles: Poppins Medium */
+  --fs-sub-1: 18px; --fw-sub-1: 500; /* @kind font */
+  --fs-sub-2: 16px; --fw-sub-2: 500; /* @kind font */
+
+  /* Body (Paragraph): Nunito Sans */
+  --fs-p1: 18px; --fw-p1: 400; /* @kind font */
+  --fs-p2: 16px; --fw-p2: 400; /* @kind font */
+  --fs-p3: 14px; --fw-p3: 400; /* @kind font */
+
+  /* Button: Poppins SemiBold */
+  --fs-button: 16px; --fw-button: 600; /* @kind font */
+
+  /* Caption / overline */
+  --fs-cap-1: 13px; --fw-cap-1: 500; /* @kind font */
+  --fs-cap-2: 12px; --fw-cap-2: 500; /* @kind font */
+  --fs-overline: 11px; --fw-overline: 600; /* @kind other */
+}
+
+/* ---------- Base ---------- */
+html, body {
+  color: var(--fg-1);
+  background: var(--bg-app);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Semantic type classes ---------- */
+.af-display-1 { font-family: var(--font-display); font-weight: var(--fw-display-1); font-size: var(--fs-display-1); line-height: var(--lh-tight); letter-spacing: -1.5px; color: var(--fg-1); }
+.af-display-2 { font-family: var(--font-display); font-weight: var(--fw-display-2); font-size: var(--fs-display-2); line-height: var(--lh-tight); letter-spacing: -1px;   color: var(--fg-1); }
+
+.af-h1 { font-family: var(--font-display); font-weight: var(--fw-h1); font-size: var(--fs-h1); line-height: var(--lh-tight); letter-spacing: -0.5px; color: var(--fg-1); }
+.af-h2 { font-family: var(--font-display); font-weight: var(--fw-h2); font-size: var(--fs-h2); line-height: var(--lh-tight); letter-spacing: -0.3px; color: var(--fg-1); }
+.af-h3 { font-family: var(--font-display); font-weight: var(--fw-h3); font-size: var(--fs-h3); line-height: var(--lh-tight); color: var(--fg-1); }
+.af-h4 { font-family: var(--font-display); font-weight: var(--fw-h4); font-size: var(--fs-h4); line-height: var(--lh-normal); color: var(--fg-1); }
+.af-h5 { font-family: var(--font-display); font-weight: var(--fw-h5); font-size: var(--fs-h5); line-height: var(--lh-normal); color: var(--fg-1); }
+.af-h6 { font-family: var(--font-display); font-weight: var(--fw-h6); font-size: var(--fs-h6); line-height: var(--lh-normal); color: var(--fg-1); }
+
+.af-sub-1 { font-family: var(--font-display); font-weight: var(--fw-sub-1); font-size: var(--fs-sub-1); line-height: var(--lh-loose); color: var(--fg-2); }
+.af-sub-2 { font-family: var(--font-display); font-weight: var(--fw-sub-2); font-size: var(--fs-sub-2); line-height: var(--lh-loose); color: var(--fg-2); }
+
+.af-p1 { font-family: var(--font-body); font-size: var(--fs-p1); line-height: var(--lh-loose); color: var(--fg-2); }
+.af-p2 { font-family: var(--font-body); font-size: var(--fs-p2); line-height: var(--lh-loose); color: var(--fg-2); }
+.af-p3 { font-family: var(--font-body); font-size: var(--fs-p3); line-height: var(--lh-loose); color: var(--fg-3); }
+
+.af-button-label { font-family: var(--font-display); font-weight: var(--fw-button); font-size: var(--fs-button); line-height: 1; letter-spacing: 0.01em; }
+
+.af-cap-1 { font-family: var(--font-body); font-weight: var(--fw-cap-1); font-size: var(--fs-cap-1); line-height: var(--lh-normal); color: var(--fg-3); }
+.af-cap-2 { font-family: var(--font-body); font-weight: var(--fw-cap-2); font-size: var(--fs-cap-2); line-height: var(--lh-normal); color: var(--fg-3); }
+.af-overline { font-family: var(--font-display); font-weight: var(--fw-overline); font-size: var(--fs-overline); line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }
+

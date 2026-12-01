@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afordal Prototypes</title>
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg-app); color: var(--fg-1); font: var(--text-body); }
+  header { background: var(--af-navy-plus-plus); color: #fff; padding: var(--space-6) var(--space-5); }
+  header h1 { font-family: var(--font-display); font-weight: 600; font-size: 28px; margin: 0 0 var(--space-1); letter-spacing: -0.3px; }
+  header p { margin: 0; opacity: .75; }
+  .bar { height: 4px; background: var(--af-gradient-brand); }
+  main { max-width: 1200px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-8); }
+  input { width: 100%; max-width: 420px; padding: 12px 16px; border: 1px solid var(--border-default); border-radius: var(--radius-md); font: inherit; }
+  input:focus { outline: 2px solid var(--border-focus); border-color: transparent; }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: 20px; margin: var(--space-7) 0 var(--space-1); }
+  .sub { color: var(--fg-3); margin: 0 0 var(--space-4); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+  a.card { display: block; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+    padding: var(--space-4); color: inherit; text-decoration: none; box-shadow: var(--shadow-xs); transition: box-shadow var(--transition-default), transform var(--transition-default); }
+  a.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .name { font-weight: 700; }
+  .meta { font-size: 13px; color: var(--fg-3); margin-top: 4px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: var(--radius-pill); margin-left: 6px; vertical-align: 2px; }
+  .latest { background: var(--bg-brand-soft); color: var(--af-navy-plus); }
+  .old { background: var(--bg-sunken); color: var(--fg-3); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header><h1>AI Agent Home Search Experience</h1><p>Afordal prototypes, migrated from Claude Design</p></header>
+<div class="bar"></div>
+<main>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages">
+  <div id="out"></div>
+</main>
+<script>
+// [file, note, status]   status: "latest" | "old" | ""
+const SECTIONS = [
+  ["Flows", "Multi-step journeys: onboarding, signup, buyer journeys", [
+    ["Desktop Journey v5.dc.html", "Desktop buyer journey", "latest"],
+    ["Desktop Journey v4.dc.html", "", "old"],
+    ["Desktop Journey v3 Compliant.dc.html", "", "old"],
+    ["Desktop Journey v2 Compliant.dc.html", "", "old"],
+    ["Desktop Journey v1.1.dc.html", "", "old"],
+    ["Desktop Journey v1.dc.html", "", "old"],
+    ["Mobile Chat Journey v4.dc.html", "Mobile chat-first journey", "latest"],
+    ["Mobile : Chat Journey v3.dc.html", "", "old"],
+    ["One Journey v2.dc.html", "Unified buyer/seller journey with HOMAi", "latest"],
+    ["One Journey - OG.dc.html", "", "old"],
+    ["Buyer Journey v2.dc.html", "Buyer journey", "latest"],
+    ["Buyer Journey -standalone-.dc.html", "", ""],
+    ["Buyer Journey Mobile.dc.html", "", ""],
+    ["Afordal Buyer Journey.html", "Bundled single-file build", ""],
+    ["Organic Signup Flow v2.dc.html", "Organic signup", "latest"],
+    ["Organic Signup Flow.dc.html", "", "old"],
+    ["Anonymous Onboarding.dc.html", "Onboarding without an account", ""],
+    ["Onboarding-Chat.dc.html", "Onboarding: chat path", ""],
+    ["Onboarding-Guided.dc.html", "Onboarding: guided path", ""],
+    ["Onboarding-Browse.dc.html", "Onboarding: browse path", ""],
+  ]],
+  ["Pages", "Full screens: Pro Workspace, listings, marketing", [
+    ["Pro Workspace.dc.html", "Agent / LO leads workspace (desktop)", "latest"],
+    ["Pro Workspace Mobile.dc.html", "Hi-fi mobile; deep-links via #today, #inbox…", "latest"],
+    ["Pro Inbox.dc.html", "", ""],
+    ["Pro Calendar.dc.html", "", ""],
+    ["Pro Tasks.dc.html", "", ""],
+    ["Pro Documents.dc.html", "", ""],
+    ["Add Contacts.dc.html", "", ""],
+    ["Today Dark Mode.dc.html", "", ""],
+    ["Dark Mode Screens.dc.html", "", ""],
+    ["Listing Details.dc.html", "", ""],
+    ["Listing Details Standalone.dc.html", "", ""],
+    ["Afordal for Pros.dc.html", "Pros marketing page", "latest"],
+    ["Afordal for Pros v1.dc.html", "", "old"],
+    ["Landing Photo Picker.dc.html", "", ""],
+  ]],
+  ["Components & Specs", "Component library, audits, wireframes, maps", [
+    ["Component Library Spec.dc.html", "", ""],
+    ["Illustrations and Doodles.dc.html", "", ""],
+    ["Device Preview.dc.html", "", ""],
+    ["Afordal Program Map.dc.html", "", ""],
+    ["Pro Workspace Mobile UX Audit.dc.html", "Kept in sync with Wireframes + Mobile", ""],
+    ["Pro Workspace Mobile Wireframes.dc.html", "Kept in sync with Audit + Mobile", ""],
+    ["Figma Export Board.dc.html", "", ""],
+    ["Figma Export Manifest.dc.html", "", ""],
+  ]],
+  ["Static States (Figma exports)", "Frozen single-state snapshots made for Figma", [
+    ...["default","discover","search","saved","dash","dashdrag","drawer","picker","plan"].map(s => [`export-journey-${s}.html`, "Journey state", ""]),
+    ...["arrange","bento","carousel","map","tax"].map(s => [`export-listing-${s}.html`, "Listing state", ""]),
+    ...["workspace","pipeline","modal","sharing","lo"].map(s => [`export-pro-${s}.html`, "Pro state", ""]),
+  ]],
+];
+const out = document.getElementById("out");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+out.innerHTML = SECTIONS.map(([title, sub, items]) => `
+  <section><h2>${title} <span class="meta">(${items.length})</span></h2><p class="sub">${sub}</p>
+  <div class="grid">${items.map(([f, note, st]) => `
+    <a class="card" href="project/${encodeURIComponent(f)}" data-k="${esc((f+" "+note).toLowerCase())}">
+      <span class="name">${esc(f.replace(/\.dc\.html$|\.html$/, ""))}</span>${st ? `<span class="tag ${st}">${st}</span>` : ""}
+      ${note ? `<div class="meta">${esc(note)}</div>` : ""}
+    </a>`).join("")}</div></section>`).join("");
+document.getElementById("q").addEventListener("input", e => {
+  const v = e.target.value.toLowerCase();
+  out.querySelectorAll("a.card").forEach(a => a.classList.toggle("hidden", !a.dataset.k.includes(v)));
+  out.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", !s.querySelector("a.card:not(.hidden)")));
+});
+</script>
+</body>
+</html>

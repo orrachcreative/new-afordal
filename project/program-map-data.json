@@ -1,0 +1,1526 @@
+{
+  "updated": "November 27, 2026",
+  "source": "Afordal AI Home Search Vision (Nov 15, 2026)",
+  "surfaces": [
+    {
+      "id": "signup",
+      "name": "Organic Signup Flow v2",
+      "file": "Organic Signup Flow v2.dc.html",
+      "role": "Anonymous visit to account, goal, profile seed, Pro matching, handoff rules",
+      "layers": "Ways in · Buyer profile · LO handoff",
+      "align": "Partial",
+      "note": "Seeds the profile but skips rent and frames buying power as a price range."
+    },
+    {
+      "id": "dj3",
+      "name": "Desktop Journey v3 Compliant",
+      "file": "Desktop Journey v3 Compliant.dc.html",
+      "role": "AI search bar, HOMAi chat, voice input, buying power, programs, soft pre-qual",
+      "layers": "All three ways in · AI layer · Cards · Special finance",
+      "align": "Aligned",
+      "note": "Closest to the vision. Pre-qual vs pre-approval copy needs a pass."
+    },
+    {
+      "id": "bjm",
+      "name": "Buyer Journey Mobile",
+      "file": "Buyer Journey Mobile.dc.html",
+      "role": "Mobile buyer app (BSE)",
+      "layers": "Ways in · Cards",
+      "align": "Partial",
+      "note": "Should inherit whatever engine cards are added to desktop."
+    },
+    {
+      "id": "chat4",
+      "name": "Mobile Chat Journey v4",
+      "file": "Mobile Chat Journey v4.dc.html",
+      "role": "Chat-first mobile journey",
+      "layers": "Chat · Voice · Cards",
+      "align": "Partial",
+      "note": "Chat channel. Needs the shared card set and feedback signals."
+    },
+    {
+      "id": "listing",
+      "name": "Listing Details",
+      "file": "Listing Details.dc.html",
+      "role": "Single-home page",
+      "layers": "Search screen · Cards",
+      "align": "Gap",
+      "note": "Planned home for the Rent vs Own and MortgageTrader cards."
+    },
+    {
+      "id": "oj",
+      "name": "One Journey v2",
+      "file": "One Journey v2.dc.html",
+      "role": "Client home in the BSE, with HOMAi face",
+      "layers": "Nurture · Planner",
+      "align": "Partial",
+      "note": "Natural home for the MortgagePlanner plan and refinance watch."
+    },
+    {
+      "id": "pro",
+      "name": "Pro Workspace",
+      "file": "Pro Workspace.dc.html",
+      "role": "Agent and LO lead management, activity, AI summary",
+      "layers": "LO handoff · Outcome logging",
+      "align": "Partial",
+      "note": "Lead card needs the full handoff packet and verification tier."
+    },
+    {
+      "id": "prom",
+      "name": "Pro Workspace Mobile",
+      "file": "Pro Workspace Mobile.dc.html",
+      "role": "Mobile Pro app",
+      "layers": "LO handoff",
+      "align": "Partial",
+      "note": "Mirrors desktop lead card changes (keep Audit and Wireframes in sync)."
+    },
+    {
+      "id": "prodocs",
+      "name": "Pro Documents / Tasks / Inbox",
+      "file": "Pro Documents.dc.html",
+      "role": "Pro documents, tasks and messaging",
+      "layers": "Pre-approval package",
+      "align": "Partial",
+      "note": "Standard pre-approval package would land here."
+    },
+    {
+      "id": "lib",
+      "name": "Component Library Spec",
+      "file": "Component Library Spec.dc.html",
+      "role": "Reusable component specs",
+      "layers": "Cards",
+      "align": "Gap",
+      "note": "No engine card set yet. Vision asks for the smallest reusable set."
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "Three ways in: voice, chat, search",
+      "section": "02",
+      "phase": "1",
+      "today": "Search bar, HOMAi chat and a mic state exist in Desktop Journey v3. Voice is simulated text entry.",
+      "gap": "Voice answers don't point to the card they produced.",
+      "align": "Partial"
+    },
+    {
+      "name": "Shared buyer profile",
+      "section": "03",
+      "phase": "1",
+      "today": "Desktop Journey v3 profile settings and the What I'm assuming widget. Signup step 04 collects location, payment and timeline.",
+      "gap": "Rent isn't asked early. No verification level or source on each field.",
+      "align": "Partial"
+    },
+    {
+      "name": "MortgageTrader",
+      "section": "05",
+      "phase": "1",
+      "today": "Payment breakdowns and VA mentions in chat and listings.",
+      "gap": "No product-compare card (VA 0% vs 5%, FHA vs conventional).",
+      "align": "Gap"
+    },
+    {
+      "name": "Rent vs Own",
+      "section": "05",
+      "phase": "1",
+      "today": "At or under your rent collection. Renting vs owning lesson in the signup nudge ladder.",
+      "gap": "No break-even card on a listing.",
+      "align": "Gap"
+    },
+    {
+      "name": "MortgagePlanner",
+      "section": "05",
+      "phase": "1",
+      "today": "Journey steps and next-best-action tips.",
+      "gap": "No Not ready yet plan card (save more or wait for rate).",
+      "align": "Gap"
+    },
+    {
+      "name": "Special finance catalog",
+      "section": "07",
+      "phase": "2",
+      "today": "VA, USDA, FHA, assumable, first-time DPA and buydowns as programs and filters.",
+      "gap": "No property vs buyer badge split. CRA, FHA single-unit, seller concessions and lender programs missing.",
+      "align": "Partial"
+    },
+    {
+      "name": "Affordability gap card",
+      "section": "05",
+      "phase": "2",
+      "today": "Tradeoff lines in chat (move west, drop a bedroom).",
+      "gap": "No map-level gap card with ways to close it.",
+      "align": "Gap"
+    },
+    {
+      "name": "Pre-approval and max PITI",
+      "section": "08",
+      "phase": "2",
+      "today": "Three-step soft pre-qualification. Documents checklist.",
+      "gap": "Search filters on payment, not verified max PITI. Copy blurs pre-qual and pre-approval.",
+      "align": "Gap"
+    },
+    {
+      "name": "Context-rich LO handoff",
+      "section": "11",
+      "phase": "1",
+      "today": "Pro lead card, live activity feed, AI-suggested messages, Browsing flag.",
+      "gap": "Missing quoted numbers, programs discussed and verification level.",
+      "align": "Partial"
+    },
+    {
+      "name": "Guardrails and disclosures",
+      "section": "02",
+      "phase": "1",
+      "today": "Compliant versions of the desktop journey. Not-a-lender notes.",
+      "gap": "Engine cards need a standard disclosure slot.",
+      "align": "Aligned"
+    },
+    {
+      "name": "Feedback loop signals",
+      "section": "09",
+      "phase": "2",
+      "today": "Thumb icons already in Mobile Chat v4 and Desktop v3. Activity syncs to Pro Workspace.",
+      "gap": "Not in Buyer Journey Mobile. Signals aren't tied to outcome logging.",
+      "align": "Partial"
+    },
+    {
+      "name": "Rate-move alerts",
+      "section": "11",
+      "phase": "2",
+      "today": "Rate changes toggle in settings.",
+      "gap": "No alert or notification design.",
+      "align": "Partial"
+    },
+    {
+      "name": "Good-deal finder",
+      "section": "11",
+      "phase": "2",
+      "today": "Not designed.",
+      "gap": "Filter and alert only. The AVM value never shows on a listing.",
+      "align": "Gap"
+    },
+    {
+      "name": "Lifestyle search",
+      "section": "10",
+      "phase": "1",
+      "today": "Collections such as Room outside and Move-in ready.",
+      "gap": "No place-based queries (harbor, golf, surf town).",
+      "align": "Partial"
+    },
+    {
+      "name": "Refinance and cash-out",
+      "section": "06",
+      "phase": "2",
+      "today": "Own goal in signup routes to equity and refi, as a note only.",
+      "gap": "Own path not drawn.",
+      "align": "Gap"
+    },
+    {
+      "name": "White-label lender sites",
+      "section": "07",
+      "phase": "2",
+      "today": "Everything is Afordal-branded.",
+      "gap": "No theming or lender-scoped programs.",
+      "align": "Gap"
+    },
+    {
+      "name": "Afordal inside AI assistants",
+      "section": "10",
+      "phase": "3",
+      "today": "Not designed.",
+      "gap": "Landing behavior when a buyer arrives from ChatGPT or Claude.",
+      "align": "Gap"
+    }
+  ],
+  "changes": [
+    {
+      "id": "C01",
+      "title": "Ask current rent in Tailor the goal",
+      "where": [
+        "signup"
+      ],
+      "whereDetail": "Signup v2 · step 04 (Buy)",
+      "why": "Rent vs Own and Planner both depend on rent. The vision asks for it early.",
+      "section": "04",
+      "impact": "Low",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C02",
+      "title": "Show buying power as a monthly payment first, price second",
+      "where": [
+        "signup",
+        "dj3"
+      ],
+      "whereDetail": "Signup v2 · 06 goal home; Desktop v3 · Buying power widget",
+      "why": "An approval stated as PITI checks every listing against its own taxes, insurance and HOA.",
+      "section": "08",
+      "impact": "Medium",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C03",
+      "title": "Verification ladder on buying power",
+      "where": [
+        "signup",
+        "dj3",
+        "pro"
+      ],
+      "whereDetail": "Buying power widget, goal home, Pro lead card",
+      "why": "Profile carries self-reported → soft → verified → pre-approved. Buyers and Pros should see which one they're looking at.",
+      "section": "03",
+      "impact": "Medium",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C04",
+      "title": "Separate pre-qualification and pre-approval copy",
+      "where": [
+        "dj3",
+        "bjm",
+        "signup"
+      ],
+      "whereDetail": "Desktop v3 · \"Pre-approval letter in one business day\", \"Three answers and no credit pull gets you one\"",
+      "why": "The AI never says approved unless a lender issued it. A soft check is a pre-qualification.",
+      "section": "08",
+      "impact": "High",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Design + Compliance"
+    },
+    {
+      "id": "C05",
+      "title": "Rent vs Own card on listing detail",
+      "where": [
+        "listing",
+        "dj3",
+        "bjm"
+      ],
+      "whereDetail": "Listing Details; listing drawer in Desktop v3",
+      "why": "Phase 1 deliverable. Break-even year for this home at the buyer's rent.",
+      "section": "05",
+      "impact": "Medium",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Anthony"
+    },
+    {
+      "id": "C06",
+      "title": "MortgageTrader compare card",
+      "where": [
+        "listing",
+        "dj3",
+        "chat4"
+      ],
+      "whereDetail": "Chat cards and listing detail",
+      "why": "Answers \"what does 0% down actually cost me\" with the same number in voice, chat and UI.",
+      "section": "05",
+      "impact": "Medium",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Anthony"
+    },
+    {
+      "id": "C07",
+      "title": "Engine card set with assumptions and disclosure slots",
+      "where": [
+        "lib"
+      ],
+      "whereDetail": "Component Library Spec · new section",
+      "why": "Tools return data, the UI renders it as a card. Disclosures attach to the data so they appear in every channel.",
+      "section": "02",
+      "impact": "High",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Anthony"
+    },
+    {
+      "id": "C08",
+      "title": "\"May qualify\" wording audit",
+      "where": [
+        "dj3",
+        "bjm",
+        "signup",
+        "listing"
+      ],
+      "whereDetail": "Programs list, collections, nudge ladder",
+      "why": "Always \"may qualify\", never \"qualifies\". The LO confirms.",
+      "section": "07",
+      "impact": "Low",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Design + Compliance"
+    },
+    {
+      "id": "C09",
+      "title": "Split program badges: property vs buyer",
+      "where": [
+        "dj3",
+        "listing",
+        "bjm"
+      ],
+      "whereDetail": "Listing cards, listing detail",
+      "why": "\"This home can qualify\" needs no buyer info. \"You may qualify\" appears once the profile has enough.",
+      "section": "07",
+      "impact": "Medium",
+      "phase": "2",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C10",
+      "title": "Affordability gap card on the map",
+      "where": [
+        "dj3",
+        "bjm"
+      ],
+      "whereDetail": "Map view",
+      "why": "Buyers $300 over may not be short once buydowns, DPA or assumables are in play.",
+      "section": "05",
+      "impact": "Medium",
+      "phase": "2",
+      "status": "Proposed",
+      "owner": "Anthony"
+    },
+    {
+      "id": "C11",
+      "title": "Not ready yet plan card",
+      "where": [
+        "oj",
+        "dj3"
+      ],
+      "whereDetail": "BSE home, Desktop v3 dashboard",
+      "why": "MortgagePlanner shows what to save or which rate unlocks more homes.",
+      "section": "05",
+      "impact": "Medium",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C12",
+      "title": "Full handoff packet on the Pro lead card",
+      "where": [
+        "pro",
+        "prom",
+        "signup"
+      ],
+      "whereDetail": "Lead detail; Signup v2 Pro handoff section",
+      "why": "The LO gets the profile, homes viewed, programs discussed and numbers quoted. This is what white-label partners pay for.",
+      "section": "11",
+      "impact": "High",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C13",
+      "title": "Lead tiers tied to verification",
+      "where": [
+        "pro",
+        "signup"
+      ],
+      "whereDetail": "Pro segments, signup routing rules",
+      "why": "Verified leads are worth more to lenders. Extends today's Browsing flag. Needs RESPA review first.",
+      "section": "08",
+      "impact": "High",
+      "phase": "2",
+      "status": "Proposed",
+      "owner": "Product + Counsel"
+    },
+    {
+      "id": "C14",
+      "title": "Cover investor and second-home buyers",
+      "where": [
+        "signup"
+      ],
+      "whereDetail": "Signup v2 · step 03 goal picker",
+      "why": "Vision lists 11 buyer types. Today's picker has four goals. Decide: add goals, or infer in conversation.",
+      "section": "06",
+      "impact": "Medium",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Product"
+    },
+    {
+      "id": "C15",
+      "title": "Draw the Own path: refinance and cash-out",
+      "where": [
+        "signup",
+        "oj"
+      ],
+      "whereDetail": "Signup v2 · 06 (Own); BSE home",
+      "why": "Refi is a large market that jumps when rates drop. Planner keeps watching for homeowners.",
+      "section": "06",
+      "impact": "Medium",
+      "phase": "2",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C16",
+      "title": "Feedback signals on HOMAi replies",
+      "where": [
+        "dj3",
+        "chat4",
+        "bjm"
+      ],
+      "whereDetail": "Chat bubbles",
+      "why": "Thumbs up or down and repeat questions are free labels for every session.",
+      "section": "09",
+      "impact": "Low",
+      "phase": "2",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C17",
+      "title": "Voice answers link to the card they produced",
+      "where": [
+        "dj3",
+        "chat4"
+      ],
+      "whereDetail": "Mic state and chat cards",
+      "why": "\"I put the comparison on the listing.\" Voice, chat and screen show one number.",
+      "section": "02",
+      "impact": "Low",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C18",
+      "title": "Rate-move alert",
+      "where": [
+        "dj3",
+        "oj",
+        "bjm"
+      ],
+      "whereDetail": "Notifications, BSE home",
+      "why": "\"Rates moved. Six more homes now fit your payment.\"",
+      "section": "11",
+      "impact": "Low",
+      "phase": "2",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C19",
+      "title": "Good-deal filter, with no AVM on listings",
+      "where": [
+        "dj3",
+        "listing"
+      ],
+      "whereDetail": "Search filters; audit Listing Details for estimated value",
+      "why": "AVMs aren't always accurate. It's a signal for finding homes, never a number on a listing.",
+      "section": "11",
+      "impact": "Medium",
+      "phase": "2",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C20",
+      "title": "White-label theming and lender-scoped programs",
+      "where": [
+        "dj3",
+        "bjm",
+        "signup",
+        "listing"
+      ],
+      "whereDetail": "All buyer surfaces",
+      "why": "Each lender site shows public programs plus its own, never another lender's. Mutual of Omaha pilot.",
+      "section": "07",
+      "impact": "High",
+      "phase": "2",
+      "status": "Proposed",
+      "owner": "Product"
+    },
+    {
+      "id": "C21",
+      "title": "Secure-form handoff for sensitive data",
+      "where": [
+        "dj3",
+        "chat4"
+      ],
+      "whereDetail": "Pre-qual and documents flows",
+      "why": "No SSNs or account numbers by voice or chat. The AI routes to a secure form.",
+      "section": "08",
+      "impact": "Medium",
+      "phase": "2",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C22",
+      "title": "Record entry source on the profile",
+      "where": [
+        "signup",
+        "pro"
+      ],
+      "whereDetail": "Signup v2 entry notes; Pro lead card",
+      "why": "Pro Home Search, ads, ChatGPT and IDX traffic route differently and need attribution.",
+      "section": "03",
+      "impact": "Low",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Product"
+    },
+    {
+      "id": "C23",
+      "title": "Label the client-facing AI as HOMAi everywhere Pros see it",
+      "where": [
+        "pro",
+        "prom"
+      ],
+      "whereDetail": "Pro Workspace chat transcript, Pro Inbox AI handoff, Dark Mode Screens",
+      "why": "Client conversations currently show the AI as \"Afordal AI\". The buyer knows it as HOMAi, so the Pro should see the same name.",
+      "section": "02",
+      "impact": "Low",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Design"
+    },
+    {
+      "id": "C24",
+      "title": "Pro insight copy: \"pre-qualified range\", not \"range he approved\"",
+      "where": [
+        "pro"
+      ],
+      "whereDetail": "Pro Workspace insights (Ortega $81K over)",
+      "why": "The word approved is reserved for a lender-issued pre-approval.",
+      "section": "08",
+      "impact": "Low",
+      "phase": "1",
+      "status": "Proposed",
+      "owner": "Design"
+    }
+  ],
+  "decisions": [
+    {
+      "date": "Nov 15, 2026",
+      "decision": "The AI never does the math. Engines calculate, the AI explains.",
+      "source": "Vision §02",
+      "by": "Product"
+    },
+    {
+      "date": "Nov 15, 2026",
+      "decision": "Build each engine once as an API, used by voice, chat and cards.",
+      "source": "Vision §02",
+      "by": "Product"
+    },
+    {
+      "date": "Nov 15, 2026",
+      "decision": "Buyer type is about financing only. It never touches protected characteristics.",
+      "source": "Vision §06",
+      "by": "Product"
+    },
+    {
+      "date": "Nov 15, 2026",
+      "decision": "Program wording is always \"may qualify\".",
+      "source": "Vision §07",
+      "by": "Compliance"
+    },
+    {
+      "date": "Signup v2",
+      "decision": "Visitors from a Pro's Home Search skip matching and get that Pro.",
+      "source": "Organic Signup Flow v2",
+      "by": "Design"
+    },
+    {
+      "date": "Signup v2",
+      "decision": "Skip-path leads reach Pros flagged Browsing for light nurture.",
+      "source": "Organic Signup Flow v2",
+      "by": "Design"
+    },
+    {
+      "date": "Signup v2",
+      "decision": "Matching order: location → goal → language → plan tier → capacity.",
+      "source": "Organic Signup Flow v2",
+      "by": "Design"
+    },
+    {
+      "date": "Project",
+      "decision": "Client-facing AI is HOMAi. Pro tools use the AI brain icon.",
+      "source": "CLAUDE.md",
+      "by": "Design"
+    },
+    {
+      "date": "Nov 27, 2026",
+      "decision": "Returning users open on their last search location, with a one-tap way back to their original area. HOMAi notices when the search area changes.",
+      "source": "Chat",
+      "by": "Product"
+    },
+    {
+      "date": "Nov 27, 2026",
+      "decision": "Three roles stay separate: the listing brokerage on every card (required), the broker the search runs under in the IDX notice (changes with the market), and \"your agent\" only in the team or relationship area, never on a listing card.",
+      "source": "Chat",
+      "by": "Product"
+    },
+    {
+      "date": "Nov 27, 2026",
+      "decision": "Searching outside the agent's area: same MLS, no change; different MLS, HOMAi offers a local partner agent through a referral; different state, referral only. The user sees both agents and the relationship.",
+      "source": "Chat",
+      "by": "Product"
+    },
+    {
+      "date": "Nov 27, 2026",
+      "decision": "Anonymous visitors (no agent or LO yet) get the full IDX display wherever MLS data appears: status, listing brokerage, MLS notice, the broker the search runs under, and the last-refreshed time.",
+      "source": "Chat",
+      "by": "Compliance"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "q": "Is HOMAi also the name of the ElevenLabs voice agent?",
+      "owner": "Product",
+      "area": "Design",
+      "status": "Open"
+    },
+    {
+      "id": "Q02",
+      "q": "Buyer types: explicit goals in the picker, or inferred by HOMAi in the first few turns?",
+      "owner": "Product",
+      "area": "Design",
+      "status": "Open"
+    },
+    {
+      "id": "Q03",
+      "q": "Default LO pairing when the matched agent has no partnered LO?",
+      "owner": "Product",
+      "area": "Design",
+      "status": "Open"
+    },
+    {
+      "id": "Q04",
+      "q": "Should verification tier factor into matching or lead pricing?",
+      "owner": "Product + Counsel",
+      "area": "Business",
+      "status": "Open"
+    },
+    {
+      "id": "Q05",
+      "q": "On white-label sites, does the Afordal brand or the HOMAi name appear?",
+      "owner": "Product",
+      "area": "Business",
+      "status": "Open"
+    },
+    {
+      "id": "Q06",
+      "q": "Do agents see verified max PITI, or only LOs (current role walls)?",
+      "owner": "Product + Compliance",
+      "area": "Design",
+      "status": "Open"
+    },
+    {
+      "id": "Q07",
+      "q": "Is the calculation logic separate from the UI in Rent vs Own, Planner and Trader?",
+      "owner": "Dev team",
+      "area": "Dev",
+      "status": "Open"
+    },
+    {
+      "id": "Q08",
+      "q": "Do any engines have an API? Which inputs can come from the profile?",
+      "owner": "Dev team",
+      "area": "Dev",
+      "status": "Open"
+    },
+    {
+      "id": "Q09",
+      "q": "How fast does each engine respond? Voice needs well under two seconds.",
+      "owner": "Dev team",
+      "area": "Dev",
+      "status": "Open"
+    },
+    {
+      "id": "Q10",
+      "q": "Where does the profile live, and how does an anonymous session tie to a buyer?",
+      "owner": "Dev team",
+      "area": "Dev",
+      "status": "Open"
+    },
+    {
+      "id": "Q11",
+      "q": "Can the text chat share the ElevenLabs server tool definitions?",
+      "owner": "Dev team",
+      "area": "Dev",
+      "status": "Open"
+    },
+    {
+      "id": "Q12",
+      "q": "What do AI sessions log today, and what adds outcome events?",
+      "owner": "Dev team",
+      "area": "Dev",
+      "status": "Open"
+    },
+    {
+      "id": "Q13",
+      "q": "Can the current programs move into one catalog with a shared record?",
+      "owner": "Dev team",
+      "area": "Dev",
+      "status": "Open"
+    },
+    {
+      "id": "Q14",
+      "q": "How do we detect seller concessions and buydowns?",
+      "owner": "Dev team",
+      "area": "Dev",
+      "status": "Open"
+    },
+    {
+      "id": "Q15",
+      "q": "Pre-approval: which vendors first, which lender pilots, what package do they accept?",
+      "owner": "Dev team",
+      "area": "Dev",
+      "status": "Open"
+    },
+    {
+      "id": "Q16",
+      "q": "What is the smallest card set that covers all three engines?",
+      "owner": "Anthony",
+      "area": "Design",
+      "status": "Open"
+    },
+    {
+      "id": "Q17",
+      "q": "How do we get more IDX traffic to stay and talk to the AI?",
+      "owner": "Wei",
+      "area": "Business",
+      "status": "Open"
+    },
+    {
+      "id": "Q18",
+      "q": "Which disclosures does each engine need, and who signs off?",
+      "owner": "Compliance",
+      "area": "Business",
+      "status": "Open"
+    },
+    {
+      "id": "Q19",
+      "q": "Is it OK to show an estimated value for the buyer's own home (Own path, Pro \"Est. value\"), as long as it never appears on a listing?",
+      "owner": "Product + Compliance",
+      "area": "Business",
+      "status": "Open"
+    },
+    {
+      "id": "Q20",
+      "q": "Superseded pages (v1, v1.1, v2, OG, Chat v3): add a \"Superseded\" banner, move them to an archive folder, or leave them as they are?",
+      "owner": "Product",
+      "area": "Design",
+      "status": "Open"
+    },
+    {
+      "id": "Q21",
+      "q": "Who is the fallback IDX broker of record in each MLS we cover (Afordal's own license or a network brokerage)? This covers both anonymous visitors and returning users searching outside their agent's MLS.",
+      "owner": "Compliance + MLS",
+      "area": "Business",
+      "status": "Open"
+    },
+    {
+      "id": "Q22",
+      "q": "Do agent-to-agent referral fees (for example, your agent refers you to a local partner agent) need anything beyond standard broker referral agreements under RESPA? What disclosure does the user see?",
+      "owner": "Counsel",
+      "area": "Business",
+      "status": "Open"
+    },
+    {
+      "id": "Q23",
+      "q": "When a user moves their search to another state, what happens to the loan officer pairing if the LO is not licensed there (NMLS)? Keep, re-pair, or co-assign?",
+      "owner": "Product + Compliance",
+      "area": "Business",
+      "status": "Open"
+    },
+    {
+      "id": "Q24",
+      "q": "Do Florida MLS data-share agreements (for example, NEFAR and Stellar) let one participating broker display listings statewide, removing the need for a per-MLS fallback broker within a state?",
+      "owner": "MLS",
+      "area": "Business",
+      "status": "Open"
+    },
+    {
+      "id": "Q25",
+      "q": "Should the listing agent's name appear on listing cards, or only the listing brokerage (the national IDX minimum)? Confirm what NEFAR requires.",
+      "owner": "MLS",
+      "area": "Design",
+      "status": "Open"
+    }
+  ],
+  "ideas": [
+    {
+      "title": "Daydreamer entry on the landing page",
+      "detail": "A lifestyle prompt (\"on the water, near a good town\") next to the address search, feeding nurture.",
+      "by": "Design",
+      "section": "06"
+    },
+    {
+      "title": "Lender offers on verified profiles",
+      "detail": "With consent, lenders sharpen pricing for a buyer. Needs a clear consent moment in the BSE.",
+      "by": "Vision",
+      "section": "11"
+    },
+    {
+      "title": "\"What changed\" digest",
+      "detail": "One weekly note combining rate moves, new program matches and new homes in range.",
+      "by": "Design",
+      "section": "11"
+    },
+    {
+      "title": "Pro-side program coach",
+      "detail": "Pro Workspace flags leads who may qualify for a newly added program.",
+      "by": "Design",
+      "section": "07"
+    },
+    {
+      "title": "Out-of-area referral moment",
+      "detail": "The Pro Workspace lead card flags \"Searching outside your area · Refer?\" so the original agent earns a referral instead of losing the lead.",
+      "by": "Design",
+      "section": "07"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Phase 1 · Foundation",
+      "done": "All three engines answer in voice, chat and UI with matching numbers.",
+      "changes": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C11",
+        "C12",
+        "C14",
+        "C17",
+        "C22",
+        "C23",
+        "C24"
+      ]
+    },
+    {
+      "name": "Phase 2 · Closing the gap",
+      "done": "An over-budget buyer sees the programs and options that close the gap.",
+      "changes": [
+        "C09",
+        "C10",
+        "C13",
+        "C15",
+        "C16",
+        "C18",
+        "C19",
+        "C20",
+        "C21"
+      ]
+    },
+    {
+      "name": "Phase 3 · Compounding",
+      "done": "A buyer can search Afordal from inside ChatGPT or Claude and land on the right listing and LO.",
+      "changes": []
+    }
+  ],
+  "audit": {
+    "scanned": "Nov 25, 2026",
+    "method": "Text scan of all 51 pages for approval wording, qualify claims, buying power, estimated value, rent, AI naming, feedback, disclosures and sensitive data, then reviewed by hand.",
+    "tiers": [
+      {
+        "id": "source",
+        "name": "Source",
+        "rule": "Fix here. Every other page comes from these."
+      },
+      {
+        "id": "derived",
+        "name": "Derived",
+        "rule": "Don't edit. Re-export from the source after each wave."
+      },
+      {
+        "id": "archive",
+        "name": "Archive",
+        "rule": "Superseded. Freeze, don't fix (Q20)."
+      },
+      {
+        "id": "utility",
+        "name": "Utility",
+        "rule": "No product copy. Nothing to fix."
+      }
+    ],
+    "waves": [
+      {
+        "name": "Wave 1 · Copy fixes",
+        "level": "Copy",
+        "desc": "Wording only. No layout or logic changes.",
+        "changes": [
+          "C04",
+          "C08",
+          "C23",
+          "C24",
+          "C01",
+          "C22"
+        ]
+      },
+      {
+        "name": "Wave 2 · Component updates",
+        "level": "Component",
+        "desc": "Changes to existing widgets, badges and fields.",
+        "changes": [
+          "C02",
+          "C03",
+          "C09",
+          "C14",
+          "C16",
+          "C17",
+          "C18"
+        ]
+      },
+      {
+        "name": "Wave 3 · New builds",
+        "level": "New build",
+        "desc": "New cards and flows. C07 (card set) goes first.",
+        "changes": [
+          "C07",
+          "C05",
+          "C06",
+          "C11",
+          "C12",
+          "C10",
+          "C15",
+          "C19",
+          "C20",
+          "C21",
+          "C13"
+        ]
+      },
+      {
+        "name": "Wave 4 · Re-export and sync",
+        "level": "Housekeeping",
+        "desc": "Re-export the 21 derived files. Sync the Pro mobile Audit, Wireframes and hi-fi.",
+        "changes": []
+      }
+    ],
+    "pages": [
+      {
+        "file": "Desktop Journey v3 Compliant.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C08",
+            "level": "Copy",
+            "note": "\"the financing you qualify for\" should read \"may qualify for\""
+          },
+          {
+            "c": "C04",
+            "level": "Copy",
+            "note": "Check pre-approval promises in the landing and pre-qualification CTAs"
+          },
+          {
+            "c": "C02",
+            "level": "Component",
+            "note": "Buying power widget leads with price"
+          },
+          {
+            "c": "C19",
+            "level": "Component",
+            "note": "Own path shows \"Estimated value $392,000\" (see Q19)"
+          },
+          {
+            "c": "C17",
+            "level": "Component",
+            "note": "Mic state doesn't point to a card"
+          },
+          {
+            "c": "C05",
+            "level": "New build",
+            "note": "No Rent vs Own card in the listing drawer"
+          },
+          {
+            "c": "C06",
+            "level": "New build",
+            "note": "No MortgageTrader compare card"
+          }
+        ]
+      },
+      {
+        "file": "Buyer Journey Mobile.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C09",
+            "level": "Component",
+            "note": "\"FHA approved condo\" is a property badge. Separate it from buyer badges"
+          },
+          {
+            "c": "C01",
+            "level": "Component",
+            "note": "Rent is barely used, only 3 mentions"
+          },
+          {
+            "c": "C16",
+            "level": "Component",
+            "note": "No thumbs up or down on HOMAi replies"
+          },
+          {
+            "c": "C05",
+            "level": "New build",
+            "note": "No Rent vs Own card"
+          }
+        ]
+      },
+      {
+        "file": "Mobile Chat Journey v4.dc.html",
+        "tier": "source",
+        "ok": "Feedback thumbs already in place.",
+        "findings": [
+          {
+            "c": "C19",
+            "level": "Copy",
+            "note": "The \"Is this a good deal?\" prompt must not answer with an AVM number"
+          },
+          {
+            "c": "C17",
+            "level": "Component",
+            "note": "Voice replies don't link to the card"
+          },
+          {
+            "c": "C06",
+            "level": "New build",
+            "note": "No compare card in chat"
+          }
+        ]
+      },
+      {
+        "file": "One Journey v2.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C02",
+            "level": "Component",
+            "note": "Buying power shown as price"
+          },
+          {
+            "c": "C18",
+            "level": "Component",
+            "note": "No rate-move alert"
+          },
+          {
+            "c": "C11",
+            "level": "New build",
+            "note": "No Not ready yet plan card"
+          },
+          {
+            "c": "C15",
+            "level": "New build",
+            "note": "Own path, refinance and cash-out not drawn"
+          }
+        ]
+      },
+      {
+        "file": "Organic Signup Flow v2.dc.html",
+        "tier": "source",
+        "ok": "Six-rung confidence ladder is the reference for C03.",
+        "findings": [
+          {
+            "c": "C01",
+            "level": "Copy",
+            "note": "Add current rent to step 04 (Buy)"
+          },
+          {
+            "c": "C22",
+            "level": "Copy",
+            "note": "Name the entry source in the routing rules"
+          },
+          {
+            "c": "C02",
+            "level": "Component",
+            "note": "Goal home buying power shown as price"
+          },
+          {
+            "c": "C14",
+            "level": "Component",
+            "note": "Goal picker has no investor or second-home option"
+          },
+          {
+            "c": "C12",
+            "level": "Component",
+            "note": "Handoff sample is missing quoted numbers and programs"
+          }
+        ]
+      },
+      {
+        "file": "Listing Details.dc.html",
+        "tier": "source",
+        "ok": "No estimated value on the listing. Already compliant with C19.",
+        "findings": [
+          {
+            "c": "C09",
+            "level": "Component",
+            "note": "Program badges not split into property vs buyer"
+          },
+          {
+            "c": "C05",
+            "level": "New build",
+            "note": "Rent vs Own card"
+          },
+          {
+            "c": "C06",
+            "level": "New build",
+            "note": "MortgageTrader card"
+          }
+        ]
+      },
+      {
+        "file": "Pro Workspace.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C23",
+            "level": "Copy",
+            "note": "Client chat transcript labels the AI \"Afordal AI\""
+          },
+          {
+            "c": "C24",
+            "level": "Copy",
+            "note": "\"$81K over the range he approved\""
+          },
+          {
+            "c": "C03",
+            "level": "Component",
+            "note": "Lead card has no verification tier"
+          },
+          {
+            "c": "C12",
+            "level": "New build",
+            "note": "Full handoff packet on the lead card"
+          },
+          {
+            "c": "C13",
+            "level": "New build",
+            "note": "Lead tiers (after RESPA review)"
+          }
+        ]
+      },
+      {
+        "file": "Pro Workspace Mobile.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C03",
+            "level": "Component",
+            "note": "Mirror the verification tier on the contact overview"
+          },
+          {
+            "c": "C12",
+            "level": "New build",
+            "note": "Mirror the handoff packet. Keep Audit and Wireframes in sync"
+          }
+        ]
+      },
+      {
+        "file": "Pro Documents.dc.html",
+        "tier": "source",
+        "ok": "Pre-approval letters are lender-issued, which is correct.",
+        "findings": [
+          {
+            "c": "C12",
+            "level": "Component",
+            "note": "Standard pre-approval package layout (Q15)"
+          }
+        ]
+      },
+      {
+        "file": "Pro Inbox.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C23",
+            "level": "Copy",
+            "note": "\"Afordal AI\" handoff sender should be HOMAi"
+          }
+        ]
+      },
+      {
+        "file": "Dark Mode Screens.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C23",
+            "level": "Copy",
+            "note": "\"Afordal AI · for Dana\" label"
+          }
+        ]
+      },
+      {
+        "file": "Add Contacts.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C22",
+            "level": "Copy",
+            "note": "Record source on imported contacts"
+          }
+        ]
+      },
+      {
+        "file": "Component Library Spec.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C02",
+            "level": "Component",
+            "note": "Restate the Buying power spec as payment-first"
+          },
+          {
+            "c": "C07",
+            "level": "New build",
+            "note": "Add the engine card set with assumption and disclosure slots"
+          }
+        ]
+      },
+      {
+        "file": "Pro Workspace Mobile UX Audit.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C12",
+            "level": "Component",
+            "note": "Add rows when the Pro mobile lead card changes"
+          }
+        ]
+      },
+      {
+        "file": "Pro Workspace Mobile Wireframes.dc.html",
+        "tier": "source",
+        "findings": [
+          {
+            "c": "C12",
+            "level": "Component",
+            "note": "Add option ids when the Pro mobile lead card changes"
+          }
+        ]
+      },
+      {
+        "file": "Pro Tasks.dc.html",
+        "tier": "source",
+        "ok": "No conflicts.",
+        "findings": []
+      },
+      {
+        "file": "Pro Calendar.dc.html",
+        "tier": "source",
+        "ok": "No conflicts.",
+        "findings": []
+      },
+      {
+        "file": "Today Dark Mode.dc.html",
+        "tier": "source",
+        "ok": "No conflicts.",
+        "findings": []
+      },
+      {
+        "file": "Illustrations and Doodles.dc.html",
+        "tier": "source",
+        "ok": "No conflicts. Uses HOMAi correctly.",
+        "findings": []
+      },
+      {
+        "file": "export-journey-dash.html",
+        "tier": "derived",
+        "ok": "Snapshot of the Desktop Journey. Same issues. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-journey-dashdrag.html",
+        "tier": "derived",
+        "ok": "Snapshot of the Desktop Journey. Same issues. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-journey-default.html",
+        "tier": "derived",
+        "ok": "Snapshot of the Desktop Journey. Same issues. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-journey-discover.html",
+        "tier": "derived",
+        "ok": "Snapshot of the Desktop Journey. Same issues. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-journey-drawer.html",
+        "tier": "derived",
+        "ok": "Snapshot of the Desktop Journey. Same issues. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-journey-picker.html",
+        "tier": "derived",
+        "ok": "Snapshot of the Desktop Journey. Same issues. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-journey-plan.html",
+        "tier": "derived",
+        "ok": "Snapshot of the Desktop Journey. Same issues. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-journey-saved.html",
+        "tier": "derived",
+        "ok": "Snapshot of the Desktop Journey. Same issues. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-journey-search.html",
+        "tier": "derived",
+        "ok": "Snapshot of the Desktop Journey. Same issues. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-listing-arrange.html",
+        "tier": "derived",
+        "ok": "Snapshot of Listing Details. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-listing-bento.html",
+        "tier": "derived",
+        "ok": "Snapshot of Listing Details. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-listing-carousel.html",
+        "tier": "derived",
+        "ok": "Snapshot of Listing Details. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-listing-map.html",
+        "tier": "derived",
+        "ok": "Snapshot of Listing Details. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-listing-tax.html",
+        "tier": "derived",
+        "ok": "Snapshot of Listing Details. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-pro-lo.html",
+        "tier": "derived",
+        "ok": "Snapshot of Pro Workspace. Includes the C23 and C24 copy. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-pro-modal.html",
+        "tier": "derived",
+        "ok": "Snapshot of Pro Workspace. Includes the C23 and C24 copy. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-pro-pipeline.html",
+        "tier": "derived",
+        "ok": "Snapshot of Pro Workspace. Includes the C23 and C24 copy. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-pro-sharing.html",
+        "tier": "derived",
+        "ok": "Snapshot of Pro Workspace. Includes the C23 and C24 copy. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "export-pro-workspace.html",
+        "tier": "derived",
+        "ok": "Snapshot of Pro Workspace. Includes the C23 and C24 copy. Re-export after each wave.",
+        "findings": []
+      },
+      {
+        "file": "Listing Details Standalone.dc.html",
+        "tier": "derived",
+        "ok": "Offline copy of Listing Details. Re-bundle.",
+        "findings": []
+      },
+      {
+        "file": "Afordal Buyer Journey.html",
+        "tier": "derived",
+        "ok": "8 MB offline bundle of an earlier journey. Re-bundle or retire.",
+        "findings": []
+      },
+      {
+        "file": "Desktop Journey v1.dc.html",
+        "tier": "archive",
+        "ok": "Superseded by v3. 16 pre-approval and 3 \"you qualify\" mentions",
+        "findings": []
+      },
+      {
+        "file": "Desktop Journey v1.1.dc.html",
+        "tier": "archive",
+        "ok": "Superseded by v3. Same copy as v1",
+        "findings": []
+      },
+      {
+        "file": "Desktop Journey v2 Compliant.dc.html",
+        "tier": "archive",
+        "ok": "Near-identical to v3 (same scan counts)",
+        "findings": []
+      },
+      {
+        "file": "Buyer Journey v2.dc.html",
+        "tier": "archive",
+        "ok": "Superseded by Desktop Journey v3",
+        "findings": []
+      },
+      {
+        "file": "Buyer Journey -standalone-.dc.html",
+        "tier": "archive",
+        "ok": "Standalone copy of Buyer Journey v2",
+        "findings": []
+      },
+      {
+        "file": "One Journey - OG.dc.html",
+        "tier": "archive",
+        "ok": "Superseded by One Journey v2",
+        "findings": []
+      },
+      {
+        "file": "Organic Signup Flow.dc.html",
+        "tier": "archive",
+        "ok": "Superseded by Signup v2",
+        "findings": []
+      },
+      {
+        "file": "Mobile : Chat Journey v3.dc.html",
+        "tier": "archive",
+        "ok": "Superseded by Chat v4. Labels the AI \"Afordal AI\"",
+        "findings": []
+      },
+      {
+        "file": "Device Preview.dc.html",
+        "tier": "utility",
+        "ok": "Tooling. No product copy.",
+        "findings": []
+      },
+      {
+        "file": "Figma Export Board.dc.html",
+        "tier": "utility",
+        "ok": "Tooling. No product copy.",
+        "findings": []
+      },
+      {
+        "file": "Figma Export Manifest.dc.html",
+        "tier": "utility",
+        "ok": "Tooling. No product copy.",
+        "findings": []
+      }
+    ]
+  }
+}

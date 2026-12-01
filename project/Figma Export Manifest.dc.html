@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+  <script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin:0; padding:0; background:#F8F8F8; }
+    * { box-sizing:border-box; }
+    a { color:#0063E9; text-decoration:none; }
+    a:hover { color:#07448C; }
+    .ms { font-family:'Material Symbols Rounded'; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; -webkit-font-smoothing:antialiased; }
+    @media (max-width:820px) {
+      .m-row { grid-template-columns:1fr !important; gap:6px !important; }
+      .m-pad { padding-left:20px !important; padding-right:20px !important; }
+    }
+  </style>
+</helmet>
+
+<div class="m-pad" style="max-width:1080px; margin:0 auto; padding:48px 40px 72px; font-family:'Nunito Sans',system-ui,sans-serif; color:#221E1F;">
+
+  <div style="font-family:'Poppins'; font-size:30px; font-weight:600; letter-spacing:-0.7px; color:#161F40;">Figma export manifest</div>
+  <div style="font-size:14px; line-height:1.7; color:#595657; margin-top:8px; max-width:760px; text-wrap:pretty;">{{ frameTotal }} frames from {{ fileTotal }} bundled files in <strong>figma/</strong>. Each one is a self-contained document — styles, fonts, scripts and images inlined — that opens straight into its state, so <strong>html.to.design</strong> renders it without anything resolving alongside it. Devices differing only in width share a file; set the plugin's import width per the table.</div>
+
+  <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+    <a href="Figma Export Board.dc.html" style="display:flex; align-items:center; gap:7px; height:40px; padding:0 16px; background:#0063E9; border-radius:12px; color:#FFFFFF; font-family:'Poppins'; font-size:13px; font-weight:600; box-shadow:0 8px 24px rgba(108,154,208,.32);"><span class="ms" style="font-size:18px;">grid_view</span>Review board</a>
+    <div style="display:flex; align-items:center; gap:7px; height:40px; padding:0 16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.10); font-family:'Poppins'; font-size:13px; font-weight:600; color:#595657;"><span class="ms" style="font-size:18px;">folder_open</span>Import from <strong style="color:#161F40;">figma/</strong> — the root <strong style="color:#161F40;">export-*.html</strong> files are just the build inputs</div>
+  </div>
+
+  <div style="margin-top:26px; padding:18px 20px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+    <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">How to import</div>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+        <div style="display:flex; gap:11px; align-items:flex-start;">
+          <div style="width:22px; height:22px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:999px; background:rgba(0,99,233,.1); font-family:'Poppins'; font-size:11.5px; font-weight:700; color:#0063E9;">{{ st.n }}</div>
+          <div style="font-size:13px; line-height:1.6; color:#333333; text-wrap:pretty;">{{ st.text }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+    <div style="margin-top:34px;">
+      <div style="display:flex; align-items:center; gap:11px; margin-bottom:14px;">
+        <div style="width:34px; height:34px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:10px; background:#161F40;"><span class="ms" style="font-size:19px; color:#FFFFFF;">{{ g.icon }}</span></div>
+        <div style="font-family:'Poppins'; font-size:19px; font-weight:600; letter-spacing:-0.3px; color:#161F40; flex:1;">{{ g.title }}</div>
+        <span style="font-size:12px; font-weight:700; color:#0063E9; background:rgba(0,99,233,.1); border-radius:999px; padding:3px 10px;">{{ g.count }}</span>
+      </div>
+
+      <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden;">
+        <sc-for list="{{ g.files }}" as="f" hint-placeholder-count="5">
+          <div style="{{ f.blockStyle }}">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:9px; padding:13px 16px; background:#F8F8F8; border-bottom:1px solid #EEEEEE;">
+              <span class="ms" style="font-size:18px; color:#0063E9;">description</span>
+              <a href="{{ f.file }}" style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#0063E9;">{{ f.file }}</a>
+              <span style="font-size:12.5px; color:#595657;">{{ f.label }}</span>
+              <sc-if value="{{ f.synthetic }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#96700B; background:rgba(255,192,28,.18); border-radius:999px; padding:3px 9px;">Synthetic state</span>
+              </sc-if>
+            </div>
+            <sc-for list="{{ f.frames }}" as="fr" hint-placeholder-count="2">
+              <div class="m-row" style="display:grid; grid-template-columns:minmax(0,1fr) 132px 96px; gap:14px; align-items:center; padding:11px 16px; border-bottom:1px solid #EEEEEE;">
+                <span style="font-family:'Nunito Sans'; font-size:13px; color:#221E1F; min-width:0;">{{ fr.name }}</span>
+                <span style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#161F40;">{{ fr.width }}<span style="font-weight:400; color:#595657;"> px wide</span></span>
+                <span style="font-size:12px; color:#595657;">{{ fr.dims }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+
+  <div style="margin-top:34px; padding:18px 20px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+    <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">Two things that will bite</div>
+    <div style="display:flex; flex-direction:column; gap:11px; margin-top:12px;">
+      <sc-for list="{{ gotchas }}" as="gc" hint-placeholder-count="2">
+        <div style="display:flex; gap:11px; align-items:flex-start;">
+          <span class="ms" style="font-size:18px; color:#96700B;">{{ gc.icon }}</span>
+          <div style="font-size:13px; line-height:1.6; color:#333333; text-wrap:pretty;">{{ gc.text }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1080,&quot;height&quot;:1400}}">
+// Devices that differ only in width share a source file — the plugin's import
+// width produces the distinct frame. Orientation is just a width swap too.
+const DEV = {
+  d1920:  { label:'1920',               w:1920, h:1080, ff:'Desktop' },
+  d1440:  { label:'1440',               w:1440, h:900,  ff:'Desktop' },
+  ipadP:  { label:'iPad Pro Portrait',  w:1024, h:1366, ff:'Tablet'  },
+  ipadL:  { label:'iPad Pro Landscape', w:1366, h:1024, ff:'Tablet'  },
+  iphone: { label:'15 Pro Portrait',    w:393,  h:852,  ff:'Phone'   },
+  pixel:  { label:'Pixel 8 Portrait',   w:412,  h:915,  ff:'Phone'   }
+};
+
+const GROUPS = [
+  { key:'journey', title:'Buyer Journey', short:'Journey', icon:'explore',
+    full:['d1440','iphone'], defaults:['d1920','pixel','ipadP','ipadL'],
+    files: [
+      { slug:'default',  label:'Default view',        everywhere:true },
+      { slug:'discover', label:'Discover' },
+      { slug:'search',   label:'Search results' },
+      { slug:'saved',    label:'Saved' },
+      { slug:'dash',     label:'My Dashboard' },
+      { slug:'dashdrag', label:'Dashboard mid-drag',  synthetic:true },
+      { slug:'picker',   label:'Widget picker open' },
+      { slug:'drawer',   label:'Listing drawer open' }
+    ] },
+  { key:'listing', title:'Listing Details', short:'Listing', icon:'home_work',
+    full:['d1440','iphone'], defaults:['d1920','pixel','ipadP','ipadL'],
+    files: [
+      { slug:'bento',    label:'Gallery bento',       everywhere:true },
+      { slug:'carousel', label:'Fullscreen carousel' },
+      { slug:'map',      label:'Fullscreen map' },
+      { slug:'tax',      label:'Tax history chart' },
+      { slug:'arrange',  label:'Arrange for mobile',  phoneOnly:true }
+    ] },
+  { key:'pro', title:'Pro Workspace', short:'Pro', icon:'diversity_3',
+    full:['d1440'], defaults:['d1920','ipadP','ipadL'],
+    files: [
+      { slug:'pipeline', label:'Pipeline',            everywhere:true },
+      { slug:'modal',    label:'Lead detail modal' },
+      { slug:'workspace',label:'Lead workspace' },
+      { slug:'sharing',  label:'Partner sharing' },
+      { slug:'lo',       label:'Loan officer view' }
+    ] }
+];
+
+class Component extends DCLogic {
+  renderVals() {
+    let frameTotal = 0, fileTotal = 0;
+
+    const groups = GROUPS.map(g => {
+      const files = g.files.map(f => {
+        // a state file is imported once per device that carries it
+        const devs = f.everywhere
+          ? g.full.concat(g.defaults)
+          : g.full.filter(dk => !(f.phoneOnly && DEV[dk].ff !== 'Phone'));
+        const frames = devs.map(dk => {
+          const dv = DEV[dk];
+          frameTotal++;
+          return {
+            name: g.short + ' / ' + dv.ff + ' / ' + dv.label + ' — ' + f.label,
+            width: String(dv.w),
+            dims: dv.w + ' × ' + dv.h
+          };
+        });
+        fileTotal++;
+        return {
+          // The bundled, self-contained output — not the build input at the root.
+          // Hyphen-minus, not an em dash: the filesystem rewrites em dashes in
+          // filenames, so a display-style path here would 404. The em dash stays
+          // in the frame NAMES below, which is the agreed Figma convention.
+          file: 'figma/' + g.short + ' - ' + f.label + '.html',
+          label: f.label,
+          synthetic: !!f.synthetic,
+          frames,
+          blockStyle: 'border-bottom:1px solid #EEEEEE;'
+        };
+      });
+      const count = files.reduce((a, f) => a + f.frames.length, 0);
+      return { title: g.title, icon: g.icon, files, count: count + (count === 1 ? ' frame' : ' frames') };
+    });
+
+    return {
+      groups,
+      frameTotal: String(frameTotal),
+      fileTotal: String(fileTotal),
+      steps: [
+        { n:'1', text:'Open the review board first and confirm every frame looks right — fixing a state now is far cheaper than re-importing.' },
+        { n:'2', text:'In Figma, run html.to.design and import the file from the figma/ folder. These are bundled single files: fonts, styles, scripts and images are all inlined, so nothing needs to resolve alongside them.' },
+        { n:'3', text:'Set the import width to the value in the table before importing — that is what produces the device variant, and the designs switch layout on width.' },
+        { n:'4', text:'Rename the imported frame to the name in the table so the Figma file matches the naming convention.' }
+      ],
+      gotchas: [
+        { icon:'warning', text:'Do not run the plugin on the review board. Every frame there is a separate document inside an iframe, and DOM importers do not reach into iframes — you would get empty rectangles. Import these files individually instead.' },
+        { icon:'crop_free', text:'Import width is what makes a frame a phone or a desktop. The designs use width-based breakpoints, so importing the phone rows at desktop width silently produces the desktop layout under a phone frame name.' },
+        { icon:'palette', text:'Fonts come from Google (Poppins, Nunito Sans) and Material Symbols for icons. Have all three available in Figma or the plugin will substitute and the metrics will shift.' },
+        { icon:'map', text:'Maps and the OpenStreetMap tiles behind them need a live connection — they are the one thing not inlined. On the Journey / Listing drawer frame the embedded map module is not bundled at all, so expect that one section to come in empty; every other frame is unaffected.' }
+      ]
+    };
+  }
+}
+
+</script>
+</body>
+</html>

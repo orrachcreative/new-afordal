@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Figma export: Lead workspace -->
+<script>window.__EXPORT_STATE__ = {"detailId":"l1","mode":"page"};</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" rx="18" fill="#07448C"/>
+  <text x="50" y="50" font-family="Poppins, sans-serif" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">PW</text>
+</svg>
+</template>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+  <script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin:0; padding:0; background:#F8F9FB; }
+    * { box-sizing:border-box; }
+    a { color:#0063E9; text-decoration:none; }
+    a:hover { color:#07448C; }
+    .ms { font-family:'Material Symbols Rounded'; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; direction:ltr; -webkit-font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; }
+    .ms.fill { font-variation-settings:'FILL' 1; }
+    ::-webkit-scrollbar { width:10px; height:10px; }
+    ::-webkit-scrollbar-thumb { background:#D6DAE2; border-radius:999px; border:3px solid #F8F9FB; }
+    ::-webkit-scrollbar-track { background:transparent; }
+    @keyframes ovIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes cardIn { from { opacity:0; transform:translateY(10px) scale(.99); } to { opacity:1; transform:none; } }
+    @keyframes pulseFade { 0%,100% { opacity:1; } 50% { opacity:.55; } }
+  </style>
+</helmet>
+
+<div style="display:flex; height:100vh; min-height:760px; overflow:hidden; font-family:'Nunito Sans',system-ui,sans-serif; color:#221E1F; background:#F8F9FB;">
+
+  <!-- ===================== SIDEBAR (navy shell) ===================== -->
+  <div style="width:236px; flex:none; background:#161F40; display:flex; flex-direction:column; padding:20px 8px 8px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:0 8px;">
+      <img src="assets/afordal-logo-on-dark.svg" alt="Afordal" style="height:22px; width:auto;">
+      <div style="width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:6px; background:rgba(10,68,140,.55); cursor:pointer; color:#FFFFFF;" style-hover="background:rgba(10,68,140,.85);"><span class="ms" style="font-size:20px;">keyboard_arrow_left</span></div>
+    </div>
+
+    <!-- paired workspace switch -->
+    <div style="margin:20px 4px 4px; padding:4px; background:rgba(255,255,255,.05); border-radius:12px; display:flex; flex-direction:column; gap:2px;">
+      <div style="font-family:'Poppins'; font-size:9.5px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; color:rgba(255,255,255,.38); padding:6px 8px 4px;">Paired workspace</div>
+      <div onClick="{{ viewAsAgent }}" style="{{ pillAgentStyle }}">
+        <div style="{{ pillAgentAvatar }}">DW</div>
+        <div style="min-width:0; flex:1;">
+          <div style="font-family:'Poppins'; font-size:12.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Dana Whitfield</div>
+          <div style="font-size:10.5px; opacity:.6;">Real estate agent</div>
+        </div>
+        <span class="ms" style="{{ pillAgentCheck }}">check_circle</span>
+      </div>
+      <div onClick="{{ viewAsLO }}" style="{{ pillLOStyle }}">
+        <div style="{{ pillLOAvatar }}">MO</div>
+        <div style="min-width:0; flex:1;">
+          <div style="font-family:'Poppins'; font-size:12.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Marcus Oyelaran</div>
+          <div style="font-size:10.5px; opacity:.6;">Loan officer</div>
+        </div>
+        <span class="ms" style="{{ pillLOCheck }}">check_circle</span>
+      </div>
+    </div>
+
+    <div style="margin-top:14px; padding:0 4px 10px; border-bottom:.5px solid rgba(255,255,255,.18); display:flex; flex-direction:column; gap:2px;">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
+        <div onClick="{{ n.go }}" style="{{ n.style }}" style-hover="background:rgba(255,255,255,.06);">
+          <div style="{{ n.iconStyle }}"><span class="ms" style="font-size:17px;">{{ n.icon }}</span></div>
+          <span style="font-family:'Poppins'; font-size:13px; font-weight:500; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ n.label }}</span>
+          <sc-if value="{{ n.hasBadge }}" hint-placeholder-val="{{ true }}">
+            <div style="{{ n.badgeStyle }}">{{ n.badge }}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="flex:1; min-height:0; overflow-y:auto; padding-top:8px;">
+      <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,.32); padding:8px 12px;">Locked segments</div>
+      <sc-for list="{{ lockedSegments }}" as="sg" hint-placeholder-count="6">
+        <div onClick="{{ sg.go }}" style="{{ sg.style }}" style-hover="background:rgba(255,255,255,.06);">
+          <div style="{{ sg.iconStyle }}"><span class="ms" style="font-size:16px;">{{ sg.icon }}</span></div>
+          <span style="font-family:'Poppins'; font-size:12.5px; font-weight:500; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ sg.label }}</span>
+          <span style="font-size:11px; font-weight:700; color:rgba(255,255,255,.42);">{{ sg.count }}</span>
+        </div>
+      </sc-for>
+      <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,.32); padding:16px 12px 8px; margin-top:8px; border-top:.5px solid rgba(255,255,255,.18);">Custom segments</div>
+      <sc-for list="{{ customSegments }}" as="sg" hint-placeholder-count="3">
+        <div onClick="{{ sg.go }}" style="{{ sg.style }}" style-hover="background:rgba(255,255,255,.06);">
+          <div style="{{ sg.iconStyle }}"><span class="ms" style="font-size:16px;">{{ sg.icon }}</span></div>
+          <span style="font-family:'Poppins'; font-size:12.5px; font-weight:500; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ sg.label }}</span>
+          <span style="font-size:11px; font-weight:700; color:rgba(255,255,255,.42);">{{ sg.count }}</span>
+          <span class="ms" style="font-size:16px; color:rgba(255,255,255,.35); cursor:pointer;" style-hover="color:#FFFFFF;" title="Save, rename, export, delete">more_vert</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="padding:0 8px 12px;">
+      <div style="padding:10px 12px; border-radius:12px; background:rgba(0,99,233,.12); border:1px solid rgba(0,99,233,.18); cursor:pointer; display:flex; flex-direction:column; gap:6px;" style-hover="background:rgba(0,99,233,.22);">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-family:'Poppins'; font-size:10px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:rgba(255,255,255,.4);">Enriched</span>
+          <span style="font-size:11px; font-weight:700; color:#00D6FF;">{{ usageEnriched }}<span style="color:rgba(255,255,255,.45); font-weight:400;"> / {{ usageTotal }} / {{ usageMax }}</span></span>
+        </div>
+        <div style="height:4px; border-radius:2px; background:rgba(255,255,255,.08); overflow:hidden;"><div style="{{ usageBarStyle }}"></div></div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:10px; padding:14px 12px 10px; border-top:.5px solid rgba(255,255,255,.18);">
+      <div style="{{ meAvatarStyle }}">{{ meInitials }}</div>
+      <div style="min-width:0; flex:1;">
+        <div style="font-size:13px; font-weight:600; color:#FFFFFF; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ meName }}</div>
+        <div style="font-size:10.5px; color:rgba(255,255,255,.45);">{{ meCompany }}</div>
+      </div>
+      <span class="ms" style="font-size:18px; color:rgba(255,255,255,.4); cursor:pointer;">settings</span>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN ===================== -->
+  <div style="flex:1; min-width:0; display:flex; flex-direction:column; overflow:hidden;">
+
+    <!-- top bar -->
+    <div style="flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; min-height:62px; padding:11px 20px; background:#FFFFFF; border-bottom:1px solid #EEF0F3;">
+      <sc-if value="{{ pageDetail }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ closeDetail }}" style="display:flex; align-items:center; gap:6px; height:34px; padding:0 12px 0 8px; border:1px solid #EEF0F3; border-radius:10px; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#161F40;" style-hover="background:#F8F9FB;">
+          <span class="ms" style="font-size:18px;">arrow_back</span>Pipeline
+        </div>
+      </sc-if>
+      <div style="flex:1 1 240px; min-width:180px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-family:'Poppins'; font-size:17px; font-weight:600; letter-spacing:-0.3px; color:#161F40; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ crumbTitle }}</span>
+          <span style="font-size:12px; font-weight:700; color:#0063E9; background:rgba(0,99,233,.1); border-radius:999px; padding:2px 8px;">{{ crumbCount }}</span>
+        </div>
+        <div style="font-size:11.5px; color:#7A8092; margin-top:1px;">{{ crumbSub }}</div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; height:36px; padding:0 12px; flex:0 1 250px; min-width:132px; background:#F8F9FB; border:1px solid #EEF0F3; border-radius:10px;">
+        <span class="ms" style="font-size:18px; color:#9AA1B2;">search</span>
+        <input value="{{ search }}" onChange="{{ setSearch }}" placeholder="Search contacts" style="flex:1; min-width:0; border:0; outline:0; background:transparent; font-family:'Nunito Sans'; font-size:13px; color:#221E1F;">
+      </div>
+
+      <div style="display:flex; align-items:center; padding:3px; background:#F1F3F7; border-radius:10px; gap:2px;">
+        <div onClick="{{ setModalMode }}" style="{{ modeModalStyle }}">Modal</div>
+        <div onClick="{{ setPageMode }}" style="{{ modePageStyle }}">Full page</div>
+      </div>
+
+      <div style="padding:2px; border-radius:11px; background:linear-gradient(180deg,#22D3EE,#2563EB); cursor:pointer;">
+        <div style="display:flex; align-items:center; gap:7px; height:32px; padding:0 13px; border-radius:9px; color:#FFFFFF; font-family:'Poppins'; font-size:12.5px; font-weight:600;">
+          <span class="ms" style="font-size:17px;">smart_toy</span>AI summary
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:7px; height:36px; padding:0 15px; background:#0063E9; border-radius:10px; cursor:pointer; color:#FFFFFF; font-family:'Poppins'; font-size:13px; font-weight:600; box-shadow:0 8px 24px rgba(108,154,208,.32);" style-hover="background:#07448C;">
+        <span class="ms" style="font-size:18px;">add_2</span>Add contacts
+      </div>
+    </div>
+
+    <!-- ============ PIPELINE (default) ============ -->
+    <sc-if value="{{ showPipeline }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1; min-height:0; overflow-y:auto; padding:18px 20px 28px;">
+
+      <!-- needs you today -->
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="ms fill" style="font-size:19px; color:#E14664;">notifications_active</span>
+          <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">Needs you today</span>
+          <span style="font-size:11px; font-weight:700; color:#E14664; background:rgba(225,70,100,.1); border-radius:999px; padding:2px 8px;">{{ alertCount }}</span>
+        </div>
+        <span style="font-size:12px; font-weight:600; color:#0063E9; cursor:pointer;">Alert rules</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:10px;">
+        <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="4">
+          <div onClick="{{ a.go }}" style="{{ a.style }}" style-hover="box-shadow:0 6px 16px rgba(0,0,0,.10); transform:translateY(-2px);">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="ms fill" style="{{ a.iconStyle }}">{{ a.icon }}</span>
+              <span style="font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:{{ a.tint }};">{{ a.kind }}</span>
+              <div style="flex:1;"></div>
+              <span style="font-size:10.5px; color:#9AA1B2;">{{ a.when }}</span>
+            </div>
+            <div style="font-family:'Poppins'; font-size:13px; font-weight:600; color:#161F40; margin-top:8px;">{{ a.lead }}</div>
+            <div style="font-size:12px; line-height:1.5; color:#595657; margin-top:2px; text-wrap:pretty;">{{ a.text }}</div>
+            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; font-weight:700; color:#0063E9;">{{ a.cta }}<span class="ms" style="font-size:15px;">arrow_forward</span></div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- road to closing rail -->
+      <div style="display:flex; align-items:center; justify-content:space-between; margin:22px 0 10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="ms" style="font-size:19px; color:#0063E9;">route</span>
+          <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">Road to closing</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px; font-size:11.5px; color:#7A8092;">
+          <span style="display:flex; align-items:center; gap:5px;"><span style="width:8px; height:8px; border-radius:2px; background:#0063E9;"></span>Agent-owned</span>
+          <span style="display:flex; align-items:center; gap:5px;"><span style="width:8px; height:8px; border-radius:2px; background:#00A8C8;"></span>LO-owned</span>
+          <span style="display:flex; align-items:center; gap:5px;"><span style="width:8px; height:8px; border-radius:2px; background:#66C770;"></span>Shared</span>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(10, minmax(96px,1fr)); gap:6px; overflow-x:auto; padding-bottom:2px;">
+        <sc-for list="{{ stages }}" as="st" hint-placeholder-count="10">
+          <div onClick="{{ st.go }}" style="{{ st.style }}" style-hover="border-color:#C9D4E6;">
+            <div style="{{ st.barStyle }}"></div>
+            <div style="font-family:'Poppins'; font-size:20px; font-weight:600; letter-spacing:-0.6px; color:{{ st.numColor }}; margin-top:8px;">{{ st.count }}</div>
+            <div style="font-size:10.5px; line-height:1.35; color:#595657; margin-top:2px; text-wrap:pretty; min-height:28px;">{{ st.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- grid -->
+      <div style="margin-top:22px; background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.06); overflow:hidden;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid #EEF0F3;">
+          <sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="3">
+            <div style="{{ c.style }}"><span class="ms" style="font-size:14px;">{{ c.icon }}</span>{{ c.label }}<span class="ms" style="font-size:14px; opacity:.55; cursor:pointer;">close</span></div>
+          </sc-for>
+          <div style="display:flex; align-items:center; gap:6px; height:28px; padding:0 11px; border:1px dashed #C9D4E6; border-radius:999px; cursor:pointer; font-size:12px; font-weight:600; color:#595657;" style-hover="border-color:#0063E9; color:#0063E9;"><span class="ms" style="font-size:15px;">filter_alt</span>Filter</div>
+          <div style="flex:1;"></div>
+          <div style="display:flex; align-items:center; gap:6px; height:28px; padding:0 11px; border:1px solid #EEF0F3; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; color:#595657;" style-hover="background:#F8F9FB;"><span class="ms" style="font-size:15px;">view_column</span>Columns</div>
+          <div style="display:flex; align-items:center; gap:6px; height:28px; padding:0 11px; border:1px solid #EEF0F3; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; color:#595657;" style-hover="background:#F8F9FB;"><span class="ms" style="font-size:15px;">ios_share</span>Export</div>
+        </div>
+
+        <div style="overflow-x:auto; overflow-y:hidden;">
+        <div style="{{ headRowStyle }}">
+          <sc-for list="{{ columns }}" as="c" hint-placeholder-count="9">
+            <div style="{{ c.style }}">{{ c.label }}</div>
+          </sc-for>
+        </div>
+
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+          <div onClick="{{ r.open }}" style="{{ r.rowStyle }}" style-hover="background:#F8F9FB;">
+            <div style="display:flex; align-items:center; justify-content:center;"><span class="ms fill" style="{{ r.heatStyle }}">{{ r.heatIcon }}</span></div>
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div style="{{ r.avatarStyle }}">{{ r.initials }}</div>
+              <div style="min-width:0;">
+                <div style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#161F40; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ r.name }}</div>
+                <div style="font-size:11px; color:#9AA1B2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ r.email }}</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center;"><span style="{{ r.segStyle }}">{{ r.segment }}</span></div>
+            <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+              <span style="{{ r.stageDot }}"></span>
+              <span style="font-size:12.5px; font-weight:600; color:#333333; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ r.stage }}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; justify-content:center; min-width:0;">
+              <span style="font-family:'Poppins'; font-size:13px; font-weight:600; color:#161F40;">{{ r.money }}</span>
+              <span style="font-size:10.5px; color:#9AA1B2;">{{ r.moneyLabel }}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              <div style="{{ r.partnerAvatarStyle }}">{{ r.partnerInitials }}</div>
+              <div style="min-width:0;">
+                <div style="font-size:12px; font-weight:600; color:#333333; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ r.partnerName }}</div>
+                <div style="font-size:10.5px; color:#9AA1B2;">{{ r.partnerRole }}</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+              <span class="ms" style="{{ r.signalStyle }}">{{ r.signalIcon }}</span>
+              <span style="font-size:12px; color:#595657; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ r.signal }}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; justify-content:center; min-width:0;">
+              <span style="font-size:12px; font-weight:600; color:#333333; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ r.task }}</span>
+              <span style="{{ r.taskDueStyle }}">{{ r.taskDue }}</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:flex-end; gap:6px;">
+              <span style="font-size:11.5px; color:#9AA1B2; margin-right:2px;">{{ r.lastAct }}</span>
+              <span class="ms" style="font-size:18px; color:#9AA1B2; cursor:pointer;" style-hover="color:#0063E9;">forum</span>
+              <span class="ms" style="font-size:18px; color:#9AA1B2; cursor:pointer;" style-hover="color:#0063E9;">more_vert</span>
+            </div>
+          </div>
+        </sc-for>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; border-top:1px solid #EEF0F3; background:#FCFCFD;">
+          <span style="font-size:12px; color:#7A8092;">{{ resultsRange }}</span>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <div style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; border:1px solid #EEF0F3; border-radius:8px; color:#9AA1B2;"><span class="ms" style="font-size:16px;">chevron_left</span></div>
+            <div style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:#0063E9; color:#FFFFFF; font-size:12px; font-weight:700;">1</div>
+            <div style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; border:1px solid #EEF0F3; border-radius:8px; color:#595657; font-size:12px; font-weight:600; cursor:pointer;">2</div>
+            <div style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; border:1px solid #EEF0F3; border-radius:8px; color:#595657; cursor:pointer;"><span class="ms" style="font-size:16px;">chevron_right</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ TAKE B — FULL-PAGE LEAD WORKSPACE ============ -->
+    <sc-if value="{{ pageDetail }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1; min-height:0; overflow-y:auto; padding:18px 20px 28px;">
+      <div style="{{ pageGridStyle }}">
+
+        <!-- identity + partner -->
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:18px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+            <div style="display:flex; align-items:center; gap:11px;">
+              <div style="{{ dAvatarStyle }}">{{ dInitials }}</div>
+              <div style="min-width:0; flex:1;">
+                <div style="display:flex; align-items:center; gap:7px;">
+                  <span style="font-family:'Poppins'; font-size:18px; font-weight:600; letter-spacing:-0.3px; color:#161F40; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ dName }}</span>
+                  <span class="ms fill" style="{{ dHeatStyle }}">{{ dHeatIcon }}</span>
+                </div>
+                <div style="font-size:11.5px; color:#7A8092;">{{ dSegment }} · added {{ dAdded }}</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px; margin-top:14px;">
+              <div style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#595657;"><span class="ms" style="font-size:16px; color:#66C770;">mark_email_read</span>{{ dEmail }}</div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#595657;"><span class="ms" style="font-size:16px; color:#66C770;">phone_iphone</span>{{ dPhone }}</div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:14px;">
+              <div style="flex:1; display:flex; align-items:center; justify-content:center; gap:6px; height:36px; background:#0063E9; border-radius:10px; cursor:pointer; color:#FFFFFF; font-family:'Poppins'; font-size:12.5px; font-weight:600;" style-hover="background:#07448C;"><span class="ms" style="font-size:17px;">forum</span>Message</div>
+              <div style="width:36px; height:36px; display:flex; align-items:center; justify-content:center; border:1px solid #EEF0F3; border-radius:10px; cursor:pointer; color:#595657;" style-hover="background:#F8F9FB;"><span class="ms" style="font-size:18px;">call</span></div>
+              <div onClick="{{ openShare }}" style="width:36px; height:36px; display:flex; align-items:center; justify-content:center; border:1px solid #EEF0F3; border-radius:10px; cursor:pointer; color:#595657;" style-hover="background:#F8F9FB;"><span class="ms" style="font-size:18px;">group_add</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid #EEF0F3;">
+              <sc-for list="{{ dMetrics }}" as="m" hint-placeholder-count="4">
+                <div>
+                  <div style="font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#9AA1B2;">{{ m.label }}</div>
+                  <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+                    <span style="{{ m.valueStyle }}">{{ m.value }}</span>
+                    <sc-if value="{{ m.hasBadge }}" hint-placeholder-val="{{ true }}">
+                      <span style="{{ m.badgeStyle }}">{{ m.badge }}</span>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid #EEF0F3;">
+              <div style="font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#9AA1B2; margin-bottom:7px;">Key indicators</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <sc-for list="{{ dIndicators }}" as="k" hint-placeholder-count="3">
+                  <span style="font-size:11.5px; font-weight:600; color:#07448C; background:rgba(0,99,233,.1); border-radius:999px; padding:3px 9px;">{{ k }}</span>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:16px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-family:'Poppins'; font-size:13px; font-weight:600; color:#161F40;">Working this lead</span>
+              <span onClick="{{ openShare }}" style="font-size:11.5px; font-weight:700; color:#0063E9; cursor:pointer;">Manage</span>
+            </div>
+            <sc-for list="{{ dPros }}" as="p" hint-placeholder-count="2">
+              <div style="{{ p.style }}">
+                <div style="{{ p.avatarStyle }}">{{ p.initials }}</div>
+                <div style="min-width:0; flex:1;">
+                  <div style="font-size:12.5px; font-weight:600; color:#161F40;">{{ p.name }}</div>
+                  <div style="font-size:11px; color:#7A8092;">{{ p.role }} · {{ p.company }}</div>
+                </div>
+                <span style="{{ p.tagStyle }}">{{ p.tag }}</span>
+              </div>
+            </sc-for>
+            <div style="display:flex; gap:8px; align-items:flex-start; margin-top:12px; padding:10px 12px; background:#F8F9FB; border-radius:10px;">
+              <span class="ms" style="font-size:17px; color:#9AA1B2;">visibility_lock</span>
+              <div style="font-size:11.5px; line-height:1.5; color:#595657; text-wrap:pretty;">{{ walledNote }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- center: road to closing, shared, activity -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:18px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+              <span style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">Road to closing</span>
+              <span style="font-size:11.5px; color:#7A8092;">{{ dStageNote }}</span>
+            </div>
+            <div style="display:flex; align-items:flex-start; gap:0; overflow-x:auto; padding-bottom:4px;">
+              <sc-for list="{{ dSteps }}" as="s" hint-placeholder-count="10">
+                <div style="flex:1 0 76px; min-width:76px; display:flex; flex-direction:column; align-items:center; gap:7px;">
+                  <div style="display:flex; align-items:center; width:100%;">
+                    <div style="{{ s.lineLStyle }}"></div>
+                    <div style="{{ s.dotStyle }}"><span class="ms" style="{{ s.dotIconStyle }}">{{ s.dotIcon }}</span></div>
+                    <div style="{{ s.lineRStyle }}"></div>
+                  </div>
+                  <div style="{{ s.labelStyle }}">{{ s.label }}</div>
+                  <div style="{{ s.ownerStyle }}">{{ s.owner }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:10px; margin-top:18px; padding-top:16px; border-top:1px solid #EEF0F3;">
+              <sc-for list="{{ dStageTasks }}" as="t" hint-placeholder-count="4">
+                <div style="{{ t.style }}">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="ms" style="{{ t.checkStyle }}">{{ t.checkIcon }}</span>
+                    <span style="font-size:12.5px; font-weight:600; color:#161F40; flex:1; min-width:0;">{{ t.label }}</span>
+                    <span style="{{ t.ownerStyle }}">{{ t.owner }}</span>
+                  </div>
+                  <div style="font-size:11px; color:#7A8092; margin-top:5px; padding-left:24px;">{{ t.due }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:18px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+              <span style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">Shared with {{ dFirstName }}</span>
+              <div style="display:flex; align-items:center; gap:6px; height:30px; padding:0 12px; background:rgba(0,99,233,.08); border-radius:999px; cursor:pointer; font-size:12px; font-weight:700; color:#0063E9;" style-hover="background:rgba(0,99,233,.16);"><span class="ms" style="font-size:16px;">send</span>Send something</div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:10px;">
+              <sc-for list="{{ dShared }}" as="sh" hint-placeholder-count="6">
+                <div style="display:flex; gap:11px; padding:12px; background:#FCFCFD; border:1px solid #EEF0F3; border-radius:12px; cursor:pointer;" style-hover="border-color:#C9D4E6; background:#FFFFFF;">
+                  <div style="{{ sh.iconWrapStyle }}"><span class="ms" style="font-size:18px;">{{ sh.icon }}</span></div>
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-size:12.5px; font-weight:600; color:#161F40;">{{ sh.title }}</div>
+                    <div style="font-size:11px; color:#7A8092; margin-top:2px;">{{ sh.meta }}</div>
+                    <div style="display:flex; align-items:center; gap:6px; margin-top:7px;">
+                      <span style="{{ sh.statusStyle }}">{{ sh.status }}</span>
+                      <span style="font-size:10.5px; color:#9AA1B2;">{{ sh.by }}</span>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:18px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">Live activity</span>
+              <div style="display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:#66C770;"><span style="width:7px; height:7px; border-radius:999px; background:#66C770; animation:pulseFade 1.8s ease-in-out infinite;"></span>Read-only mirror of {{ dFirstName }}'s app</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; margin:12px 0;">
+              <sc-for list="{{ actTabs }}" as="tb" hint-placeholder-count="3">
+                <div onClick="{{ tb.go }}" style="{{ tb.style }}">{{ tb.label }}</div>
+              </sc-for>
+            </div>
+            <sc-for list="{{ actRows }}" as="ar" hint-placeholder-count="4">
+              <div style="display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #F4F6F9;">
+                <div style="{{ ar.thumbStyle }}"></div>
+                <div style="min-width:0; flex:1;">
+                  <div style="font-size:12.5px; font-weight:600; color:#161F40; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ ar.title }}</div>
+                  <div style="font-size:11px; color:#7A8092; margin-top:2px;">{{ ar.meta }}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:12px; font-weight:700; color:#161F40;">{{ ar.value }}</div>
+                  <div style="font-size:10.5px; color:#9AA1B2;">{{ ar.when }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- right: conversations -->
+        <div style="{{ pageColCStyle }}">
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.06); overflow:hidden;">
+            <div style="display:flex; align-items:center; gap:6px; padding:12px 14px; border-bottom:1px solid #EEF0F3;">
+              <sc-for list="{{ threadTabs }}" as="tt" hint-placeholder-count="3">
+                <div onClick="{{ tt.go }}" style="{{ tt.style }}">
+                  <sc-if value="{{ tt.isAI }}" hint-placeholder-val="{{ false }}"><span class="ms" style="font-size:15px;">smart_toy</span></sc-if>
+                  {{ tt.label }}
+                </div>
+              </sc-for>
+            </div>
+            <div style="{{ threadNoteStyle }}">{{ threadNote }}</div>
+            <div style="max-height:420px; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:12px;">
+              <sc-for list="{{ threadMsgs }}" as="m" hint-placeholder-count="5">
+                <div style="{{ m.wrapStyle }}">
+                  <div style="{{ m.metaStyle }}">{{ m.who }} · {{ m.when }}</div>
+                  <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="{{ composerStyle }}">
+              <div style="display:flex; align-items:flex-end; gap:8px; padding:12px 14px; border-top:1px solid #EEF0F3; background:#FCFCFD;">
+                <input value="{{ draft }}" onChange="{{ setDraft }}" placeholder="{{ composerPlaceholder }}" style="flex:1; min-width:0; height:38px; padding:0 12px; background:#FFFFFF; border:1px solid #EEF0F3; border-radius:10px; outline:0; font-family:'Nunito Sans'; font-size:13px; color:#221E1F;">
+                <div style="width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:#0063E9; border-radius:10px; cursor:pointer; color:#FFFFFF;" style-hover="background:#07448C;"><span class="ms" style="font-size:19px;">send</span></div>
+              </div>
+              <div style="padding:0 14px 12px; font-size:10.5px; color:#9AA1B2;">{{ composerNote }}</div>
+            </div>
+          </div>
+
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:16px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="padding:2px; border-radius:9px; background:linear-gradient(180deg,#22D3EE,#2563EB); display:flex;"><div style="width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:#FFFFFF;"><span class="ms" style="font-size:16px;">smart_toy</span></div></div>
+              <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">AI summary</span>
+              <div style="flex:1;"></div>
+              <span style="font-size:11px; color:#9AA1B2;">{{ aiWhen }}</span>
+            </div>
+            <sc-for list="{{ aiSummary }}" as="p" hint-placeholder-count="3">
+              <div style="font-size:12.5px; line-height:1.65; color:#333333; margin-top:10px; text-wrap:pretty;">{{ p }}</div>
+            </sc-for>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;">
+              <sc-for list="{{ aiNext }}" as="n" hint-placeholder-count="3">
+                <span style="font-size:11.5px; font-weight:600; color:#07448C; background:rgba(0,99,233,.08); border:1px solid rgba(0,99,233,.16); border-radius:999px; padding:4px 10px; cursor:pointer;">{{ n }}</span>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:16px; box-shadow:0 2px 6px rgba(0,0,0,.06);">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">Notes &amp; tasks</span>
+              <span style="font-size:11.5px; font-weight:700; color:#0063E9; cursor:pointer;">Add note</span>
+            </div>
+            <sc-for list="{{ dNotes }}" as="n" hint-placeholder-count="3">
+              <div style="{{ n.style }}">
+                <div style="display:flex; align-items:center; gap:7px;">
+                  <span class="ms" style="{{ n.iconStyle }}">{{ n.icon }}</span>
+                  <span style="font-size:12px; font-weight:700; color:#161F40; flex:1;">{{ n.title }}</span>
+                  <span style="font-size:10.5px; color:#9AA1B2;">{{ n.when }}</span>
+                </div>
+                <div style="font-size:12px; line-height:1.55; color:#595657; margin-top:5px; text-wrap:pretty;">{{ n.body }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+
+  <!-- ============ TAKE A — MODAL OVER THE GRID ============ -->
+  <sc-if value="{{ modalDetail }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed; inset:0; z-index:80; background:rgba(22,31,64,.45); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; animation:ovIn .18s ease-out;">
+    <div onClick="{{ closeDetail }}" style="position:absolute; inset:0;"></div>
+    <div style="position:relative; width:94vw; max-width:1500px; height:88vh; background:#F8F9FB; border-radius:18px; box-shadow:0 12px 32px rgba(0,0,0,.25); display:flex; overflow:hidden; animation:cardIn .22s cubic-bezier(.2,.6,.2,1);">
+
+      <div style="width:330px; flex:none; background:#FFFFFF; border-right:1px solid #E6E9EF; padding:20px; overflow-y:auto;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="{{ dAvatarStyle }}">{{ dInitials }}</div>
+          <div style="min-width:0; flex:1;">
+            <div style="display:flex; align-items:center; gap:7px;">
+              <span style="font-family:'Poppins'; font-size:19px; font-weight:500; color:#2B2A28; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ dName }}</span>
+              <span class="ms fill" style="{{ dHeatStyle }}">{{ dHeatIcon }}</span>
+            </div>
+            <div style="font-size:11.5px; color:#7A8092;">{{ dSegment }}</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-top:12px;">
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:#595657;"><span class="ms" style="font-size:16px; color:#66C770;">mark_email_read</span>{{ dEmail }}</div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:#595657;"><span class="ms" style="font-size:16px; color:#66C770;">phone_iphone</span>{{ dPhone }}</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px; padding-top:16px; border-top:1px solid #E6E9EF;">
+          <sc-for list="{{ dMetrics }}" as="m" hint-placeholder-count="4">
+            <div>
+              <div style="font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#9AA1B2;">{{ m.label }}</div>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+                <span style="{{ m.valueStyle }}">{{ m.value }}</span>
+                <sc-if value="{{ m.hasBadge }}" hint-placeholder-val="{{ true }}">
+                  <span style="{{ m.badgeStyle }}">{{ m.badge }}</span>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:16px; padding-top:16px; border-top:1px solid #E6E9EF;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#9AA1B2; margin-bottom:8px;">Key indicators</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <sc-for list="{{ dIndicators }}" as="k" hint-placeholder-count="3">
+              <span style="font-size:11.5px; font-weight:600; color:#07448C; background:rgba(0,99,233,.1); border-radius:999px; padding:3px 9px;">{{ k }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="margin-top:16px; padding-top:16px; border-top:1px solid #E6E9EF;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#9AA1B2; margin-bottom:8px;">Working this lead</div>
+          <sc-for list="{{ dPros }}" as="p" hint-placeholder-count="2">
+            <div style="{{ p.style }}">
+              <div style="{{ p.avatarStyle }}">{{ p.initials }}</div>
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:12.5px; font-weight:600; color:#161F40;">{{ p.name }}</div>
+                <div style="font-size:11px; color:#7A8092;">{{ p.role }}</div>
+              </div>
+              <span style="{{ p.tagStyle }}">{{ p.tag }}</span>
+            </div>
+          </sc-for>
+          <div onClick="{{ openShare }}" style="display:flex; align-items:center; justify-content:center; gap:6px; height:34px; margin-top:10px; border:1px dashed #C9D4E6; border-radius:10px; cursor:pointer; font-size:12px; font-weight:700; color:#0063E9;" style-hover="background:rgba(0,99,233,.06); border-color:#0063E9;"><span class="ms" style="font-size:16px;">group_add</span>Share or hand off</div>
+        </div>
+      </div>
+
+      <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; padding:12px 60px 12px 18px; border-bottom:1px solid #E6E9EF; background:#F8F9FB;">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+            <div onClick="{{ t.go }}" style="{{ t.style }}">
+              <sc-if value="{{ t.isAI }}" hint-placeholder-val="{{ false }}"><span class="ms" style="font-size:17px;">smart_toy</span></sc-if>
+              {{ t.label }}
+              <sc-if value="{{ t.hasCount }}" hint-placeholder-val="{{ false }}"><span style="{{ t.countStyle }}">{{ t.count }}</span></sc-if>
+            </div>
+          </sc-for>
+          <div style="flex:1;"></div>
+          <div onClick="{{ closeDetail }}" style="position:absolute; top:14px; right:16px; width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer; color:#595657;" style-hover="background:#E6E9EF;"><span class="ms" style="font-size:20px;">close</span></div>
+        </div>
+
+        <div style="flex:1; min-height:0; overflow-y:auto; padding:18px;">
+
+          <sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
+            <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:18px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+                <span style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">Road to closing</span>
+                <span style="font-size:11.5px; color:#7A8092;">{{ dStageNote }}</span>
+              </div>
+              <div style="display:flex; align-items:flex-start; overflow-x:auto; padding-bottom:4px;">
+                <sc-for list="{{ dSteps }}" as="s" hint-placeholder-count="10">
+                  <div style="flex:1 0 76px; min-width:76px; display:flex; flex-direction:column; align-items:center; gap:7px;">
+                    <div style="display:flex; align-items:center; width:100%;">
+                      <div style="{{ s.lineLStyle }}"></div>
+                      <div style="{{ s.dotStyle }}"><span class="ms" style="{{ s.dotIconStyle }}">{{ s.dotIcon }}</span></div>
+                      <div style="{{ s.lineRStyle }}"></div>
+                    </div>
+                    <div style="{{ s.labelStyle }}">{{ s.label }}</div>
+                    <div style="{{ s.ownerStyle }}">{{ s.owner }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:10px; margin-top:18px; padding-top:16px; border-top:1px solid #EEF0F3;">
+                <sc-for list="{{ dStageTasks }}" as="t" hint-placeholder-count="4">
+                  <div style="{{ t.style }}">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <span class="ms" style="{{ t.checkStyle }}">{{ t.checkIcon }}</span>
+                      <span style="font-size:12.5px; font-weight:600; color:#161F40; flex:1; min-width:0;">{{ t.label }}</span>
+                      <span style="{{ t.ownerStyle }}">{{ t.owner }}</span>
+                    </div>
+                    <div style="font-size:11px; color:#7A8092; margin-top:5px; padding-left:24px;">{{ t.due }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:14px; margin-top:14px;">
+              <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:16px;">
+                <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40; margin-bottom:10px;">Shared with {{ dFirstName }}</div>
+                <sc-for list="{{ dShared }}" as="sh" hint-placeholder-count="4">
+                  <div style="display:flex; gap:10px; padding:9px 0; border-bottom:1px solid #F4F6F9;">
+                    <div style="{{ sh.iconWrapStyle }}"><span class="ms" style="font-size:17px;">{{ sh.icon }}</span></div>
+                    <div style="min-width:0; flex:1;">
+                      <div style="font-size:12.5px; font-weight:600; color:#161F40;">{{ sh.title }}</div>
+                      <div style="font-size:11px; color:#7A8092; margin-top:1px;">{{ sh.meta }}</div>
+                    </div>
+                    <span style="{{ sh.statusStyle }}">{{ sh.status }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:16px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+                  <div style="padding:2px; border-radius:9px; background:linear-gradient(180deg,#22D3EE,#2563EB); display:flex;"><div style="width:22px; height:22px; display:flex; align-items:center; justify-content:center; color:#FFFFFF;"><span class="ms" style="font-size:15px;">smart_toy</span></div></div>
+                  <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">AI summary</span>
+                </div>
+                <sc-for list="{{ aiSummary }}" as="p" hint-placeholder-count="2">
+                  <div style="font-size:12.5px; line-height:1.65; color:#333333; margin-bottom:8px; text-wrap:pretty;">{{ p }}</div>
+                </sc-for>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+                  <sc-for list="{{ aiNext }}" as="n" hint-placeholder-count="3">
+                    <span style="font-size:11.5px; font-weight:600; color:#07448C; background:rgba(0,99,233,.08); border:1px solid rgba(0,99,233,.16); border-radius:999px; padding:4px 10px; cursor:pointer;">{{ n }}</span>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabActivity }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:18px;">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">Live activity</span>
+                <div style="display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:#66C770;"><span style="width:7px; height:7px; border-radius:999px; background:#66C770; animation:pulseFade 1.8s ease-in-out infinite;"></span>Read-only mirror</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; margin:14px 0;">
+                <sc-for list="{{ actTabs }}" as="tb" hint-placeholder-count="3">
+                  <div onClick="{{ tb.go }}" style="{{ tb.style }}">{{ tb.label }}</div>
+                </sc-for>
+              </div>
+              <sc-for list="{{ actRows }}" as="ar" hint-placeholder-count="5">
+                <div style="display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid #F4F6F9;">
+                  <div style="{{ ar.thumbStyle }}"></div>
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-size:13px; font-weight:600; color:#161F40;">{{ ar.title }}</div>
+                    <div style="font-size:11.5px; color:#7A8092; margin-top:2px;">{{ ar.meta }}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:12.5px; font-weight:700; color:#161F40;">{{ ar.value }}</div>
+                    <div style="font-size:11px; color:#9AA1B2;">{{ ar.when }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabConvo }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; overflow:hidden;">
+              <div style="display:flex; align-items:center; gap:6px; padding:12px 14px; border-bottom:1px solid #EEF0F3;">
+                <sc-for list="{{ threadTabs }}" as="tt" hint-placeholder-count="3">
+                  <div onClick="{{ tt.go }}" style="{{ tt.style }}">
+                    <sc-if value="{{ tt.isAI }}" hint-placeholder-val="{{ false }}"><span class="ms" style="font-size:15px;">smart_toy</span></sc-if>
+                    {{ tt.label }}
+                  </div>
+                </sc-for>
+              </div>
+              <div style="{{ threadNoteStyle }}">{{ threadNote }}</div>
+              <div style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+                <sc-for list="{{ threadMsgs }}" as="m" hint-placeholder-count="5">
+                  <div style="{{ m.wrapStyle }}">
+                    <div style="{{ m.metaStyle }}">{{ m.who }} · {{ m.when }}</div>
+                    <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="{{ composerStyle }}">
+                <div style="display:flex; align-items:flex-end; gap:8px; padding:12px 14px; border-top:1px solid #EEF0F3; background:#FCFCFD;">
+                  <input value="{{ draft }}" onChange="{{ setDraft }}" placeholder="{{ composerPlaceholder }}" style="flex:1; min-width:0; height:38px; padding:0 12px; background:#FFFFFF; border:1px solid #EEF0F3; border-radius:10px; outline:0; font-family:'Nunito Sans'; font-size:13px; color:#221E1F;">
+                  <div style="width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:#0063E9; border-radius:10px; cursor:pointer; color:#FFFFFF;" style-hover="background:#07448C;"><span class="ms" style="font-size:19px;">send</span></div>
+                </div>
+                <div style="padding:0 14px 12px; font-size:10.5px; color:#9AA1B2;">{{ composerNote }}</div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabNotes }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:18px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <span style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">Notes &amp; tasks</span>
+                <div style="display:flex; align-items:center; gap:6px; height:30px; padding:0 12px; background:rgba(0,99,233,.08); border-radius:999px; cursor:pointer; font-size:12px; font-weight:700; color:#0063E9;"><span class="ms" style="font-size:16px;">note_stack_add</span>Add note</div>
+              </div>
+              <sc-for list="{{ dNotes }}" as="n" hint-placeholder-count="4">
+                <div style="{{ n.style }}">
+                  <div style="display:flex; align-items:center; gap:7px;">
+                    <span class="ms" style="{{ n.iconStyle }}">{{ n.icon }}</span>
+                    <span style="font-size:12.5px; font-weight:700; color:#161F40; flex:1;">{{ n.title }}</span>
+                    <span style="font-size:11px; color:#9AA1B2;">{{ n.when }}</span>
+                  </div>
+                  <div style="font-size:12.5px; line-height:1.6; color:#595657; margin-top:5px; text-wrap:pretty;">{{ n.body }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabDocs }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:18px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                <span style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">Documents &amp; letters</span>
+                <div style="display:flex; align-items:center; gap:6px; height:30px; padding:0 12px; background:#0063E9; border-radius:999px; cursor:pointer; font-size:12px; font-weight:700; color:#FFFFFF;"><span class="ms" style="font-size:16px;">upload_file</span>Request a document</div>
+              </div>
+              <sc-for list="{{ dDocs }}" as="doc" hint-placeholder-count="5">
+                <div style="display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #F4F6F9;">
+                  <div style="{{ doc.iconWrapStyle }}"><span class="ms" style="font-size:18px;">{{ doc.icon }}</span></div>
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-size:13px; font-weight:600; color:#161F40;">{{ doc.title }}</div>
+                    <div style="font-size:11.5px; color:#7A8092; margin-top:1px;">{{ doc.meta }}</div>
+                  </div>
+                  <span style="{{ doc.statusStyle }}">{{ doc.status }}</span>
+                  <span class="ms" style="font-size:19px; color:#9AA1B2; cursor:pointer;">download</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabPartner }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:14px;">
+              <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; overflow:hidden;">
+                <div style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid #EEF0F3;">
+                  <div style="{{ partnerAvatarLg }}">{{ partnerInitials }}</div>
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">{{ partnerName }}</div>
+                    <div style="font-size:11.5px; color:#7A8092;">{{ partnerRole }} · {{ partnerCompany }}</div>
+                  </div>
+                  <span style="font-size:11px; font-weight:700; color:#3C8A46; background:rgba(102,199,112,.14); border-radius:999px; padding:4px 10px;">Pro-to-pro only</span>
+                </div>
+                <div style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+                  <sc-for list="{{ partnerMsgs }}" as="m" hint-placeholder-count="4">
+                    <div style="{{ m.wrapStyle }}">
+                      <div style="{{ m.metaStyle }}">{{ m.who }} · {{ m.when }}</div>
+                      <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; padding:12px 14px; border-top:1px solid #EEF0F3; background:#FCFCFD;">
+                  <input value="{{ partnerDraft }}" onChange="{{ setPartnerDraft }}" placeholder="{{ partnerPlaceholder }}" style="flex:1; min-width:0; height:38px; padding:0 12px; background:#FFFFFF; border:1px solid #EEF0F3; border-radius:10px; outline:0; font-family:'Nunito Sans'; font-size:13px;">
+                  <div style="display:flex; align-items:center; gap:6px; height:38px; padding:0 13px; background:#161F40; border-radius:10px; cursor:pointer; color:#FFFFFF; font-family:'Poppins'; font-size:12.5px; font-weight:600;"><span class="ms" style="font-size:17px;">assignment_add</span>Assign task</div>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:16px;">
+                  <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">What {{ partnerFirst }} can see</div>
+                  <sc-for list="{{ visibility }}" as="v" hint-placeholder-count="5">
+                    <div style="display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #F4F6F9;">
+                      <span class="ms" style="{{ v.iconStyle }}">{{ v.icon }}</span>
+                      <span style="font-size:12.5px; color:#333333; flex:1;">{{ v.label }}</span>
+                      <span style="{{ v.tagStyle }}">{{ v.tag }}</span>
+                    </div>
+                  </sc-for>
+                  <div style="font-size:11px; line-height:1.55; color:#7A8092; margin-top:10px; text-wrap:pretty;">{{ walledNote }}</div>
+                </div>
+                <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; padding:16px;">
+                  <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40; margin-bottom:10px;">Referral terms</div>
+                  <sc-for list="{{ referral }}" as="rf" hint-placeholder-count="3">
+                    <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 0;">
+                      <span style="font-size:12px; color:#7A8092;">{{ rf.k }}</span>
+                      <span style="font-size:12.5px; font-weight:600; color:#161F40;">{{ rf.v }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ SHARE / HAND-OFF MODAL ============ -->
+  <sc-if value="{{ shareOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed; inset:0; z-index:90; background:rgba(22,31,64,.5); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; animation:ovIn .18s ease-out;">
+    <div onClick="{{ closeShare }}" style="position:absolute; inset:0;"></div>
+    <div style="position:relative; width:640px; max-height:86vh; overflow-y:auto; background:#FFFFFF; border-radius:20px; box-shadow:0 12px 32px rgba(0,0,0,.25); padding:24px; animation:cardIn .22s cubic-bezier(.2,.6,.2,1);">
+      <div style="display:flex; align-items:flex-start; gap:12px;">
+        <div style="min-width:0; flex:1;">
+          <div style="font-family:'Poppins'; font-size:20px; font-weight:600; letter-spacing:-0.4px; color:#161F40;">Share {{ dFirstName }} with a partner</div>
+          <div style="font-size:13px; line-height:1.6; color:#595657; margin-top:4px; text-wrap:pretty;">{{ shareSub }}</div>
+        </div>
+        <div onClick="{{ closeShare }}" style="width:32px; height:32px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer; color:#595657;" style-hover="background:#F1F3F7;"><span class="ms" style="font-size:20px;">close</span></div>
+      </div>
+
+      <div style="display:flex; gap:6px; margin-top:18px; padding:4px; background:#F1F3F7; border-radius:12px;">
+        <sc-for list="{{ shareTabs }}" as="s" hint-placeholder-count="3">
+          <div onClick="{{ s.go }}" style="{{ s.style }}">{{ s.label }}</div>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ shareRoster }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:16px;">
+          <sc-for list="{{ roster }}" as="p" hint-placeholder-count="4">
+            <div onClick="{{ p.pick }}" style="{{ p.style }}" style-hover="border-color:#0063E9; background:rgba(0,99,233,.04);">
+              <div style="{{ p.avatarStyle }}">{{ p.initials }}</div>
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:13.5px; font-weight:600; color:#161F40;">{{ p.name }}</div>
+                <div style="font-size:11.5px; color:#7A8092;">{{ p.meta }}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px; font-weight:700; color:#161F40;">{{ p.stat }}</div>
+                <div style="font-size:10.5px; color:#9AA1B2;">{{ p.statLabel }}</div>
+              </div>
+              <span class="ms" style="{{ p.checkStyle }}">{{ p.checkIcon }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ shareInvite }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <div style="font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#595657; margin-bottom:6px;">Partner email</div>
+            <input value="{{ inviteEmail }}" onChange="{{ setInviteEmail }}" placeholder="name@brokerage.com" style="width:100%; height:44px; padding:0 14px; background:#F8F9FB; border:1px solid #EEF0F3; border-radius:12px; outline:0; font-family:'Nunito Sans'; font-size:14px;">
+          </div>
+          <div style="display:flex; gap:10px; padding:12px 14px; background:rgba(0,99,233,.05); border:1px solid rgba(0,99,233,.14); border-radius:12px;">
+            <span class="ms" style="font-size:19px; color:#0063E9;">mail</span>
+            <div style="font-size:12.5px; line-height:1.6; color:#333333; text-wrap:pretty;">{{ inviteNote }}</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ shareTerms }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+          <sc-for list="{{ termRows }}" as="t" hint-placeholder-count="4">
+            <div style="display:flex; align-items:center; gap:12px; padding:13px 14px; background:#FCFCFD; border:1px solid #EEF0F3; border-radius:12px;">
+              <span class="ms" style="font-size:19px; color:#0063E9;">{{ t.icon }}</span>
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:12.5px; font-weight:600; color:#161F40;">{{ t.label }}</div>
+                <div style="font-size:11.5px; color:#7A8092; margin-top:1px;">{{ t.sub }}</div>
+              </div>
+              <span style="font-size:13px; font-weight:700; color:#161F40;">{{ t.value }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <div style="display:flex; flex-direction:column; gap:9px; margin-top:16px; padding-top:16px; border-top:1px solid #EEF0F3;">
+        <div style="font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#595657;">What the partner receives</div>
+        <sc-for list="{{ shareScopes }}" as="sc" hint-placeholder-count="4">
+          <div onClick="{{ sc.toggle }}" style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+            <div style="{{ sc.boxStyle }}"><span class="ms" style="font-size:14px; color:#FFFFFF;">{{ sc.icon }}</span></div>
+            <span style="font-size:12.5px; color:#333333;">{{ sc.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px; margin-top:20px;">
+        <div onClick="{{ closeShare }}" style="height:44px; padding:0 18px; display:flex; align-items:center; border:1px solid #EEF0F3; border-radius:12px; cursor:pointer; font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#595657;" style-hover="background:#F8F9FB;">Cancel</div>
+        <div style="flex:1;"></div>
+        <div onClick="{{ closeShare }}" style="height:44px; padding:0 22px; display:flex; align-items:center; gap:8px; background:#0063E9; border-radius:12px; cursor:pointer; color:#FFFFFF; font-family:'Poppins'; font-size:13.5px; font-weight:600; box-shadow:0 8px 24px rgba(108,154,208,.32);" style-hover="background:#07448C;">
+          <span class="ms" style="font-size:18px;">{{ shareCtaIcon }}</span>{{ shareCta }}
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1560,&quot;height&quot;:980},&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;agent&quot;,&quot;options&quot;:[&quot;agent&quot;,&quot;loan-officer&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Workspace&quot;},&quot;detailMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;modal&quot;,&quot;options&quot;:[&quot;modal&quot;,&quot;page&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Workspace&quot;},&quot;walledFinancials&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sharing&quot;},&quot;showLiveMirror&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sharing&quot;}}">
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const short = n => n >= 1000000 ? '$' + (n / 1000000).toFixed(2) + 'M' : n >= 1000 ? '$' + Math.round(n / 1000) + 'K' : money(n);
+
+const HEAT = {
+  Hot:   { icon:'local_fire_department', color:'#DC2626' },
+  Warm:  { icon:'mode_heat',             color:'#F59E0B' },
+  Cool:  { icon:'ac_unit',               color:'#1D4ED8' },
+  Clear: { icon:'ink_eraser',            color:'#9AA1B2' }
+};
+
+// Road to closing — one shared timeline both pros work against.
+const STAGES = [
+  { key:'new',      label:'New lead',        owner:'A'  },
+  { key:'contact',  label:'Contacted',       owner:'A'  },
+  { key:'prequal',  label:'Pre-qualified',   owner:'LO' },
+  { key:'touring',  label:'Actively touring',owner:'A'  },
+  { key:'offer',    label:'Offer submitted', owner:'A'  },
+  { key:'contract', label:'Under contract',  owner:'S'  },
+  { key:'process',  label:'Loan processing', owner:'LO' },
+  { key:'ctc',      label:'Clear to close',  owner:'LO' },
+  { key:'closed',   label:'Closed',          owner:'S'  },
+  { key:'nurture',  label:'Nurture',         owner:'S'  }
+];
+const OWNER_COLOR = { A:'#0063E9', LO:'#00A8C8', S:'#66C770' };
+const OWNER_LABEL = { A:'Agent', LO:'LO', S:'Shared' };
+
+const SEG_TINT = {
+  'Buyer':        { bg:'rgba(0,99,233,.10)',   fg:'#07448C' },
+  'Seller':       { bg:'rgba(231,111,81,.14)', fg:'#B4532F' },
+  'Refinance':    { bg:'rgba(0,168,200,.14)',  fg:'#046C80' },
+  'Renter':       { bg:'rgba(102,199,112,.16)',fg:'#3C8A46' },
+  'Investor':     { bg:'rgba(22,31,64,.08)',   fg:'#161F40' },
+  'Past client':  { bg:'rgba(186,186,186,.22)',fg:'#595657' }
+};
+
+const LEADS = [
+  { id:'l1', first:'Jordan', name:'Jordan Reyes', initials:'JR', email:'jordan.reyes@gmail.com', phone:'(904) 555-0142',
+    heat:'Hot', segment:'Buyer', stage:'touring', insight:82, homeValue:0, balance:0, rate:6.75, loanType:'FHA', term:30,
+    prequal:268000, comfort:2300, added:'Jul 9, 2026',
+    partner:{ agent:'Dana Whitfield', lo:'Marcus Oyelaran' },
+    signal:{ icon:'visibility', text:'Viewed 1428 Silver St 4×', tint:'#0063E9' },
+    task:{ label:'Confirm Saturday tour', due:'Due today', state:'today', owner:'A' },
+    last:'12m ago',
+    indicators:['Payment-ceiling aware','Assumable interest','Springfield focus'],
+    docs:'2 of 4 received' },
+  { id:'l2', first:'Alicia', name:'Alicia Monroe', initials:'AM', email:'a.monroe@outlook.com', phone:'(904) 555-0188',
+    heat:'Hot', segment:'Refinance', stage:'process', insight:88, homeValue:392000, balance:224000, rate:7.25, loanType:'Conventional', term:30,
+    prequal:0, comfort:2600, added:'May 2, 2026',
+    partner:{ agent:'Dana Whitfield', lo:'Marcus Oyelaran' },
+    signal:{ icon:'trending_down', text:'Rate drop cuts $214/mo', tint:'#3C8A46' },
+    task:{ label:'Appraisal ordered', due:'Overdue 2 days', state:'over', owner:'LO' },
+    last:'1h ago',
+    indicators:['43% LTV','Cash-out candidate','Second home interest'],
+    docs:'Full file received' },
+  { id:'l3', first:'Priya', name:'Priya Raman', initials:'PR', email:'praman@fastmail.com', phone:'(904) 555-0173',
+    heat:'Warm', segment:'Buyer', stage:'prequal', insight:71, homeValue:0, balance:0, rate:6.5, loanType:'USDA', term:30,
+    prequal:242500, comfort:1960, added:'Aug 1, 2026',
+    partner:{ agent:'Dana Whitfield', lo:'Marcus Oyelaran' },
+    signal:{ icon:'description', text:'W-2 requested, not uploaded', tint:'#E76F51' },
+    task:{ label:'Collect 2 years W-2', due:'Due Fri', state:'up', owner:'LO' },
+    last:'yesterday',
+    indicators:['USDA eligible pocket','$0 down candidate'],
+    docs:'1 of 4 received' },
+  { id:'l4', first:'Devon', name:'Devon Carter', initials:'DC', email:'devon.carter@gmail.com', phone:'(904) 555-0119',
+    heat:'Warm', segment:'Seller', stage:'contract', insight:76, homeValue:445000, balance:198000, rate:5.5, loanType:'Conventional', term:30,
+    prequal:0, comfort:3100, added:'Apr 18, 2026',
+    partner:{ agent:'Dana Whitfield', lo:'Marcus Oyelaran' },
+    signal:{ icon:'gavel', text:'Inspection period ends Thu', tint:'#E76F51' },
+    task:{ label:'Send repair addendum', due:'Due tomorrow', state:'up', owner:'A' },
+    last:'3h ago',
+    indicators:['Move-up buyer','Equity funds next down payment'],
+    docs:'3 of 5 received' },
+  { id:'l5', first:'Simone', name:'Simone Blake', initials:'SB', email:'simone.blake@icloud.com', phone:'(904) 555-0155',
+    heat:'Cool', segment:'Renter', stage:'contact', insight:54, homeValue:0, balance:0, rate:6.75, loanType:'FHA', term:30,
+    prequal:0, comfort:2100, added:'Aug 14, 2026',
+    partner:{ agent:'Dana Whitfield', lo:'—' },
+    signal:{ icon:'schedule', text:'Quiet 9 days', tint:'#9AA1B2' },
+    task:{ label:'Second follow-up call', due:'Due Mon', state:'up', owner:'A' },
+    last:'9d ago',
+    indicators:['Rent $2,100','First-time buyer'],
+    docs:'None yet' },
+  { id:'l6', first:'Marcus', name:'Marcus Hill', initials:'MH', email:'mhill@duvalcap.com', phone:'(904) 555-0164',
+    heat:'Warm', segment:'Investor', stage:'offer', insight:69, homeValue:0, balance:0, rate:7.1, loanType:'DSCR', term:30,
+    prequal:398000, comfort:3400, added:'Jun 27, 2026',
+    partner:{ agent:'Dana Whitfield', lo:'Marcus Oyelaran' },
+    signal:{ icon:'request_quote', text:'Asked for DSCR scenario', tint:'#0063E9' },
+    task:{ label:'Return DSCR terms', due:'Due today', state:'today', owner:'LO' },
+    last:'25m ago',
+    indicators:['Two-property target','Cash reserves verified'],
+    docs:'2 of 3 received' },
+  { id:'l7', first:'Nora', name:'Nora Feldman', initials:'NF', email:'nora.feldman@gmail.com', phone:'(904) 555-0136',
+    heat:'Hot', segment:'Buyer', stage:'ctc', insight:91, homeValue:0, balance:0, rate:6.625, loanType:'Conventional', term:30,
+    prequal:312000, comfort:2480, added:'Mar 30, 2026',
+    partner:{ agent:'Dana Whitfield', lo:'Marcus Oyelaran' },
+    signal:{ icon:'verified', text:'CD signed, closing Fri', tint:'#3C8A46' },
+    task:{ label:'Confirm final walkthrough', due:'Due Thu', state:'up', owner:'A' },
+    last:'40m ago',
+    indicators:['Clear to close','Lakeshore workshop home'],
+    docs:'Full file received' },
+  { id:'l8', first:'Tomas', name:'Tomas Vega', initials:'TV', email:'tvega@protonmail.com', phone:'(904) 555-0127',
+    heat:'Clear', segment:'Past client', stage:'nurture', insight:38, homeValue:268000, balance:186000, rate:4.25, loanType:'VA', term:30,
+    prequal:0, comfort:1800, added:'Nov 4, 2024',
+    partner:{ agent:'Dana Whitfield', lo:'Marcus Oyelaran' },
+    signal:{ icon:'campaign', text:'Opened equity update 2×', tint:'#0063E9' },
+    task:{ label:'Annual equity review', due:'Due Sep 12', state:'up', owner:'LO' },
+    last:'6d ago',
+    indicators:['4.25% VA note','Assumable listing candidate'],
+    docs:'Archive' }
+];
+
+const STAGE_COUNT = { new:6, contact:9, prequal:7, touring:5, offer:3, contract:4, process:3, ctc:2, closed:11, nurture:24 };
+
+const ALERTS = [
+  { kind:'Above range', icon:'trending_up', tint:'#E76F51', lead:'Jordan Reyes', text:'Saved 5310 Ortega Farms at $349,900 — $81K over the range he approved.', cta:'Reset expectations', when:'12m', id:'l1' },
+  { kind:'Letter expiring', icon:'schedule', tint:'#FFC01C', lead:'Priya Raman', text:'Pre-approval letter expires in 6 days and her W-2 is still outstanding.', cta:'Request document', when:'2h', id:'l3' },
+  { kind:'Rate moved', icon:'percent', tint:'#0063E9', lead:'Alicia Monroe', text:'6.75% → 6.50% takes $214 off her refinance payment. Worth a call today.', cta:'Send new scenario', when:'3h', id:'l2' },
+  { kind:'Repeat views', icon:'visibility', tint:'#66C770', lead:'Nora Feldman', text:'Viewed 6620 Cortez Rd four times this week — walkthrough not booked.', cta:'Book walkthrough', when:'40m', id:'l7' }
+];
+
+const AI_THREAD = [
+  { who:'Jordan', side:'in', when:'Today 8:12 AM', text:'Can I actually afford the Ortega house or am I fooling myself?' },
+  { who:'Afordal AI', side:'ai', when:'Today 8:12 AM', text:'At $349,900 with 10% down your payment lands near $2,780 — about $480 above the ceiling you set. I can show three homes that stay under $2,300, or ask Marcus what a 15% down payment would do.' },
+  { who:'Jordan', side:'in', when:'Today 8:15 AM', text:'Show me the ones under 2,300.' },
+  { who:'Afordal AI', side:'ai', when:'Today 8:15 AM', text:'Three Springfield and Murray Hill homes fit. Dana also shared a collection called "Under your ceiling" this morning.' }
+];
+const HUMAN_THREAD = [
+  { who:'Dana Whitfield', side:'out', when:'Yesterday 4:02 PM', text:'Saturday 10am works for 1428 Silver St and two more on the same street. Want me to lock it in?' },
+  { who:'Jordan', side:'in', when:'Yesterday 6:31 PM', text:'Yes please. Also — is the Ortega one out of reach for good?' },
+  { who:'Dana Whitfield', side:'out', when:'Today 8:40 AM', text:'Not for good. Marcus is running a 15%-down version so you can see the real number instead of guessing.' }
+];
+const PARTNER_THREAD = [
+  { who:'Marcus Oyelaran', side:'in', when:'Today 8:22 AM', text:'His DTI is fine at $2,300. Ortega only works with 15% down and no HOA surprises.' },
+  { who:'Dana Whitfield', side:'out', when:'Today 8:35 AM', text:'Understood — I will keep tours under the ceiling and stop showing Ortega comps.' },
+  { who:'Marcus Oyelaran', side:'in', when:'Today 9:04 AM', text:'Letter reissued at $268K, valid 90 days. Uploaded to his documents.' }
+];
+
+const SHARED = [
+  { icon:'collections_bookmark', title:'Under your ceiling', meta:'6 homes · collection', status:'Viewed 4×', tone:'good', by:'Dana · 2d ago' },
+  { icon:'request_quote', title:'FHA vs conventional at $268K', meta:'Payment scenario', status:'Opened', tone:'good', by:'Marcus · today' },
+  { icon:'verified_user', title:'Pre-approval letter', meta:'$268,000 · valid 90 days', status:'Signed', tone:'good', by:'Marcus · today' },
+  { icon:'upload_file', title:'2 years of W-2s', meta:'Document request', status:'Waiting', tone:'warn', by:'Marcus · 3d ago' },
+  { icon:'event', title:'Saturday tour — 3 homes', meta:'Aug 22, 10:00 AM', status:'Confirmed', tone:'good', by:'Dana · yesterday' },
+  { icon:'checklist', title:'Set up escrow account', meta:'Next-step task', status:'Not started', tone:'idle', by:'Dana · today' }
+];
+
+const ACT = {
+  viewed: [
+    { title:'1428 Silver St, Springfield', meta:'3 bd · 2 ba · Active · Coastal Key Realty', value:'4 views', when:'12m ago' },
+    { title:'5310 Ortega Farms Blvd, Ortega', meta:'4 bd · 2 ba · Active · Riverbend Properties', value:'2 views', when:'1h ago' },
+    { title:'2117 Kingsbury St, Murray Hill', meta:'3 bd · 2 ba · Active · Riverbend Properties', value:'3 views', when:'yesterday' },
+    { title:'8842 Sanchez Rd, Arlington', meta:'3 bd · 2 ba · Pending · Duval Home Group', value:'1 view', when:'2d ago' }
+  ],
+  searches: [
+    { title:'Springfield under $2,300/mo', meta:'3+ bd · fenced yard · no HOA', value:'Daily', when:'run 6h ago' },
+    { title:'Assumable loans, Duval County', meta:'any beds · under 6% note', value:'Weekly', when:'run 2d ago' },
+    { title:'Murray Hill + Riverside', meta:'2+ bd · walkable', value:'Instant', when:'run 12m ago' }
+  ],
+  nurture: [
+    { title:'Requested a tour', meta:'1428 Silver St · via listing page', value:'Contact', when:'yesterday' },
+    { title:'Asked about flood zone', meta:'AI chat handed to Dana', value:'Question', when:'2d ago' },
+    { title:'Opened "Rates this week"', meta:'Market update · 3 opens', value:'Email', when:'4d ago' }
+  ]
+};
+
+const DOCS = [
+  { icon:'verified_user', title:'Pre-approval letter — $268,000', meta:'Issued by Marcus Oyelaran · valid through Nov 6', status:'Signed', tone:'good' },
+  { icon:'description', title:'W-2 — 2025', meta:'Requested Aug 17 · not uploaded', status:'Waiting', tone:'warn' },
+  { icon:'description', title:'W-2 — 2024', meta:'Uploaded Aug 18 · 1.2 MB', status:'Received', tone:'good' },
+  { icon:'account_balance', title:'Bank statements — 2 months', meta:'Uploaded Aug 18 · 3 files', status:'Received', tone:'good' },
+  { icon:'gavel', title:'Buyer representation agreement', meta:'Sent by Dana Whitfield · awaiting signature', status:'Sent', tone:'idle' }
+];
+
+const NOTES = [
+  { icon:'note_stack', title:'Call notes — ceiling conversation', when:'today', body:'Jordan is firm at $2,300 but emotionally attached to Ortega. Framing it as "same payment, more house in Springfield" landed better than talking him down.' },
+  { icon:'assignment', title:'Task — confirm Saturday tour', when:'due today', body:'Three Springfield homes, 10:00 AM start. Marcus reissued the letter so he can write same-day if one lands.' },
+  { icon:'handshake', title:'Partner note from Marcus', when:'yesterday', body:'Do not show above $290K until we see the 15%-down gift letter. His reserves are thin after closing costs.' }
+];
+
+const ROSTER = [
+  { id:'r1', name:'Marcus Oyelaran', meta:'Loan officer · Afordal Lending · NMLS #1884210', stat:'18', statLabel:'shared leads' },
+  { id:'r2', name:'Renata Cole', meta:'Loan officer · Baypoint Mortgage · NMLS #221904', stat:'6', statLabel:'shared leads' },
+  { id:'r3', name:'Owen Nakashima', meta:'Real estate agent · Bayline Realty · BK3277510', stat:'11', statLabel:'shared leads' },
+  { id:'r4', name:'Simone Ferraro', meta:'Loan officer · Coastal First · NMLS #904112', stat:'2', statLabel:'shared leads' }
+];
+
+class Component extends DCLogic {
+  // Export hook: the Figma export board drives this instance into a named
+  // state before capture. Distinct global per DC so a page that imports
+  // another never collides.
+  _exportHook = (typeof window !== 'undefined' ? (window.__pro = this) : null);
+
+  // Export state, baked (window.__EXPORT_STATE__) or via ?s=<json>.
+  _qs = (() => {
+    try {
+      if (typeof window === 'undefined') return null;
+      if (window.__EXPORT_STATE__) return window.__EXPORT_STATE__;
+      const q = new URLSearchParams(window.location.search).get('s');
+      return q ? JSON.parse(q) : null;
+    } catch (e) { return null; }
+  })();
+
+  // Field initializers have all run by the time a derived constructor body
+  // executes, so the merge here lands before the first render.
+  constructor(props) {
+    super(props);
+    if (this._qs) this.state = Object.assign({}, this.state, this._qs);
+  }
+
+  componentWillUnmount() {
+    if (this._onResize && typeof window !== 'undefined') window.removeEventListener('resize', this._onResize);
+  }
+
+  state = {
+    vw: 0,
+    role: 'agent',
+    mode: 'modal',
+    detailId: null,
+    tab: 'overview',
+    segment: 'all',
+    stage: null,
+    thread: 'human',
+    act: 'viewed',
+    search: '',
+    draft: '',
+    partnerDraft: '',
+    shareOpen: false,
+    shareTab: 'roster',
+    sharePick: 'r1',
+    inviteEmail: '',
+    scopes: { activity:true, docs:true, scenarios:true, notes:false }
+  };
+
+  componentDidMount() {
+    this._onResize = () => {
+      const w = typeof window !== 'undefined' ? window.innerWidth : 0;
+      if (w !== this.state.vw) this.setState({ vw: w });
+    };
+    this._onResize();
+    if (typeof window !== 'undefined') window.addEventListener('resize', this._onResize, { passive:true });
+    const p = this.props;
+    const next = {};
+    if (p.role && p.role !== this.state.role) next.role = p.role;
+    if (p.detailMode && p.detailMode !== this.state.mode) next.mode = p.detailMode;
+    if (Object.keys(next).length) this.setState(next);
+  }
+  componentDidUpdate(prev) {
+    if (prev.role !== this.props.role && this.props.role) this.setState({ role: this.props.role });
+    if (prev.detailMode !== this.props.detailMode && this.props.detailMode) this.setState({ mode: this.props.detailMode });
+  }
+
+  lead() { return LEADS.find(l => l.id === this.state.detailId) || LEADS[0]; }
+
+  // ---------- shared style helpers ----------
+  avatar(initials, size, tone) {
+    const s = size || 34;
+    const bg = tone === 'lo' ? '#046C80' : tone === 'soft' ? 'rgba(0,99,233,.12)' : '#161F40';
+    const fg = tone === 'soft' ? '#0063E9' : '#FFFFFF';
+    return 'width:' + s + 'px; height:' + s + 'px; flex:none; border-radius:999px; background:' + bg + '; color:' + fg
+      + '; display:flex; align-items:center; justify-content:center; font-family:\'Poppins\'; font-size:' + Math.round(s * 0.36)
+      + 'px; font-weight:600; letter-spacing:.02em;';
+  }
+  navRow(active) {
+    return 'display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:10px; cursor:pointer; transition:background .15s cubic-bezier(.2,.6,.2,1); '
+      + (active ? 'background:#07448C; color:#FFFFFF;' : 'color:rgba(255,255,255,.62);');
+  }
+  navIcon(active) {
+    return 'width:22px; height:22px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:5px; '
+      + (active ? 'background:#0063E9; color:#FFFFFF;' : 'background:rgba(0,99,233,.16); color:#8FB4EA;');
+  }
+  pillTab(active) {
+    return 'display:flex; align-items:center; gap:6px; height:28px; padding:0 13px; border-radius:8px; cursor:pointer; font-family:\'Poppins\'; font-size:12px; font-weight:600; transition:all .15s cubic-bezier(.2,.6,.2,1); '
+      + (active ? 'background:#FFFFFF; color:#0063E9; box-shadow:0 1px 2px rgba(0,0,0,.10);' : 'color:#7A8092;');
+  }
+  chipTab(active) {
+    return 'display:flex; align-items:center; gap:6px; height:30px; padding:0 14px; border-radius:999px; cursor:pointer; font-size:12.5px; font-weight:600; transition:all .15s cubic-bezier(.2,.6,.2,1); '
+      + (active ? 'background:#0063E9; color:#FFFFFF;' : 'background:#F1F3F7; color:#595657;');
+  }
+  statusPill(tone) {
+    const t = tone === 'good' ? ['rgba(102,199,112,.16)', '#3C8A46'] : tone === 'warn' ? ['rgba(255,192,28,.2)', '#96700B'] : ['rgba(186,186,186,.24)', '#595657'];
+    return 'font-size:10.5px; font-weight:700; color:' + t[1] + '; background:' + t[0] + '; border-radius:999px; padding:3px 8px; white-space:nowrap;';
+  }
+  msg(m) {
+    const out = m.side === 'out', ai = m.side === 'ai';
+    return {
+      who: m.who, when: m.when, text: m.text,
+      wrapStyle: 'display:flex; flex-direction:column; gap:4px; max-width:88%; ' + (out ? 'align-self:flex-end; align-items:flex-end;' : 'align-self:flex-start;'),
+      metaStyle: 'font-size:10.5px; font-weight:600; color:#9AA1B2;',
+      bubbleStyle: 'padding:10px 13px; border-radius:14px; font-size:12.5px; line-height:1.6; text-wrap:pretty; '
+        + (out ? 'background:#0063E9; color:#FFFFFF; border-bottom-right-radius:5px;'
+          : ai ? 'background:rgba(34,211,238,.10); border:1px solid rgba(37,99,235,.18); color:#20303F; border-bottom-left-radius:5px;'
+            : 'background:#F1F3F7; color:#333333; border-bottom-left-radius:5px;')
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const isAgent = s.role === 'agent';
+    const L = this.lead();
+    const heat = HEAT[L.heat];
+    const me = isAgent
+      ? { name:'Dana Whitfield', initials:'DW', role:'Real estate agent', company:'Bayline Realty Group' }
+      : { name:'Marcus Oyelaran', initials:'MO', role:'Loan officer', company:'Afordal Lending' };
+    const partner = isAgent
+      ? { name:'Marcus Oyelaran', initials:'MO', role:'Loan officer', company:'Afordal Lending', first:'Marcus' }
+      : { name:'Dana Whitfield', initials:'DW', role:'Real estate agent', company:'Bayline Realty Group', first:'Dana' };
+
+    const setTab = t => () => this.setState({ tab:t });
+    const openLead = id => () => this.setState({ detailId:id, tab:'overview', thread:'human' });
+
+    // ---- segments (role-aware counts) ----
+    const segDefs = isAgent
+      ? [['all','All contacts','group',84],['hot','Hot','local_fire_department',12],['new','New this week','fiber_new',9],['touring','Touring now','directions_car',5],['sellers','Sellers','sell',7],['nurture','Nurture','eco',24]]
+      : [['all','All contacts','group',84],['hot','Hot','local_fire_department',12],['prequal','Needs pre-qual','fact_check',7],['process','In processing','account_balance',3],['refi','Refinance','autorenew',18],['nurture','Nurture','eco',24]];
+    const custom = isAgent
+      ? [['shared','Shared with Marcus','handshake',18],['ceiling','Ceiling exceeded','trending_up',4],['closings','September closings','event_available',6]]
+      : [['shared','Shared with Dana','handshake',18],['letters','Letters expiring','schedule',5],['locks','Rate locks this week','lock',3]];
+
+    const mkSeg = arr => arr.map(([key, label, icon, count]) => ({
+      label, icon, count, style: this.navRow(s.segment === key), iconStyle: this.navIcon(s.segment === key),
+      go: () => this.setState({ segment:key })
+    }));
+
+    // ---- grid ----
+    const cols = isAgent
+      ? ['', 'Contact', 'Segment', 'Stage', 'Comfortable payment', 'Loan officer', 'Home search signal', 'Next task', '']
+      : ['', 'Contact', 'Segment', 'Loan stage', 'Pre-qual / balance', 'Agent', 'Home search signal', 'Next task', ''];
+    // Narrow viewports shrink the tracks the way getLeadColumnDefs(isNarrow) does upstream;
+    // below that the grid scrolls horizontally inside its card rather than clipping columns.
+    const narrow = s.vw > 0 && s.vw < 1200;
+    const grid = narrow
+      ? '36px minmax(150px,1.4fr) 92px minmax(112px,1fr) minmax(104px,.95fr) minmax(112px,1fr) minmax(128px,1.15fr) minmax(108px,1fr) 96px'
+      : '44px minmax(190px,1.6fr) 110px minmax(140px,1.25fr) minmax(130px,1.1fr) minmax(140px,1.2fr) minmax(160px,1.4fr) minmax(130px,1.15fr) 132px';
+    const gridMin = narrow ? 'min-width:1000px; ' : 'min-width:1150px; ';
+    const rowBase = 'display:grid; grid-template-columns:' + grid + '; gap:' + (narrow ? 8 : 12) + 'px; ' + gridMin
+      + 'padding:11px 16px; border-bottom:1px solid #F4F6F9; cursor:pointer; align-items:center; transition:background .12s cubic-bezier(.2,.6,.2,1);';
+
+    const stageOf = k => STAGES.find(x => x.key === k) || STAGES[0];
+    const visible = LEADS.filter(l => {
+      if (s.stage && l.stage !== s.stage) return false;
+      if (!s.search) return true;
+      const q = s.search.toLowerCase();
+      return (l.name + ' ' + l.email + ' ' + l.segment).toLowerCase().indexOf(q) > -1;
+    });
+
+    const rows = visible.map(l => {
+      const st = stageOf(l.stage), h = HEAT[l.heat], seg = SEG_TINT[l.segment];
+      const money2 = isAgent ? money(l.comfort) + '/mo' : (l.prequal ? money(l.prequal) : short(l.balance));
+      const moneyLabel = isAgent ? 'ceiling · ' + l.docs : (l.prequal ? 'pre-qual · ' + l.loanType : 'balance · ' + l.rate + '%');
+      const partnerName = isAgent ? l.partner.lo : l.partner.agent;
+      const taskColor = l.task.state === 'over' ? '#E14664' : l.task.state === 'today' ? '#96700B' : '#7A8092';
+      return {
+        open: openLead(l.id), rowStyle: rowBase,
+        heatIcon: h.icon, heatStyle: 'font-size:19px; color:' + h.color + ';',
+        initials: l.initials, avatarStyle: this.avatar(l.initials, 34, 'soft'),
+        name: l.name, email: l.email,
+        segment: l.segment,
+        segStyle: 'font-size:11px; font-weight:700; color:' + seg.fg + '; background:' + seg.bg + '; border-radius:999px; padding:3px 9px; white-space:nowrap;',
+        stage: st.label, stageDot: 'width:8px; height:8px; flex:none; border-radius:2px; background:' + OWNER_COLOR[st.owner] + ';',
+        money: money2, moneyLabel,
+        partnerInitials: partnerName === '—' ? '?' : partnerName.split(' ').map(w => w[0]).join('').slice(0, 2),
+        partnerName: partnerName === '—' ? 'Not assigned' : partnerName,
+        partnerRole: partnerName === '—' ? 'invite a partner' : (isAgent ? 'Loan officer' : 'Agent'),
+        partnerAvatarStyle: this.avatar('', 28, partnerName === '—' ? 'soft' : (isAgent ? 'lo' : 'dark')),
+        signal: l.signal.text, signalIcon: l.signal.icon, signalStyle: 'font-size:17px; color:' + l.signal.tint + ';',
+        task: l.task.label, taskDue: l.task.due,
+        taskDueStyle: 'font-size:10.5px; font-weight:700; color:' + taskColor + ';',
+        lastAct: l.last
+      };
+    });
+
+    // ---- detail: road to closing ----
+    const curIdx = STAGES.findIndex(x => x.key === L.stage);
+    const dSteps = STAGES.map((x, i) => {
+      const done = i < curIdx, cur = i === curIdx;
+      const c = OWNER_COLOR[x.owner];
+      return {
+        label: x.label, owner: OWNER_LABEL[x.owner],
+        dotStyle: 'width:26px; height:26px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; '
+          + (cur ? 'background:' + c + '; box-shadow:0 0 0 4px ' + c + '29;' : done ? 'background:' + c + '22; border:1.5px solid ' + c + ';' : 'background:#F1F3F7; border:1.5px solid #E3E7EE;'),
+        dotIcon: done ? 'check' : cur ? 'radio_button_checked' : 'radio_button_unchecked',
+        dotIconStyle: 'font-size:15px; color:' + (cur ? '#FFFFFF' : done ? c : '#C3C9D6') + ';',
+        lineLStyle: 'flex:1; height:2px; background:' + (i === 0 ? 'transparent' : i <= curIdx ? c + '55' : '#EEF0F3') + ';',
+        lineRStyle: 'flex:1; height:2px; background:' + (i === STAGES.length - 1 ? 'transparent' : i < curIdx ? OWNER_COLOR[STAGES[i + 1].owner] + '55' : '#EEF0F3') + ';',
+        labelStyle: 'font-size:10px; line-height:1.3; text-align:center; text-wrap:pretty; ' + (cur ? 'font-weight:700; color:#161F40;' : 'color:#7A8092;'),
+        ownerStyle: 'font-size:9px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:' + (cur || done ? c : '#C3C9D6') + ';'
+      };
+    });
+
+    const stageTasks = [
+      { label:'Confirm Saturday tour, 3 homes', owner:'Agent', due:'Due today · Dana', state:'today' },
+      { label:'Reissue letter at $268K', owner:'LO', due:'Done today · Marcus', state:'done' },
+      { label:'Collect gift-letter documentation', owner:'LO', due:'Due Aug 23 · Marcus', state:'up' },
+      { label:'Write offer if Silver St shows well', owner:'Agent', due:'Blocked on tour · Dana', state:'up' }
+    ].map(t => ({
+      label: t.label, owner: t.owner, due: t.due,
+      style: 'padding:12px; border:1px solid ' + (t.state === 'today' ? 'rgba(255,192,28,.45)' : '#EEF0F3') + '; border-radius:12px; background:'
+        + (t.state === 'today' ? 'rgba(255,192,28,.07)' : '#FCFCFD') + ';',
+      checkIcon: t.state === 'done' ? 'check_circle' : 'radio_button_unchecked',
+      checkStyle: 'font-size:17px; color:' + (t.state === 'done' ? '#66C770' : t.state === 'today' ? '#FFC01C' : '#C3C9D6') + ';',
+      ownerStyle: 'font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:' + (t.owner === 'LO' ? '#046C80' : '#0063E9')
+        + '; background:' + (t.owner === 'LO' ? 'rgba(0,168,200,.12)' : 'rgba(0,99,233,.10)') + '; border-radius:999px; padding:3px 7px;'
+    }));
+
+    // ---- metrics (role-walled) ----
+    const walled = (this.props.walledFinancials ?? true) && isAgent;
+    const mirrorOn = this.props.showLiveMirror ?? true;
+    const metrics = walled
+      ? [
+          { label:'Insight score', value:L.insight + '°', badge:L.heat, hasBadge:true },
+          { label:'Comfortable payment', value:money(L.comfort) + '/mo', badge:'buyer-set', hasBadge:true },
+          { label:'Pre-qualified', value:L.prequal ? money(L.prequal) : 'Not yet', badge:L.prequal ? 'confirmed by LO' : 'with Marcus', hasBadge:true },
+          { label:'Income & credit', value:'LO-only', badge:'walled', hasBadge:true }
+        ]
+      : [
+          { label:'Insight score', value:L.insight + '°', badge:L.heat, hasBadge:true },
+          { label:'Est. value', value:L.homeValue ? short(L.homeValue) : '—', badge:L.homeValue ? 'LTV 57%' : 'purchase', hasBadge:true },
+          { label:'Balance', value:L.balance ? short(L.balance) : '—', badge:L.balance ? 'Equity ' + short(L.homeValue - L.balance) : 'no lien', hasBadge:true },
+          { label:'Rate / program', value:L.rate + '%', badge:L.loanType + ' · ' + L.term + ' yr', hasBadge:true }
+        ];
+    const dMetrics = metrics.map(m => ({
+      label: m.label, value: m.value, badge: m.badge, hasBadge: m.hasBadge,
+      valueStyle: 'font-family:\'Poppins\'; font-size:16px; font-weight:500; color:' + (m.value === 'LO-only' ? '#9AA1B2' : '#2B2A28') + ';',
+      badgeStyle: 'font-size:10.5px; font-weight:700; color:' + (m.badge === 'walled' ? '#96700B' : '#07448C') + '; background:'
+        + (m.badge === 'walled' ? 'rgba(255,192,28,.18)' : 'rgba(0,99,233,.10)') + '; border-radius:999px; padding:3px 8px; white-space:nowrap;'
+    }));
+
+    const pros = [
+      { name:'Dana Whitfield', role:'Real estate agent', company:'Bayline Realty', initials:'DW', tone:'dark', tag: isAgent ? 'You' : 'Partner' },
+      { name:'Marcus Oyelaran', role:'Loan officer', company:'Afordal Lending', initials:'MO', tone:'lo', tag: isAgent ? 'Partner' : 'You' }
+    ].map(p => ({
+      name:p.name, role:p.role, company:p.company, initials:p.initials, tag:p.tag,
+      style:'display:flex; align-items:center; gap:10px; margin-top:10px;',
+      avatarStyle: this.avatar(p.initials, 32, p.tone),
+      tagStyle:'font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:' + (p.tag === 'You' ? '#3C8A46' : '#595657')
+        + '; background:' + (p.tag === 'You' ? 'rgba(102,199,112,.16)' : '#F1F3F7') + '; border-radius:999px; padding:3px 8px;'
+    }));
+
+    // ---- threads ----
+    const threadDefs = [
+      { key:'ai', label:'Afordal AI', isAI:true },
+      { key:'human', label:'You & ' + L.first, isAI:false },
+      { key:'partner', label:partner.first, isAI:false }
+    ];
+    const msgs = (s.thread === 'ai' ? AI_THREAD : s.thread === 'partner' ? PARTNER_THREAD : HUMAN_THREAD).map(m => this.msg(m));
+    const aiThread = s.thread === 'ai';
+
+    const actSrc = mirrorOn ? (ACT[s.act] || ACT.viewed) : (ACT[s.act] || ACT.viewed).slice(0, 2).map(r => ({
+      title: r.title.replace(/,.*$/, ' area'), meta: 'Summary only — mirror off', value: r.value, when: r.when
+    }));
+    const actRows = actSrc.map((r, i) => ({
+      title:r.title, meta:r.meta, value:r.value, when:r.when,
+      thumbStyle:'width:44px; height:36px; flex:none; border-radius:8px; background:' + (s.act === 'viewed' ? 'rgba(0,99,233,.10)' : s.act === 'searches' ? 'rgba(0,168,200,.12)' : 'rgba(102,199,112,.14)') + ';'
+    }));
+
+    const scopeDefs = [
+      ['activity', 'Home search activity — viewed listings, saved searches, ceiling'],
+      ['docs', 'Documents and letters on this contact'],
+      ['scenarios', 'Payment and program scenarios'],
+      ['notes', 'My private notes (usually stay with me)']
+    ];
+
+    return {
+      // role switch
+      viewAsAgent: () => this.setState({ role:'agent' }),
+      viewAsLO: () => this.setState({ role:'loan-officer' }),
+      pillAgentStyle: 'display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:10px; cursor:pointer; color:#FFFFFF; ' + (isAgent ? 'background:rgba(0,99,233,.28);' : 'opacity:.6;'),
+      pillLOStyle: 'display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:10px; cursor:pointer; color:#FFFFFF; ' + (!isAgent ? 'background:rgba(0,99,233,.28);' : 'opacity:.6;'),
+      pillAgentAvatar: this.avatar('DW', 28, 'dark') + 'border:1.5px solid rgba(255,255,255,.25);',
+      pillLOAvatar: this.avatar('MO', 28, 'lo') + 'border:1.5px solid rgba(255,255,255,.25);',
+      pillAgentCheck: 'font-size:17px; color:' + (isAgent ? '#00D6FF' : 'transparent') + ';',
+      pillLOCheck: 'font-size:17px; color:' + (!isAgent ? '#00D6FF' : 'transparent') + ';',
+
+      meName: me.name, meInitials: me.initials, meCompany: me.company,
+      meAvatarStyle: this.avatar(me.initials, 34, isAgent ? 'dark' : 'lo') + 'border:1.5px solid rgba(255,255,255,.22);',
+
+      navItems: [
+        { icon:'view_kanban', label:'Pipeline', active: !s.detailId, hasBadge:false, go: () => this.setState({ detailId:null }) },
+        { icon:'task_alt', label:'Tasks', active:false, hasBadge:true, badge:6, go: () => {} },
+        { icon:'forum', label:'Inbox', active:false, hasBadge:true, badge:3, go: () => {} },
+        { icon:'calendar_month', label:'Calendar', active:false, hasBadge:false, go: () => {} },
+        { icon:'folder_shared', label:'Documents', active:false, hasBadge:true, badge:2, go: () => {} }
+      ].map(n => ({
+        icon:n.icon, label:n.label, hasBadge:n.hasBadge, badge:n.badge, go:n.go,
+        style: this.navRow(n.active), iconStyle: this.navIcon(n.active),
+        badgeStyle:'min-width:18px; height:18px; padding:0 5px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:#E14664; color:#FFFFFF; font-size:10px; font-weight:700;'
+      })),
+      lockedSegments: mkSeg(segDefs),
+      customSegments: mkSeg(custom),
+
+      usageEnriched:'612', usageTotal:'84', usageMax:'2,500',
+      usageBarStyle:'height:100%; width:24%; border-radius:2px; background:linear-gradient(90deg,#1578FF,#00D6FF);',
+
+      crumbTitle: s.detailId && s.mode === 'page' ? L.name : (isAgent ? 'All contacts' : 'All contacts'),
+      crumbCount: s.detailId && s.mode === 'page' ? L.segment : String(visible.length) + ' of 84',
+      crumbSub: s.detailId && s.mode === 'page'
+        ? 'Worked with ' + partner.name + ' · ' + stageOf(L.stage).label
+        : (isAgent ? 'Viewing as Dana Whitfield, agent · Bayline Realty Group' : 'Viewing as Marcus Oyelaran, loan officer · Afordal Lending'),
+
+      search: s.search, setSearch: e => this.setState({ search: e.target.value }),
+      setModalMode: () => this.setState({ mode:'modal' }),
+      setPageMode: () => this.setState({ mode:'page' }),
+      modeModalStyle: this.pillTab(s.mode === 'modal'),
+      modePageStyle: this.pillTab(s.mode === 'page'),
+
+      // Take B reflows: 3 columns → 2 (conversations spans under) → 1 stack.
+      pageGridStyle: 'display:grid; align-items:start; gap:16px; grid-template-columns:'
+        + (s.vw >= 1480 ? '320px minmax(420px,1fr) 360px' : s.vw >= 1120 ? '300px minmax(380px,1fr)' : 'minmax(0,1fr)') + ';',
+      pageColCStyle: 'display:flex; flex-direction:column; gap:16px; min-width:0;'
+        + (s.vw >= 1120 && s.vw < 1480 ? ' grid-column:1 / -1;' : ''),
+
+      showPipeline: !(s.detailId && s.mode === 'page'),
+      pageDetail: !!s.detailId && s.mode === 'page',
+      modalDetail: !!s.detailId && s.mode === 'modal',
+      closeDetail: () => this.setState({ detailId:null }),
+
+      alertCount: String(ALERTS.length),
+      alerts: ALERTS.map(a => ({
+        kind:a.kind, icon:a.icon, lead:a.lead, text:a.text, cta:a.cta, when:a.when, tint:a.tint,
+        iconStyle:'font-size:18px; color:' + a.tint + ';',
+        style:'padding:14px; background:#FFFFFF; border:1px solid #EEF0F3; border-left:3px solid ' + a.tint + '; border-radius:14px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.06); transition:all .18s cubic-bezier(.2,.6,.2,1);',
+        go: openLead(a.id)
+      })),
+
+      stages: STAGES.map(x => {
+        const on = s.stage === x.key, c = OWNER_COLOR[x.owner];
+        return {
+          label:x.label, count: STAGE_COUNT[x.key], numColor: on ? c : '#161F40',
+          barStyle:'height:4px; border-radius:2px; background:' + (on ? c : c + '55') + ';',
+          style:'padding:12px; background:' + (on ? 'rgba(0,99,233,.05)' : '#FFFFFF') + '; border:1px solid ' + (on ? '#0063E9' : '#EEF0F3')
+            + '; border-radius:14px; cursor:pointer; transition:all .15s cubic-bezier(.2,.6,.2,1);',
+          go: () => this.setState({ stage: on ? null : x.key })
+        };
+      }),
+
+      filterChips: [
+        { icon:'local_fire_department', label:'Heat: Hot, Warm' },
+        { icon:'handshake', label:'Shared with ' + partner.first },
+        { icon:'schedule', label:'Activity: last 30 days' }
+      ].map(c => ({ icon:c.icon, label:c.label, style:'display:flex; align-items:center; gap:6px; height:28px; padding:0 10px; background:rgba(0,99,233,.08); border:1px solid rgba(0,99,233,.18); border-radius:999px; font-size:12px; font-weight:600; color:#07448C; white-space:nowrap;' })),
+
+      headRowStyle:'display:grid; grid-template-columns:' + grid + '; gap:' + (narrow ? 8 : 12) + 'px; ' + gridMin + 'padding:10px 16px; background:#FCFCFD; border-bottom:1px solid #EEF0F3;',
+      columns: cols.map(c => ({ label:c, style:'font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#9AA1B2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;' })),
+      rows,
+      resultsRange:'Showing 1–' + rows.length + ' of 84 contacts',
+
+      // ---- detail ----
+      dName:L.name, dFirstName:L.first, dInitials:L.initials, dEmail:L.email, dPhone:L.phone,
+      dSegment:L.segment + ' · ' + stageOf(L.stage).label, dAdded:L.added,
+      dAvatarStyle: this.avatar(L.initials, 46, 'soft'),
+      dHeatIcon: heat.icon, dHeatStyle:'font-size:20px; color:' + heat.color + ';',
+      dStageNote:'Stage ' + (curIdx + 1) + ' of 10 · owner ' + OWNER_LABEL[stageOf(L.stage).owner],
+      dMetrics, dIndicators:L.indicators, dPros:pros, dSteps, dStageTasks: stageTasks,
+      mirrorOn,
+      walledNote: walled
+        ? 'You see pre-qualified amount and status. Income, credit and assets stay with Marcus — role-walled by default.'
+        : 'You see the full financial file. Dana sees pre-qual amount and status only, plus her own showing notes.',
+
+      dShared: SHARED.map(sh => ({
+        icon:sh.icon, title:sh.title, meta:sh.meta, status:sh.status, by:sh.by,
+        iconWrapStyle:'width:34px; height:34px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:9px; background:rgba(0,99,233,.09); color:#0063E9;',
+        statusStyle: this.statusPill(sh.tone)
+      })),
+
+      actTabs: [['viewed','Viewed listings (12)'],['searches','Saved searches (3)'],['nurture','Nurture (3)']].map(([k, label]) => ({
+        label, style: this.chipTab(s.act === k), go: () => this.setState({ act:k })
+      })),
+      actRows,
+
+      threadTabs: threadDefs.map(t => ({
+        label:t.label, isAI:t.isAI, style: this.chipTab(s.thread === t.key), go: () => this.setState({ thread:t.key })
+      })),
+      threadNote: aiThread
+        ? 'Read-only. This is ' + L.first + '\u2019s assistant thread — post in your own thread and it appears attributed to you.'
+        : s.thread === 'partner'
+          ? 'Pro-to-pro. ' + L.first + ' never sees this thread.'
+          : 'Sent as you, in ' + L.first + '\u2019s app and by email.',
+      threadNoteStyle:'padding:9px 14px; font-size:11px; line-height:1.5; color:' + (aiThread ? '#046C80' : '#7A8092') + '; background:'
+        + (aiThread ? 'rgba(34,211,238,.08)' : '#FCFCFD') + '; border-bottom:1px solid #EEF0F3;',
+      threadMsgs: msgs,
+      composerStyle: aiThread ? 'display:none;' : 'display:block;',
+      composerPlaceholder: s.thread === 'partner' ? 'Message ' + partner.first + '\u2026' : 'Message ' + L.first + '\u2026',
+      composerNote: s.thread === 'partner' ? 'Visible to you and ' + partner.name + ' only.' : 'Delivered to ' + L.first + '\u2019s Afordal app and inbox, signed ' + me.name + '.',
+      draft:s.draft, setDraft: e => this.setState({ draft: e.target.value }),
+
+      aiWhen:'regenerated 4m ago',
+      aiSummary: isAgent
+        ? ['Jordan is a payment-ceiling buyer: $2,300 is the number he trusts, and every home he saved above it came back to a question about affordability rather than a decision to stretch.',
+           'He has toured nothing yet but viewed 1428 Silver St four times in three days. The Ortega home is emotional, not financial — Marcus confirmed it only works at 15% down.',
+           'Best next move: lock Saturday\u2019s three-home tour in Springfield and let the comparison do the persuading.']
+        : ['Jordan\u2019s file is clean at $268K: FHA, 30-year, letter reissued today and valid 90 days. Reserves are thin after closing costs, so a gift letter is the lever for anything above $290K.',
+           'He is shopping payment, not price. The $2,300 ceiling is self-imposed and holds up against his stated income; a 15%-down scenario on Ortega is the only path to that property.',
+           'Best next move: return the gift-letter request before Dana\u2019s Saturday tour so he can write same-day.'],
+      aiNext: isAgent
+        ? ['Confirm Saturday tour','Send "Under your ceiling"','Ask Marcus about 15% down']
+        : ['Request gift letter','Send FHA vs conventional','Flag ceiling to Dana'],
+
+      dNotes: NOTES.map(n => ({
+        icon:n.icon, title:n.title, when:n.when, body:n.body,
+        iconStyle:'font-size:17px; color:#0063E9;',
+        style:'padding:12px; margin-top:10px; background:rgba(255,192,28,.06); border:1px solid rgba(255,192,28,.28); border-radius:12px;'
+      })),
+      dDocs: DOCS.map(d => ({
+        icon:d.icon, title:d.title, meta:d.meta, status:d.status,
+        iconWrapStyle:'width:36px; height:36px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:10px; background:rgba(0,99,233,.09); color:#0063E9;',
+        statusStyle: this.statusPill(d.tone)
+      })),
+
+      // tabs (modal take)
+      tabs: [
+        { key:'overview', label:'Overview', isAI:false },
+        { key:'activity', label:'Activity', isAI:false, count:'12' },
+        { key:'convo', label:'Conversations', isAI:false, count:'3' },
+        { key:'docs', label:'Documents', isAI:false },
+        { key:'notes', label:'Notes & tasks', isAI:false },
+        { key:'partner', label:'Partner & sharing', isAI:false }
+      ].map(t => ({
+        label:t.label, isAI:t.isAI, hasCount: !!t.count, count:t.count,
+        countStyle:'font-size:10.5px; font-weight:700; color:#0063E9; background:rgba(0,99,233,.1); border-radius:999px; padding:2px 7px;',
+        style:'display:flex; align-items:center; gap:7px; padding:6px 2px; cursor:pointer; font-family:\'Poppins\'; font-size:14px; font-weight:500; '
+          + (s.tab === t.key ? 'color:#0063E9; border-bottom:2px solid #0063E9;' : 'color:#7A8092;'),
+        go: setTab(t.key)
+      })),
+      tabOverview: s.tab === 'overview', tabActivity: s.tab === 'activity', tabConvo: s.tab === 'convo',
+      tabDocs: s.tab === 'docs', tabNotes: s.tab === 'notes', tabPartner: s.tab === 'partner',
+
+      partnerName: partner.name, partnerRole: partner.role, partnerCompany: partner.company,
+      partnerFirst: partner.first, partnerInitials: partner.initials,
+      partnerAvatarLg: this.avatar(partner.initials, 40, isAgent ? 'lo' : 'dark'),
+      partnerMsgs: PARTNER_THREAD.map(m => this.msg(m)),
+      partnerDraft: s.partnerDraft, setPartnerDraft: e => this.setState({ partnerDraft: e.target.value }),
+      partnerPlaceholder: 'Message ' + partner.first + ' about ' + L.first + '\u2026',
+
+      visibility: [
+        { label:'Home search activity and saved homes', tag:'Shared', on:true },
+        { label:'Payment ceiling and program scenarios', tag:'Shared', on:true },
+        { label:'Documents and letters', tag:'Shared', on:true },
+        { label: isAgent ? 'Income, credit, assets' : 'Showing notes and buyer feedback', tag:'Walled', on:false },
+        { label:'Private notes', tag:'Mine only', on:false }
+      ].map(v => ({
+        label:v.label, tag:v.tag,
+        icon: v.on ? 'visibility' : 'visibility_lock',
+        iconStyle:'font-size:18px; color:' + (v.on ? '#66C770' : '#9AA1B2') + ';',
+        tagStyle:'font-size:10.5px; font-weight:700; color:' + (v.on ? '#3C8A46' : '#595657') + '; background:'
+          + (v.on ? 'rgba(102,199,112,.16)' : '#F1F3F7') + '; border-radius:999px; padding:3px 8px;'
+      })),
+      referral: [
+        { k:'Source', v: isAgent ? 'Agent referral' : 'LO referral' },
+        { k:'Accepted', v:'Jul 9, 2026' },
+        { k:'Split', v:'25% of referral fee' },
+        { k:'Status', v:'Active through closing' }
+      ],
+
+      // ---- share modal ----
+      shareOpen: s.shareOpen,
+      openShare: () => this.setState({ shareOpen:true }),
+      closeShare: () => this.setState({ shareOpen:false }),
+      shareSub: 'They get their own side of this workspace. ' + L.first + ' sees one team, not two tools.',
+      shareTabs: [['roster','From my roster'],['invite','Invite by email'],['terms','Referral terms']].map(([k, label]) => ({
+        label, go: () => this.setState({ shareTab:k }),
+        style:'flex:1; height:34px; display:flex; align-items:center; justify-content:center; border-radius:9px; cursor:pointer; font-family:\'Poppins\'; font-size:12.5px; font-weight:600; '
+          + (s.shareTab === k ? 'background:#FFFFFF; color:#0063E9; box-shadow:0 1px 2px rgba(0,0,0,.10);' : 'color:#7A8092;')
+      })),
+      shareRoster: s.shareTab === 'roster', shareInvite: s.shareTab === 'invite', shareTerms: s.shareTab === 'terms',
+      roster: ROSTER.map(p => {
+        const on = s.sharePick === p.id;
+        return {
+          name:p.name, meta:p.meta, stat:p.stat, statLabel:p.statLabel,
+          initials: p.name.split(' ').map(w => w[0]).join('').slice(0, 2),
+          avatarStyle: this.avatar('', 36, p.meta.indexOf('Loan officer') > -1 ? 'lo' : 'dark'),
+          style:'display:flex; align-items:center; gap:12px; padding:12px 14px; margin-bottom:8px; border:1.5px solid ' + (on ? '#0063E9' : '#EEF0F3')
+            + '; border-radius:14px; cursor:pointer; background:' + (on ? 'rgba(0,99,233,.04)' : '#FFFFFF') + '; transition:all .15s cubic-bezier(.2,.6,.2,1);',
+          checkIcon: on ? 'check_circle' : 'radio_button_unchecked',
+          checkStyle:'font-size:20px; color:' + (on ? '#0063E9' : '#D6DAE2') + ';',
+          pick: () => this.setState({ sharePick:p.id })
+        };
+      }),
+      inviteEmail: s.inviteEmail, setInviteEmail: e => this.setState({ inviteEmail: e.target.value }),
+      inviteNote: 'They receive a claim link, verify their license, and land in this lead\u2019s workspace. Nothing is shared until they accept.',
+      termRows: [
+        { icon:'sell', label:'Referral fee', sub:'Paid at closing from the receiving side', value:'25%' },
+        { icon:'schedule', label:'Attribution window', sub:'From acceptance date', value:'12 months' },
+        { icon:'gavel', label:'Agreement', sub:'Afordal standard partner terms', value:'v3.1' },
+        { icon:'route', label:'Return path', sub:'Lead returns to you if the partner declines', value:'Automatic' }
+      ],
+      shareScopes: scopeDefs.map(([k, label]) => {
+        const on = !!s.scopes[k];
+        return {
+          label,
+          icon: on ? 'check' : '',
+          boxStyle:'width:20px; height:20px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:6px; border:1.5px solid '
+            + (on ? '#0063E9' : '#C9D4E6') + '; background:' + (on ? '#0063E9' : '#FFFFFF') + ';',
+          toggle: () => this.setState(p => ({ scopes: Object.assign({}, p.scopes, { [k]: !p.scopes[k] }) }))
+        };
+      }),
+      shareCta: s.shareTab === 'invite' ? 'Send invite' : s.shareTab === 'terms' ? 'Save terms' : 'Send to partner',
+      shareCtaIcon: s.shareTab === 'invite' ? 'mail' : s.shareTab === 'terms' ? 'check' : 'send'
+    };
+  }
+}
+
+</script>
+</body>
+</html>

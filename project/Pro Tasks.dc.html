@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+  <script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin:0; background:#F8F9FB; }
+    * { box-sizing:border-box; }
+    a { color:#0063E9; text-decoration:none; } a:hover { color:#07448C; }
+    .ms { font-family:'Material Symbols Rounded'; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; direction:ltr; -webkit-font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; }
+    .ms.fill { font-variation-settings:'FILL' 1; }
+    @keyframes ovIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes cardIn { from { opacity:0; transform:translateY(10px) scale(.99); } to { opacity:1; transform:none; } }
+  </style>
+</helmet>
+
+<div style="height:100%; min-height:0; display:flex; flex-direction:column; font-family:'Nunito Sans',system-ui,sans-serif; color:#221E1F; background:#F8F9FB;">
+
+  <div style="flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; min-height:62px; padding:11px 20px; background:#FFFFFF; border-bottom:1px solid #EEF0F3;">
+    <div style="flex:1 1 200px; min-width:160px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-family:'Poppins'; font-size:17px; font-weight:600; letter-spacing:-0.3px; color:#161F40;">Tasks</span>
+        <span style="font-size:12px; font-weight:700; color:#0063E9; background:rgba(0,99,233,.1); border-radius:999px; padding:2px 8px;">{{ openCount }} open</span>
+      </div>
+      <div style="font-size:11.5px; color:#7A8092; margin-top:1px;">{{ headerSub }}</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; height:36px; padding:0 12px; flex:0 1 260px; min-width:150px; background:#F8F9FB; border:1px solid #EEF0F3; border-radius:10px;">
+      <span class="ms" style="font-size:18px; color:#9AA1B2;">search</span>
+      <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Search tasks or contacts" style="flex:1; min-width:0; border:0; outline:0; background:transparent; font-family:'Nunito Sans'; font-size:13px; color:#221E1F;">
+    </div>
+    <div onClick="{{ openComposer }}" style="display:flex; align-items:center; gap:7px; height:36px; padding:0 15px; background:#0063E9; border-radius:10px; cursor:pointer; color:#FFFFFF; font-family:'Poppins'; font-size:13px; font-weight:600; box-shadow:0 8px 24px rgba(108,154,208,.32);" style-hover="background:#07448C;">
+      <span class="ms" style="font-size:18px;">add_2</span>New task
+    </div>
+  </div>
+
+  <div style="flex:1; min-height:0; display:flex;">
+    <div style="flex:1; min-width:0; overflow-y:auto; padding:16px 20px 28px;">
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; padding:3px; background:#F1F3F7; border-radius:10px; gap:2px;">
+          <sc-for list="{{ statusTabs }}" as="o" hint-placeholder-count="3">
+            <div onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}</div>
+          </sc-for>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+          <sc-for list="{{ ownerChips }}" as="o" hint-placeholder-count="4">
+            <div onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}<span style="{{ o.countStyle }}">{{ o.count }}</span></div>
+          </sc-for>
+        </div>
+        <div style="width:1px; height:22px; background:#E6E9EF;"></div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+          <sc-for list="{{ whenChips }}" as="o" hint-placeholder-count="4">
+            <div onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}</div>
+          </sc-for>
+        </div>
+        <div style="flex:1;"></div>
+        <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#7A8092;">
+          Group by
+          <div style="display:flex; align-items:center; padding:3px; background:#F1F3F7; border-radius:10px; gap:2px;">
+            <sc-for list="{{ groupTabs }}" as="o" hint-placeholder-count="3">
+              <div onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:48px 20px; background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; text-align:center;">
+          <span class="ms" style="font-size:34px; color:#66C770;">task_alt</span>
+          <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">Nothing here</div>
+          <div style="font-size:12.5px; color:#7A8092;">No tasks match these filters.</div>
+        </div>
+      </sc-if>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+          <div style="background:#FFFFFF; border:1px solid #EEF0F3; border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.04);">
+            <div onClick="{{ g.toggle }}" style="display:flex; align-items:center; gap:8px; padding:12px 16px; cursor:pointer; border-bottom:1px solid #F1F3F7;">
+              <span class="ms" style="{{ g.chevStyle }}">keyboard_arrow_down</span>
+              <span style="{{ g.dotStyle }}"></span>
+              <span style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#161F40;">{{ g.label }}</span>
+              <span style="font-size:11.5px; font-weight:700; color:#7A8092; background:#F1F3F7; border-radius:999px; padding:1px 8px;">{{ g.count }}</span>
+            </div>
+            <sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{ g.rows }}" as="t" hint-placeholder-count="3">
+                <div onClick="{{ t.select }}" style="{{ t.rowStyle }}">
+                  <div onClick="{{ t.toggleDone }}" title="{{ t.checkTitle }}" style="{{ t.checkStyle }}"><span class="ms" style="{{ t.checkIconStyle }}">check</span></div>
+                  <div style="flex:1 1 220px; min-width:0;">
+                    <div style="{{ t.titleStyle }}">{{ t.title }}</div>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:3px; font-size:11.5px; color:#7A8092;">
+                      <span style="display:flex; align-items:center; gap:4px;"><span class="ms fill" style="{{ t.flagStyle }}">flag</span>{{ t.priLabel }}</span>
+                      <span style="display:flex; align-items:center; gap:4px;"><span class="ms" style="font-size:14px;">person</span>{{ t.contact }}</span>
+                      <sc-if value="{{ t.ai }}" hint-placeholder-val="{{ false }}">
+                        <span style="display:flex; align-items:center; gap:3px; color:#0063E9; font-weight:700;"><span class="ms fill" style="font-size:13px;">bolt</span>AI suggested</span>
+                      </sc-if>
+                      <sc-if value="{{ t.isDone }}" hint-placeholder-val="{{ false }}">
+                        <span style="color:#3C8A46; font-weight:700;">{{ t.doneLabel }}</span>
+                      </sc-if>
+                    </div>
+                  </div>
+                  <div style="{{ t.dueStyle }}"><span class="ms" style="font-size:15px;">{{ t.dueIcon }}</span>{{ t.dueLabel }}</div>
+                  <div style="position:relative; flex:none;">
+                    <div onClick="{{ t.toggleMenu }}" title="Change owner" style="display:flex; align-items:center; gap:6px; height:30px; padding:0 8px 0 4px; border:1px solid #EEF0F3; border-radius:999px; cursor:pointer; background:#FFFFFF;" style-hover="border-color:#C9D4E6;">
+                      <span style="{{ t.ownerAvatar }}">{{ t.ownerInitials }}</span>
+                      <span style="font-size:12px; font-weight:600; color:#333333;">{{ t.ownerLabel }}</span>
+                      <span class="ms" style="font-size:16px; color:#9AA1B2;">expand_more</span>
+                    </div>
+                    <sc-if value="{{ t.menuOpen }}" hint-placeholder-val="{{ false }}">
+                      <div style="position:absolute; right:0; top:36px; z-index:20; width:220px; padding:6px; background:#FFFFFF; border:1px solid #EEF0F3; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,.16);">
+                        <div style="font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#9AA1B2; padding:6px 8px;">Assign to</div>
+                        <sc-for list="{{ t.ownerOpts }}" as="op" hint-placeholder-count="3">
+                          <div onClick="{{ op.go }}" style="display:flex; align-items:center; gap:8px; padding:7px 8px; border-radius:8px; cursor:pointer;" style-hover="background:#F4F6F9;">
+                            <span style="{{ op.avatar }}">{{ op.initials }}</span>
+                            <div style="flex:1; min-width:0;">
+                              <div style="font-size:12.5px; font-weight:600; color:#161F40;">{{ op.label }}</div>
+                              <div style="font-size:11px; color:#7A8092;">{{ op.sub }}</div>
+                            </div>
+                            <span class="ms" style="{{ op.checkStyle }}">check</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+      <div style="width:380px; flex:none; background:#FFFFFF; border-left:1px solid #EEF0F3; overflow-y:auto; display:flex; flex-direction:column; animation:ovIn .18s ease-out;">
+        <div style="display:flex; align-items:center; gap:8px; padding:14px 16px; border-bottom:1px solid #EEF0F3;">
+          <div onClick="{{ sel.toggleDone }}" style="{{ sel.doneBtnStyle }}"><span class="ms" style="font-size:17px;">{{ sel.doneBtnIcon }}</span>{{ sel.doneBtnLabel }}</div>
+          <div style="flex:1;"></div>
+          <div onClick="{{ sel.remove }}" title="Delete task" style="width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer; color:#9AA1B2;" style-hover="background:#FDECEF; color:#E14664;"><span class="ms" style="font-size:19px;">delete</span></div>
+          <div onClick="{{ closeSel }}" style="width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer; color:#595657;" style-hover="background:#F1F3F7;"><span class="ms" style="font-size:20px;">close</span></div>
+        </div>
+        <div style="padding:16px; display:flex; flex-direction:column; gap:14px;">
+          <textarea value="{{ sel.title }}" onChange="{{ sel.setTitle }}" rows="2" style="width:100%; resize:none; border:0; outline:0; padding:0; font-family:'Poppins'; font-size:17px; font-weight:600; letter-spacing:-0.3px; color:#161F40; background:transparent;"></textarea>
+          <div style="display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; gap:10px 12px; font-size:12.5px;">
+            <span style="color:#7A8092;">Contact</span>
+            <span style="display:flex; align-items:center; gap:6px; font-weight:600; color:#161F40;"><span class="ms" style="font-size:16px; color:#0063E9;">person</span>{{ sel.contact }}</span>
+            <span style="color:#7A8092;">Due</span>
+            <input type="date" value="{{ sel.dueStr }}" onChange="{{ sel.setDue }}" style="height:34px; padding:0 10px; border:1px solid #E6E9EF; border-radius:10px; font-family:'Nunito Sans'; font-size:13px; color:#221E1F; outline:0;">
+            <span style="color:#7A8092;">Priority</span>
+            <div style="display:flex; gap:4px;">
+              <sc-for list="{{ sel.priOpts }}" as="p" hint-placeholder-count="3">
+                <div onClick="{{ p.go }}" style="{{ p.style }}"><span class="ms fill" style="{{ p.iconStyle }}">flag</span>{{ p.label }}</div>
+              </sc-for>
+            </div>
+            <span style="color:#7A8092;">Owner</span>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+              <sc-for list="{{ sel.ownerOpts }}" as="o" hint-placeholder-count="3">
+                <div onClick="{{ o.go }}" style="{{ o.pillStyle }}">{{ o.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#9AA1B2; margin-bottom:6px;">Notes</div>
+            <textarea value="{{ sel.notes }}" onChange="{{ sel.setNotes }}" rows="4" placeholder="Add context for whoever picks this up…" style="width:100%; resize:vertical; padding:10px 12px; border:1px solid #E6E9EF; border-radius:12px; outline:0; font-family:'Nunito Sans'; font-size:13px; line-height:1.55; color:#221E1F;"></textarea>
+          </div>
+          <div>
+            <div style="font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#9AA1B2; margin-bottom:8px;">History</div>
+            <sc-for list="{{ sel.log }}" as="l" hint-placeholder-count="2">
+              <div style="display:flex; gap:10px; padding:7px 0; border-bottom:1px solid #F4F6F9;">
+                <span class="ms" style="font-size:16px; color:#9AA1B2;">{{ l.icon }}</span>
+                <div style="flex:1; min-width:0; font-size:12.5px; color:#333333;">{{ l.text }}</div>
+                <span style="font-size:11px; color:#9AA1B2; white-space:nowrap;">{{ l.when }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ composerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; z-index:90; background:rgba(22,31,64,.45); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; padding:24px; animation:ovIn .18s ease-out;">
+      <div onClick="{{ closeComposer }}" style="position:absolute; inset:0;"></div>
+      <div style="position:relative; width:520px; max-width:100%; background:#FFFFFF; border-radius:20px; box-shadow:0 12px 32px rgba(0,0,0,.25); padding:22px; animation:cardIn .22s cubic-bezier(.2,.6,.2,1); display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; align-items:center;">
+          <span style="flex:1; font-family:'Poppins'; font-size:18px; font-weight:600; letter-spacing:-0.3px; color:#161F40;">New task</span>
+          <div onClick="{{ closeComposer }}" style="width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer; color:#595657;" style-hover="background:#F1F3F7;"><span class="ms" style="font-size:20px;">close</span></div>
+        </div>
+        <input value="{{ d.title }}" onChange="{{ d.setTitle }}" placeholder="What needs to happen?" style="height:44px; padding:0 14px; border:1px solid #E6E9EF; border-radius:12px; outline:0; font-family:'Poppins'; font-size:14px; color:#161F40;">
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px;">
+          <label style="display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:600; color:#595657;">Contact
+            <select value="{{ d.contact }}" onChange="{{ d.setContact }}" style="height:40px; padding:0 10px; border:1px solid #E6E9EF; border-radius:10px; outline:0; font-family:'Nunito Sans'; font-size:13px; color:#221E1F; background:#FFFFFF;">
+              <sc-for list="{{ contactOpts }}" as="c" hint-placeholder-count="8"><option value="{{ c }}">{{ c }}</option></sc-for>
+            </select>
+          </label>
+          <label style="display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:600; color:#595657;">Due date
+            <input type="date" value="{{ d.dueStr }}" onChange="{{ d.setDue }}" style="height:40px; padding:0 10px; border:1px solid #E6E9EF; border-radius:10px; outline:0; font-family:'Nunito Sans'; font-size:13px; color:#221E1F;">
+          </label>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span style="font-size:12px; font-weight:600; color:#595657;">Owner</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <sc-for list="{{ d.ownerOpts }}" as="o" hint-placeholder-count="3">
+              <div onClick="{{ o.go }}" style="{{ o.pillStyle }}">{{ o.label }}</div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span style="font-size:12px; font-weight:600; color:#595657;">Priority</span>
+          <div style="display:flex; gap:6px;">
+            <sc-for list="{{ d.priOpts }}" as="p" hint-placeholder-count="3">
+              <div onClick="{{ p.go }}" style="{{ p.style }}"><span class="ms fill" style="{{ p.iconStyle }}">flag</span>{{ p.label }}</div>
+            </sc-for>
+          </div>
+        </div>
+        <textarea value="{{ d.notes }}" onChange="{{ d.setNotes }}" rows="3" placeholder="Notes (optional)" style="padding:10px 12px; border:1px solid #E6E9EF; border-radius:12px; outline:0; resize:vertical; font-family:'Nunito Sans'; font-size:13px; color:#221E1F;"></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <div onClick="{{ closeComposer }}" style="display:flex; align-items:center; height:40px; padding:0 16px; border-radius:10px; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#595657;" style-hover="background:#F1F3F7;">Cancel</div>
+          <div onClick="{{ createTask }}" style="{{ createStyle }}">Create task</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1300,&quot;height&quot;:860},&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;agent&quot;,&quot;options&quot;:[&quot;agent&quot;,&quot;loan-officer&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+const DAY = 864e5;
+const T0 = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); })();
+const CONTACTS = ['Jordan Reyes','Alicia Monroe','Priya Raman','Devon Carter','Simone Blake','Marcus Hill','Nora Feldman','Tomas Vega'];
+const SEED = [
+  { id:'t1', title:'Confirm Saturday tour', contact:'Jordan Reyes', due:0, owner:'A', pri:'high', notes:'Three Springfield homes, 10:00 AM start. Marcus reissued the letter so he can write same-day.' },
+  { id:'t2', title:'Order appraisal', contact:'Alicia Monroe', due:-2, owner:'LO', pri:'high', notes:'Cash-out refi. Need an appraiser slot before the rate lock expires.' },
+  { id:'t3', title:'Collect 2 years of W-2s', contact:'Priya Raman', due:2, owner:'LO', pri:'med', notes:'' },
+  { id:'t4', title:'Send repair addendum', contact:'Devon Carter', due:1, owner:'A', pri:'high', notes:'Roof and HVAC items from inspection.' },
+  { id:'t5', title:'Second follow-up call', contact:'Simone Blake', due:4, owner:'A', pri:'low', notes:'' },
+  { id:'t6', title:'Return DSCR terms', contact:'Marcus Hill', due:0, owner:'LO', pri:'med', notes:'' },
+  { id:'t7', title:'Confirm final walkthrough', contact:'Nora Feldman', due:3, owner:'S', pri:'med', notes:'' },
+  { id:'t8', title:'Request gift letter', contact:'Jordan Reyes', due:-1, owner:'LO', pri:'med', ai:true, notes:'Reserves are thin after closing costs. Gift letter unlocks homes above $290K.' },
+  { id:'t9', title:'Send "Under your ceiling" update', contact:'Jordan Reyes', due:6, owner:'A', pri:'low', ai:true, notes:'' },
+  { id:'t10', title:'Annual equity review', contact:'Tomas Vega', due:12, owner:'LO', pri:'low', notes:'' },
+  { id:'t11', title:'Schedule closing', contact:'Nora Feldman', due:9, owner:'S', pri:'med', notes:'' },
+  { id:'t12', title:'Reissue pre-approval letter', contact:'Jordan Reyes', due:-1, owner:'LO', pri:'high', done:-1, notes:'' },
+  { id:'t13', title:'Send listing packet', contact:'Devon Carter', due:-3, owner:'A', pri:'med', done:-3, notes:'' },
+  { id:'t14', title:'Intro call', contact:'Simone Blake', due:-6, owner:'A', pri:'low', done:-5, notes:'Prefers text. Lease ends in March.' },
+  { id:'t15', title:'Verify employment', contact:'Priya Raman', due:-4, owner:'LO', pri:'med', done:-4, notes:'' }
+].map(t => ({ ...t, due: T0 + t.due * DAY, done: t.done != null ? T0 + t.done * DAY + 15 * 3600e3 : null,
+  log: [{ icon:'add_task', text:'Created', when: new Date(T0 + (t.due - 5) * DAY).toLocaleDateString('en-US', { month:'short', day:'numeric' }) }] }));
+const PRI = { high:{ label:'High', color:'#E14664' }, med:{ label:'Medium', color:'#D9A000' }, low:{ label:'Low', color:'#9AA1B2' } };
+
+class Component extends DCLogic {
+  state = { tasks: SEED, status:'open', owner:'all', when:'any', groupBy:'due', q:'', selId:null, menuFor:null, collapsed:{}, composer:false, d:null };
+
+  people() {
+    const agent = (this.props.role ?? 'agent') === 'agent';
+    return {
+      A: { label: agent ? 'You' : 'Dana Whitfield', sub:'Real estate agent', initials:'DW', bg:'#161F40' },
+      LO: { label: agent ? 'Marcus Oyelaran' : 'You', sub:'Loan officer', initials:'MO', bg:'#046C80' },
+      S: { label:'Shared', sub:'Both of you', initials:'', bg:'#0063E9' },
+      meKey: agent ? 'A' : 'LO', partnerKey: agent ? 'LO' : 'A'
+    };
+  }
+  seg(on) {
+    return 'height:28px; display:flex; align-items:center; padding:0 12px; border-radius:8px; cursor:pointer; font-family:\'Poppins\'; font-size:12px; font-weight:600; '
+      + (on ? 'background:#FFFFFF; color:#0063E9; box-shadow:0 1px 2px rgba(0,0,0,.10);' : 'color:#7A8092;');
+  }
+  chip(on) {
+    return 'display:flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:999px; cursor:pointer; font-size:12.5px; font-weight:600; '
+      + (on ? 'background:#0063E9; color:#FFFFFF;' : 'background:#FFFFFF; color:#595657; border:1px solid #E6E9EF;');
+  }
+  av(p, size) {
+    const s = size || 22;
+    return 'width:' + s + 'px; height:' + s + 'px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:999px; background:' + p.bg + '; color:#FFFFFF; font-size:' + Math.round(s * .42) + 'px; font-weight:700;';
+  }
+  fmtDue(t) {
+    const d = Math.round((t - T0) / DAY);
+    if (d === 0) return 'Today';
+    if (d === 1) return 'Tomorrow';
+    if (d === -1) return 'Yesterday';
+    if (d < 0) return Math.abs(d) + ' days overdue';
+    if (d < 7) return new Date(t).toLocaleDateString('en-US', { weekday:'short' });
+    return new Date(t).toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  }
+  iso(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  fromIso(v) { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d).getTime(); }
+  patch(id, fn) { this.setState(s => ({ tasks: s.tasks.map(t => t.id === id ? fn(t) : t) })); }
+  stamp() { return 'just now'; }
+  setOwner(id, key) {
+    const P = this.people();
+    this.patch(id, t => t.owner === key ? t : { ...t, owner:key, log: [...t.log, { icon:'swap_horiz', text:'Reassigned to ' + P[key].label, when:this.stamp() }] });
+    this.setState({ menuFor:null });
+  }
+  toggleDone(id) {
+    this.patch(id, t => t.done
+      ? { ...t, done:null, log: [...t.log, { icon:'undo', text:'Reopened', when:this.stamp() }] }
+      : { ...t, done:Date.now(), log: [...t.log, { icon:'task_alt', text:'Completed', when:this.stamp() }] });
+  }
+  priOpts(cur, go) {
+    return Object.keys(PRI).map(k => ({
+      label: PRI[k].label, go: () => go(k),
+      iconStyle: 'font-size:14px; color:' + PRI[k].color + ';',
+      style: 'display:flex; align-items:center; gap:4px; height:28px; padding:0 10px; border-radius:999px; cursor:pointer; font-size:12px; font-weight:600; '
+        + (cur === k ? 'background:#161F40; color:#FFFFFF;' : 'background:#F1F3F7; color:#595657;')
+    }));
+  }
+  ownerPills(cur, go) {
+    const P = this.people();
+    return ['A', 'LO', 'S'].map(k => ({
+      label: P[k].label, go: () => go(k),
+      pillStyle: 'display:flex; align-items:center; height:28px; padding:0 11px; border-radius:999px; cursor:pointer; font-size:12px; font-weight:600; '
+        + (cur === k ? 'background:#0063E9; color:#FFFFFF;' : 'background:#F1F3F7; color:#595657;')
+    }));
+  }
+
+  renderVals() {
+    const s = this.state, P = this.people();
+    const q = s.q.trim().toLowerCase();
+    const weekEnd = T0 + 7 * DAY;
+    const base = s.tasks.filter(t => !q || (t.title + ' ' + t.contact).toLowerCase().includes(q));
+    const byStatus = base.filter(t => s.status === 'all' ? true : s.status === 'done' ? !!t.done : !t.done);
+    const ownerKey = { me:P.meKey, partner:P.partnerKey, shared:'S' };
+    const byOwner = byStatus.filter(t => s.owner === 'all' || t.owner === ownerKey[s.owner]);
+    const list = byOwner.filter(t => s.when === 'any' ? true
+      : s.when === 'overdue' ? !t.done && t.due < T0
+      : s.when === 'today' ? t.due >= T0 && t.due < T0 + DAY
+      : t.due >= T0 && t.due < weekEnd).sort((a, b) => (a.done && b.done) ? b.done - a.done : a.due - b.due);
+
+    const bucket = t => {
+      if (s.groupBy === 'contact') return t.contact;
+      if (s.groupBy === 'owner') return P[t.owner].label;
+      if (t.done) return 'Completed';
+      const d = Math.round((t.due - T0) / DAY);
+      return d < 0 ? 'Overdue' : d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : d < 7 ? 'This week' : 'Later';
+    };
+    const tone = { Overdue:'#E14664', Today:'#0063E9', Tomorrow:'#00A8C8', 'This week':'#66C770', Later:'#9AA1B2', Completed:'#66C770' };
+    const order = [];
+    const map = {};
+    list.forEach(t => { const k = bucket(t); if (!map[k]) { map[k] = []; order.push(k); } map[k].push(t); });
+    if (s.groupBy === 'due') { const o = ['Overdue','Today','Tomorrow','This week','Later','Completed']; order.sort((a, b) => o.indexOf(a) - o.indexOf(b)); }
+
+    const row = t => {
+      const done = !!t.done, overdue = !done && t.due < T0, today = !done && t.due >= T0 && t.due < T0 + DAY;
+      const own = P[t.owner];
+      return {
+        title:t.title, contact:t.contact, ai:!!t.ai && !done, isDone:done,
+        doneLabel: done ? 'Completed ' + new Date(t.done).toLocaleDateString('en-US', { month:'short', day:'numeric' }) : '',
+        priLabel: PRI[t.pri].label, flagStyle:'font-size:13px; color:' + PRI[t.pri].color + ';',
+        rowStyle:'display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:12px 16px; border-bottom:1px solid #F4F6F9; cursor:pointer; '
+          + (s.selId === t.id ? 'background:rgba(0,99,233,.05);' : ''),
+        checkTitle: done ? 'Reopen task' : 'Mark complete',
+        checkStyle:'width:22px; height:22px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:7px; cursor:pointer; '
+          + (done ? 'background:#66C770; border:1.5px solid #66C770;' : 'background:#FFFFFF; border:1.5px solid #C9D4E6;'),
+        checkIconStyle:'font-size:16px; color:' + (done ? '#FFFFFF' : 'transparent') + ';',
+        titleStyle:'font-size:13.5px; font-weight:600; ' + (done ? 'color:#9AA1B2; text-decoration:line-through;' : 'color:#161F40;'),
+        dueLabel: this.fmtDue(t.due), dueIcon: overdue ? 'error' : 'event',
+        dueStyle:'flex:none; display:flex; align-items:center; gap:5px; min-width:120px; font-size:12px; font-weight:' + (overdue || today ? 700 : 600) + '; color:'
+          + (done ? '#9AA1B2' : overdue ? '#E14664' : today ? '#0063E9' : '#595657') + ';',
+        ownerLabel: own.label, ownerInitials: own.initials,
+        ownerAvatar: this.av(own, 22) + (t.owner === 'S' ? '' : ''),
+        menuOpen: s.menuFor === t.id,
+        ownerOpts: ['A', 'LO', 'S'].map(k => ({
+          label:P[k].label, sub:P[k].sub, initials:P[k].initials || '+', avatar:this.av(P[k], 26),
+          checkStyle:'font-size:17px; color:' + (t.owner === k ? '#0063E9' : 'transparent') + ';',
+          go: e => { e.stopPropagation(); this.setOwner(t.id, k); }
+        })),
+        toggleMenu: e => { e.stopPropagation(); this.setState({ menuFor: s.menuFor === t.id ? null : t.id }); },
+        toggleDone: e => { e.stopPropagation(); this.toggleDone(t.id); },
+        select: () => this.setState({ selId:t.id, menuFor:null })
+      };
+    };
+
+    const groups = order.map(k => ({
+      label:k, count:String(map[k].length), open: !s.collapsed[k],
+      chevStyle:'font-size:18px; color:#9AA1B2; transition:transform .2s; transform:rotate(' + (s.collapsed[k] ? '-90deg' : '0deg') + ');',
+      dotStyle:'width:8px; height:8px; border-radius:999px; background:' + (tone[k] || '#0063E9') + ';',
+      toggle: () => this.setState(p => ({ collapsed: { ...p.collapsed, [k]: !p.collapsed[k] } })),
+      rows: map[k].map(row)
+    }));
+
+    const open = s.tasks.filter(t => !t.done);
+    const cnt = key => open.filter(t => key === 'all' || t.owner === ownerKey[key]).length;
+    const selT = s.tasks.find(t => t.id === s.selId);
+    const sel = selT ? {
+      title:selT.title, contact:selT.contact, notes:selT.notes, dueStr:this.iso(selT.due),
+      setTitle: e => this.patch(selT.id, t => ({ ...t, title:e.target.value })),
+      setNotes: e => this.patch(selT.id, t => ({ ...t, notes:e.target.value })),
+      setDue: e => e.target.value && this.patch(selT.id, t => ({ ...t, due:this.fromIso(e.target.value) })),
+      priOpts: this.priOpts(selT.pri, k => this.patch(selT.id, t => ({ ...t, pri:k }))),
+      ownerOpts: this.ownerPills(selT.owner, k => this.setOwner(selT.id, k)),
+      toggleDone: () => this.toggleDone(selT.id),
+      doneBtnLabel: selT.done ? 'Reopen' : 'Mark complete', doneBtnIcon: selT.done ? 'undo' : 'check',
+      doneBtnStyle:'display:flex; align-items:center; gap:6px; height:34px; padding:0 14px; border-radius:10px; cursor:pointer; font-family:\'Poppins\'; font-size:12.5px; font-weight:600; '
+        + (selT.done ? 'background:#F1F3F7; color:#161F40;' : 'background:#66C770; color:#FFFFFF;'),
+      remove: () => this.setState(p => ({ tasks: p.tasks.filter(t => t.id !== selT.id), selId:null })),
+      log: selT.log.slice().reverse()
+    } : {};
+
+    const d = s.d || {};
+    const setD = patch => this.setState(p => ({ d: { ...p.d, ...patch } }));
+    return {
+      openCount: String(open.length),
+      headerSub: open.filter(t => t.due < T0).length + ' overdue · ' + open.filter(t => t.due >= T0 && t.due < T0 + DAY).length + ' due today',
+      q:s.q, setQ: e => this.setState({ q:e.target.value }),
+      statusTabs: [['open','Open'],['done','Completed'],['all','All']].map(([k, label]) => ({ label, style:this.seg(s.status === k), go: () => this.setState({ status:k }) })),
+      ownerChips: [['all','Everyone'],['me','Mine'],['partner', P[P.partnerKey].label.split(' ')[0] + '\u2019s'],['shared','Shared']].map(([k, label]) => ({
+        label, count:String(cnt(k)), style:this.chip(s.owner === k), go: () => this.setState({ owner:k }),
+        countStyle:'font-size:10.5px; font-weight:700; border-radius:999px; padding:1px 6px; ' + (s.owner === k ? 'background:rgba(255,255,255,.22);' : 'background:#F1F3F7; color:#7A8092;')
+      })),
+      whenChips: [['any','Any date'],['overdue','Overdue'],['today','Today'],['week','Next 7 days']].map(([k, label]) => ({ label, style:this.chip(s.when === k), go: () => this.setState({ when:k }) })),
+      groupTabs: [['due','Due date'],['contact','Contact'],['owner','Owner']].map(([k, label]) => ({ label, style:this.seg(s.groupBy === k), go: () => this.setState({ groupBy:k }) })),
+      groups, isEmpty: !groups.length,
+      hasSel: !!selT, sel, closeSel: () => this.setState({ selId:null }),
+      composerOpen: s.composer,
+      openComposer: () => this.setState({ composer:true, d:{ title:'', contact:CONTACTS[0], dueStr:this.iso(T0 + DAY), owner:P.meKey, pri:'med', notes:'' } }),
+      closeComposer: () => this.setState({ composer:false }),
+      contactOpts: CONTACTS,
+      d: {
+        title:d.title || '', contact:d.contact || CONTACTS[0], dueStr:d.dueStr || '', notes:d.notes || '',
+        setTitle: e => setD({ title:e.target.value }), setContact: e => setD({ contact:e.target.value }),
+        setDue: e => setD({ dueStr:e.target.value }), setNotes: e => setD({ notes:e.target.value }),
+        ownerOpts: this.ownerPills(d.owner, k => setD({ owner:k })),
+        priOpts: this.priOpts(d.pri, k => setD({ pri:k }))
+      },
+      createStyle:'display:flex; align-items:center; height:40px; padding:0 18px; border-radius:10px; font-family:\'Poppins\'; font-size:13px; font-weight:600; color:#FFFFFF; '
+        + ((d.title || '').trim() ? 'background:#0063E9; cursor:pointer;' : 'background:#BABABA; cursor:not-allowed;'),
+      createTask: () => {
+        if (!(d.title || '').trim()) return;
+        const t = { id:'t' + Date.now(), title:d.title.trim(), contact:d.contact, due: d.dueStr ? this.fromIso(d.dueStr) : T0, owner:d.owner, pri:d.pri, notes:d.notes, done:null,
+          log:[{ icon:'add_task', text:'Created by ' + P[P.meKey].label + (d.owner !== P.meKey ? ', assigned to ' + P[d.owner].label : ''), when:'just now' }] };
+        this.setState(p => ({ tasks:[t, ...p.tasks], composer:false, status:'open', selId:t.id }));
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

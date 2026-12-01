@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+<script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+<style>
+  body { margin:0; background:#E9EEF5; }
+  a { color: var(--af-brand-1); text-decoration: none; }
+  a:hover { color: var(--af-navy-plus); }
+  .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; direction:ltr; -webkit-font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; }
+  @keyframes cardIn { from { opacity:0; transform: translateY(14px) scale(.985); } to { opacity:1; transform:none; } }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+  @keyframes pulseDot { 0%,100% { opacity:.25; transform:scaleY(.5);} 50% { opacity:1; transform:scaleY(1);} }
+  @keyframes shimmer { 0% { background-position: -200px 0; } 100% { background-position: 260px 0; } }
+  @keyframes sheetUp { from { transform: translateY(100%); } to { transform:none; } }
+  ::-webkit-scrollbar { width:0; height:0; }
+</style>
+</helmet>
+
+<div style="min-height:100vh; display:flex; flex-direction:column; align-items:center; gap:16px; padding:28px 16px 40px; background:#E9EEF5; box-sizing:border-box;">
+
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;">
+    <span style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657;">Canvas model</span>
+    <div style="display:flex; gap:4px; padding:4px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:999px; box-shadow:0 1px 2px rgba(0,0,0,.10);">
+      <div onClick="{{ setCaption }}" style="{{ tabCaption }}">Floating caption</div>
+      <div onClick="{{ setSplit }}" style="{{ tabSplit }}">65 / 35 split</div>
+    </div>
+    <div onClick="{{ reset }}" style="display:flex; align-items:center; gap:6px; padding:8px 14px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:999px; box-shadow:0 1px 2px rgba(0,0,0,.10); font-family:'Poppins'; font-size:13px; font-weight:500; color:#333333; cursor:pointer;">
+      <span class="ms" style="font-size:16px;">restart_alt</span>Reset
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; padding:8px 14px; background:rgba(0,99,233,0.06); border-radius:999px; font-family:'Nunito Sans'; font-size:12px; font-weight:600; color:#07448C;">
+      <span class="ms" style="font-size:15px;">smart_toy</span>{{ aiStatus }}
+    </div>
+  </div>
+
+  <div style="position:relative; width:430px; height:900px; background:#FFFFFF; border-radius:44px; box-shadow:0 12px 32px rgba(0,0,0,0.25); overflow:hidden; display:flex; flex-direction:column;">
+
+    <!-- ============ LANDING ============ -->
+    <sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; inset:0; display:flex; flex-direction:column; background:#FFFFFF;">
+        <div style="height:56px; flex:none; background:linear-gradient(90deg,#1578FF 0%,#00D6FF 100%);"></div>
+        <div style="flex:none; padding:20px 24px 12px; display:flex; align-items:center; justify-content:space-between;">
+          <img src="assets/logos/afordal-horizontal-v1.svg" alt="Afordal" style="height:28px; width:auto; display:block;">
+          <div style="display:flex; align-items:center; gap:5px; padding:6px 12px; background:#F8F8F8; border-radius:999px; cursor:pointer;">
+            <span class="ms" style="font-size:15px; color:#0063E9;">location_on</span>
+            <span style="font-family:'Nunito Sans'; font-size:12px; font-weight:600; color:#333333;">{{ market }}</span>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 24px 8px; min-height:0;">
+          <div style="animation:fadeUp .5s cubic-bezier(.2,.6,.2,1) both;">
+            <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#0063E9; margin-bottom:14px;">One journey home search</div>
+            <h1 style="margin:0 0 16px; font-family:'Poppins'; font-weight:700; font-size:40px; line-height:1.1; letter-spacing:-1.2px; color:#221E1F; text-wrap:pretty;">Find out what home might be possible for you.</h1>
+            <p style="margin:0; font-family:'Nunito Sans'; font-size:16px; line-height:1.6; color:#595657; text-wrap:pretty;">Start with one thought. We&rsquo;ll show real homes, estimated monthly payments, and possible paths as we learn what matters to you.</p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:28px;">
+            <sc-for list="{{ entryChips }}" as="c" hint-placeholder-count="4">
+              <div onClick="{{ c.go }}" style="display:flex; align-items:center; gap:12px; min-height:56px; padding:14px 16px; background:#FFFFFF; border:1px solid #EEEEEE; border-radius:16px; box-shadow:0 1px 2px rgba(0,0,0,.10); cursor:pointer; transition:200ms cubic-bezier(.2,.6,.2,1);" style-hover="box-shadow:0 6px 16px rgba(0,0,0,.16); transform:translateY(-2px); border-color:#CEE3FF;">
+                <span class="ms" style="font-size:22px; color:#0063E9;">{{ c.icon }}</span>
+                <span style="flex:1; font-family:'Poppins'; font-size:15px; font-weight:500; color:#221E1F;">{{ c.label }}</span>
+                <span class="ms" style="font-size:18px; color:#BABABA;">arrow_forward</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="flex:none; padding:12px 16px 24px; border-top:1px solid #EEEEEE; background:#FFFFFF;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="flex:1; display:flex; align-items:center; gap:8px; height:52px; padding:0 6px 0 16px; background:#F8F8F8; border:1px solid #D4D4D4; border-radius:999px;">
+              <input ref="{{ landingRef }}" onKeyDown="{{ onKey }}" placeholder="Or just say it in your own words…" style="flex:1; min-width:0; border:none; outline:none; background:transparent; font-family:'Nunito Sans'; font-size:15px; color:#221E1F;">
+              <div onClick="{{ send }}" style="width:40px; height:40px; flex:none; border-radius:999px; background:#0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 8px 24px rgba(108,154,208,0.32);">
+                <span class="ms" style="font-size:20px; color:#FFFFFF;">arrow_upward</span>
+              </div>
+            </div>
+            <div onClick="{{ toggleVoice }}" style="width:52px; height:52px; flex:none; border-radius:999px; background:#161F40; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+              <span class="ms" style="font-size:22px; color:#FFFFFF;">mic</span>
+            </div>
+          </div>
+          <div style="margin-top:10px; text-align:center; font-family:'Nunito Sans'; font-size:12px; color:#BABABA;">No account. No credit pull. Nothing shared until you say so.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ APP ============ -->
+    <sc-if value="{{ isCanvas }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; inset:0; display:flex; flex-direction:column; background:#F8F8F8;">
+
+        <!-- morphed header -->
+        <div style="flex:none; background:#FFFFFF; border-bottom:1px solid #EEEEEE; box-shadow:0 1px 2px rgba(0,0,0,.10); z-index:3;">
+          <div style="height:8px; background:linear-gradient(90deg,#1578FF 0%,#00D6FF 100%);"></div>
+          <div style="padding:12px 16px 10px; display:flex; align-items:center; gap:10px;">
+            <img onClick="{{ reset }}" src="assets/logos/afordal-ai-widget.svg" alt="Afordal" style="width:36px; height:36px; flex:none; display:block; cursor:pointer;">
+            <div style="flex:1; min-width:0;">
+              <div style="font-family:'Poppins'; font-size:15px; font-weight:600; letter-spacing:-0.2px; color:#221E1F; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ headerTitle }}</div>
+              <div style="display:flex; align-items:center; gap:4px; margin-top:1px;">
+                <span class="ms" style="font-size:13px; color:#0063E9;">location_on</span>
+                <span style="font-family:'Nunito Sans'; font-size:12px; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ headerSub }}</span>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:3px; padding:6px 10px; background:rgba(0,99,233,0.06); border-radius:999px;">
+              <span class="ms" style="font-size:15px; color:#0063E9;">favorite</span>
+              <span style="font-family:'Poppins'; font-size:12px; font-weight:600; color:#07448C;">{{ savedCount }}</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; padding:0 16px 10px;">
+            <sc-for list="{{ stateChips }}" as="s" hint-placeholder-count="3">
+              <div style="display:flex; align-items:center; gap:4px; padding:5px 9px; background:{{ s.bg }}; border-radius:999px;">
+                <span class="ms" style="font-size:13px; color:{{ s.fg }};">{{ s.icon }}</span>
+                <span style="font-family:'Nunito Sans'; font-size:11px; font-weight:600; color:{{ s.fg }};">{{ s.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- canvas -->
+        <sc-if value="{{ isDiscover }}" hint-placeholder-val="{{ true }}">
+        <div ref="{{ canvasRef }}" style="flex:1; min-height:0; overflow-y:auto; padding:14px 16px 20px; display:flex; flex-direction:column; gap:12px;">
+
+          <sc-for list="{{ cards }}" as="card" hint-placeholder-count="2">
+            <div style="{{ card.wrap }}">
+
+              <!-- starting point -->
+              <sc-if value="{{ card.isStarting }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                    <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657;">Your starting point</div>
+                    <div onClick="{{ card.edit }}" style="font-family:'Poppins'; font-size:13px; font-weight:600; color:#0063E9; cursor:pointer;">Edit</div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:9px;">
+                    <sc-for list="{{ card.facts }}" as="f" hint-placeholder-count="3">
+                      <div style="display:flex; align-items:center; gap:10px;">
+                        <span class="ms" style="font-size:19px; color:#3973B7;">{{ f.icon }}</span>
+                        <span style="flex:1; font-family:'Nunito Sans'; font-size:14px; color:#333333;">{{ f.label }}</span>
+                        <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#221E1F;">{{ f.value }}</span>
+                        <span style="font-family:'Nunito Sans'; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:{{ f.srcFg }}; background:{{ f.srcBg }}; padding:3px 6px; border-radius:4px;">{{ f.src }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- affordability -->
+              <sc-if value="{{ card.isAfford }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 8px 24px rgba(108,154,208,0.32); padding:18px;">
+                  <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657;">What a payment could look like</div>
+                  <div style="display:flex; align-items:flex-end; gap:8px; margin:12px 0 4px;">
+                    <span style="font-family:'Poppins'; font-weight:700; font-size:40px; line-height:1; letter-spacing:-1.5px; color:#221E1F;">{{ card.est }}</span>
+                    <span style="font-family:'Nunito Sans'; font-size:14px; color:#595657; padding-bottom:5px;">/mo estimated</span>
+                  </div>
+                  <div style="font-family:'Nunito Sans'; font-size:13px; color:#595657; margin-bottom:14px;">Range {{ card.range }} &middot; principal, interest, taxes, insurance</div>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-family:'Nunito Sans'; font-size:12px; font-weight:600; color:#595657; margin-bottom:4px;"><span>Rent today</span><span>{{ card.rent }}</span></div>
+                      <div style="height:10px; border-radius:999px; background:#EEEEEE; overflow:hidden;"><div style="height:100%; width:{{ card.rentPct }}; background:#BABABA; border-radius:999px;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-family:'Nunito Sans'; font-size:12px; font-weight:600; color:#07448C; margin-bottom:4px;"><span>Estimated ownership</span><span>{{ card.est }}</span></div>
+                      <div style="height:10px; border-radius:999px; background:#EEEEEE; overflow:hidden;"><div style="height:100%; width:{{ card.estPct }}; background:linear-gradient(90deg,#1578FF,#00D6FF); border-radius:999px;"></div></div>
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px; margin-top:14px; padding-top:14px; border-top:1px solid #EEEEEE;">
+                    <span class="ms" style="font-size:17px; color:#FFC01C;">info</span>
+                    <span style="flex:1; font-family:'Nunito Sans'; font-size:12px; color:#595657;">{{ card.note }}</span>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- listing stack -->
+              <sc-if value="{{ card.isStack }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:9px; padding:0 2px;">
+                    <div style="font-family:'Poppins'; font-size:15px; font-weight:600; letter-spacing:-0.2px; color:#221E1F;">{{ card.title }}</div>
+                    <div style="font-family:'Nunito Sans'; font-size:12px; color:#595657;">{{ card.count }}</div>
+                  </div>
+                  <div style="display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 2px 8px; margin:0 -16px; padding-left:16px; padding-right:16px;">
+                    <sc-for list="{{ card.listings }}" as="l" hint-placeholder-count="3">
+                      <div style="flex:none; width:270px; scroll-snap-align:start; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden;">
+                        <div onClick="{{ l.open }}" style="position:relative; height:150px; background:linear-gradient(140deg,#CEE3FF,#F8F8F8); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                          <span class="ms" style="font-size:38px; color:#6C9AD0;">photo_camera</span>
+                          <div style="position:absolute; top:10px; left:10px; display:flex; gap:6px;">
+                            <sc-if value="{{ l.badge }}" hint-placeholder-val="{{ false }}">
+                              <div style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:#E0EEFF; border-radius:999px; line-height:1;">
+                                <span class="ms" style="font-size:13px; color:#3973B7;">{{ l.badgeIcon }}</span>
+                                <span style="font-family:'Poppins'; font-size:12px; font-weight:600; color:#07448C;">{{ l.badge }}</span>
+                              </div>
+                            </sc-if>
+                          </div>
+                          <div onClick="{{ l.save }}" style="position:absolute; top:8px; right:8px; width:34px; height:34px; border-radius:999px; background:rgba(255,255,255,0.92); backdrop-filter:blur(12px); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                            <span class="ms" style="font-size:18px; color:{{ l.saveFg }};">{{ l.saveIcon }}</span>
+                          </div>
+                        </div>
+                        <div style="padding:13px 14px 14px;">
+                          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
+                            <span style="font-family:'Poppins'; font-size:22px; font-weight:700; letter-spacing:-0.5px; color:#0063E9;">{{ l.price }}</span>
+                            <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#07448C;">{{ l.pay }}<span style="font-family:'Nunito Sans'; font-size:11px; font-weight:400; color:#595657;">/mo est</span></span>
+                          </div>
+                          <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#221E1F; margin-top:4px;">{{ l.address }}</div>
+                          <div style="font-family:'Nunito Sans'; font-size:12px; color:#595657; margin-top:2px;">{{ l.specs }}</div>
+                          <div style="display:flex; gap:7px; margin-top:11px; padding-top:11px; border-top:1px solid #EEEEEE;">
+                            <span class="ms" style="font-size:15px; color:#66C770;">check_circle</span>
+                            <span style="flex:1; font-family:'Nunito Sans'; font-size:12px; line-height:1.45; color:#333333;">{{ l.why }}</span>
+                          </div>
+                          <div style="display:flex; gap:8px; margin-top:12px;">
+                            <div onClick="{{ l.dismiss }}" style="flex:none; width:44px; height:44px; border-radius:12px; border:1.5px solid #D4D4D4; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:200ms cubic-bezier(.2,.6,.2,1);" style-hover="border-color:#BABABA; background:#F8F8F8;">
+                              <span class="ms" style="font-size:19px; color:#595657;">close</span>
+                            </div>
+                            <div onClick="{{ l.open }}" style="flex:1; height:44px; border-radius:12px; background:#0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#FFFFFF; transition:200ms cubic-bezier(.2,.6,.2,1);" style-hover="background:#07448C; box-shadow:0 8px 24px rgba(108,154,208,0.32);">See this home</div>
+                          </div>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- possibility paths -->
+              <sc-if value="{{ card.isPaths }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <div style="font-family:'Poppins'; font-size:15px; font-weight:600; letter-spacing:-0.2px; color:#221E1F; margin:0 2px 9px;">{{ card.title }}</div>
+                  <div style="display:flex; flex-direction:column; gap:9px;">
+                    <sc-for list="{{ card.paths }}" as="p" hint-placeholder-count="3">
+                      <div onClick="{{ p.pick }}" style="display:flex; gap:12px; padding:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); cursor:pointer; transition:200ms cubic-bezier(.2,.6,.2,1);" style-hover="box-shadow:0 6px 16px rgba(0,0,0,.16); transform:translateY(-2px);">
+                        <div style="width:38px; height:38px; flex:none; border-radius:12px; background:rgba(0,99,233,0.06); display:flex; align-items:center; justify-content:center;">
+                          <span class="ms" style="font-size:20px; color:#0063E9;">{{ p.icon }}</span>
+                        </div>
+                        <div style="flex:1; min-width:0;">
+                          <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#221E1F;">{{ p.title }}</div>
+                          <div style="font-family:'Nunito Sans'; font-size:12.5px; line-height:1.5; color:#595657; margin-top:2px;">{{ p.sub }}</div>
+                          <div style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:{{ p.deltaFg }}; margin-top:5px;">{{ p.delta }}</div>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- financing opportunity -->
+              <sc-if value="{{ card.isFin }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#161F40; border-radius:16px; padding:18px; box-shadow:0 6px 16px rgba(0,0,0,.16);">
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+                    <span class="ms" style="font-size:18px; color:#00D6FF;">savings</span>
+                    <span style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#00D6FF;">Financing opportunity</span>
+                  </div>
+                  <div style="font-family:'Poppins'; font-size:22px; font-weight:600; letter-spacing:-0.3px; color:#FFFFFF;">{{ card.program }}</div>
+                  <div style="font-family:'Nunito Sans'; font-size:13.5px; line-height:1.6; color:#B5D7FF; margin-top:6px;">{{ card.why }}</div>
+                  <div style="display:flex; gap:10px; margin-top:14px;">
+                    <div style="flex:1; padding:11px 12px; background:rgba(255,255,255,0.07); border-radius:12px;">
+                      <div style="font-family:'Nunito Sans'; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#6C9AD0;">Potential benefit</div>
+                      <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#FFFFFF; margin-top:3px;">{{ card.benefit }}</div>
+                    </div>
+                    <div style="flex:1; padding:11px 12px; background:rgba(255,255,255,0.07); border-radius:12px;">
+                      <div style="font-family:'Nunito Sans'; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#6C9AD0;">Confidence</div>
+                      <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#FFFFFF; margin-top:3px;">{{ card.conf }}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:7px; margin-top:12px;">
+                    <span class="ms" style="font-size:15px; color:#FFC01C;">shield_question</span>
+                    <span style="flex:1; font-family:'Nunito Sans'; font-size:12px; line-height:1.5; color:#BABABA;">Needs verification: {{ card.verify }}</span>
+                  </div>
+                  <div onClick="{{ card.use }}" style="height:48px; margin-top:14px; border-radius:12px; background:#FFFFFF; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#07448C; transition:200ms cubic-bezier(.2,.6,.2,1);" style-hover="background:#CEE3FF;">See homes on this path</div>
+                </div>
+              </sc-if>
+
+              <!-- tradeoff -->
+              <sc-if value="{{ card.isTradeoff }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-left:none; border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px;">
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+                    <span class="ms" style="font-size:18px; color:#E76F51;">swap_driving_apps_wheel</span>
+                    <span style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657;">Tradeoffs worth considering</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <sc-for list="{{ card.lines }}" as="t" hint-placeholder-count="3">
+                      <div onClick="{{ t.apply }}" style="display:flex; gap:10px; padding:12px; background:#F8F8F8; border-radius:12px; cursor:pointer;" style-hover="background:#EEEEEE;">
+                        <span style="flex:1; font-family:'Nunito Sans'; font-size:13px; line-height:1.5; color:#333333;">{{ t.text }}</span>
+                        <span class="ms" style="font-size:17px; color:#0063E9;">arrow_forward</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- confidence -->
+              <sc-if value="{{ card.isConf }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px;">
+                  <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657;">Estimate confidence</div>
+                    <div style="font-family:'Poppins'; font-size:13px; font-weight:600; color:#07448C;">{{ card.level }}</div>
+                  </div>
+                  <div style="display:flex; gap:4px; margin:12px 0 12px;">
+                    <sc-for list="{{ card.pips }}" as="p" hint-placeholder-count="5">
+                      <div style="flex:1; height:7px; border-radius:999px; background:{{ p.bg }};"></div>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    <sc-for list="{{ card.assumptions }}" as="a" hint-placeholder-count="3">
+                      <div style="display:flex; gap:8px; align-items:center;">
+                        <span class="ms" style="font-size:15px; color:{{ a.fg }};">{{ a.icon }}</span>
+                        <span style="flex:1; font-family:'Nunito Sans'; font-size:12.5px; color:#595657;">{{ a.text }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div onClick="{{ card.improve }}" style="height:44px; margin-top:14px; border-radius:12px; border:1.5px solid #0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:14px; font-weight:600; color:#0063E9;">Improve this estimate</div>
+                </div>
+              </sc-if>
+
+              <!-- comparison -->
+              <sc-if value="{{ card.isCompare }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px;">
+                  <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:12px;">{{ card.title }}</div>
+                  <div style="display:grid; grid-template-columns:1fr 84px 84px; gap:0 8px; align-items:center;">
+                    <div></div>
+                    <div style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#221E1F; text-align:right;">{{ card.colA }}</div>
+                    <div style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#0063E9; text-align:right;">{{ card.colB }}</div>
+                    <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="4">
+                      <div style="display:contents;">
+                        <div style="font-family:'Nunito Sans'; font-size:12.5px; color:#595657; padding:9px 0; border-top:1px solid #EEEEEE;">{{ r.label }}</div>
+                        <div style="font-family:'Nunito Sans'; font-size:13px; font-weight:600; color:#333333; text-align:right; padding:9px 0; border-top:1px solid #EEEEEE;">{{ r.a }}</div>
+                        <div style="font-family:'Poppins'; font-size:13px; font-weight:600; color:#07448C; text-align:right; padding:9px 0; border-top:1px solid #EEEEEE;">{{ r.b }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- agent / LO -->
+              <sc-if value="{{ card.isPerson }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px;">
+                  <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:12px;">{{ card.kicker }}</div>
+                  <div style="display:flex; gap:12px; align-items:center;">
+                    <div style="width:52px; height:52px; flex:none; border-radius:999px; background:linear-gradient(140deg,#CEE3FF,#6C9AD0); display:flex; align-items:center; justify-content:center;">
+                      <span class="ms" style="font-size:26px; color:#FFFFFF;">person</span>
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                      <div style="display:flex; align-items:center; gap:5px;">
+                        <span style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#221E1F;">{{ card.name }}</span>
+                        <span class="ms" style="font-size:16px; color:#0063E9;">verified</span>
+                      </div>
+                      <div style="font-family:'Nunito Sans'; font-size:12.5px; color:#595657;">{{ card.role }}</div>
+                      <div style="font-family:'Nunito Sans'; font-size:11.5px; color:#BABABA; margin-top:2px;">{{ card.meta }}</div>
+                    </div>
+                  </div>
+                  <div style="font-family:'Nunito Sans'; font-size:13px; line-height:1.6; color:#333333; margin-top:12px;">{{ card.pitch }}</div>
+                  <div style="display:flex; gap:8px; margin-top:14px;">
+                    <div onClick="{{ card.primary }}" style="flex:1; height:46px; border-radius:12px; background:#0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#FFFFFF; transition:200ms cubic-bezier(.2,.6,.2,1);" style-hover="background:#07448C; box-shadow:0 8px 24px rgba(108,154,208,0.32);">{{ card.primaryLabel }}</div>
+                    <div onClick="{{ card.secondary }}" style="flex:none; padding:0 18px; height:46px; border-radius:12px; border:1.5px solid #0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#0063E9; background:#FFFFFF;">{{ card.secondaryLabel }}</div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- low inventory -->
+              <sc-if value="{{ card.isEmpty }}" hint-placeholder-val="{{ false }}">
+                <div style="background:rgba(0,99,233,0.06); border-radius:16px; padding:16px;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="ms" style="font-size:19px; color:#E76F51;">travel_explore</span>
+                    <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#221E1F;">{{ card.title }}</span>
+                  </div>
+                  <div style="font-family:'Nunito Sans'; font-size:13px; line-height:1.6; color:#333333; margin-top:8px;">{{ card.body }}</div>
+                </div>
+              </sc-if>
+
+              <!-- next best question -->
+              <sc-if value="{{ card.isQuestion }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FFFFFF; border:1.5px solid #CEE3FF; border-radius:16px; box-shadow:0 8px 24px rgba(108,154,208,0.32); padding:16px;">
+                  <div style="display:flex; align-items:center; gap:7px; margin-bottom:9px;">
+                    <span class="ms" style="font-size:17px; color:#00D6FF;">smart_toy</span>
+                    <span style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657;">One question</span>
+                  </div>
+                  <div style="font-family:'Poppins'; font-size:17px; font-weight:600; line-height:1.4; letter-spacing:-0.2px; color:#221E1F; text-wrap:pretty;">{{ card.text }}</div>
+                  <div style="font-family:'Nunito Sans'; font-size:12.5px; line-height:1.5; color:#595657; margin-top:6px;">{{ card.reward }}</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+                    <sc-for list="{{ card.chips }}" as="c" hint-placeholder-count="3">
+                      <div onClick="{{ c.pick }}" style="min-height:44px; display:flex; align-items:center; padding:0 15px; background:#F8F8F8; border:1px solid #EEEEEE; border-radius:999px; cursor:pointer; font-family:'Poppins'; font-size:13.5px; font-weight:500; color:#221E1F; transition:120ms cubic-bezier(.2,.6,.2,1);" style-hover="background:#CEE3FF; border-color:#B5D7FF;">{{ c.label }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+            </div>
+          </sc-for>
+
+          <sc-if value="{{ thinking }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; align-items:center; gap:9px; padding:14px 16px; background:#FFFFFF; border:1px solid #EEEEEE; border-radius:16px;">
+              <span class="ms" style="font-size:17px; color:#00D6FF;">smart_toy</span>
+              <div style="display:flex; gap:3px; align-items:center; height:14px;">
+                <div style="width:4px; height:14px; border-radius:2px; background:#6C9AD0; animation:pulseDot 1s ease-in-out infinite;"></div>
+                <div style="width:4px; height:14px; border-radius:2px; background:#6C9AD0; animation:pulseDot 1s ease-in-out .15s infinite;"></div>
+                <div style="width:4px; height:14px; border-radius:2px; background:#6C9AD0; animation:pulseDot 1s ease-in-out .3s infinite;"></div>
+              </div>
+              <span style="font-family:'Nunito Sans'; font-size:13px; color:#595657;">{{ thinkingLabel }}</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ modeCaption }}" hint-placeholder-val="{{ false }}">
+            <div style="height:96px; flex:none;"></div>
+          </sc-if>
+          <div style="height:4px;"></div>
+        </div>
+        </sc-if>
+
+        <!-- ===== SAVED ===== -->
+        <sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1; min-height:0; overflow-y:auto; padding:16px 16px 20px; display:flex; flex-direction:column; gap:12px;">
+            <div style="font-family:'Poppins'; font-size:22px; font-weight:600; letter-spacing:-0.3px; color:#221E1F;">Saved Homes</div>
+            <sc-if value="{{ noSaved }}" hint-placeholder-val="{{ true }}">
+              <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:28px 20px; text-align:center;">
+                <span class="ms" style="font-size:34px; color:#BABABA;">favorite_border</span>
+                <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#221E1F; margin-top:10px;">Nothing saved yet</div>
+                <div style="font-family:'Nunito Sans'; font-size:13.5px; line-height:1.6; color:#595657; margin-top:6px;">Tap the heart on any home. Saving also teaches me what you actually like, not just what you filtered for.</div>
+                <div onClick="{{ goDiscover }}" style="height:46px; margin-top:16px; border-radius:999px; background:#0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#FFFFFF;">Browse Homes</div>
+              </div>
+            </sc-if>
+            <sc-for list="{{ savedList }}" as="l" hint-placeholder-count="2">
+              <div style="display:flex; gap:12px; padding:12px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+                <div onClick="{{ l.open }}" style="width:84px; height:84px; flex:none; border-radius:12px; background:linear-gradient(140deg,#CEE3FF,#F8F8F8); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                  <span class="ms" style="font-size:24px; color:#6C9AD0;">photo_camera</span>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
+                    <span style="font-family:'Poppins'; font-size:18px; font-weight:700; letter-spacing:-0.4px; color:#0063E9;">{{ l.price }}</span>
+                    <span style="font-family:'Poppins'; font-size:13px; font-weight:600; color:#07448C;">{{ l.pay }}<span style="font-family:'Nunito Sans'; font-size:10.5px; font-weight:400; color:#595657;">/mo</span></span>
+                  </div>
+                  <div style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#221E1F; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ l.address }}</div>
+                  <div style="font-family:'Nunito Sans'; font-size:11.5px; color:#595657;">{{ l.specs }}</div>
+                  <div style="display:flex; gap:8px; margin-top:8px;">
+                    <div onClick="{{ l.open }}" style="flex:1; height:34px; border-radius:8px; border:1.5px solid #0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:13px; font-weight:600; color:#0063E9;">Open</div>
+                    <div onClick="{{ l.save }}" style="width:34px; height:34px; flex:none; border-radius:8px; border:1.5px solid #D4D4D4; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                      <span class="ms" style="font-size:17px; color:#E14664;">favorite</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ canCompare }}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{ compareSaved }}" style="height:48px; border-radius:999px; background:#161F40; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#FFFFFF;">
+                <span class="ms" style="font-size:19px; color:#00D6FF;">compare_arrows</span>Compare Saved Homes
+              </div>
+            </sc-if>
+            <sc-if value="{{ hasRuledOut }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; padding:16px;">
+                <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:10px;">Ruled out</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <sc-for list="{{ ruledOut }}" as="r" hint-placeholder-count="1">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <span class="ms" style="font-size:17px; color:#BABABA;">block</span>
+                      <span style="flex:1; font-family:'Nunito Sans'; font-size:13px; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.address }}</span>
+                      <span onClick="{{ r.restore }}" style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#0063E9; cursor:pointer;">Undo</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ===== JOURNEY ===== -->
+        <sc-if value="{{ isJourney }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1; min-height:0; overflow-y:auto; padding:16px 16px 20px; display:flex; flex-direction:column; gap:12px;">
+            <div style="font-family:'Poppins'; font-size:22px; font-weight:600; letter-spacing:-0.3px; color:#221E1F;">My Journey</div>
+
+            <div style="background:#161F40; border-radius:16px; padding:18px;">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#00D6FF;">Progress</span>
+                <span style="font-family:'Poppins'; font-size:13px; font-weight:600; color:#FFFFFF;">{{ progressPct }}</span>
+              </div>
+              <div style="height:8px; margin:12px 0 16px; border-radius:999px; background:rgba(255,255,255,0.12); overflow:hidden;">
+                <div style="height:100%; width:{{ progressPct }}; background:linear-gradient(90deg,#1578FF,#00D6FF); border-radius:999px; transition:width 320ms cubic-bezier(.2,.6,.2,1);"></div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="ms" style="font-size:19px; color:{{ st.fg }};">{{ st.icon }}</span>
+                    <span style="flex:1; font-family:'Nunito Sans'; font-size:13.5px; color:{{ st.textFg }};">{{ st.label }}</span>
+                    <span style="font-family:'Nunito Sans'; font-size:11.5px; font-weight:600; color:#6C9AD0;">{{ st.meta }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <div onClick="{{ goDiscover }}" style="height:46px; margin-top:16px; border-radius:12px; background:#FFFFFF; display:flex; align-items:center; justify-content:center; gap:7px; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#07448C;">
+                <span class="ms" style="font-size:18px;">play_arrow</span>Continue Where I Left Off
+              </div>
+            </div>
+
+            <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px;">
+              <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:12px;">Assumptions I&rsquo;m using</div>
+              <div style="display:flex; flex-direction:column; gap:2px;">
+                <sc-for list="{{ assumptionRows }}" as="a" hint-placeholder-count="5">
+                  <div onClick="{{ a.edit }}" style="display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid #EEEEEE; cursor:pointer;">
+                    <span class="ms" style="font-size:18px; color:#3973B7;">{{ a.icon }}</span>
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-family:'Nunito Sans'; font-size:13.5px; color:#333333;">{{ a.label }}</div>
+                      <div style="font-family:'Nunito Sans'; font-size:11px; color:#BABABA;">{{ a.source }}</div>
+                    </div>
+                    <span style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#221E1F;">{{ a.value }}</span>
+                    <span class="ms" style="font-size:17px; color:#0063E9;">edit</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                <span style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657;">What matters to you</span>
+                <span onClick="{{ addWant }}" style="font-family:'Poppins'; font-size:13px; font-weight:600; color:#0063E9; cursor:pointer;">Add</span>
+              </div>
+              <sc-if value="{{ noWants }}" hint-placeholder-val="{{ true }}">
+                <div style="font-family:'Nunito Sans'; font-size:13px; line-height:1.6; color:#595657;">Nothing captured yet. Tell me one thing you care about and it lands here — I never make you fill out a filter panel.</div>
+              </sc-if>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <sc-for list="{{ wantChips }}" as="w" hint-placeholder-count="3">
+                  <div style="display:inline-flex; align-items:center; gap:7px; padding:8px 12px; background:#E0EEFF; border-radius:999px;">
+                    <span style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#07448C;">{{ w.label }}</span>
+                    <span onClick="{{ w.remove }}" class="ms" style="font-size:15px; color:#3973B7; cursor:pointer;">close</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px;">
+              <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:12px;">Areas in play</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <sc-for list="{{ areaChips }}" as="a" hint-placeholder-count="3">
+                  <div style="display:inline-flex; align-items:center; gap:6px; padding:8px 12px; background:#F8F8F8; border:1px solid #EEEEEE; border-radius:999px;">
+                    <span class="ms" style="font-size:15px; color:#3973B7;">location_on</span>
+                    <span style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#333333;">{{ a.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== ME ===== -->
+        <sc-if value="{{ isMe }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1; min-height:0; overflow-y:auto; padding:16px 16px 24px; display:flex; flex-direction:column; gap:12px;">
+            <sc-if value="{{ signedOut }}" hint-placeholder-val="{{ true }}">
+              <div>
+                <div style="border-radius:16px; padding:20px; background:linear-gradient(135deg,#1578FF 0%,#00D6FF 100%); box-shadow:0 8px 24px rgba(108,154,208,0.32);">
+                  <span class="ms" style="font-size:26px; color:#FFFFFF;">bookmark_added</span>
+                  <div style="font-family:'Poppins'; font-size:24px; font-weight:600; line-height:1.25; letter-spacing:-0.4px; color:#FFFFFF; margin-top:10px; text-wrap:pretty;">Save this journey so nothing is lost.</div>
+                  <div style="font-family:'Nunito Sans'; font-size:14px; line-height:1.6; color:#FFFFFF; opacity:.9; margin-top:8px;">Your assumptions, saved homes, and the homes you passed on all come back exactly as they are.</div>
+                </div>
+                <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px; margin-top:12px;">
+                  <div style="font-family:'Poppins'; font-size:13px; font-weight:500; color:#333333; margin-bottom:6px;">Email or mobile number</div>
+                  <input ref="{{ authRef }}" placeholder="you@example.com" style="width:100%; box-sizing:border-box; font-family:'Nunito Sans'; font-size:15px; padding:12px 14px; border-radius:12px; border:1px solid #D4D4D4; background:#FFFFFF; color:#221E1F; outline:none;">
+                  <div onClick="{{ signIn }}" style="height:48px; margin-top:12px; border-radius:999px; background:#0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#FFFFFF; transition:200ms cubic-bezier(.2,.6,.2,1);" style-hover="background:#07448C; box-shadow:0 8px 24px rgba(108,154,208,0.32);">Save My Journey</div>
+                  <div style="display:flex; align-items:center; gap:8px; margin:14px 0 4px;">
+                    <div style="flex:1; height:1px; background:#EEEEEE;"></div>
+                    <span style="font-family:'Nunito Sans'; font-size:11.5px; color:#BABABA;">or</span>
+                    <div style="flex:1; height:1px; background:#EEEEEE;"></div>
+                  </div>
+                  <div onClick="{{ signIn }}" style="height:48px; border-radius:999px; border:1.5px solid #0063E9; background:#FFFFFF; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#0063E9;">
+                    <span class="ms" style="font-size:19px;">login</span>I Already Have An Account
+                  </div>
+                  <div style="display:flex; gap:8px; margin-top:14px;">
+                    <span class="ms" style="font-size:16px; color:#66C770; flex:none;">verified_user</span>
+                    <span style="flex:1; font-family:'Nunito Sans'; font-size:12px; line-height:1.55; color:#595657;">No credit pull and no calls from this. Contacting an agent or loan officer is a separate choice you make later.</span>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; align-items:center; gap:13px; padding:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+                  <div style="width:52px; height:52px; flex:none; border-radius:999px; background:linear-gradient(140deg,#1578FF,#00D6FF); display:flex; align-items:center; justify-content:center; font-family:'Poppins'; font-size:20px; font-weight:600; color:#FFFFFF;">{{ initials }}</div>
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#221E1F;">{{ account }}</div>
+                    <div style="display:flex; align-items:center; gap:5px; margin-top:2px;">
+                      <span class="ms" style="font-size:15px; color:#66C770;">cloud_done</span>
+                      <span style="font-family:'Nunito Sans'; font-size:12px; color:#595657;">Journey saved &middot; {{ savedCount }} homes</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px;">
+                  <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:6px;">Who may contact you</div>
+                  <div style="display:flex; flex-direction:column;">
+                    <sc-for list="{{ prefRows }}" as="p" hint-placeholder-count="3">
+                      <div onClick="{{ p.toggle }}" style="display:flex; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid #EEEEEE; cursor:pointer;">
+                        <div style="flex:1; min-width:0;">
+                          <div style="font-family:'Nunito Sans'; font-size:14px; font-weight:600; color:#221E1F;">{{ p.label }}</div>
+                          <div style="font-family:'Nunito Sans'; font-size:12px; line-height:1.5; color:#595657; margin-top:1px;">{{ p.sub }}</div>
+                        </div>
+                        <div style="width:46px; height:28px; flex:none; border-radius:999px; background:{{ p.trackBg }}; padding:3px; box-sizing:border-box; transition:200ms cubic-bezier(.2,.6,.2,1);">
+                          <div style="width:22px; height:22px; border-radius:999px; background:#FFFFFF; box-shadow:0 1px 2px rgba(0,0,0,.10); transform:translateX({{ p.knobX }}); transition:200ms cubic-bezier(.2,.6,.2,1);"></div>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:16px;">
+                  <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:6px;">Your information</div>
+                  <div style="display:flex; flex-direction:column;">
+                    <sc-for list="{{ privacyRows }}" as="p" hint-placeholder-count="4">
+                      <div style="display:flex; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid #EEEEEE; cursor:pointer;">
+                        <span class="ms" style="font-size:19px; color:{{ p.fg }};">{{ p.icon }}</span>
+                        <span style="flex:1; font-family:'Nunito Sans'; font-size:14px; color:{{ p.fg }};">{{ p.label }}</span>
+                        <span class="ms" style="font-size:17px; color:#BABABA;">chevron_right</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div onClick="{{ signOut }}" style="height:46px; border-radius:999px; border:1.5px solid #D4D4D4; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:14.5px; font-weight:600; color:#595657;">Sign Out</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- transcript (split mode) -->
+        <sc-if value="{{ modeSplit }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:none; height:262px; background:#FFFFFF; border-top:1px solid #EEEEEE; box-shadow:0 -6px 16px rgba(0,0,0,0.06); display:flex; flex-direction:column;">
+            <div style="flex:none; display:flex; align-items:center; gap:6px; padding:10px 16px 6px;">
+              <span class="ms" style="font-size:15px; color:#00D6FF;">smart_toy</span>
+              <span style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657;">Conversation</span>
+            </div>
+            <div ref="{{ logRef }}" style="flex:1; min-height:0; overflow-y:auto; padding:4px 16px 10px; display:flex; flex-direction:column; gap:9px;">
+              <sc-for list="{{ messages }}" as="m" hint-placeholder-count="2">
+                <div style="max-width:86%; align-self:{{ m.align }}; padding:10px 13px; background:{{ m.bg }}; border-radius:{{ m.radius }}; font-family:'Nunito Sans'; font-size:13.5px; line-height:1.55; color:{{ m.fg }};">{{ m.text }}</div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- caption (caption mode) -->
+        <sc-if value="{{ modeCaption }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute; left:12px; right:12px; bottom:156px; z-index:4; pointer-events:none;">
+            <div onClick="{{ openTranscript }}" style="pointer-events:auto; display:flex; gap:10px; padding:13px 15px; background:rgba(22,31,64,0.94); backdrop-filter:blur(12px); border-radius:16px; box-shadow:0 12px 32px rgba(0,0,0,0.25); cursor:pointer; animation:fadeUp .3s cubic-bezier(.2,.6,.2,1) both;">
+              <span class="ms" style="font-size:17px; color:#00D6FF; flex:none;">smart_toy</span>
+              <span style="flex:1; font-family:'Nunito Sans'; font-size:13.5px; line-height:1.55; color:#FFFFFF;">{{ caption }}</span>
+              <span class="ms" style="font-size:16px; color:#6C9AD0; flex:none;">unfold_more</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- input bar -->
+        <sc-if value="{{ showInput }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:none; padding:10px 14px 10px; background:#FFFFFF; border-top:1px solid #EEEEEE; z-index:5;">
+          <sc-if value="{{ voiceActive }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; padding:11px 14px; background:rgba(0,99,233,0.06); border-radius:14px;">
+              <div style="display:flex; gap:3px; align-items:center; height:20px;">
+                <div style="width:3px; height:20px; border-radius:2px; background:#0063E9; animation:pulseDot .8s ease-in-out infinite;"></div>
+                <div style="width:3px; height:20px; border-radius:2px; background:#0063E9; animation:pulseDot .8s ease-in-out .1s infinite;"></div>
+                <div style="width:3px; height:20px; border-radius:2px; background:#00D6FF; animation:pulseDot .8s ease-in-out .2s infinite;"></div>
+                <div style="width:3px; height:20px; border-radius:2px; background:#0063E9; animation:pulseDot .8s ease-in-out .3s infinite;"></div>
+              </div>
+              <span style="flex:1; font-family:'Nunito Sans'; font-size:13px; font-weight:600; color:#07448C;">{{ voiceLabel }}</span>
+              <div onClick="{{ toggleVoice }}" style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#0063E9; cursor:pointer;">Stop</div>
+            </div>
+          </sc-if>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="flex:1; display:flex; align-items:center; gap:8px; height:50px; padding:0 6px 0 15px; background:#F8F8F8; border:1px solid #D4D4D4; border-radius:999px;">
+              <input ref="{{ appRef }}" onKeyDown="{{ onKey }}" placeholder="Tell me anything, or ask why…" style="flex:1; min-width:0; border:none; outline:none; background:transparent; font-family:'Nunito Sans'; font-size:14.5px; color:#221E1F;">
+              <div onClick="{{ send }}" style="width:38px; height:38px; flex:none; border-radius:999px; background:#0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                <span class="ms" style="font-size:19px; color:#FFFFFF;">arrow_upward</span>
+              </div>
+            </div>
+            <div onClick="{{ toggleVoice }}" style="width:50px; height:50px; flex:none; border-radius:999px; background:{{ micBg }}; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+              <span class="ms" style="font-size:21px; color:#FFFFFF;">mic</span>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- bottom tab bar -->
+        <div style="flex:none; display:flex; align-items:stretch; padding:6px 8px 18px; background:#FFFFFF; border-top:1px solid #EEEEEE; box-shadow:0 -6px 16px rgba(0,0,0,0.06); z-index:6;">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+            <div onClick="{{ t.go }}" style="flex:1; min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; border-radius:12px; cursor:pointer; position:relative; transition:120ms cubic-bezier(.2,.6,.2,1);" style-hover="background:#F8F8F8;">
+              <span class="ms" style="font-size:23px; color:{{ t.fg }};">{{ t.icon }}</span>
+              <span style="font-family:'Poppins'; font-size:10.5px; font-weight:600; letter-spacing:0.01em; color:{{ t.fg }};">{{ t.label }}</span>
+              <sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}">
+                <span style="position:absolute; top:2px; right:22%; min-width:17px; height:17px; padding:0 4px; box-sizing:border-box; border-radius:999px; background:#E14664; display:flex; align-items:center; justify-content:center; font-family:'Poppins'; font-size:10px; font-weight:600; color:#FFFFFF;">{{ t.badge }}</span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ LISTING DETAIL ============ -->
+    <sc-if value="{{ showDetail }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; z-index:20; background:#FFFFFF; display:flex; flex-direction:column; animation:sheetUp .32s cubic-bezier(.2,.6,.2,1) both;">
+        <div style="flex:1; min-height:0; overflow-y:auto;">
+          <div style="position:relative; height:270px; background:linear-gradient(140deg,#CEE3FF,#F8F8F8); display:flex; align-items:center; justify-content:center;">
+            <span class="ms" style="font-size:46px; color:#6C9AD0;">photo_library</span>
+            <div style="position:absolute; inset:auto 0 0 0; height:90px; background:linear-gradient(0deg,rgba(22,31,64,0.55),transparent 60%);"></div>
+            <div onClick="{{ closeDetail }}" style="position:absolute; top:14px; left:14px; width:38px; height:38px; border-radius:999px; background:rgba(255,255,255,0.94); backdrop-filter:blur(12px); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+              <span class="ms" style="font-size:20px; color:#221E1F;">arrow_back_ios_new</span>
+            </div>
+            <div style="position:absolute; top:14px; right:14px; display:flex; gap:8px;">
+              <div onClick="{{ detail.save }}" style="width:38px; height:38px; border-radius:999px; background:rgba(255,255,255,0.94); backdrop-filter:blur(12px); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                <span class="ms" style="font-size:20px; color:{{ detail.saveFg }};">{{ detail.saveIcon }}</span>
+              </div>
+              <div style="width:38px; height:38px; border-radius:999px; background:rgba(255,255,255,0.94); backdrop-filter:blur(12px); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                <span class="ms" style="font-size:19px; color:#221E1F;">ios_share</span>
+              </div>
+            </div>
+            <div style="position:absolute; bottom:12px; left:14px; display:flex; gap:5px;">
+              <div style="width:22px; height:4px; border-radius:2px; background:#FFFFFF;"></div>
+              <div style="width:6px; height:4px; border-radius:2px; background:rgba(255,255,255,0.5);"></div>
+              <div style="width:6px; height:4px; border-radius:2px; background:rgba(255,255,255,0.5);"></div>
+              <div style="width:6px; height:4px; border-radius:2px; background:rgba(255,255,255,0.5);"></div>
+            </div>
+            <div style="position:absolute; bottom:10px; right:14px; padding:4px 9px; background:rgba(22,31,64,0.7); border-radius:999px; font-family:'Nunito Sans'; font-size:11px; font-weight:600; color:#FFFFFF;">{{ detail.photoCount }}</div>
+          </div>
+
+          <div style="padding:18px 16px 24px; display:flex; flex-direction:column; gap:16px;">
+            <div>
+              <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:10px;">
+                <span style="font-family:'Poppins'; font-weight:700; font-size:30px; line-height:1; letter-spacing:-1px; color:#221E1F;">{{ detail.price }}</span>
+                <div style="text-align:right;">
+                  <div style="font-family:'Poppins'; font-size:19px; font-weight:600; color:#0063E9; line-height:1;">{{ detail.pay }}</div>
+                  <div style="font-family:'Nunito Sans'; font-size:11px; color:#595657;">/mo estimated</div>
+                </div>
+              </div>
+              <div style="font-family:'Nunito Sans'; font-size:14.5px; color:#333333; margin-top:7px;">{{ detail.address }}</div>
+              <div style="font-family:'Nunito Sans'; font-size:13px; color:#595657;">{{ detail.specs }}</div>
+            </div>
+
+            <div style="background:rgba(0,99,233,0.06); border-radius:16px; padding:16px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:11px;">
+                <div style="display:flex; align-items:center; gap:7px;">
+                  <span class="ms" style="font-size:17px; color:#0063E9;">smart_toy</span>
+                  <span style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#07448C;">Why you&rsquo;re seeing this</span>
+                </div>
+                <span style="font-family:'Poppins'; font-size:12.5px; font-weight:600; color:#07448C;">{{ detail.conf }}% match</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <sc-for list="{{ detail.why }}" as="w" hint-placeholder-count="4">
+                  <div style="display:flex; gap:8px; align-items:flex-start;">
+                    <span class="ms" style="font-size:16px; color:#66C770; margin-top:1px;">check</span>
+                    <span style="flex:1; font-family:'Nunito Sans'; font-size:13px; line-height:1.5; color:#333333;">{{ w.text }}</span>
+                  </div>
+                </sc-for>
+                <sc-for list="{{ detail.tradeoffs }}" as="w" hint-placeholder-count="2">
+                  <div style="display:flex; gap:8px; align-items:flex-start;">
+                    <span class="ms" style="font-size:16px; color:#E76F51; margin-top:1px;">remove</span>
+                    <span style="flex:1; font-family:'Nunito Sans'; font-size:13px; line-height:1.5; color:#333333;">{{ w.text }}</span>
+                  </div>
+                </sc-for>
+                <sc-for list="{{ detail.opps }}" as="w" hint-placeholder-count="2">
+                  <div style="display:flex; gap:8px; align-items:flex-start;">
+                    <span class="ms" style="font-size:16px; color:#0063E9; margin-top:1px;">savings</span>
+                    <span style="flex:1; font-family:'Nunito Sans'; font-size:13px; line-height:1.5; color:#07448C; font-weight:600;">{{ w.text }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
+              <sc-for list="{{ detail.facts }}" as="f" hint-placeholder-count="4">
+                <div style="padding:11px 8px; background:#F8F8F8; border-radius:12px; text-align:center;">
+                  <span class="ms" style="font-size:19px; color:#3973B7;">{{ f.icon }}</span>
+                  <div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#221E1F; margin-top:3px;">{{ f.value }}</div>
+                  <div style="font-family:'Nunito Sans'; font-size:10.5px; color:#595657;">{{ f.label }}</div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div>
+              <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:9px;">Payment breakdown</div>
+              <div style="background:#FFFFFF; border:1px solid #EEEEEE; border-radius:16px; overflow:hidden;">
+                <sc-for list="{{ detail.breakdown }}" as="b" hint-placeholder-count="4">
+                  <div style="display:flex; align-items:center; justify-content:space-between; padding:11px 14px; border-bottom:1px solid #EEEEEE;">
+                    <span style="font-family:'Nunito Sans'; font-size:13.5px; color:#333333;">{{ b.label }}</span>
+                    <span style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#221E1F;">{{ b.value }}</span>
+                  </div>
+                </sc-for>
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; background:#F8F8F8;">
+                  <span style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#221E1F;">Estimated total</span>
+                  <span style="font-family:'Poppins'; font-size:15px; font-weight:700; color:#07448C;">{{ detail.pay }}</span>
+                </div>
+              </div>
+              <div style="font-family:'Nunito Sans'; font-size:11.5px; color:#BABABA; margin-top:7px;">Estimate only. Assumes {{ detail.assume }}. Not a loan approval or commitment to lend.</div>
+            </div>
+
+            <div>
+              <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:9px;">About this home</div>
+              <div style="font-family:'Nunito Sans'; font-size:14px; line-height:1.65; color:#333333;">{{ detail.description }}</div>
+            </div>
+
+            <div>
+              <div style="position:relative; height:150px; border-radius:16px; background:linear-gradient(140deg,#EEEEEE,#F8F8F8); display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                <span class="ms" style="font-size:30px; color:#BABABA;">map</span>
+                <div style="position:absolute; bottom:10px; left:10px; right:10px; padding:9px 12px; background:rgba(255,255,255,0.92); backdrop-filter:blur(12px); border-radius:12px; display:flex; align-items:center; gap:8px;">
+                  <span class="ms" style="font-size:16px; color:#0063E9;">directions_car</span>
+                  <span style="flex:1; font-family:'Nunito Sans'; font-size:12.5px; color:#333333;">{{ detail.commute }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:9px;">Schools &amp; neighborhood</div>
+              <div style="display:flex; flex-direction:column; gap:7px;">
+                <sc-for list="{{ detail.schools }}" as="s" hint-placeholder-count="3">
+                  <div style="display:flex; align-items:center; gap:10px; padding:11px 13px; background:#F8F8F8; border-radius:12px;">
+                    <span class="ms" style="font-size:18px; color:#3973B7;">school</span>
+                    <div style="flex:1;">
+                      <div style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#221E1F;">{{ s.name }}</div>
+                      <div style="font-family:'Nunito Sans'; font-size:11.5px; color:#595657;">{{ s.meta }}</div>
+                    </div>
+                    <div style="font-family:'Poppins'; font-size:14px; font-weight:700; color:#66C770;">{{ s.score }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:11px; padding:13px; background:#F8F8F8; border-radius:12px;">
+              <div style="width:40px; height:40px; flex:none; border-radius:999px; background:linear-gradient(140deg,#CEE3FF,#6C9AD0); display:flex; align-items:center; justify-content:center;">
+                <span class="ms" style="font-size:21px; color:#FFFFFF;">person</span>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-family:'Nunito Sans'; font-size:12.5px; font-weight:700; color:#333333;">{{ detail.agentName }}</div>
+                <div style="font-family:'Nunito Sans'; font-size:11px; color:#595657;">{{ detail.attribution }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:none; padding:11px 14px 20px; background:#FFFFFF; border-top:1px solid #EEEEEE; box-shadow:0 -6px 16px rgba(0,0,0,0.06);">
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <div onClick="{{ detail.ask }}" style="flex:1; height:46px; border-radius:12px; border:1.5px solid #0063E9; background:#FFFFFF; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#0063E9;">
+              <span class="ms" style="font-size:17px; color:#0063E9;">compare_arrows</span>Compare
+            </div>
+            <div onClick="{{ detail.tour }}" style="flex:1; height:46px; border-radius:12px; background:#0063E9; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#FFFFFF; transition:200ms cubic-bezier(.2,.6,.2,1);" style-hover="background:#07448C; box-shadow:0 8px 24px rgba(108,154,208,0.32);">
+              <span class="ms" style="font-size:17px;">event</span>Schedule a tour
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="flex:1; display:flex; align-items:center; gap:8px; height:46px; padding:0 6px 0 15px; background:#F8F8F8; border:1px solid #D4D4D4; border-radius:999px;">
+              <input ref="{{ detailRef }}" onKeyDown="{{ onDetailKey }}" placeholder="&ldquo;I love this kitchen, but&hellip;&rdquo;" style="flex:1; min-width:0; border:none; outline:none; background:transparent; font-family:'Nunito Sans'; font-size:14px; color:#221E1F;">
+              <div onClick="{{ sendDetail }}" style="width:36px; height:36px; flex:none; border-radius:999px; background:#0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                <span class="ms" style="font-size:18px; color:#FFFFFF;">arrow_upward</span>
+              </div>
+            </div>
+            <div onClick="{{ toggleVoice }}" style="width:46px; height:46px; flex:none; border-radius:999px; background:{{ micBg }}; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+              <span class="ms" style="font-size:20px; color:#FFFFFF;">mic</span>
+            </div>
+          </div>
+          <sc-if value="{{ detailNote }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; gap:8px; margin-top:10px; padding:11px 13px; background:rgba(22,31,64,0.94); border-radius:12px;">
+              <span class="ms" style="font-size:16px; color:#00D6FF; flex:none;">smart_toy</span>
+              <span style="flex:1; font-family:'Nunito Sans'; font-size:12.5px; line-height:1.5; color:#FFFFFF;">{{ detailNote }}</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ TRANSCRIPT SHEET ============ -->
+    <sc-if value="{{ showTranscript }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; z-index:30; background:rgba(22,31,64,0.4);">
+        <div onClick="{{ closeTranscript }}" style="position:absolute; inset:0;"></div>
+        <div style="position:absolute; left:0; right:0; bottom:0; max-height:76%; background:#FFFFFF; border-radius:24px 24px 0 0; display:flex; flex-direction:column; animation:sheetUp .3s cubic-bezier(.2,.6,.2,1) both;">
+          <div style="flex:none; display:flex; align-items:center; justify-content:space-between; padding:16px 18px 10px;">
+            <span style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#221E1F;">Transcript</span>
+            <div onClick="{{ closeTranscript }}" style="width:32px; height:32px; border-radius:999px; background:#F8F8F8; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+              <span class="ms" style="font-size:18px; color:#333333;">close</span>
+            </div>
+          </div>
+          <div style="flex:1; min-height:0; overflow-y:auto; padding:4px 18px 24px; display:flex; flex-direction:column; gap:10px;">
+            <sc-for list="{{ messages }}" as="m" hint-placeholder-count="3">
+              <div style="max-width:86%; align-self:{{ m.align }}; padding:11px 14px; background:{{ m.bg }}; border-radius:{{ m.radius }}; font-family:'Nunito Sans'; font-size:13.5px; line-height:1.55; color:{{ m.fg }};">{{ m.text }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ HANDOFF SHEET ============ -->
+    <sc-if value="{{ showHandoff }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; inset:0; z-index:30; background:rgba(22,31,64,0.4);">
+        <div onClick="{{ closeHandoff }}" style="position:absolute; inset:0;"></div>
+        <div style="position:absolute; left:0; right:0; bottom:0; max-height:84%; background:#FFFFFF; border-radius:24px 24px 0 0; display:flex; flex-direction:column; animation:sheetUp .3s cubic-bezier(.2,.6,.2,1) both;">
+          <div style="flex:none; padding:18px 18px 8px;">
+            <div style="font-family:'Poppins'; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#595657;">Before we introduce you</div>
+            <div style="font-family:'Poppins'; font-size:21px; font-weight:600; letter-spacing:-0.3px; color:#221E1F; margin-top:6px;">Here&rsquo;s what {{ handoffWho }} will see</div>
+            <div style="font-family:'Nunito Sans'; font-size:13px; line-height:1.55; color:#595657; margin-top:6px;">You can remove anything before sending. Nothing is shared until you tap Send.</div>
+          </div>
+          <div style="flex:1; min-height:0; overflow-y:auto; padding:10px 18px 8px; display:flex; flex-direction:column; gap:8px;">
+            <sc-for list="{{ handoffRows }}" as="h" hint-placeholder-count="5">
+              <div style="display:flex; align-items:center; gap:10px; padding:12px 13px; background:#F8F8F8; border-radius:12px;">
+                <span class="ms" style="font-size:18px; color:#3973B7;">{{ h.icon }}</span>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-family:'Nunito Sans'; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#595657;">{{ h.label }}</div>
+                  <div style="font-family:'Nunito Sans'; font-size:13.5px; color:#221E1F; margin-top:1px;">{{ h.value }}</div>
+                </div>
+                <span class="ms" style="font-size:18px; color:#BABABA; cursor:pointer;">close</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="flex:none; padding:12px 18px 22px; border-top:1px solid #EEEEEE;">
+            <div onClick="{{ confirmHandoff }}" style="height:52px; border-radius:12px; background:#0063E9; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:15px; font-weight:600; color:#FFFFFF; box-shadow:0 8px 24px rgba(108,154,208,0.32);">Send and connect me</div>
+            <div onClick="{{ closeHandoff }}" style="height:44px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-family:'Poppins'; font-size:14px; font-weight:600; color:#595657;">Not yet</div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <div style="max-width:430px; text-align:center; font-family:'Nunito Sans'; font-size:12px; line-height:1.6; color:#595657;">
+    Cards stream in from a fixed catalog (A2UI-style) as the journey state changes. Free-text and chip replies both update the same state.
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:520,&quot;height&quot;:1000},&quot;canvasMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;caption&quot;,&quot;split&quot;],&quot;default&quot;:&quot;caption&quot;,&quot;tsType&quot;:&quot;'caption' | 'split'&quot;,&quot;section&quot;:&quot;Experience&quot;},&quot;aiEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Experience&quot;},&quot;market&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Jacksonville, FL&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Experience&quot;}}">
+const LISTINGS = {
+  l1: { id:'l1', price:268000, pay:2190, address:'1428 Silver St, Springfield', specs:'3 bd · 2 ba · 1,410 sqft · built 1948',
+    badge:'Near your rent', badgeIcon:'trending_flat', conf:94,
+    why:['Estimated payment within $110 of your rent','Fenced back yard, 0.19 acre','8 minutes from where you live now','Renovated kitchen, no carpet'],
+    tradeoffs:['One bathroom is original','No garage — carport only'],
+    opps:['FHA at 3.5% down lowers cash to close to about $11,400'],
+    breakdown:[['Principal & interest','$1,612'],['Property taxes','$342'],['Homeowners insurance','$236'],['Mortgage insurance','$0']],
+    assume:'6.75% over 30 years with 10% down', commute:'8 min to downtown Jacksonville',
+    description:'A 1948 Springfield bungalow with original heart pine floors, a renovated galley kitchen, and a fully fenced back yard. Walkable to Klutho Park and the Main Street corridor.',
+    schools:[['Andrew Robinson Elementary','0.4 mi · K–5','7'],['Northwestern Middle','1.2 mi · 6–8','6'],['Stanton College Prep','2.8 mi · 9–12','10']],
+    agentName:'Dana Whitfield · Coastal Key Realty', attribution:'Listing courtesy of Coastal Key Realty, NEFAR MLS #2418833' },
+  l2: { id:'l2', price:289000, pay:2310, address:'2117 Kingsbury St, Murray Hill', specs:'3 bd · 2 ba · 1,545 sqft · built 1954',
+    badge:'More yard', badgeIcon:'yard', conf:88,
+    why:['Quarter-acre lot — largest in your range','Payment $10 above your comfortable target','Murray Hill is 14 minutes from downtown','Tile and hardwood throughout'],
+    tradeoffs:['HOA-free but no fence on the west line','Kitchen is dated'],
+    opps:['A seller-paid rate buydown could bring this to $2,145/mo'],
+    breakdown:[['Principal & interest','$1,738'],['Property taxes','$358'],['Homeowners insurance','$214'],['Mortgage insurance','$0']],
+    assume:'6.75% over 30 years with 10% down', commute:'14 min to downtown Jacksonville',
+    description:'Mid-century block home on a deep 0.25-acre lot in Murray Hill, two blocks from Edgewood Avenue. Room for a garden, a workshop, or both.',
+    schools:[['Ruth N. Upson Elementary','0.3 mi · K–5','8'],['Lake Shore Middle','1.5 mi · 6–8','6'],['Riverside High','2.1 mi · 9–12','7']],
+    agentName:'Marcus Bell · Riverbend Properties', attribution:'Listing courtesy of Riverbend Properties, NEFAR MLS #2417290' },
+  l3: { id:'l3', price:255000, pay:2050, address:'8842 Sanchez Rd, Arlington', specs:'3 bd · 2 ba · 1,380 sqft · built 1966',
+    badge:'Assumable 4.25%', badgeIcon:'swap_horiz', conf:91,
+    why:['Seller has an assumable VA loan at 4.25%','Payment $250 under your rent','Fenced yard with mature oaks','Two-car garage'],
+    tradeoffs:['Assumption requires about $46,000 more cash','Arlington is 18 minutes out'],
+    opps:['Assuming the 4.25% note saves roughly $410/month versus today\u2019s rate'],
+    breakdown:[['Principal & interest','$1,504'],['Property taxes','$318'],['Homeowners insurance','$228'],['Mortgage insurance','$0']],
+    assume:'assumption of the existing 4.25% note', commute:'18 min to downtown Jacksonville',
+    description:'Ranch home on a quiet Arlington street with a fenced yard, screened porch, and a two-car garage. Seller\u2019s existing VA loan may be assumable by a qualified buyer.',
+    schools:[['Merrill Road Elementary','0.6 mi · K–5','6'],['Landmark Middle','2.0 mi · 6–8','7'],['Terry Parker High','1.4 mi · 9–12','6']],
+    agentName:'Priya Raman · Duval Home Group', attribution:'Listing courtesy of Duval Home Group, NEFAR MLS #2419014' },
+  l4: { id:'l4', price:242500, pay:1960, address:'11274 Pine Estates Dr, Westside', specs:'3 bd · 2 ba · 1,300 sqft · built 2001',
+    badge:'USDA eligible', badgeIcon:'agriculture', conf:83,
+    why:['USDA financing means $0 down here','Lowest payment of anything matching your must-haves','Half-acre lot','Newer roof and HVAC'],
+    tradeoffs:['28-minute commute — 18 minutes more than you asked for','Fewer restaurants and shops nearby'],
+    opps:['USDA at $0 down frees your $15,000 for closing costs and reserves'],
+    breakdown:[['Principal & interest','$1,573'],['Property taxes','$281'],['Homeowners insurance','$196'],['USDA guarantee fee','$71']],
+    assume:'USDA financing at 6.5% with $0 down', commute:'28 min to downtown Jacksonville',
+    description:'Newer build on a half-acre in a USDA-eligible pocket of the Westside. Open plan, split bedrooms, and a screened lanai facing woods.',
+    schools:[['Chaffee Trail Elementary','1.1 mi · K–5','8'],['Baldwin Middle-Senior','3.4 mi · 6–12','6'],['Westside High','4.2 mi · 9–12','5']],
+    agentName:'Dana Whitfield · Coastal Key Realty', attribution:'Listing courtesy of Coastal Key Realty, NEFAR MLS #2416551' },
+  l5: { id:'l5', price:349900, pay:2780, address:'5310 Ortega Farms Blvd, Ortega', specs:'4 bd · 2 ba · 1,920 sqft · pool',
+    badge:'Stretch option', badgeIcon:'trending_up', conf:71,
+    why:['The extra bedroom and pool you mentioned','Ortega schools rate highest in your search area','12 minutes to downtown'],
+    tradeoffs:['$590/month above your comfortable payment','Pool insurance and upkeep add about $180/month'],
+    opps:['Dropping the pool requirement in Ortega saves about $600/month'],
+    breakdown:[['Principal & interest','$2,105'],['Property taxes','$412'],['Homeowners insurance','$263'],['Mortgage insurance','$0']],
+    assume:'6.75% over 30 years with 10% down', commute:'12 min to downtown Jacksonville',
+    description:'Four-bedroom Ortega home with a screened pool, formal dining, and a two-car garage on a shaded corner lot.',
+    schools:[['Ortega Elementary','0.5 mi · K–5','9'],['Lake Shore Middle','1.9 mi · 6–8','6'],['Robert E. Lee High','2.6 mi · 9–12','6']],
+    agentName:'Marcus Bell · Riverbend Properties', attribution:'Listing courtesy of Riverbend Properties, NEFAR MLS #2418102' },
+  l6: { id:'l6', price:228000, pay:2140, address:'3401 Riverside Ave #204, Riverside', specs:'2 bd · 2 ba · 1,105 sqft · HOA $310',
+    badge:'FHA approved condo', badgeIcon:'apartment', conf:76,
+    why:['One of few FHA-approved condo projects in Riverside','Most walkable address in your search','Payment $160 under your rent'],
+    tradeoffs:['HOA adds $310/month','Two bedrooms, not three','No private yard'],
+    opps:['FHA at 3.5% down needs about $8,000 at closing'],
+    breakdown:[['Principal & interest','$1,392'],['Property taxes','$249'],['Homeowners insurance','$91'],['HOA dues','$310'],['Mortgage insurance','$98']],
+    assume:'FHA at 6.5% with 3.5% down', commute:'6 min to downtown Jacksonville',
+    description:'Second-floor Riverside condo with river glimpses, in-unit laundry, and secure parking. Steps from Five Points.',
+    schools:[['Central Riverside Elementary','0.4 mi · K–5','7'],['Lake Shore Middle','2.2 mi · 6–8','6'],['Riverside High','1.1 mi · 9–12','7']],
+    agentName:'Priya Raman · Duval Home Group', attribution:'Listing courtesy of Duval Home Group, NEFAR MLS #2419440' },
+  l7: { id:'l7', price:312000, pay:2480, address:'6620 Cortez Rd, Lakeshore', specs:'4 bd · 2 ba · 1,760 sqft · workshop',
+    badge:'Detached workshop', badgeIcon:'handyman', conf:86,
+    why:['400 sqft detached workshop with 240V service','Fourth bedroom works as an office','Fenced yard on 0.28 acre'],
+    tradeoffs:['$180/month above your comfortable payment','Single bathroom upstairs'],
+    opps:['Ten minutes further west, similar homes run about $340/month less'],
+    breakdown:[['Principal & interest','$1,877'],['Property taxes','$386'],['Homeowners insurance','$217'],['Mortgage insurance','$0']],
+    assume:'6.75% over 30 years with 10% down', commute:'16 min to downtown Jacksonville',
+    description:'Lakeshore home with a rare detached workshop, updated baths, and a fully fenced back yard shaded by live oaks.',
+    schools:[['Hyde Grove Elementary','0.8 mi · K–5','5'],['Lake Shore Middle','0.9 mi · 6–8','6'],['Riverside High','2.4 mi · 9–12','7']],
+    agentName:'Dana Whitfield · Coastal Key Realty', attribution:'Listing courtesy of Coastal Key Realty, NEFAR MLS #2417883' },
+  l8: { id:'l8', price:398000, pay:3120, address:'14503 Duval Rd, North Jacksonville', specs:'4 bd · 2.5 ba · 2,240 sqft · 2023 build',
+    badge:'Move-up', badgeIcon:'stairs', conf:80,
+    why:['Fourth bedroom plus a dedicated office','Built 2023 — nothing to renovate','Payment stays within $190 of what you pay today'],
+    tradeoffs:['CDD fee of $118/month on top of taxes','22 minutes from your current neighborhood'],
+    opps:['Your equity covers 20% down and closing with room left over'],
+    breakdown:[['Principal & interest','$2,214'],['Property taxes','$496'],['Homeowners insurance','$292'],['CDD fee','$118']],
+    assume:'6.75% over 30 years with 20% down', commute:'22 min to downtown Jacksonville',
+    description:'Two-year-old four bedroom in a North Jacksonville community with a pool and trails. Open plan, quartz counters, tankless water heater.',
+    schools:[['New Berlin Elementary','0.7 mi · K–5','8'],['Oceanway Middle','1.8 mi · 6–8','6'],['First Coast High','2.9 mi · 9–12','6']],
+    agentName:'Marcus Bell · Riverbend Properties', attribution:'Listing courtesy of Riverbend Properties, NEFAR MLS #2418677' }
+};
+
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+
+const CATALOG = 'startingPoint | affordability | stack | paths | financing | tradeoff | confidence | comparison | agent | loanOfficer | lowInventory | question';
+
+class Component extends DCLogic {
+  state = {
+    phase: 'landing', journey: null, cards: [], messages: [], step: 0,
+    saved: [], dismissed: [], detailId: null, detailNote: '',
+    thinking: false, thinkingLabel: 'Thinking…', voice: false, voiceLabel: 'Listening…',
+    transcript: false, handoff: null, aiOk: null,
+    tab: 'discover', authed: false, account: '',
+    prefs: { agent: true, lo: false, alerts: true },
+    facts: { rent: null, savings: null, area: null, wants: [], value: null, balance: null }
+  };
+
+  landingRef = React.createRef();
+  appRef = React.createRef();
+  detailRef = React.createRef();
+  canvasRef = React.createRef();
+  logRef = React.createRef();
+  uid = 0;
+  timers = [];
+
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+
+  get mode() { return this.state.modeOverride || this.props.canvasMode || 'caption'; }
+  get market() { return this.props.market || 'Jacksonville, FL'; }
+
+  // ---------- plumbing ----------
+  nid(t) { return t + '-' + (++this.uid); }
+
+  push(cards, gap) {
+    const step = gap || 340;
+    cards.forEach((c, i) => {
+      const t = setTimeout(() => {
+        this.setState(s => ({ cards: [...s.cards, { ...c, id: this.nid(c.type) }] }));
+        this.scroll();
+      }, step * (i + 1));
+      this.timers.push(t);
+    });
+  }
+
+  // Update cards in place, append only what's new, flash what changed. Never blanks the canvas.
+  reconcile(next, gap) {
+    const cur = this.state.cards;
+    const taken = new Set();
+    const updated = cur.map(c => {
+      const m = next.find(n => n.type === c.type && !taken.has(n));
+      if (!m) return c;
+      taken.add(m);
+      const same = JSON.stringify({ ...m, type: 0 }) === JSON.stringify({ ...c, type: 0, id: undefined, flash: undefined });
+      return { ...m, id: c.id, flash: !same };
+    });
+    this.setState({ cards: updated });
+    const t = setTimeout(() => this.setState(s => ({ cards: s.cards.map(c => ({ ...c, flash: false })) })), 1500);
+    this.timers.push(t);
+    this.push(next.filter(n => !taken.has(n)), gap || 320);
+  }
+
+  say(text) {
+    this.setState(s => ({ messages: [...s.messages, { role: 'ai', text }] }));
+    const t = setTimeout(() => this.scrollLog(), 60); this.timers.push(t);
+  }
+
+  hear(text) {
+    this.setState(s => ({ messages: [...s.messages, { role: 'user', text }] }));
+  }
+
+  scroll() {
+    const el = this.canvasRef.current;
+    if (el) requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; });
+  }
+  scrollLog() {
+    const el = this.logRef.current;
+    if (el) requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; });
+  }
+
+  clearQuestions() {
+    this.setState(s => ({ cards: s.cards.filter(c => c.type !== 'question') }));
+  }
+
+  // ---------- card builders ----------
+  startingCard() {
+    const f = this.state.facts, facts = [];
+    if (f.rent) facts.push({ icon: 'payments', label: 'Rent today', value: money(f.rent) + '/mo', src: 'you' });
+    if (f.value) facts.push({ icon: 'home', label: 'Home value', value: money(f.value), src: 'you' });
+    if (f.balance) facts.push({ icon: 'account_balance', label: 'Mortgage balance', value: money(f.balance), src: 'you' });
+    if (f.value && f.balance) facts.push({ icon: 'savings', label: 'Estimated equity', value: money(f.value - f.balance), src: 'est' });
+    if (f.savings) facts.push({ icon: 'wallet', label: 'Toward a down payment', value: money(f.savings), src: 'you' });
+    facts.push({ icon: 'location_on', label: 'Searching near', value: f.area || 'Jacksonville', src: f.area ? 'you' : 'est' });
+    if (f.wants.length) facts.push({ icon: 'favorite', label: 'Matters most', value: f.wants.slice(0, 2).join(', '), src: 'you' });
+    return { type: 'starting', facts };
+  }
+
+  affordCard() {
+    const rent = this.state.facts.rent || 2300;
+    const est = Math.round((rent - 110) / 10) * 10;
+    const max = Math.max(rent, est);
+    return { type: 'afford', rent, est, low: est - 180, high: est + 240, max,
+      note: 'Exploratory estimate from what you\u2019ve told me. Taxes and insurance vary by address.' };
+  }
+
+  stackCard(title, ids) { return { type: 'stack', title, ids }; }
+
+  // ---------- journeys ----------
+  begin(journey, utterance) {
+    this.hear(utterance);
+    this.setState({ phase: 'canvas', journey, thinking: true, thinkingLabel: 'Reading what you said…' });
+    const t = setTimeout(() => { this.setState({ thinking: false }); this.firstTurn(journey); }, 900);
+    this.timers.push(t);
+  }
+
+  firstTurn(journey) {
+    if (journey === 'renter') {
+      this.say('Got it. Give me one number and I can show you real homes: about what do you pay in rent each month?');
+      this.push([
+        this.startingCard(),
+        { type: 'question', text: 'About what do you pay each month in rent?', reward: 'With this I can show homes whose estimated payment lands near what you already pay.',
+          chips: ['Under $1,500', '$1,500–$2,000', '$2,000–$2,500', 'More than $2,500'] }
+      ]);
+    } else if (journey === 'owner') {
+      this.say('Your equity is probably the most useful thing you have. Roughly what do you think your home is worth?');
+      this.push([
+        this.startingCard(),
+        { type: 'question', text: 'Do you have a rough idea what your home may be worth?', reward: 'Even a rough number lets me show what your equity could unlock.',
+          chips: ['Under $300k', '$300k–$400k', '$400k–$500k', 'Over $500k', 'Not sure'] }
+      ]);
+    } else if (journey === 'buyer') {
+      this.say('Then let\u2019s skip the preamble. Here are the strongest homes on the market near ' + this.market.split(',')[0] + ' right now.');
+      this.push([
+        this.stackCard('Best fit right now', ['l1', 'l3', 'l7']),
+        { type: 'question', text: 'What should I optimize for?', reward: 'I\u2019ll re-rank everything around whichever one you pick.',
+          chips: ['Monthly payment', 'Location', 'Space', 'Schools', 'Deal potential'] }
+      ]);
+    } else {
+      this.say('No pressure and no forms. Here are a few directions people in ' + this.market.split(',')[0] + ' usually find interesting.');
+      this.push([
+        { type: 'paths', title: 'Where your money could go', paths: [
+          { icon: 'compare_arrows', title: 'Own for about what rent costs', sub: 'Homes in Springfield and Arlington whose estimated payment sits near the median local rent.', delta: '3 homes near $2,100/mo' },
+          { icon: 'open_in_full', title: 'Get noticeably more space', sub: 'Fifteen minutes further west buys roughly 400 more square feet at the same payment.', delta: '+400 sqft, same payment' },
+          { icon: 'savings', title: 'Need less cash up front', sub: 'USDA and FHA pockets where $0–3.5% down is realistic.', delta: 'From $0 down' }
+        ] },
+        { type: 'question', text: 'What made you curious?', reward: 'This tells me which of those to make real with actual listings.',
+          chips: ['Rent feels high', 'I want more space', 'I may move someday', 'I saw a home I liked'] }
+      ]);
+    }
+  }
+
+  // ---------- turn handling ----------
+  async turn(text) {
+    if (!text || !text.trim()) return;
+    const raw = text.trim();
+    this.hear(raw);
+    this.clearQuestions();
+    this.setState({ thinking: true, thinkingLabel: 'Updating what I know…' });
+    this.local(raw);
+    let ai = null;
+    if (this.props.aiEnabled !== false) ai = await this.ai(raw);
+    this.setState({ thinking: false, aiOk: ai ? true : (this.props.aiEnabled === false ? null : false) });
+    if (ai) this.applyAI(ai, raw); else this.scripted(raw);
+  }
+
+  local(raw) {
+    const t = raw.toLowerCase();
+    const facts = { ...this.state.facts, wants: [...this.state.facts.wants] };
+    const nums = [...t.matchAll(/\$?\s?([\d][\d,]{2,})(k\b)?/g)].map(m => {
+      let n = parseInt(m[1].replace(/,/g, ''), 10); if (m[2]) n = n * 1000; return n;
+    });
+    if (/rent|pay/.test(t)) { const r = nums.find(n => n > 400 && n < 9000); if (r) facts.rent = r; }
+    if (/(sav|down|put down|have about)/.test(t)) { const s = nums.find(n => n >= 1000 && n < 300000); if (s) facts.savings = s; }
+    if (/(worth|value|appraised)/.test(t)) { const v = nums.find(n => n > 60000); if (v) facts.value = v; }
+    if (/(owe|balance|mortgage of)/.test(t)) { const b = nums.find(n => n > 20000); if (b) facts.balance = b; }
+    const wantMap = [['yard', 'a yard'], ['pool', 'a pool'], ['garage', 'a garage'], ['workshop', 'a workshop'], ['school', 'good schools'], ['commute', 'a short commute'], ['office', 'a home office'], ['bedroom', 'more bedrooms'], ['carpet', 'no carpet'], ['walkab', 'walkability'], ['quiet', 'quiet street']];
+    wantMap.forEach(([k, label]) => { if (t.includes(k) && !facts.wants.includes(label)) facts.wants.push(label); });
+    const areas = ['springfield', 'riverside', 'murray hill', 'ortega', 'arlington', 'westside', 'lakeshore', 'san marco', 'jacksonville'];
+    const hit = areas.find(a => t.includes(a));
+    if (hit) facts.area = hit.replace(/\b\w/g, c => c.toUpperCase());
+    if (/under \$?1,?500/.test(t)) facts.rent = 1400;
+    else if (/1,?500.*2,?000/.test(t)) facts.rent = 1750;
+    else if (/2,?000.*2,?500/.test(t)) facts.rent = 2300;
+    else if (/more than \$?2,?500/.test(t)) facts.rent = 2700;
+    this.setState({ facts });
+  }
+
+  async ai(raw) {
+    if (!(window.claude && window.claude.complete)) return null;
+    const f = this.state.facts;
+    const catalog = Object.values(LISTINGS).map(l =>
+      `${l.id}: ${money(l.price)}, ${money(l.pay)}/mo, ${l.address}, ${l.specs}, notable: ${l.badge}`).join('\n');
+    const prompt = `You are the advisor inside a home-search product. You think like a great real estate agent: you optimize the buyer's lifestyle goals against their financial reality and you name tradeoffs plainly.
+
+Known journey state: ${JSON.stringify(f)}
+Journey type: ${this.state.journey}
+Market: ${this.market}
+Recent conversation: ${this.state.messages.slice(-6).map(m => m.role + ': ' + m.text).join(' | ')}
+
+Listing catalog (use these ids only):
+${catalog}
+
+The user just said: "${raw}"
+
+Reply with ONLY a JSON object, no prose, no code fence:
+{
+ "say": "one or two short sentences, second person, no greeting, never apologize, lead with the useful thing",
+ "facts": { "rent": number|null, "savings": number|null, "value": number|null, "balance": number|null, "area": string|null, "wants": [string] },
+ "ids": ["3 listing ids, best first"],
+ "stackTitle": "short label for that set",
+ "reasons": { "<id>": "one sentence on why this specific home fits what they said" },
+ "tradeoffs": ["2-3 concrete tradeoff offers in the form 'do X, get Y' with real numbers"],
+ "question": { "text": "the single highest-value question left", "reward": "what answering unlocks", "chips": ["3-4 short realistic answers"] },
+ "financing": null | { "program": "FHA / USDA / Assumable etc", "why": "one sentence", "benefit": "e.g. Saves $182/mo", "verify": "what must be confirmed", "conf": "Possible|Likely" }
+}
+Hard rules: the ids (l1…l8) are internal keys — they must NEVER appear in "say", "stackTitle", "reasons", "tradeoffs", or any "financing" field. In prose, refer to a home by its street name or its area ("the Silver Street bungalow", "the Westside home"). Never invent listings. Never promise approval. Omit "financing" unless something in the catalog genuinely supports it.`;
+    try {
+      const out = await window.claude.complete({ messages: [{ role: 'user', content: prompt }], max_tokens: 1400 });
+      const m = out.match(/\{[\s\S]*\}/);
+      if (!m) return null;
+      const j = JSON.parse(m[0]);
+      if (!j || typeof j.say !== 'string') return null;
+      return j;
+    } catch (e) { return null; }
+  }
+
+  // Internal catalog keys must never surface in copy.
+  clean(v) {
+    if (typeof v === 'string') return v.replace(/\b(l[1-8])\b/gi, (m, id) => {
+      const l = LISTINGS[id.toLowerCase()];
+      return l ? l.address.split(',')[0] : 'that home';
+    });
+    if (Array.isArray(v)) return v.map(x => this.clean(x));
+    if (v && typeof v === 'object') {
+      const o = {}; Object.keys(v).forEach(k => { o[k] = this.clean(v[k]); }); return o;
+    }
+    return v;
+  }
+
+  applyAI(j, raw) {
+    ['say', 'stackTitle'].forEach(k => { if (typeof j[k] === 'string') j[k] = this.clean(j[k]); });
+    if (j.reasons) j.reasons = this.clean(j.reasons);
+    if (Array.isArray(j.tradeoffs)) j.tradeoffs = this.clean(j.tradeoffs);
+    if (j.financing) j.financing = this.clean(j.financing);
+    if (j.question) j.question = this.clean(j.question);
+    const merged = { ...this.state.facts };
+    if (j.facts) {
+      ['rent', 'savings', 'value', 'balance'].forEach(k => { if (typeof j.facts[k] === 'number') merged[k] = j.facts[k]; });
+      if (typeof j.facts.area === 'string' && j.facts.area) merged.area = j.facts.area;
+      if (Array.isArray(j.facts.wants)) j.facts.wants.forEach(w => { if (w && !merged.wants.includes(w)) merged.wants.push(w); });
+    }
+    this.setState({ facts: merged });
+    this.say(j.say);
+
+    const ids = (Array.isArray(j.ids) ? j.ids : []).filter(id => LISTINGS[id]).slice(0, 4);
+    const cards = [this.startingCard()];
+    if (merged.rent) cards.push(this.affordCard());
+    if (ids.length) cards.push({ type: 'stack', title: j.stackTitle || 'Because of what you just said', ids, reasons: j.reasons || {} });
+    if (j.financing && j.financing.program) cards.push({ type: 'fin', program: j.financing.program, why: j.financing.why, benefit: j.financing.benefit, verify: j.financing.verify, conf: j.financing.conf || 'Possible' });
+    if (Array.isArray(j.tradeoffs) && j.tradeoffs.length) cards.push({ type: 'tradeoff', lines: j.tradeoffs.slice(0, 3) });
+    cards.push(this.confCard());
+    if (j.question && j.question.text) cards.push({ type: 'question', text: j.question.text, reward: j.question.reward || '', chips: (j.question.chips || []).slice(0, 4) });
+    this.reconcile(cards);
+  }
+
+  confCard() {
+    const f = this.state.facts;
+    const known = ['rent', 'savings', 'area'].filter(k => f[k]).length + (f.wants.length ? 1 : 0) + (f.value ? 1 : 0);
+    const level = known <= 1 ? 'Exploratory' : known === 2 ? 'Rough estimate' : known === 3 ? 'Good estimate' : 'Strong estimate';
+    const filled = Math.max(1, Math.min(5, known + 1));
+    return { type: 'conf', level, filled, assumptions: [
+      { icon: f.rent ? 'check_circle' : 'help', ok: !!f.rent, text: f.rent ? 'Rent of ' + money(f.rent) + ' — from you' : 'Monthly payment target — not yet known' },
+      { icon: 'percent', ok: false, text: 'Rate assumed at 6.75% over 30 years' },
+      { icon: f.savings ? 'check_circle' : 'help', ok: !!f.savings, text: f.savings ? 'Cash available: ' + money(f.savings) + ' — from you' : 'Cash for down payment and closing — not yet known' },
+      { icon: 'help', ok: false, text: 'Credit and income not verified — a loan officer would sharpen this' }
+    ] };
+  }
+
+  scripted(raw) {
+    const f = this.state.facts;
+    const cards = [this.startingCard()];
+    if (f.rent) cards.push(this.affordCard());
+    const ids = f.wants.includes('a workshop') ? ['l7', 'l2', 'l1']
+      : f.wants.includes('a pool') ? ['l5', 'l2', 'l1']
+      : f.rent && f.rent < 2000 ? ['l4', 'l3', 'l6']
+      : f.value ? ['l8', 'l7', 'l5'] : ['l1', 'l3', 'l2'];
+    cards.push({ type: 'stack', title: 'Closest to what you just told me', ids });
+    cards.push({ type: 'fin', program: LISTINGS[ids[0]].badge === 'USDA eligible' ? 'USDA financing' : 'FHA financing', why: 'Two of these homes sit in areas where a lower down payment is realistic.', benefit: 'Cash to close from about $8,000', verify: 'income limits, property eligibility, credit', conf: 'Possible' });
+    cards.push({ type: 'tradeoff', lines: [
+      'Move ten minutes further west and the same house runs about $340/month less.',
+      'Drop the pool requirement and 42 more homes fit your payment.',
+      'A seller-paid rate buydown could bring your top pick to $2,145/month.'
+    ] });
+    cards.push(this.confCard());
+    cards.push({ type: 'question', text: f.savings ? 'How soon would you want to be in the new place?' : 'About how much could you put toward a down payment?',
+      reward: f.savings ? 'Timeline changes which financing paths are worth setting up now.' : 'This is what separates a rough estimate from a real one.',
+      chips: f.savings ? ['Within 3 months', '3–6 months', 'This year', 'Just planning'] : ['Under $5,000', '$5,000–$15,000', '$15,000–$40,000', 'More than that'] });
+    this.say(f.rent
+      ? 'Based on ' + money(f.rent) + ' a month, here is what actually fits — and where the ceiling is.'
+      : 'Here is what fits what you just told me, with the tradeoffs called out.');
+    this.reconcile(cards);
+  }
+
+  // ---------- interactions ----------
+  saveListing(id) {
+    this.setState(s => ({ saved: s.saved.includes(id) ? s.saved.filter(x => x !== id) : [...s.saved, id] }));
+    const l = LISTINGS[id];
+    if (!this.state.saved.includes(id)) this.say('Saved ' + l.address.split(',')[0] + '. What drew you to it — the yard, the payment, or the street?');
+  }
+
+  dismissListing(id) {
+    this.setState(s => ({ dismissed: [...s.dismissed, id] }));
+    this.say('Noted. I\u2019ll show fewer like that one.');
+  }
+
+  openDetail(id) {
+    this.setState({ detailId: id, detailNote: '' });
+  }
+
+  closeDetail() {
+    const id = this.state.detailId;
+    this.setState({ detailId: null, detailNote: '' });
+    if (id) {
+      const t = setTimeout(() => this.scroll(), 60); this.timers.push(t);
+    }
+  }
+
+  async detailTurn(text) {
+    if (!text || !text.trim()) return;
+    const raw = text.trim();
+    this.hear(raw);
+    this.local(raw);
+    this.setState({ detailNote: 'One moment…' });
+    let note = null;
+    if (this.props.aiEnabled !== false && window.claude && window.claude.complete) {
+      const l = LISTINGS[this.state.detailId];
+      try {
+        const out = await window.claude.complete({ messages: [{ role: 'user', content:
+          `You are HOMAi (pronounced like “homie”), a home-search advisor. The buyer is looking at ${l.address}, ${money(l.price)}, ${money(l.pay)}/mo, ${l.specs}. Facts about it: ${l.why.join('; ')}. Tradeoffs: ${l.tradeoffs.join('; ')}. Known buyer state: ${JSON.stringify(this.state.facts)}. The buyer just said: "${raw}". Reply in one or two short sentences: acknowledge the specific preference you just learned, then say what you will do with it. No greeting, no apology, plain language.` }], max_tokens: 240 });
+        note = out.trim();
+      } catch (e) { note = null; }
+    }
+    note = note ? this.clean(note) : 'Recorded that. I\u2019ll weight it when I re-rank the rest of your homes.';
+    this.setState({ detailNote: note });
+    this.say(note);
+  }
+
+  applyTradeoff(text) {
+    this.clearQuestions();
+    this.say('Applied. ' + this.clean(text).replace(/^./, c => c.toUpperCase()) + ' Here is what opens up.');
+    this.reconcile([
+      { type: 'stack', title: 'After that tradeoff', ids: ['l4', 'l7', 'l2'] },
+      { type: 'compare', title: 'Before and after', colA: 'Before', colB: 'After', rows: [
+        { label: 'Homes that fit', a: '11', b: '53' },
+        { label: 'Median payment', a: '$2,310', b: '$2,050' },
+        { label: 'Median sqft', a: '1,410', b: '1,760' },
+        { label: 'Commute', a: '14 min', b: '24 min' }
+      ] },
+      { type: 'question', text: 'Is that commute still workable?', reward: 'If it is, I\u2019ll keep the wider area in play for everything else.', chips: ['Yes, that\u2019s fine', 'A bit far', 'Keep me closer'] }
+    ], 300);
+  }
+
+  pickPath(title) {
+    this.clearQuestions();
+    this.hear(title);
+    this.say('Good direction. Here are real homes on that path, and what each one costs you.');
+    this.reconcile([
+      { type: 'stack', title: title, ids: ['l1', 'l3', 'l4'] },
+      this.affordCard(),
+      { type: 'question', text: 'What would make one of these a clear yes?', reward: 'One sentence and I can rank the whole market against it.', chips: ['A bigger yard', 'Lower payment', 'Better schools', 'Newer home'] }
+    ], 300);
+  }
+
+  improve() {
+    this.clearQuestions();
+    this.say('Two numbers move this the most: your household income and your credit range. Neither is a credit pull.');
+    this.reconcile([
+      { type: 'question', text: 'Roughly what does your household bring in each year?', reward: 'This narrows your payment range from a $400 spread to about $120.', chips: ['Under $60k', '$60k–$90k', '$90k–$130k', 'Over $130k'] },
+      { type: 'person', kind: 'lo', kicker: 'When you want it exact', name: 'Renee Alvarez', role: 'Loan officer · NMLS #1184402', meta: 'Licensed in FL · replies in about an hour', pitch: 'Renee can turn this estimate into a real pre-qualification with no hard credit pull, using everything you have already told me.', primaryLabel: 'Refine my buying power', secondaryLabel: 'Later' }
+    ], 300);
+  }
+
+  openHandoff(who) { this.setState({ handoff: who }); }
+  closeHandoff() { this.setState({ handoff: null }); }
+  confirmHandoff() {
+    const who = this.state.handoff;
+    this.setState({ handoff: null });
+    this.clearQuestions();
+    this.say(who === 'lo'
+      ? 'Sent to Renee with your payment target, cash on hand, and the four homes you saved. She has what she needs — no repeating yourself.'
+      : 'Sent to Dana with your saved homes, your must-haves, and the areas you ruled out. She\u2019ll reach out about showings, not to qualify you again.');
+    this.push([{ type: 'empty', title: 'Your journey is saved', body: 'Everything stays here — assumptions, saved homes, the homes you passed on. Come back and it picks up mid-sentence.' }], 260);
+  }
+
+  authRef = React.createRef();
+
+  go(tab) { this.setState({ tab }); }
+
+  signIn() {
+    const el = this.authRef.current;
+    const v = (el && el.value.trim()) || 'you@example.com';
+    this.setState({ authed: true, account: v });
+    this.say('Journey saved. Come back on any device and it picks up exactly here — assumptions, saved homes, and the ones you passed on.');
+  }
+
+  signOut() { this.setState({ authed: false, account: '' }); }
+
+  togglePref(k) {
+    this.setState(s => ({ prefs: { ...s.prefs, [k]: !s.prefs[k] } }));
+  }
+
+  removeWant(w) {
+    this.setState(s => ({ facts: { ...s.facts, wants: s.facts.wants.filter(x => x !== w) } }));
+  }
+
+  editAssumption(label) {
+    this.setState({ tab: 'discover' });
+    this.turn('I want to change my ' + label.toLowerCase());
+  }
+
+  compareSaved() {
+    const ids = this.state.saved.slice(0, 2);
+    if (ids.length < 2) return;
+    const [a, b] = ids.map(id => LISTINGS[id]);
+    this.setState({ tab: 'discover' });
+    this.say('Side by side. The difference that matters most is the monthly payment, not the price.');
+    this.reconcile([{ type: 'compare', title: 'Your two saved homes', colA: a.address.split(',')[0], colB: b.address.split(',')[0], rows: [
+      { label: 'Price', a: money(a.price), b: money(b.price) },
+      { label: 'Estimated payment', a: money(a.pay) + '/mo', b: money(b.pay) + '/mo' },
+      { label: 'Beds & baths', a: a.specs.split(' · ').slice(0, 2).join(' · '), b: b.specs.split(' · ').slice(0, 2).join(' · ') },
+      { label: 'Commute', a: a.commute.split(' to ')[0], b: b.commute.split(' to ')[0] },
+      { label: 'Match', a: a.conf + '%', b: b.conf + '%' }
+    ] }]);
+  }
+
+  toggleVoice() {
+    const on = !this.state.voice;
+    this.setState({ voice: on, voiceLabel: 'Listening…' });
+    if (on) {
+      const t1 = setTimeout(() => this.setState({ voiceLabel: '“I could probably do a bit more if the yard were bigger…”' }), 1600);
+      const t2 = setTimeout(() => {
+        this.setState({ voice: false });
+        const text = 'I could probably do a bit more if the yard were bigger';
+        if (this.state.phase === 'landing') this.begin('renter', text); else this.turn(text);
+      }, 3400);
+      this.timers.push(t1, t2);
+    }
+  }
+
+  reset() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.setState({ phase: 'landing', journey: null, cards: [], messages: [], saved: [], dismissed: [], detailId: null, detailNote: '', thinking: false, voice: false, transcript: false, handoff: null, tab: 'discover', facts: { rent: null, savings: null, area: null, wants: [], value: null, balance: null } });
+  }
+
+  submit(ref) {
+    const el = ref.current; if (!el) return;
+    const v = el.value; el.value = '';
+    if (!v.trim()) return;
+    if (this.state.phase === 'landing') {
+      const t = v.toLowerCase();
+      const j = /\bown|equity|my house|my home is worth|sell/.test(t) ? 'owner'
+        : /\bcurious|just looking|someday/.test(t) ? 'curious'
+        : /show me|listings|i know/.test(t) ? 'buyer' : 'renter';
+      this.local(v);
+      this.begin(j, v);
+    } else this.turn(v);
+  }
+
+  // ---------- view model ----------
+  listingVM(id, reason) {
+    const l = LISTINGS[id]; if (!l) return null;
+    const saved = this.state.saved.includes(id);
+    return { id, price: money(l.price), pay: money(l.pay), address: l.address, specs: l.specs,
+      badge: l.badge, badgeIcon: l.badgeIcon, why: reason || l.why[0],
+      saveIcon: saved ? 'favorite' : 'favorite_border', saveFg: saved ? '#E14664' : '#333333',
+      open: () => this.openDetail(id),
+      save: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.saveListing(id); },
+      dismiss: () => this.dismissListing(id) };
+  }
+
+  renderVals() {
+    const s = this.state, mode = this.mode;
+    const tab = on => 'padding:8px 14px; border-radius:999px; cursor:pointer; font-family:\'Poppins\'; font-size:13px; font-weight:600; transition:200ms cubic-bezier(.2,.6,.2,1); ' +
+      (on ? 'background:#0063E9; color:#FFFFFF;' : 'background:transparent; color:#595657;');
+
+    const cards = s.cards.map(c => {
+      const b = { ...c, isStarting: c.type === 'starting', isAfford: c.type === 'afford', isStack: c.type === 'stack',
+        isPaths: c.type === 'paths', isFin: c.type === 'fin', isTradeoff: c.type === 'tradeoff', isConf: c.type === 'conf',
+        isCompare: c.type === 'compare', isPerson: c.type === 'person', isEmpty: c.type === 'empty', isQuestion: c.type === 'question',
+        wrap: 'animation:cardIn .42s cubic-bezier(.2,.6,.2,1) both; border-radius:18px; transition:outline-color 500ms cubic-bezier(.2,.6,.2,1); outline:2px solid ' + (c.flash ? '#00D6FF' : 'transparent') + '; outline-offset:3px;' };
+      if (b.isStarting) {
+        b.facts = c.facts.map(f => ({ ...f,
+          src: f.src === 'you' ? 'You' : 'Est',
+          srcFg: f.src === 'you' ? '#07448C' : '#595657',
+          srcBg: f.src === 'you' ? 'rgba(0,99,233,0.06)' : '#EEEEEE' }));
+        b.edit = () => this.turn('Let me correct something');
+      }
+      if (b.isAfford) {
+        b.rent = money(c.rent); b.est = money(c.est); b.range = money(c.low) + '–' + money(c.high);
+        b.rentPct = Math.round(c.rent / c.max * 100) + '%';
+        b.estPct = Math.round(c.est / c.max * 100) + '%';
+      }
+      if (b.isStack) {
+        const vis = c.ids.filter(id => !s.dismissed.includes(id));
+        b.listings = vis.map(id => this.listingVM(id, c.reasons && c.reasons[id]));
+        b.count = vis.length + ' of ' + Object.keys(LISTINGS).length + ' shown';
+      }
+      if (b.isPaths) b.paths = c.paths.map(p => ({ ...p, deltaFg: '#07448C', pick: () => this.pickPath(p.title) }));
+      if (b.isFin) b.use = () => this.pickPath(c.program + ' path');
+      if (b.isTradeoff) b.lines = c.lines.map(t => ({ text: t, apply: () => this.applyTradeoff(t) }));
+      if (b.isConf) {
+        b.pips = [0, 1, 2, 3, 4].map(i => ({ bg: i < c.filled ? (i < 2 ? '#FFC01C' : '#66C770') : '#EEEEEE' }));
+        b.assumptions = c.assumptions.map(a => ({ ...a, fg: a.ok ? '#66C770' : '#BABABA' }));
+        b.improve = () => this.improve();
+      }
+      if (b.isPerson) {
+        b.primary = () => this.openHandoff(c.kind);
+        b.secondary = () => this.say('No problem. It stays here whenever you want it.');
+      }
+      if (b.isQuestion) b.chips = (c.chips || []).map(label => ({ label, pick: () => this.turn(label) }));
+      return b;
+    });
+
+    const detail = s.detailId ? (() => {
+      const l = LISTINGS[s.detailId], saved = s.saved.includes(l.id);
+      return { price: money(l.price), pay: money(l.pay), address: l.address, specs: l.specs, conf: l.conf,
+        photoCount: '1 / 24', assume: l.assume, commute: l.commute, description: l.description,
+        why: l.why.map(text => ({ text })), tradeoffs: l.tradeoffs.map(text => ({ text })), opps: l.opps.map(text => ({ text })),
+        facts: [
+          { icon: 'bed', value: l.specs.split(' bd')[0], label: 'beds' },
+          { icon: 'bathtub', value: l.specs.split('· ')[1] ? l.specs.split('· ')[1].split(' ba')[0] : '2', label: 'baths' },
+          { icon: 'straighten', value: (l.specs.match(/([\d,]+) sqft/) || [, '—'])[1], label: 'sqft' },
+          { icon: 'calendar_month', value: (l.specs.match(/built (\d{4})/) || l.specs.match(/(\d{4}) build/) || [, '—'])[1], label: 'built' }
+        ],
+        breakdown: l.breakdown.map(([label, value]) => ({ label, value })),
+        schools: l.schools.map(([name, meta, score]) => ({ name, meta, score })),
+        agentName: l.agentName, attribution: l.attribution,
+        saveIcon: saved ? 'favorite' : 'favorite_border', saveFg: saved ? '#E14664' : '#221E1F',
+        save: () => this.saveListing(l.id),
+        ask: () => { this.closeDetail(); this.applyTradeoff('Compare it against your saved homes.'); },
+        tour: () => { this.closeDetail(); this.openHandoff('agent'); } };
+    })() : null;
+
+    const f = s.facts;
+    const stateChips = [];
+    if (f.rent) stateChips.push({ icon: 'payments', label: money(f.rent) + '/mo rent', bg: 'rgba(0,99,233,0.06)', fg: '#07448C' });
+    if (f.value) stateChips.push({ icon: 'home', label: money(f.value) + ' value', bg: 'rgba(0,99,233,0.06)', fg: '#07448C' });
+    if (f.savings) stateChips.push({ icon: 'wallet', label: money(f.savings) + ' cash', bg: 'rgba(0,99,233,0.06)', fg: '#07448C' });
+    f.wants.slice(0, 2).forEach(w => stateChips.push({ icon: 'favorite', label: w, bg: '#F8F8F8', fg: '#595657' }));
+    if (!stateChips.length) stateChips.push({ icon: 'smart_toy', label: 'Learning as we go', bg: '#F8F8F8', fg: '#595657' });
+
+    const lastAi = [...s.messages].reverse().find(m => m.role === 'ai');
+    const titles = { renter: 'Renting today', owner: 'Homeowner moving up', buyer: 'Active search', curious: 'Just exploring' };
+
+    const handoffRows = s.handoff ? (() => {
+      const rows = [];
+      if (f.rent) rows.push({ icon: 'payments', label: 'Payment target', value: 'Comfortable near ' + money(f.rent) + '/mo' });
+      if (f.savings) rows.push({ icon: 'wallet', label: 'Cash available', value: money(f.savings) + ' toward down payment and closing' });
+      rows.push({ icon: 'location_on', label: 'Areas in play', value: (f.area || 'Jacksonville') + ' · Springfield, Murray Hill, Arlington' });
+      if (f.wants.length) rows.push({ icon: 'favorite', label: 'Must-haves', value: f.wants.join(', ') });
+      rows.push({ icon: 'home', label: 'Saved homes', value: s.saved.length ? s.saved.map(id => LISTINGS[id].address.split(',')[0]).join(' · ') : 'None yet' });
+      rows.push({ icon: 'block', label: 'Ruled out', value: s.dismissed.length ? s.dismissed.map(id => LISTINGS[id].address.split(',')[0]).join(' · ') : 'Nothing yet' });
+      rows.push({ icon: 'shield_question', label: 'Not verified', value: 'Income, credit, and assets — no credit pull has happened' });
+      return rows;
+    })() : [];
+
+    const done = { told: !!(f.rent || f.value), est: !!(f.rent || f.value), saved: s.saved.length > 0, expert: s.authed && s.prefs.lo };
+    const steps = [
+      { key: 'told', label: 'Told me about your situation', meta: f.rent ? money(f.rent) + '/mo' : f.value ? money(f.value) + ' home' : 'Not yet' },
+      { key: 'est', label: 'Got a payment estimate', meta: f.rent ? 'Rough' : 'Not yet' },
+      { key: 'saved', label: 'Saved homes you like', meta: s.saved.length ? s.saved.length + ' saved' : 'Not yet' },
+      { key: 'expert', label: 'Sharpened it with an expert', meta: done.expert ? 'Connected' : 'Optional' }
+    ].map(st => ({ ...st, icon: done[st.key] ? 'check_circle' : 'radio_button_unchecked',
+      fg: done[st.key] ? '#66C770' : '#6C9AD0', textFg: done[st.key] ? '#FFFFFF' : '#B5D7FF' }));
+    const pct = Math.round(Object.values(done).filter(Boolean).length / 4 * 100);
+
+    const assumptionRows = [
+      { icon: 'payments', label: 'Comfortable payment', value: f.rent ? money(f.rent) + '/mo' : 'Not set', source: f.rent ? 'From what you told me' : 'Tap to set' },
+      { icon: 'wallet', label: 'Cash available', value: f.savings ? money(f.savings) : 'Not set', source: f.savings ? 'From what you told me' : 'Tap to set' },
+      { icon: 'percent', label: 'Interest rate', value: '6.75%', source: 'Market assumption, 30-year fixed' },
+      { icon: 'location_on', label: 'Search area', value: f.area || this.market.split(',')[0], source: f.area ? 'From what you told me' : 'Assumed from your location' },
+      { icon: 'shield_question', label: 'Income & credit', value: 'Unverified', source: 'No credit pull has happened' }
+    ].map(a => ({ ...a, edit: () => this.editAssumption(a.label) }));
+
+    const prefRows = [
+      { key: 'agent', label: 'A local agent', sub: 'Only about showings and homes you saved.' },
+      { key: 'lo', label: 'A loan officer', sub: 'Only to sharpen your payment estimate.' },
+      { key: 'alerts', label: 'New match alerts', sub: 'When a home fits what you told me.' }
+    ].map(p => ({ ...p, on: s.prefs[p.key], trackBg: s.prefs[p.key] ? '#0063E9' : '#BABABA',
+      knobX: s.prefs[p.key] ? '18px' : '0px', toggle: () => this.togglePref(p.key) }));
+
+    const areaList = f.area ? [f.area, 'Springfield', 'Murray Hill'] : ['Springfield', 'Murray Hill', 'Arlington', 'Riverside'];
+
+    return {
+      market: this.market,
+      isLanding: s.phase === 'landing', isCanvas: s.phase !== 'landing',
+      isDiscover: s.tab === 'discover', isSaved: s.tab === 'saved', isJourney: s.tab === 'journey', isMe: s.tab === 'me',
+      showInput: s.tab !== 'me',
+      tabs: [
+        { key: 'discover', icon: 'smart_toy', label: 'Discover' },
+        { key: 'saved', icon: s.saved.length ? 'favorite' : 'favorite_border', label: 'Saved', badge: s.saved.length || 0 },
+        { key: 'journey', icon: 'route', label: 'Journey' },
+        { key: 'me', icon: s.authed ? 'account_circle' : 'account_circle_off', label: s.authed ? 'Me' : 'Sign In' }
+      ].map(t => ({ ...t, fg: s.tab === t.key ? '#0063E9' : '#595657', go: () => this.go(t.key) })),
+      noSaved: s.saved.length === 0,
+      savedList: s.saved.map(id => this.listingVM(id)),
+      canCompare: s.saved.length >= 2,
+      compareSaved: () => this.compareSaved(),
+      hasRuledOut: s.dismissed.length > 0,
+      ruledOut: s.dismissed.map(id => ({ address: LISTINGS[id].address, restore: () => this.setState(st => ({ dismissed: st.dismissed.filter(x => x !== id) })) })),
+      goDiscover: () => this.go('discover'),
+      progressPct: pct + '%', steps, assumptionRows,
+      noWants: f.wants.length === 0,
+      wantChips: f.wants.map(w => ({ label: w, remove: () => this.removeWant(w) })),
+      addWant: () => { this.go('discover'); this.turn('There is something else that matters to me'); },
+      areaChips: areaList.map(label => ({ label })),
+      signedOut: !s.authed, signedIn: s.authed, account: s.account,
+      initials: (s.account || 'A').replace(/[^a-zA-Z]/g, '').slice(0, 2).toUpperCase() || 'AF',
+      authRef: this.authRef, signIn: () => this.signIn(), signOut: () => this.signOut(), prefRows,
+      privacyRows: [
+        { icon: 'visibility', label: 'What an agent would see', fg: '#333333' },
+        { icon: 'history', label: 'Conversation history', fg: '#333333' },
+        { icon: 'download', label: 'Download my journey', fg: '#333333' },
+        { icon: 'delete', label: 'Delete everything', fg: '#E14664' }
+      ],
+      modeCaption: s.phase !== 'landing' && s.tab === 'discover' && mode === 'caption' && !!lastAi,
+      modeSplit: s.phase !== 'landing' && s.tab === 'discover' && mode === 'split',
+      tabCaption: tab(mode === 'caption'), tabSplit: tab(mode === 'split'),
+      setCaption: () => this.setState({ modeOverride: 'caption' }),
+      setSplit: () => this.setState({ modeOverride: 'split' }),
+      aiStatus: this.props.aiEnabled === false ? 'HOMAi · scripted' : s.aiOk === false ? 'Advisor offline — scripted' : s.aiOk ? 'HOMAi · live' : 'HOMAi ready',
+      entryChips: [
+        { icon: 'apartment', label: 'I rent now. Could I buy?', go: () => this.begin('renter', 'I rent now. Could I buy?') },
+        { icon: 'home', label: 'I own now. Could I move?', go: () => this.begin('owner', 'I own now. Could I move?') },
+        { icon: 'search', label: 'I know what I want. Show me homes.', go: () => this.begin('buyer', 'I know what I want. Show me homes.') },
+        { icon: 'explore', label: 'I am just curious.', go: () => this.begin('curious', 'I am just curious.') }
+      ],
+      headerTitle: titles[s.journey] || 'Your journey',
+      headerSub: (f.area || this.market) + ' · ' + (f.rent ? 'target ' + money(f.rent) + '/mo' : 'no budget set yet'),
+      savedCount: s.saved.length,
+      stateChips, cards,
+      messages: s.messages.map(m => ({ text: m.text, align: m.role === 'user' ? 'flex-end' : 'flex-start',
+        bg: m.role === 'user' ? '#0063E9' : '#F8F8F8', fg: m.role === 'user' ? '#FFFFFF' : '#333333',
+        radius: m.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px' })),
+      caption: lastAi ? lastAi.text : '',
+      thinking: s.thinking, thinkingLabel: s.thinkingLabel,
+      voiceActive: s.voice, voiceLabel: s.voiceLabel, micBg: s.voice ? '#0063E9' : '#161F40',
+      showDetail: !!detail, detail: detail || {}, detailNote: s.detailNote,
+      showTranscript: s.transcript, showHandoff: !!s.handoff,
+      handoffWho: s.handoff === 'lo' ? 'Renee' : 'your agent', handoffRows,
+      landingRef: this.landingRef, appRef: this.appRef, detailRef: this.detailRef,
+      canvasRef: this.canvasRef, logRef: this.logRef,
+      onKey: (e) => { if (e.key === 'Enter') this.submit(s.phase === 'landing' ? this.landingRef : this.appRef); },
+      send: () => this.submit(s.phase === 'landing' ? this.landingRef : this.appRef),
+      onDetailKey: (e) => { if (e.key === 'Enter') { const el = this.detailRef.current; const v = el.value; el.value = ''; this.detailTurn(v); } },
+      sendDetail: () => { const el = this.detailRef.current; if (!el) return; const v = el.value; el.value = ''; this.detailTurn(v); },
+      toggleVoice: () => this.toggleVoice(),
+      openTranscript: () => this.setState({ transcript: true }),
+      closeTranscript: () => this.setState({ transcript: false }),
+      closeDetail: () => this.closeDetail(),
+      closeHandoff: () => this.closeHandoff(),
+      confirmHandoff: () => this.confirmHandoff(),
+      reset: () => this.reset()
+    };
+  }
+}
+</script>
+</body>
+</html>

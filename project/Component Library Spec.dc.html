@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+  <script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin:0; padding:0; background:#F8F8F8; }
+    * { box-sizing:border-box; }
+    a { color:#0063E9; text-decoration:none; }
+    a:hover { color:#07448C; }
+    .ms { font-family:'Material Symbols Rounded'; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; -webkit-font-smoothing:antialiased; }
+    @media (max-width:860px) {
+      .m-pad { padding-left:20px !important; padding-right:20px !important; }
+      .m-crow { grid-template-columns:1fr !important; gap:6px !important; }
+      .m-two { grid-template-columns:1fr !important; }
+    }
+  </style>
+</helmet>
+
+<div class="m-pad" style="max-width:1120px; margin:0 auto; padding:48px 40px 80px; font-family:'Nunito Sans',system-ui,sans-serif; color:#221E1F;">
+
+  <div style="font-family:'Poppins'; font-size:30px; font-weight:600; letter-spacing:-0.7px; color:#161F40;">Component library — build spec</div>
+  <div style="font-size:14px; line-height:1.7; color:#595657; margin-top:8px; max-width:780px; text-wrap:pretty;">{{ componentTotal }} components across {{ groupTotal }} groups, derived from the designs already in this project. Correct anything here before I build — a wrong taxonomy is far cheaper to fix now than after {{ variantTotal }} variants exist.</div>
+
+  <div style="display:flex; gap:11px; align-items:flex-start; margin-top:20px; padding:15px 17px; background:rgba(255,192,28,.08); border:1px solid rgba(255,192,28,.3); border-radius:14px;">
+    <span class="ms" style="font-size:20px; color:var(--fg-2);">warning</span>
+    <div style="font-size:13px; line-height:1.65; color:#333333; text-wrap:pretty;"><strong>Check this before connecting.</strong> Most Figma MCP servers are <strong>read-only</strong> — they exist to pull designs into code, which is the opposite direction. To create components, variants and auto-layout frames I need one with <strong>write</strong> capability, normally a plugin-backed bridge running against your open file. If the server you connect only exposes <em>get</em> or <em>read</em> operations, I still will not be able to build into the file and we will both find out a round later.</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px; margin-top:22px;">
+    <sc-for list="{{ decisions }}" as="d" hint-placeholder-count="3">
+      <div style="padding:15px 16px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:14px; box-shadow:0 1px 2px rgba(0,0,0,.10);">
+        <div style="font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#595657;">{{ d.label }}</div>
+        <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40; margin-top:5px;">{{ d.value }}</div>
+        <div style="font-size:12px; line-height:1.55; color:#595657; margin-top:4px; text-wrap:pretty;">{{ d.note }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:30px; padding:18px 20px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+    <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#161F40;">Naming and structure in Figma</div>
+    <div style="display:flex; flex-direction:column; gap:9px; margin-top:12px;">
+      <sc-for list="{{ rules }}" as="r" hint-placeholder-count="4">
+        <div style="display:flex; gap:10px; align-items:flex-start;">
+          <span class="ms" style="font-size:17px; color:#0063E9;">{{ r.icon }}</span>
+          <div style="font-size:12.5px; line-height:1.6; color:#333333; text-wrap:pretty;">{{ r.text }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+    <div style="margin-top:34px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:11px; margin-bottom:14px;">
+        <div style="width:34px; height:34px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:10px; background:#161F40;"><span class="ms" style="font-size:19px; color:#FFFFFF;">{{ g.icon }}</span></div>
+        <div style="min-width:0; flex:1;">
+          <div style="font-family:'Poppins'; font-size:19px; font-weight:600; letter-spacing:-0.3px; color:#161F40;">{{ g.title }}</div>
+          <div style="font-size:12.5px; color:#595657;">{{ g.path }}</div>
+        </div>
+        <span style="font-size:12px; font-weight:700; color:#0063E9; background:rgba(0,99,233,.1); border-radius:999px; padding:3px 10px;">{{ g.count }}</span>
+      </div>
+
+      <div style="background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden;">
+        <div class="m-crow" style="display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1.6fr) 74px; gap:14px; padding:11px 16px; background:#F8F8F8; border-bottom:1px solid #EEEEEE;">
+          <span style="font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#595657;">Component</span>
+          <span style="font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#595657;">Variants</span>
+          <span style="font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#595657;">Count</span>
+        </div>
+        <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="6">
+          <div class="m-crow" style="display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1.6fr) 74px; gap:14px; align-items:start; padding:12px 16px; border-bottom:1px solid #EEEEEE;">
+            <div style="min-width:0;">
+              <div style="font-family:'Poppins'; font-size:13.5px; font-weight:600; color:#161F40;">{{ c.name }}</div>
+              <div style="font-size:11.5px; line-height:1.5; color:#595657; margin-top:2px; text-wrap:pretty;">{{ c.note }}</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px; min-width:0;">
+              <sc-for list="{{ c.states }}" as="st" hint-placeholder-count="3">
+                <span style="{{ st.style }}">{{ st.label }}</span>
+              </sc-for>
+            </div>
+            <span style="font-family:'Poppins'; font-size:13px; font-weight:600; color:#161F40;">{{ c.count }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+
+  <div style="margin-top:34px; padding:18px 20px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10);">
+    <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#161F40;">Frames assembled from these</div>
+    <div class="m-two" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:13px;">
+      <sc-for list="{{ frames }}" as="f" hint-placeholder-count="6">
+        <div style="display:flex; gap:10px; align-items:flex-start; padding:12px 13px; background:var(--af-off-white); border:1px solid #EEEEEE; border-radius:12px;">
+          <span class="ms" style="font-size:18px; color:#0063E9;">{{ f.icon }}</span>
+          <div style="min-width:0;">
+            <div style="font-size:13px; font-weight:600; color:#161F40;">{{ f.name }}</div>
+            <div style="font-size:11.5px; line-height:1.5; color:#595657; margin-top:2px; text-wrap:pretty;">{{ f.note }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="font-size:12px; line-height:1.6; color:#595657; margin-top:14px; text-wrap:pretty;">Each frame exists once per breakpoint, assembled from instances rather than redrawn — so a change to a component propagates to all three.</div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1120,&quot;height&quot;:1400}}">
+// State vocabulary. All ten were selected, but they are applied per component
+// class — a static disclaimer has no hover state and inventing one produces
+// dead variants that go stale.
+const S = {
+  def:'Default', hov:'Hover', act:'Active', foc:'Focus', open:'Open',
+  sel:'Selected', load:'Loading', dis:'Disabled', empty:'Empty', err:'Error'
+};
+const TINT = {
+  // light neutral fill — --af-gray-3 (#BABABA) puts this 11px label at ~3.8:1
+  Default:['var(--af-off-white)','var(--fg-2)'], Hover:['rgba(0,99,233,.10)','#07448C'], Active:['rgba(0,99,233,.18)','#07448C'],
+  Focus:['rgba(0,214,255,.16)','var(--af-navy-plus)'], Open:['rgba(102,199,112,.16)','var(--fg-2)'], Selected:['rgba(0,99,233,.10)','#07448C'],
+  Loading:['rgba(186,186,186,.24)','#595657'], Disabled:['rgba(186,186,186,.24)','#595657'],
+  Empty:['rgba(255,192,28,.18)','var(--fg-2)'], Error:['rgba(225,70,100,.14)','var(--fg-2)']
+};
+
+const GROUPS = [
+  { title:'Primitives', icon:'category', path:'Shared / all breakpoints — instanced everywhere',
+    items: [
+      { name:'Button', note:'Primary, secondary, ghost, icon-only, pill CTA', states:[S.def,S.hov,S.act,S.foc,S.load,S.dis] },
+      { name:'Chip', note:'Filter, criteria, status, suggestion', states:[S.def,S.hov,S.sel,S.dis] },
+      { name:'Input', note:'Text, search, currency, address lookup', states:[S.def,S.foc,S.err,S.dis] },
+      { name:'Toggle', note:'Switch used in the widget picker and settings', states:[S.def,S.sel,S.dis] },
+      { name:'Badge', note:'Status, count, IDX-locked, NOT MLS DATA', states:[S.def] },
+      { name:'Avatar', note:'Initials and photo, three sizes', states:[S.def] },
+      { name:'Save control', note:'Heart, outlined and filled', states:[S.def,S.hov,S.sel] },
+      { name:'Progress meter', note:'Match score, path-to-closing, usage', states:[S.def,S.load] },
+      { name:'Tab bar item', note:'Bottom nav on phone, top nav on desktop', states:[S.def,S.sel] },
+      { name:'Tooltip', note:'Mortgage-term explainers', states:[S.def,S.open] }
+    ] },
+
+  { title:'Landing page', icon:'flag', path:'[Desktop, iPad, Phone] / User / Landing Page',
+    items: [
+      { name:'Participant attribution bar', note:'12.16.c apparent control — brokerage identity', states:[S.def] },
+      { name:'Top nav', note:'Four items plus account dropdown with badge', states:[S.def,S.open] },
+      { name:'Hero block', note:'Headline, subhead, gradient treatment', states:[S.def] },
+      { name:'AI chat bar', note:'Idle, mic listening, start button nested', states:[S.def,S.foc,S.act] },
+      { name:'Journey chooser', note:'Buyer, renter, owner entry chips', states:[S.def,S.hov,S.sel] },
+      { name:'Value prop card', note:'Icon, claim, supporting line', states:[S.def,S.hov] },
+      { name:'Trust strip', note:'Licensing and no-credit-pull reassurance', states:[S.def] },
+      { name:'MLS compliance footer', note:'Copyright, reliability, data currency', states:[S.def] }
+    ] },
+
+  { title:'Onboarding', icon:'route', path:'[Desktop, iPad, Phone] / User / Onboarding',
+    items: [
+      { name:'Consent gate', note:'Required before any data capture', states:[S.def,S.err] },
+      { name:'Question card', note:'One question per turn, chip or field answer', states:[S.def,S.foc,S.load] },
+      { name:'Thinking indicator', note:'The assistant working between turns', states:[S.load] },
+      { name:'Assumption summary', note:'What I am assuming, with edit affordance', states:[S.def,S.open] },
+      { name:'Path to closing', note:'Ten-stage strip with current stage', states:[S.def] },
+      { name:'Pre-qualification modal', note:'Three answers, no credit pull', states:[S.def,S.open,S.load,S.err] },
+      { name:'Buying power result', note:'Range, confidence, what moves it', states:[S.def,S.empty] }
+    ] },
+
+  { title:'Home Search', icon:'search', path:'[Desktop, iPad, Phone] / Journey / Home Search',
+    items: [
+      { name:'Listing card', note:'Grid, map-carousel, saved-row and compact variants', states:[S.def,S.hov,S.sel,S.load,S.empty] },
+      { name:'Attribution line', note:'Courtesy of + MLS id — required on every card', states:[S.def] },
+      { name:'Filter bar', note:'Chips, filter popover, columns, draw-area', states:[S.def,S.open,S.sel] },
+      { name:'Results grid', note:'Two-column, one-column, and empty state', states:[S.def,S.load,S.empty] },
+      { name:'Map with pins', note:'Pin default and focused, cluster, card overlay', states:[S.def,S.sel,S.load] },
+      { name:'Gallery', note:'Bento grid and fullscreen carousel', states:[S.def,S.open] },
+      { name:'Key facts grid', note:'Three-up on phone, inline row on desktop', states:[S.def] },
+      { name:'Payment breakdown', note:'Stacked bar plus line items', states:[S.def,S.empty] },
+      { name:'Affordability verdict', note:'Fits, over ceiling, suppressed', states:[S.def,S.err] },
+      { name:'Tax history', note:'Table and chart toggle', states:[S.def,S.sel] },
+      { name:'Neighborhood block', note:'POI chips, school rows, map focus', states:[S.def,S.sel] },
+      { name:'Tour scheduler', note:'Day strip, time chips, confirm', states:[S.def,S.sel,S.load] },
+      { name:'Arrange sheet', note:'Phone-only section reorder with IDX locks', states:[S.def,S.open] },
+      { name:'Listing drawer', note:'80% overlay wrapping the detail page', states:[S.def,S.open] }
+    ] },
+
+  { title:'Dashboard', icon:'dashboard', path:'[Desktop, iPad, Phone] / User / Home Search',
+    items: [
+      { name:'Widget tile', note:'Header, grab strip, size and height controls', states:[S.def,S.hov,S.act,S.sel] },
+      { name:'Widget cutout', note:'Recessed drop well at the live index', states:[S.def,S.act] },
+      { name:'Widget picker card', note:'Free, on-board and premium-locked', states:[S.def,S.hov,S.sel,S.dis] },
+      { name:'Saved searches widget', note:'Market rows with new-match counts', states:[S.def,S.empty] },
+      { name:'Home value widget', note:'Estimate plus CMA request', states:[S.def,S.empty] },
+      { name:'Team widget', note:'Agent and loan officer, contact actions', states:[S.def,S.empty] },
+      { name:'Rate watch widget', note:'Today against your payment', states:[S.def,S.load] }
+    ] },
+
+  { title:'Pro workspace', icon:'diversity_3', path:'[Desktop, iPad] / Journey / Home Search',
+    items: [
+      { name:'Leads grid row', note:'Heat, segment, stage, partner, signal, task', states:[S.def,S.hov,S.sel] },
+      { name:'Alert card', note:'Above range, letter expiring, rate move', states:[S.def,S.hov] },
+      { name:'Stage board tile', note:'Ten stages with owner colour coding', states:[S.def,S.sel] },
+      { name:'Lead detail shell', note:'Modal and full-page workspace', states:[S.def,S.open] },
+      { name:'Conversation thread', note:'AI, lead-facing and pro-to-pro', states:[S.def,S.load,S.empty] },
+      { name:'Share and hand-off', note:'Roster, invite, referral terms', states:[S.def,S.open,S.load,S.err] },
+      { name:'Document row', note:'Requested, received, signed, waiting', states:[S.def,S.hov,S.err] }
+    ] }
+];
+
+const FRAMES = [
+  { icon:'flag',      name:'Landing page',        note:'Assembled from the eight landing components' },
+  { icon:'route',     name:'Onboarding flow',     note:'Consent, question turns, buying-power result' },
+  { icon:'explore',   name:'Discover',            note:'Feed of assistant turns and listing sets' },
+  { icon:'search',    name:'Search results',      note:'Filter bar, results grid, map toggle' },
+  { icon:'favorite',  name:'Saved',               note:'Grouped saved homes with per-home notes' },
+  { icon:'dashboard', name:'My Dashboard',        note:'Bento board, mid-drag, widget picker' },
+  { icon:'home_work', name:'Listing Details',     note:'Gallery, facts, payment, tax, neighborhood' },
+  { icon:'diversity_3', name:'Pro Workspace',     note:'Pipeline, lead detail, partner sharing' }
+];
+
+class Component extends DCLogic {
+  renderVals() {
+    let componentTotal = 0, variantTotal = 0;
+    const groups = GROUPS.map(g => {
+      const items = g.items.map(c => {
+        componentTotal++;
+        variantTotal += c.states.length;
+        return {
+          name: c.name, note: c.note, count: String(c.states.length),
+          states: c.states.map(s => {
+            const t = TINT[s] || TINT.Default;
+            return { label: s,
+              style:'font-size:11px; font-weight:600; color:' + t[1] + '; background:' + t[0]
+                + '; border-radius:999px; padding:3px 9px; white-space:nowrap;' };
+          })
+        };
+      });
+      const n = items.reduce((a, i) => a + Number(i.count), 0);
+      return { title:g.title, icon:g.icon, path:g.path, items, count: n + ' variants' };
+    });
+
+    return {
+      groups,
+      frames: FRAMES,
+      componentTotal: String(componentTotal),
+      groupTotal: String(GROUPS.length),
+      variantTotal: String(variantTotal),
+      decisions: [
+        { label:'Breakpoints', value:'1440 / 1024 / 393',
+          note:'You left this blank, so: desktop 1440, iPad 1024 portrait, phone 393. Matches what the designs already switch on.' },
+        { label:'Source of truth', value:'This project',
+          note:'Componentised from the designs we built, not from the Figma file — which I cannot read.' },
+        { label:'Auto-layout', value:'Flex and gap throughout',
+          note:'Every group is a flex or grid container with gap, never margin-spaced siblings — that is the structure converters read as auto-layout.' }
+      ],
+      rules: [
+        { icon:'sell',   text:'Components named <strong>Group / Component / Variant</strong>, e.g. <em>Home Search / Listing card / Hover</em>. Frames keep the handoff convention already agreed: <em>Screen / Form factor / Device — State</em>.' },
+        { icon:'layers', text:'One component set per component, with states as variant properties rather than separate components — so an instance can be switched in place.' },
+        { icon:'width',  text:'Fill-container width wherever the design stretches, hug-contents on chips, buttons and badges. Nothing gets a fixed width unless the design genuinely pins it.' },
+        { icon:'gavel',  text:'The IDX-required pieces — attribution line, NOT MLS DATA qualifier, compliance footer — are single components instanced everywhere, so a compliance change is one edit, not forty.' }
+      ]
+    };
+  }
+}
+
+</script>
+</body>
+</html>

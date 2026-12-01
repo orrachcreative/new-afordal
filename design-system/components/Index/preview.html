@@ -1,0 +1,160 @@
+<!-- @dsCard group="UI Kit — Leads Dashboard" height=900 subtitle="Agent/LO leads manager — table, status chips" page -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Afordal — Leads Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg-app);font-family:var(--font-body);color:var(--fg-1)}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--af-navy-plus-plus);color:rgba(255,255,255,.78);padding:24px 14px;display:flex;flex-direction:column;gap:4px}
+.side img{height:28px;margin:0 8px 24px;filter:brightness(0) invert(1)}
+.side .sec{font-family:var(--font-display);font-weight:600;font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;padding:14px 12px 6px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-family:var(--font-display);font-weight:500;font-size:14px;color:rgba(255,255,255,.78);text-decoration:none;cursor:pointer}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:var(--af-brand-1);color:#fff}
+.nav-item .material-symbols-rounded{font-size:20px}
+
+.top{background:#fff;border-bottom:1px solid var(--border-hairline);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.title{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--af-navy-plus-plus);margin:0}
+.top-r{display:flex;align-items:center;gap:16px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--af-gradient-brand);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700}
+
+.page{padding:24px 32px 48px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid rgba(34,30,31,.05);border-radius:14px;padding:16px;box-shadow:var(--shadow-xs)}
+.stat .lbl{font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600;font-family:var(--font-display)}
+.stat .val{font-family:var(--font-display);font-weight:700;font-size:24px;color:var(--af-navy-plus-plus);margin-top:4px;letter-spacing:-.3px}
+.stat.hot .val{color:var(--af-error)}
+.stat.hot .lbl{color:var(--af-error)}
+
+.controls{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border-default);border-radius:999px;padding:9px 16px}
+.search input{background:transparent;border:0;outline:none;flex:1;font:inherit}
+.btn{font-family:var(--font-display);font-weight:600;font-size:13px;padding:9px 14px;border-radius:999px;border:1px solid var(--border-default);background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--fg-1)}
+.btn.primary{background:var(--af-brand-1);color:#fff;border-color:var(--af-brand-1)}
+.btn.primary:hover{background:var(--af-navy-plus)}
+
+.table{background:#fff;border:1px solid rgba(34,30,31,.05);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-xs)}
+.th,.tr{display:grid;grid-template-columns:36px 2fr 1.2fr 1fr 1.2fr 1fr 80px;gap:12px;padding:14px 18px;align-items:center}
+.th{background:var(--bg-sunken);font-family:var(--font-display);font-weight:600;font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em}
+.tr{border-top:1px solid var(--border-hairline);cursor:pointer}
+.tr:hover{background:#FAFBFF}
+.lead{display:flex;align-items:center;gap:10px}
+.lead .ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#6C9AD0,#3973B7);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:13px;flex:none}
+.lead .n{font-family:var(--font-display);font-weight:600;font-size:14px;margin:0}
+.lead .sub{font-size:12px;color:var(--fg-3)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-family:var(--font-display);font-weight:700;font-size:10px;letter-spacing:.04em}
+.chip.hot{background:#FEE5EB;color:#C1324F}
+.chip.med{background:#FFF1D6;color:#8A5A00}
+.chip.cold{background:#E0EEFF;color:#07448C}
+.chip.clr{background:#E6F7E7;color:#2E8A38}
+.chip .dot{width:6px;height:6px;border-radius:50%}
+.chip.hot .dot{background:#E14664}.chip.med .dot{background:#FFC01C}.chip.cold .dot{background:#3973B7}.chip.clr .dot{background:#66C770}
+.src{font-size:12px;color:var(--fg-2);font-weight:500;font-family:var(--font-display)}
+.when{font-size:12px;color:var(--fg-3)}
+.acts{display:flex;gap:6px;justify-content:flex-end;color:var(--fg-3)}
+.acts .material-symbols-rounded{font-size:18px;cursor:pointer;padding:4px;border-radius:6px}
+.acts .material-symbols-rounded:hover{background:var(--bg-sunken);color:var(--af-brand-1)}
+.tag-mini{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-family:var(--font-display);font-weight:600;background:var(--af-blue-ice);color:var(--af-brand-1);margin-right:4px}
+</style></head><body>
+<div class="app">
+  <aside class="side">
+    <img src="../../assets/logos/afordal-horizontal-v1.svg">
+    <div class="sec">Workspace</div>
+    <a class="nav-item active"><span class="material-symbols-rounded">groups</span>Leads</a>
+    <a class="nav-item"><span class="material-symbols-rounded">dashboard</span>Dashboard</a>
+    <a class="nav-item"><span class="material-symbols-rounded">inbox</span>Inbox</a>
+    <a class="nav-item"><span class="material-symbols-rounded">calendar_month</span>Calendar</a>
+    <div class="sec">Tools</div>
+    <a class="nav-item"><span class="material-symbols-rounded">account_circle</span>Agent Profile</a>
+    <a class="nav-item"><span class="material-symbols-rounded">campaign</span>Social Media Ads</a>
+    <a class="nav-item"><span class="material-symbols-rounded">bar_chart</span>Reports</a>
+    <a class="nav-item"><span class="material-symbols-rounded">settings</span>Settings</a>
+    <a class="nav-item"><span class="material-symbols-rounded">help</span>Help Center</a>
+  </aside>
+  <main>
+    <div class="top">
+      <h1 class="title">Leads</h1>
+      <div class="top-r">
+        <button class="btn"><span class="material-symbols-rounded" style="font-size:16px">file_download</span>Export</button>
+        <button class="btn primary"><span class="material-symbols-rounded" style="font-size:16px">add</span>Add Lead</button>
+        <div class="avatar">SP</div>
+      </div>
+    </div>
+    <div class="page">
+      <div class="stats">
+        <div class="stat hot"><div class="lbl">Hot</div><div class="val">12</div></div>
+        <div class="stat"><div class="lbl">Medium</div><div class="val">34</div></div>
+        <div class="stat"><div class="lbl">Cold</div><div class="val">58</div></div>
+        <div class="stat"><div class="lbl">New (7d)</div><div class="val">21</div></div>
+        <div class="stat"><div class="lbl">Conversion rate</div><div class="val">18%</div></div>
+      </div>
+
+      <div class="controls">
+        <div class="search"><span class="material-symbols-rounded" style="color:var(--fg-3);font-size:18px">search</span><input placeholder="Search leads by name, email, address…"></div>
+        <button class="btn"><span class="material-symbols-rounded" style="font-size:16px">filter_list</span>Filters</button>
+        <button class="btn"><span class="material-symbols-rounded" style="font-size:16px">sort</span>Sort: Newest</button>
+      </div>
+
+      <div class="table">
+        <div class="th">
+          <div></div><div>Lead</div><div>Status</div><div>Source</div><div>Interest</div><div>Last activity</div><div></div>
+        </div>
+        <div class="tr">
+          <div><input type="checkbox"></div>
+          <div class="lead"><div class="ava">MC</div><div><p class="n">Marcus Chen</p><div class="sub">marcus.c@gmail.com · (415) 555-0142</div></div></div>
+          <div><span class="chip hot"><span class="dot"></span>HOT</span></div>
+          <div class="src">Facebook Ad</div>
+          <div><span class="tag-mini">Buyer</span><span class="tag-mini">$900K</span></div>
+          <div class="when">2m ago · viewed 8 homes</div>
+          <div class="acts"><span class="material-symbols-rounded">chat</span><span class="material-symbols-rounded">call</span><span class="material-symbols-rounded">more_vert</span></div>
+        </div>
+        <div class="tr">
+          <div><input type="checkbox"></div>
+          <div class="lead"><div class="ava" style="background:linear-gradient(135deg,#E76F51,#FFC01C)">AR</div><div><p class="n">Amelia Rodriguez</p><div class="sub">amelia.r@outlook.com · (510) 555-0188</div></div></div>
+          <div><span class="chip hot"><span class="dot"></span>HOT</span></div>
+          <div class="src">Home Search</div>
+          <div><span class="tag-mini">Refi</span><span class="tag-mini">$642K owed</span></div>
+          <div class="when">18m ago · saved listing</div>
+          <div class="acts"><span class="material-symbols-rounded">chat</span><span class="material-symbols-rounded">call</span><span class="material-symbols-rounded">more_vert</span></div>
+        </div>
+        <div class="tr">
+          <div><input type="checkbox"></div>
+          <div class="lead"><div class="ava" style="background:linear-gradient(135deg,#66C770,#3973B7)">DK</div><div><p class="n">David Kim</p><div class="sub">dk@kim.co · (650) 555-0173</div></div></div>
+          <div><span class="chip med"><span class="dot"></span>MEDIUM</span></div>
+          <div class="src">Referral · S. Peralta</div>
+          <div><span class="tag-mini">Seller</span><span class="tag-mini">Palo Alto</span></div>
+          <div class="when">3h ago · replied to email</div>
+          <div class="acts"><span class="material-symbols-rounded">chat</span><span class="material-symbols-rounded">call</span><span class="material-symbols-rounded">more_vert</span></div>
+        </div>
+        <div class="tr">
+          <div><input type="checkbox"></div>
+          <div class="lead"><div class="ava">PT</div><div><p class="n">Priya Tran</p><div class="sub">priya@trans.dev</div></div></div>
+          <div><span class="chip med"><span class="dot"></span>MEDIUM</span></div>
+          <div class="src">Google Ad</div>
+          <div><span class="tag-mini">Buyer</span><span class="tag-mini">First-time</span></div>
+          <div class="when">Yesterday · pre-qualified</div>
+          <div class="acts"><span class="material-symbols-rounded">chat</span><span class="material-symbols-rounded">call</span><span class="material-symbols-rounded">more_vert</span></div>
+        </div>
+        <div class="tr">
+          <div><input type="checkbox"></div>
+          <div class="lead"><div class="ava" style="background:#BABABA">JB</div><div><p class="n">Jonah Brooks</p><div class="sub">jbrooks@mail.com</div></div></div>
+          <div><span class="chip cold"><span class="dot"></span>COLD</span></div>
+          <div class="src">Blog</div>
+          <div><span class="tag-mini">Research</span></div>
+          <div class="when">4d ago · no reply</div>
+          <div class="acts"><span class="material-symbols-rounded">chat</span><span class="material-symbols-rounded">call</span><span class="material-symbols-rounded">more_vert</span></div>
+        </div>
+        <div class="tr">
+          <div><input type="checkbox"></div>
+          <div class="lead"><div class="ava" style="background:linear-gradient(135deg,#66C770,#0063E9)">NL</div><div><p class="n">Nina Laurent</p><div class="sub">nina.l@gmail.com · (415) 555-0119</div></div></div>
+          <div><span class="chip clr"><span class="dot"></span>CLOSED</span></div>
+          <div class="src">Home Search</div>
+          <div><span class="tag-mini">Closed · $1.2M</span></div>
+          <div class="when">Closed last week</div>
+          <div class="acts"><span class="material-symbols-rounded">chat</span><span class="material-symbols-rounded">call</span><span class="material-symbols-rounded">more_vert</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body></html>

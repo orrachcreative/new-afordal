@@ -1,0 +1,8 @@
+/* Buyer Journey Mobile: panel surfaces for dark mode (pairs with workspace-dark.css). */
+[data-ws-theme="dark"] [data-panel="base"]{background:#0A1128 !important;}
+[data-ws-theme="dark"] [data-panel="sheet"]{background:#101936 !important;}
+[data-ws-theme="dark"] [data-panel="drop"]{background:rgba(0,214,255,.08) !important; border-color:rgba(0,214,255,.5) !important;}
+[data-ws-theme="dark"] [data-map-dim]{filter:brightness(.72) saturate(.8) hue-rotate(-8deg);}
+[data-ws-theme="dark"] [data-panel="hinge"]{background:rgba(127,235,255,.14) !important;}
+[data-ws-theme="dark"] img[src$="Afordal_Logo-Horizontal-v1.svg"]{content:url("assets/afordal-logo-on-dark.svg");}
+[data-ws-theme="dark"] img[src$="afordal-logomark-2.svg"]{content:url("assets/afordal-mark-on-dark.svg");}

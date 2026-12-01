@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Afordal — Type Families</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap">
+<link rel="stylesheet" href="../colors_and_type.css">
+<template id="__bundler_thumbnail" data-bg-color="#0063E9">
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#0063E9"/><text x="600" y="530" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="440" fill="#ffffff">Aa</text></svg>
+</template>
+<style>
+body{margin:0;padding:36px;background:#fff;color:var(--fg-1)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.card{border:1px solid var(--border-hairline);border-radius:16px;padding:28px 28px 32px}
+.tag{font-family:'Nunito Sans',sans-serif;font-size:10px;color:var(--fg-3);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+.name{font-size:36px;line-height:1;letter-spacing:-.8px;margin:0 0 6px;color:var(--fg-1);font-weight:700}
+.use{font-family:'Nunito Sans',sans-serif;font-size:13px;color:var(--fg-3);margin:0 0 22px}
+.aa{font-size:180px;line-height:.88;letter-spacing:-2px;margin:0 0 18px;color:var(--fg-1)}
+.sentence{font-size:30px;line-height:1.15;letter-spacing:-.4px;margin:0 0 14px;color:var(--fg-1)}
+.alpha{font-size:15px;line-height:1.4;color:var(--fg-2);margin:0 0 20px;word-spacing:2px}
+.weights{display:flex;flex-wrap:wrap;gap:8px 14px;padding-top:16px;border-top:1px solid var(--border-hairline)}
+.weights span{font-size:13px;color:var(--fg-2);white-space:nowrap}
+.pp .name,.pp .aa,.pp .sentence,.pp .alpha,.pp .weights span{font-family:'Poppins',sans-serif}
+.ns .name,.ns .aa,.ns .sentence,.ns .alpha,.ns .weights span{font-family:'Nunito Sans',sans-serif}
+a{color:var(--link)}a:hover{color:var(--link-hover)}
+</style>
+</head><body>
+<div class="pair">
+  <section class="card pp">
+    <p class="tag">Display · Headings · UI</p>
+    <h2 class="name" style="font-weight:700">Poppins</h2>
+    <p class="use">Geometric sans · brand voice, CTAs, numbers</p>
+    <div class="aa" style="font-weight:600">Aa</div>
+    <p class="sentence" style="font-weight:500">Search for a home you'll love.</p>
+    <p class="alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789&nbsp;&nbsp;$&amp;%·+→</p>
+    <div class="weights">
+      <span style="font-weight:100">Thin</span>
+      <span style="font-weight:200">ExtraLight</span>
+      <span style="font-weight:300">Light</span>
+      <span style="font-weight:400">Regular</span>
+      <span style="font-weight:500">Medium</span>
+      <span style="font-weight:600">SemiBold</span>
+      <span style="font-weight:700">Bold</span>
+      <span style="font-weight:800">ExtraBold</span>
+      <span style="font-weight:900">Black</span>
+    </div>
+  </section>
+  <section class="card ns">
+    <p class="tag">Body · Paragraphs · Data</p>
+    <h2 class="name" style="font-weight:800">Nunito Sans</h2>
+    <p class="use">Humanist sans · readable, rounded terminals</p>
+    <div class="aa" style="font-weight:700">Aa</div>
+    <p class="sentence" style="font-weight:400">Estimate your monthly payment.</p>
+    <p class="alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789&nbsp;&nbsp;$&amp;%·+→</p>
+    <div class="weights">
+      <span style="font-weight:400">Regular</span>
+      <span style="font-weight:500">Medium</span>
+      <span style="font-weight:600">SemiBold</span>
+      <span style="font-weight:700">Bold</span>
+      <span style="font-weight:800">ExtraBold</span>
+    </div>
+  </section>
+</div>
+</body></html>

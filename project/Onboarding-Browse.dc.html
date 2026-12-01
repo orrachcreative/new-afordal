@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+<script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { font-family:'Nunito Sans', sans-serif; color:#221E1F; background:#F8F8F8; }
+  a { color:#0063E9; text-decoration:none; }
+  a:hover { color:#07448C; }
+  .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; -webkit-font-smoothing:antialiased; }
+  .ob-range { -webkit-appearance:none; appearance:none; width:100%; height:28px; background:transparent; margin:0; cursor:pointer; }
+  .ob-range::-webkit-slider-runnable-track { height:6px; border-radius:999px; background:#DDE3EC; }
+  .ob-range::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; margin-top:-10px; border-radius:999px; background:#FFFFFF; border:3px solid #0063E9; box-shadow:0 2px 6px rgba(0,0,0,.15); }
+  .ob-range::-moz-range-track { height:6px; border-radius:999px; background:#DDE3EC; }
+  .ob-range::-moz-range-thumb { width:20px; height:20px; border-radius:999px; background:#FFFFFF; border:3px solid #0063E9; }
+  .ob-split { display:grid; grid-template-columns:minmax(340px,440px) minmax(0,1fr); flex:1; min-height:0; }
+  .ob-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:16px; }
+  @media (max-width:860px) {
+    .ob-split { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr); }
+    .ob-homes { order:-1; overflow:visible !important; padding:12px 0 8px !important; gap:10px !important; }
+    .ob-grid { display:flex !important; overflow-x:auto; gap:12px !important; padding:0 16px 4px; scroll-snap-type:x mandatory; }
+    .ob-grid > * { flex:0 0 210px; scroll-snap-align:start; }
+    .ob-homehead, .ob-idx, .ob-banner { margin:0 16px !important; }
+    .ob-idx, .ob-idxtop { display:none !important; }
+    .ob-panel { border-right:none !important; border-top:1px solid #EEEEEE; padding:18px 16px !important; }
+    .ob-tall { height:100px !important; }
+    .ob-h2 { font-size:22px !important; }
+  }
+</style>
+<script src="home-ai.js" data-replace-robot=""></script>
+<script src="onboarding-data.js"></script>
+</helmet>
+<div data-screen-label="Onboarding 1c Browse" style="height:100vh; height:100dvh; display:flex; flex-direction:column; background:#F8F8F8; overflow:hidden;">
+  <div style="height:64px; flex:none; background:#161F40; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 clamp(16px,3vw,32px);">
+    <img src="assets/logos/afordal-horizontal-v3.svg" alt="Afordal" style="height:22px;">
+    <div style="display:flex; align-items:center; gap:18px;">
+      <span class="ob-idxtop" style="font-size:12px; color:rgba(255,255,255,.72);">Search provided by First Coast Realty Partners · NEFAR IDX</span>
+      <sc-if value="{{ showSkip }}" hint-placeholder-val="{{ true }}"><div onClick="{{ skip }}" style="height:38px; padding:0 16px; display:flex; align-items:center; border:1.5px solid rgba(255,255,255,.7); border-radius:999px; font-family:'Poppins'; font-size:13px; font-weight:600; color:#FFFFFF; cursor:pointer;" style-hover="background:rgba(255,255,255,.12);">Just browse</div></sc-if>
+    </div>
+  </div>
+  <div class="ob-split">
+    <div class="ob-panel" style="background:#FFFFFF; border-right:1px solid #EEEEEE; padding:24px; display:flex; flex-direction:column; gap:16px; overflow-y:auto; overflow-x:hidden; min-height:0;">
+      <div style="display:flex; align-items:center; gap:10px;"><home-ai size="30" state="talking" style="flex:none;"></home-ai><div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">HOMAi · {{ stepLabel }}</div></div>
+      <div style="height:5px; border-radius:999px; background:#EEEEEE; overflow:hidden;"><div style="{{ pctStyle }}"></div></div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <sc-for list="{{ summary }}" as="s" hint-placeholder-count="0">
+          <div onClick="{{ s.edit }}" style="min-height:30px; padding:4px 10px; display:flex; align-items:center; gap:4px; background:#F8F8F8; border-radius:999px; font-size:12px; font-weight:700; color:#333333; cursor:pointer; box-sizing:border-box;">{{ s.t }}<span class="ms" style="font-size:14px; color:#595657;">edit</span></div>
+        </sc-for>
+      </div>
+      <h2 class="ob-h2" style="margin:4px 0 0; font-family:'Poppins'; font-size:26px; line-height:1.2; letter-spacing:-.5px; font-weight:600; color:#161F40; text-wrap:pretty;">{{ step.q }}</h2>
+      <div style="font-size:14px; line-height:1.55; color:#595657;">{{ step.help }}</div>
+      <div style="display:flex; flex-direction:column; gap:18px;">
+  <sc-if value="{{ is.goal }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,220px),1fr)); gap:12px;">
+      <sc-for list="{{ goals }}" as="g" hint-placeholder-count="0">
+        <div onClick="{{ g.pick }}" style="{{ g.cardStyle }}">
+          <div style="width:44px; height:44px; flex:none; border-radius:12px; background:#E8F1FD; color:#0063E9; display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:24px;">{{ g.icon }}</span></div>
+          <div style="min-width:0;"><div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#161F40;">{{ g.t }}</div><div style="font-size:13px; color:#595657; margin-top:2px;">{{ g.s }}</div></div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ is.where }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:10px;"><div style="font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#595657;">Area</div><div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ areas }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</div></sc-for></div></div>
+    <div style="display:flex; flex-direction:column; gap:10px;"><div style="font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#595657;">Timing</div><div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ whens }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</div></sc-for></div></div>
+  </sc-if>
+  <sc-if value="{{ is.pay }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; align-items:baseline; gap:8px;"><span style="font-family:'Poppins'; font-size:48px; line-height:1; font-weight:600; letter-spacing:-1.5px; color:#161F40;">{{ payText }}</span><span style="font-size:16px; font-weight:600; color:#595657;">/mo all-in</span></div>
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <input class="ob-range" type="range" min="1000" max="4500" step="50" value="{{ pay }}" onChange="{{ onPay }}" aria-label="Monthly payment">
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:#595657;"><span>$1,000</span><span>$4,500+</span></div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ payPresets }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</div></sc-for></div>
+    <div style="display:flex; align-items:center; gap:12px; padding:14px 16px; background:rgba(0,99,233,.06); border-radius:12px;"><span class="ms" style="font-size:22px; color:#0063E9;">home_work</span><div style="font-size:14px; line-height:1.5; color:#07448C;"><strong>About {{ res.range }}</strong> in {{ area }} at today's rates. {{ res.count }} homes for sale fit.</div></div>
+  </sc-if>
+  <sc-if value="{{ is.money }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:10px;"><div style="font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#595657;">Household income</div><div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ incomes }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</div></sc-for></div></div>
+    <div style="display:flex; flex-direction:column; gap:10px;"><div style="font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#595657;">Savings for a home</div><div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ savings }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</div></sc-for></div></div>
+    <div style="display:flex; gap:8px; align-items:center; font-size:13px; color:#595657;"><span class="ms" style="font-size:18px; color:#66C770;">lock</span>Optional. Only shared with the loan officer you choose.</div>
+  </sc-if>
+  <sc-if value="{{ is.credit }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <sc-for list="{{ credits }}" as="c" hint-placeholder-count="0">
+        <div onClick="{{ c.pick }}" style="{{ c.cardStyle }}"><div style="flex:1; min-width:0;"><div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#161F40;">{{ c.t }}</div><div style="font-size:13px; color:#595657;">{{ c.s }}</div></div><span class="ms" style="font-size:24px; color:{{ c.checkColor }};">{{ c.check }}</span></div>
+      </sc-for>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center; font-size:13px; color:#595657;"><span class="ms" style="font-size:18px; color:#66C770;">verified_user</span>No hard credit pull, now or later in this step.</div>
+  </sc-if>
+  <sc-if value="{{ is.fin }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <sc-for list="{{ fins }}" as="f" hint-placeholder-count="0">
+        <div onClick="{{ f.pick }}" style="{{ f.cardStyle }}"><span class="ms" style="font-size:24px; color:#0063E9;">{{ f.icon }}</span><span style="flex:1; font-size:15px; font-weight:600; color:#221E1F;">{{ f.t }}</span><span class="ms" style="font-size:24px; color:{{ f.checkColor }};">{{ f.check }}</span></div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ is.musts }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ musts }}" as="m" hint-placeholder-count="0"><div onClick="{{ m.pick }}" style="{{ m.style }}"><span class="ms" style="font-size:18px;">{{ m.icon }}</span>{{ m.t }}</div></sc-for></div>
+  </sc-if>
+  <sc-if value="{{ is.results }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#161F40; border-radius:20px; padding:24px; color:#FFFFFF; display:flex; flex-direction:column; gap:6px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#00D6FF;">Your estimated buying power</div>
+      <div style="font-family:'Poppins'; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-1px;">{{ res.range }}</div>
+      <div style="font-size:14px; line-height:1.5; color:rgba(255,255,255,.86);">At {{ res.payText }}/mo all-in · 6.75% 30-year fixed · {{ res.count }} homes fit in {{ area }}</div>
+    </div>
+    <sc-if value="{{ resCapped }}" hint-placeholder-val="{{ false }}"><div style="display:flex; gap:10px; align-items:flex-start; padding:12px 14px; background:rgba(255,192,28,.14); border-radius:12px; font-size:13px; line-height:1.5; color:#333333;"><span class="ms" style="font-size:18px; color:#E76F51;">info</span>{{ capNote }}</div></sc-if>
+    <sc-if value="{{ hasPrograms }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#595657;">Programs you may qualify for</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,200px),1fr)); gap:10px;">
+        <sc-for list="{{ programs }}" as="g" hint-placeholder-count="0">
+          <div style="padding:16px; background:#FFFFFF; border-radius:16px; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); display:flex; flex-direction:column; gap:6px;"><span class="ms" style="font-size:24px; color:#0063E9;">{{ g.icon }}</span><div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">{{ g.name }}</div><div style="font-size:13px; line-height:1.5; color:#595657;">{{ g.sub }}</div></div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noPrograms }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px; line-height:1.55; color:#595657;">No special programs flagged from your answers. Your loan officer double-checks, since some depend on the home.</div></sc-if>
+    <div style="font-size:12px; line-height:1.5; color:#595657;">An estimate, not a loan offer. A licensed loan officer confirms income, credit and assets.</div>
+  </sc-if>
+  <sc-if value="{{ is.account }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:10px; max-width:440px;">
+      <div onClick="{{ google }}" style="height:52px; display:flex; align-items:center; justify-content:center; gap:10px; border:1px solid #DDE3EC; border-radius:12px; background:#FFFFFF; font-family:'Poppins'; font-size:15px; font-weight:600; color:#221E1F; cursor:pointer;" style-hover="background:#F8F8F8;"><span style="width:22px; height:22px; border-radius:999px; background:#0063E9; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;">G</span>Continue with Google</div>
+      <div onClick="{{ apple }}" style="height:52px; display:flex; align-items:center; justify-content:center; gap:10px; border-radius:12px; background:#221E1F; font-family:'Poppins'; font-size:15px; font-weight:600; color:#FFFFFF; cursor:pointer;">Continue with Apple</div>
+      <div style="display:flex; align-items:center; gap:12px; margin:6px 0; font-size:13px; color:#595657;"><div style="flex:1; height:1px; background:#EEEEEE;"></div>or use email<div style="flex:1; height:1px; background:#EEEEEE;"></div></div>
+      <input placeholder="First name" value="{{ name }}" onChange="{{ onName }}" style="height:52px; width:100%; padding:0 16px; border:1px solid #DDE3EC; border-radius:12px; font-family:'Nunito Sans'; font-size:15px; color:#221E1F; outline:none; box-sizing:border-box; background:#FFFFFF;" style-focus="border-color:#0063E9;">
+      <input type="email" placeholder="Email" value="{{ email }}" onChange="{{ onEmail }}" style="height:52px; width:100%; padding:0 16px; border:1px solid #DDE3EC; border-radius:12px; font-family:'Nunito Sans'; font-size:15px; color:#221E1F; outline:none; box-sizing:border-box; background:#FFFFFF;" style-focus="border-color:#0063E9;">
+      <div onClick="{{ emailGo }}" style="{{ emailBtnStyle }}">Email me a code</div>
+      <div style="font-size:12px; line-height:1.5; color:#595657;">We'll email a 6-digit code, no password needed. By continuing you agree to Afordal's <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ is.agent }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; gap:10px;">
+      <sc-for list="{{ agents }}" as="p" hint-placeholder-count="0">
+        <div onClick="{{ p.pick }}" style="{{ p.cardStyle }}">
+          <div style="width:60px; height:60px; flex:none; border-radius:999px; background:#DDE3EC center/cover no-repeat; background-image:{{ p.bg }};"></div>
+          <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
+            <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#161F40;">{{ p.name }}</div>
+            <div style="font-size:13px; color:#595657;">{{ p.firm }} · {{ p.area }}</div>
+            <div style="font-size:13px; font-weight:600; color:#333333;">{{ p.note }}</div>
+            <div style="font-size:12px; color:#595657;">{{ p.lic }}</div>
+          </div>
+          <div onClick="{{ p.sayHi }}" style="height:40px; padding:0 14px; flex:none; display:flex; align-items:center; gap:6px; border-radius:999px; border:1.5px solid #0063E9; font-family:'Poppins'; font-size:13px; font-weight:600; color:#0063E9; cursor:pointer;" style-hover="background:#E8F1FD;"><span class="ms" style="font-size:17px;">chat</span>Say hi</div>
+          <span class="ms" style="font-size:24px; flex:none; color:{{ p.checkColor }};">{{ p.check }}</span>
+        </div>
+      </sc-for>
+      <div style="font-size:12px; line-height:1.5; color:#595657;">Agents shown are licensed in Florida and pay to be on Afordal. Matched by location, goal and language.</div>
+    </div></sc-if>
+  <sc-if value="{{ is.lo }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; gap:10px;">
+      <sc-for list="{{ los }}" as="p" hint-placeholder-count="0">
+        <div onClick="{{ p.pick }}" style="{{ p.cardStyle }}">
+          <div style="width:60px; height:60px; flex:none; border-radius:999px; background:#DDE3EC center/cover no-repeat; background-image:{{ p.bg }};"></div>
+          <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
+            <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#161F40;">{{ p.name }}</div>
+            <div style="font-size:13px; color:#595657;">{{ p.firm }} · {{ p.area }}</div>
+            <div style="font-size:13px; font-weight:600; color:#333333;">{{ p.note }}</div>
+            <div style="font-size:12px; color:#595657;">{{ p.lic }}</div>
+          </div>
+          <div onClick="{{ p.sayHi }}" style="height:40px; padding:0 14px; flex:none; display:flex; align-items:center; gap:6px; border-radius:999px; border:1.5px solid #0063E9; font-family:'Poppins'; font-size:13px; font-weight:600; color:#0063E9; cursor:pointer;" style-hover="background:#E8F1FD;"><span class="ms" style="font-size:17px;">chat</span>Say hi</div>
+          <span class="ms" style="font-size:24px; flex:none; color:{{ p.checkColor }};">{{ p.check }}</span>
+        </div>
+      </sc-for>
+      <div style="font-size:12px; line-height:1.5; color:#595657;">Loan officers shown are NMLS-licensed and pay to be on Afordal. Choosing one starts nothing until you ask.</div>
+    </div></sc-if>
+  <sc-if value="{{ is.homai }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; align-items:center; gap:16px; padding:18px 20px; background:rgba(0,99,233,.06); border-radius:20px;"><home-ai size="60" state="talking" style="flex:none;"></home-ai><div style="font-size:15px; line-height:1.55; color:#07448C;">Hi {{ firstName }}, I'm HOMAi. I'm on every screen, and I can pass messages to {{ teamLine }} for you.</div></div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,220px),1fr)); gap:10px;">
+      <sc-for list="{{ homaiCan }}" as="h" hint-placeholder-count="0">
+        <div style="padding:16px; background:#FFFFFF; border-radius:16px; border:1px solid #EEEEEE; display:flex; gap:12px; align-items:flex-start;"><span class="ms" style="font-size:24px; color:#0063E9;">{{ h.icon }}</span><div><div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">{{ h.t }}</div><div style="font-size:13px; line-height:1.5; color:#595657; margin-top:2px;">{{ h.s }}</div></div></div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ is.notif }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="0">
+        <div onClick="{{ n.pick }}" style="{{ n.cardStyle }}"><span class="ms" style="font-size:22px; color:#0063E9;">{{ n.icon }}</span><div style="flex:1; min-width:0;"><div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">{{ n.t }}</div><div style="font-size:13px; color:#595657;">{{ n.s }}</div></div><div style="{{ n.toggleStyle }}"><div style="{{ n.knobStyle }}"></div></div></div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ is.finish }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#161F40; border-radius:20px; padding:24px; color:#FFFFFF; display:flex; flex-direction:column; gap:14px;">
+      <div style="font-family:'Poppins'; font-size:24px; font-weight:600;">Welcome, {{ firstName }}.</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:14px;">
+        <div><div style="font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#00D6FF;">Buying power</div><div style="font-family:'Poppins'; font-size:20px; font-weight:600; margin-top:4px;">{{ res.range }}</div></div>
+        <div><div style="font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#00D6FF;">Homes that fit</div><div style="font-family:'Poppins'; font-size:20px; font-weight:600; margin-top:4px;">{{ res.count }}</div></div>
+        <div><div style="font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#00D6FF;">Your team</div><div style="font-family:'Poppins'; font-size:20px; font-weight:600; margin-top:4px;">{{ teamLine }}</div></div>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.55; color:#595657;"><home-ai size="22" state="idle" variant="line" style="color:#0063E9; flex:none;"></home-ai>I'll keep asking small questions as you browse, only when they'd change what you see.</div>
+  </sc-if>
+</div>
+      <div style="margin-top:auto; padding-top:12px;"><div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+  <sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}"><div onClick="{{ back }}" style="height:48px; padding:0 14px; display:flex; align-items:center; gap:6px; border-radius:12px; font-family:'Poppins'; font-size:15px; font-weight:600; color:#595657; cursor:pointer;" style-hover="background:#F8F8F8;"><span class="ms" style="font-size:20px;">arrow_back</span>Back</div></sc-if>
+  <div style="flex:1;"></div>
+  <sc-if value="{{ showLater }}" hint-placeholder-val="{{ false }}"><div onClick="{{ later }}" style="height:48px; padding:0 14px; display:flex; align-items:center; font-size:14px; font-weight:700; color:#0063E9; cursor:pointer;">Decide later</div></sc-if>
+  <div onClick="{{ next }}" style="{{ nextStyle }}">{{ nextLabel }}<span class="ms" style="font-size:20px;">arrow_forward</span></div>
+</div></div>
+    </div>
+    <div class="ob-homes" style="overflow-y:auto; overflow-x:hidden; padding:24px 28px; display:flex; flex-direction:column; gap:16px; min-width:0; min-height:0;">
+      <div class="ob-homehead" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div style="font-family:'Poppins'; font-size:18px; font-weight:600; color:#161F40; margin-right:6px;">{{ homesTitle }}</div>
+        <sc-for list="{{ filterPills }}" as="f" hint-placeholder-count="0">
+          <div style="{{ f.style }}"><span class="ms" style="font-size:16px;">{{ f.icon }}</span>{{ f.t }}</div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasPrograms }}" hint-placeholder-val="{{ false }}">
+        <div class="ob-banner" style="display:flex; align-items:center; gap:12px; padding:14px 16px; background:#161F40; border-radius:14px; color:#FFFFFF;"><span class="ms" style="font-size:24px; color:#00D6FF;">auto_awesome</span><div style="flex:1; font-size:14px; line-height:1.5;">{{ programLine }}</div></div>
+      </sc-if>
+      <div class="ob-grid">
+        <sc-for list="{{ homes }}" as="h" hint-placeholder-count="0">
+          <div style="{{ h.cardStyle }}">
+            <div class="ob-tall" style="position:relative; height:150px; background:#DDE3EC center/cover no-repeat; background-image:{{ h.bg }};">
+              <div style="position:absolute; top:10px; left:10px; height:24px; padding:0 9px; display:flex; align-items:center; gap:5px; background:rgba(255,255,255,.94); border-radius:999px; font-size:11px; font-weight:700; color:#221E1F;"><span style="width:6px; height:6px; border-radius:999px; background:{{ h.statusColor }};"></span>{{ h.status }}</div>
+              <sc-if value="{{ h.hasProgram }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; bottom:10px; left:10px; height:26px; padding:0 10px; display:flex; align-items:center; gap:5px; background:#0063E9; border-radius:999px; font-size:12px; font-weight:700; color:#FFFFFF;"><span class="ms" style="font-size:15px;">savings</span>{{ h.program }}</div></sc-if>
+            </div>
+            <div style="padding:12px 14px 14px; display:flex; flex-direction:column; gap:3px;">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;"><span style="font-family:'Poppins'; font-size:18px; font-weight:600; color:#161F40;">{{ h.payText }}<span style="font-size:12px; color:#595657;">/mo est.</span></span><span style="font-size:12px; color:#595657;">{{ h.priceText }}</span></div>
+              <div style="font-size:12px; font-weight:700; color:#333333;">{{ h.specs }}</div>
+              <div style="font-size:12px; color:#595657;">{{ h.hood }}</div>
+              <div style="font-size:12px; color:#595657;">{{ h.court }}</div>
+              <sc-if value="{{ h.over }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px; font-weight:700; color:#E76F51; margin-top:2px;">Above your payment</div></sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div class="ob-idx" style="font-size:11px; line-height:1.55; color:#595657;">Displayed under the IDX program of Northeast Florida MLS by First Coast Realty Partners, the participating broker. Listing data © 2026 Northeast Florida Multiple Listing Service, Inc., for consumers' personal, non-commercial use; deemed reliable but not guaranteed. Payments and program badges are Afordal estimates, not listing data. Prototype: sample homes.</div>
+    </div>
+  </div>
+  <sc-if value="{{ hiOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeHi }}" style="position:fixed; inset:0; z-index:50; background:rgba(22,31,64,.5); display:flex; align-items:center; justify-content:center; padding:16px;">
+    <div onClick="{{ stop }}" style="width:100%; max-width:440px; background:#FFFFFF; border-radius:20px; padding:24px; box-shadow:0 12px 32px rgba(0,0,0,.25); display:flex; flex-direction:column; gap:14px; box-sizing:border-box;">
+      <div style="display:flex; align-items:center; gap:10px;"><home-ai size="32" state="talking" style="flex:none;"></home-ai><div style="font-family:'Poppins'; font-size:17px; font-weight:600; color:#161F40;">HOMAi will introduce you to {{ hi }}</div></div>
+      <div style="padding:14px 16px; background:#F8F8F8; border-radius:12px; font-size:14px; line-height:1.55; color:#221E1F;">"Hi {{ hi }}, I'm {{ firstName }}. I'm looking in {{ area }} {{ whenLower }}, around {{ res.payText }} a month. How do you usually work with buyers like me?"</div>
+      <div style="font-size:12px; line-height:1.5; color:#595657;">HOMAi sends this with your answers so far. Replies show up in your messages.</div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;"><div onClick="{{ closeHi }}" style="height:44px; padding:0 18px; display:flex; align-items:center; border-radius:12px; font-family:'Poppins'; font-size:14px; font-weight:600; color:#595657; cursor:pointer;">Cancel</div><div onClick="{{ closeHi }}" style="height:44px; padding:0 20px; display:flex; align-items:center; gap:6px; border-radius:12px; background:#0063E9; font-family:'Poppins'; font-size:14px; font-weight:600; color:#FFFFFF; cursor:pointer;"><span class="ms" style="font-size:18px;">send</span>Send</div></div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;initialGoal&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;&quot;,&quot;buy&quot;,&quot;sell&quot;,&quot;both&quot;,&quot;own&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onDone&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(answers, results) => void&quot;},&quot;onSkip&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(answers, results) => void&quot;}}">
+class Component extends DCLogic {
+  state = { i:0, hi:null, a:{ goal:null, area:"Jacksonville", when:null, pay:2200, income:null, savings:null, credit:null, fin:[], musts:[], account:null, name:"", email:"", agent:null, lo:null, notif:["newHomes","price","msgs"] } };
+  componentDidMount() {
+    const g = this.props.initialGoal;
+    if (g) this.setState(s => ({ a:{ ...s.a, goal:g }, i:1 }));
+    if (!window.AF_ONB) this._t = setInterval(() => { if (window.AF_ONB) { clearInterval(this._t); this.forceUpdate(); } }, 60);
+  }
+  componentWillUnmount() { clearInterval(this._t); }
+  shared() {
+    const O = window.AF_ONB, a = this.state.a, c = O.common(this);
+    return { ...c, area:a.area,
+      whenLower: a.when ? (a.when === "Just exploring" ? "someday" : a.when.toLowerCase()) : "soon",
+      stop: e => e.stopPropagation(),
+      emailBtnStyle: "height:52px; display:flex; align-items:center; justify-content:center; border-radius:12px; font-family:Poppins; font-size:15px; font-weight:600; " + (c.emailOk ? "background:#0063E9; color:#FFFFFF; cursor:pointer;" : "background:#EEEEEE; color:#BABABA;"),
+      summary: c.summary.map(x => ({ ...x, edit: () => this.setState({ i: O.STEPS.findIndex(s => s.id === x.id) }) })),
+      summaryEmpty: c.summary.length === 0 };
+  }
+
+  renderVals() {
+    if (!window.AF_ONB) return {};
+    const O = window.AF_ONB, a = this.state.a, base = this.shared();
+    const list = O.homes(a), r = base.res;
+    const pill = on => "height:32px; padding:0 12px; display:flex; align-items:center; gap:6px; border-radius:999px; font-size:13px; font-weight:700; " + (on ? "background:#0063E9; color:#FFFFFF;" : "background:#FFFFFF; border:1px solid #EEEEEE; color:#333333;");
+    const fit = list.filter(h => h.fits).length;
+    const progNames = base.programs.map(p => p.name);
+    const pills = [{ t:a.area, icon:"location_on", on:false }];
+    if (this.state.i > 2 || a.pay !== 2200) pills.push({ t:"Up to " + r.payText + "/mo", icon:"payments", on:true });
+    if ((a.musts || []).length) pills.push({ t:a.musts.length + " must-have" + (a.musts.length > 1 ? "s" : ""), icon:"checklist", on:true });
+    if (progNames.length) pills.push({ t:progNames.length + " program" + (progNames.length > 1 ? "s" : ""), icon:"savings", on:true });
+    return { ...base,
+      homes: list.map(h => ({ ...h, over: !h.fits, cardStyle: "background:#FFFFFF; border-radius:16px; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden; transition:opacity .32s cubic-bezier(.2,.6,.2,1); opacity:" + (h.fits ? 1 : .55) + ";" })),
+      homesTitle: r.count + " homes near " + r.payText + "/mo",
+      filterPills: pills.map(p => ({ ...p, style: pill(p.on) })),
+      programLine: "Your answers unlocked " + progNames.join(", ") + ". Badges show the homes where each may apply, with the lower payment." };
+  }
+}
+</script>
+</body>
+</html>

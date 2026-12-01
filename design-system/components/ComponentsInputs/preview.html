@@ -1,0 +1,22 @@
+<!-- @dsCard group="Components" height=260 subtitle="Text inputs, select, error state" page -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-body)}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;max-width:380px}
+.f label{font-family:var(--font-display);font-weight:500;font-size:13px;color:var(--fg-2)}
+.f input,.f select{font-family:var(--font-body);font-size:15px;padding:12px 14px;border-radius:12px;border:1px solid var(--border-default);background:#fff;color:var(--fg-1);outline:none}
+.f select{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:40px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5L6 6.5L11 1.5' stroke='%23595657' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+.f input:focus{border-color:var(--af-brand-1);box-shadow:0 0 0 3px rgba(0,99,233,.12)}
+.f .err{border-color:var(--af-error)}
+.f .hint{font-size:12px;color:var(--fg-3)}
+.f .hint.err{color:var(--af-error)}
+.row{display:flex;gap:16px}
+</style></head><body>
+<div class="row">
+  <div class="f"><label>Home address</label><input value="123 Market Street, SF"></div>
+  <div class="f"><label>Monthly payment</label><input value="$2,146" class=""></div>
+</div>
+<div class="row">
+  <div class="f"><label>Email</label><input class="err" value="not-an-email"><div class="hint err">Please enter a valid email.</div></div>
+  <div class="f"><label>Loan type</label><select><option>30-year fixed</option><option>15-year fixed</option><option>FHA</option></select></div>
+</div>
+</body></html>

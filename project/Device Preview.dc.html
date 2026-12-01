@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+  <script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin:0; padding:0; background:#EEEEEE; }
+    * { box-sizing:border-box; }
+    a { color:#0063E9; text-decoration:none; }
+    a:hover { color:#07448C; }
+    .ms { font-family:'Material Symbols Rounded'; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; -webkit-font-smoothing:antialiased; }
+  </style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="min-height:100vh; padding:36px 32px 52px; display:flex; flex-direction:column; align-items:center; gap:20px; background:#EEEEEE; font-family:'Nunito Sans',system-ui,sans-serif; color:#221E1F; overflow:hidden;">
+
+  <div style="text-align:center; max-width:680px;">
+    <div style="font-family:'Poppins'; font-size:24px; font-weight:600; letter-spacing:-0.5px; color:#161F40;">{{ headline }}</div>
+    <div style="font-size:13px; line-height:1.6; color:#595657; margin-top:5px; text-wrap:pretty;">{{ pageSub }}</div>
+  </div>
+
+  <div style="{{ fitBoxStyle }}">
+    <div style="{{ fitInnerStyle }}">
+
+      <sc-if value="{{ useDesktop }}" hint-placeholder-val="{{ false }}">
+        <x-import component-from-global-scope="ChromeWindow" from="./browser-window.jsx" width="{{ chromeW }}" height="{{ chromeH }}" url="{{ chromeUrl }}" hint-size="1440px,984px">
+          <iframe key="{{ frameKey }}" src="{{ src }}" title="{{ pageTitle }} desktop preview" style="{{ frameStyle }}"></iframe>
+        </x-import>
+      </sc-if>
+
+      <sc-if value="{{ useIOS }}" hint-placeholder-val="{{ true }}">
+        <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" width="{{ iosWidth }}" height="{{ iosHeight }}" hint-size="417px,876px">
+          <div style="{{ iosInnerStyle }}">
+            <iframe key="{{ frameKey }}" src="{{ src }}" title="{{ pageTitle }} phone preview" style="{{ frameStyle }}"></iframe>
+          </div>
+        </x-import>
+      </sc-if>
+
+      <sc-if value="{{ useShell }}" hint-placeholder-val="{{ false }}">
+        <div style="{{ shellStyle }}">
+          <div style="{{ notchStyle }}"></div>
+          <div style="{{ screenWrapStyle }}">
+            <iframe key="{{ frameKey }}" src="{{ src }}" title="{{ pageTitle }} device preview" style="{{ frameStyle }}"></iframe>
+          </div>
+          <div style="{{ handleStyle }}"></div>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#595657;">
+    <span class="ms" style="font-size:17px; color:#0063E9;">{{ hintIcon }}</span>
+    {{ hintText }} {{ dimLabel }}
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1560,&quot;height&quot;:1200},&quot;page&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;journey&quot;,&quot;options&quot;:[&quot;journey&quot;,&quot;listing&quot;,&quot;chat&quot;,&quot;workspace&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;d1440&quot;,&quot;options&quot;:[&quot;d1920&quot;,&quot;d1440&quot;,&quot;d1280&quot;,&quot;ipadpro&quot;,&quot;ipadair&quot;,&quot;ipadmini&quot;,&quot;pro&quot;,&quot;max&quot;,&quot;pixel&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;orientation&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;portrait&quot;,&quot;options&quot;:[&quot;portrait&quot;,&quot;landscape&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
+const PAGES = [
+  { key:'journey',   label:'Buyer Journey',   src:'Desktop Journey v2 Compliant.dc.html', title:'Buyer journey',
+    phone:'Discover, Search, Saved and the dashboard at phone width, with the AI chat bar pinned to the bottom.',
+    tablet:'Tablet width is where the bento dashboard sheds columns — the clearest place to check the 280px floor.',
+    desktop:'The full desktop journey: four-column dashboard, wide result grids, and the persistent IDX participant bar.' },
+  { key:'listing',   label:'Listing Details', src:'Listing Details.dc.html', title:'Listing Details',
+    phone:'Single-column body, contact rail above the fold, one-up gallery, wrapped attribution line.',
+    tablet:'The listing between its two layouts — worth watching the gallery and the contact rail here.',
+    desktop:'Two-column body, persistent contact rail, and the bento gallery at full size.' },
+  { key:'chat',      label:'Chat Journey',    src:'Chat Journey.dc.html', title:'Chat journey',
+    phone:'The chat-native shell as designed — anchored summary, templated cards, four-tab bar.',
+    tablet:'Built phone-first, so this shows how the fixed 393px shell sits on a larger surface.',
+    desktop:'Built phone-first, so this shows how the fixed 393px shell sits on a larger surface.' },
+  { key:'workspace', label:'Pro Workspace',   src:'Pro Workspace.dc.html', title:'Agent & LO workspace',
+    phone:'The leads grid scrolls horizontally and the lead detail stacks to one column.',
+    tablet:'The grid fits without horizontal scroll and the lead workspace runs two columns.',
+    desktop:'Full pipeline: alert rail, ten-stage board, and the lead grid at its designed width.' }
+];
+
+// Every device is stored portrait-native (w < h) so one `landscape` flag can
+// swap any of them; desktops are fixed-orientation and opt out.
+const DEVICES = [
+  { key:'d1920', cls:'desktop', label:'Desktop 1920', w:1920, h:1080 },
+  { key:'d1440', cls:'desktop', label:'Laptop 1440',  w:1440, h:900  },
+  { key:'d1280', cls:'desktop', label:'Laptop 1280',  w:1280, h:800  },
+
+  { key:'ipadpro',  cls:'tablet', label:'iPad Pro 13\u2033', w:1024, h:1366, os:'shell', radius:26, bezel:17 },
+  { key:'ipadair',  cls:'tablet', label:'iPad Air 11\u2033', w:834,  h:1194, os:'shell', radius:24, bezel:15 },
+  { key:'ipadmini', cls:'tablet', label:'iPad mini',         w:744,  h:1133, os:'shell', radius:22, bezel:14 },
+
+  { key:'pro',   cls:'phone', label:'iPhone 15 Pro',     w:393, h:852, os:'ios' },
+  { key:'max',   cls:'phone', label:'iPhone 15 Pro Max', w:430, h:932, os:'ios' },
+  { key:'pixel', cls:'phone', label:'Pixel 8',           w:412, h:915, os:'shell', radius:34, notch:'dot' }
+];
+
+const IOS_SAFE_TOP = 54;
+const IOS_SAFE_BOTTOM = 34;
+const CHROME_H = 84; // tab bar 44 + toolbar 40, measured from browser-window.jsx
+
+class Component extends DCLogic {
+  state = { page:'journey', device:'d1440', landscape:false, nonce:0, paneW:0 };
+
+  rootRef = el => { this._root = el; if (el) this._measure(); };
+
+  _measure = () => {
+    const el = this._root;
+    if (!el) return;
+    const cs = getComputedStyle(el);
+    const w = el.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+    if (w > 0 && Math.abs(w - this.state.paneW) > 0.5) this.setState({ paneW: w });
+  };
+
+  componentDidMount() {
+    // rootRef and this call both run before layout resolves, so clientWidth is
+    // still 0 and `fit` would fall back to 1. A deferred pass catches the real
+    // width; the observer then keeps up with pane changes that fire no window
+    // resize at all — host panel drags, the Tweaks panel opening.
+    this._measure();
+    this._t0 = setTimeout(this._measure, 0);
+    this._t1 = setTimeout(this._measure, 140);
+    window.addEventListener('resize', this._measure);
+    if (typeof ResizeObserver !== 'undefined' && this._root) {
+      this._ro = new ResizeObserver(this._measure);
+      this._ro.observe(this._root);
+    }
+    this._syncProps({});
+  }
+  componentWillUnmount() {
+    clearTimeout(this._t0);
+    clearTimeout(this._t1);
+    if (this._ro) this._ro.disconnect();
+    window.removeEventListener('resize', this._measure);
+  }
+  componentDidUpdate(prev) { this._syncProps(prev); }
+
+  _syncProps(prev) {
+    const n = {};
+    if (this.props.page && this.props.page !== prev.page && this.props.page !== this.state.page) n.page = this.props.page;
+    if (this.props.device && this.props.device !== prev.device && this.props.device !== this.state.device) n.device = this.props.device;
+    if (this.props.orientation) {
+      const wantLand = this.props.orientation === 'landscape';
+      if (wantLand !== this.state.landscape) n.landscape = wantLand;
+    }
+    if (Object.keys(n).length) this.setState(n);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const p = PAGES.find(x => x.key === s.page) || PAGES[0];
+    const d = DEVICES.find(x => x.key === s.device) || DEVICES[0];
+    const isDesktop = d.cls === 'desktop';
+    const land = isDesktop ? false : s.landscape;
+
+    const w = land ? d.h : d.w;
+    const h = land ? d.w : d.h;
+    const bezel = d.bezel || 12;
+    const radius = d.radius || 34;
+
+    // outer footprint differs per shell: browser chrome adds height, devices add bezel
+    const shellW = isDesktop ? w : w + bezel * 2;
+    const shellH = isDesktop ? h + CHROME_H : h + bezel * 2;
+    const fit = s.paneW > 0 ? Math.min(1, s.paneW / shellW) : 1;
+
+    const subKey = d.cls === 'desktop' ? 'desktop' : d.cls === 'tablet' ? 'tablet' : 'phone';
+
+    return {
+      pageTitle: p.title,
+      pageSub: p[subKey],
+      headline: p.title + ' on ' + (isDesktop ? 'desktop' : d.cls === 'tablet' ? 'tablet' : 'mobile'),
+      src: p.src,
+      frameKey: p.key + '-' + s.nonce,
+      dimLabel: w + ' × ' + h + ' · ' + d.label + (isDesktop ? '' : (land ? ' landscape' : ' portrait'))
+        + (fit < 1 ? ' · shown at ' + Math.round(fit * 100) + '%' : ''),
+      hintIcon: isDesktop ? 'ads_click' : 'touch_app',
+      hintText: isDesktop
+        ? 'Live component — click and scroll inside the window.'
+        : 'Live component — scroll, tap and swipe inside the ' + (d.cls === 'tablet' ? 'tablet' : 'phone') + '.',
+
+      rootRef: this.rootRef,
+      fitBoxStyle: 'flex:none; width:' + Math.ceil(shellW * fit) + 'px; height:' + Math.ceil(shellH * fit) + 'px;',
+      fitInnerStyle: 'width:' + shellW + 'px; height:' + shellH + 'px; transform:scale(' + fit.toFixed(4) + ');'
+        + ' transform-origin:top left; display:flex; justify-content:center;',
+
+      useDesktop: isDesktop,
+      useIOS: d.os === 'ios',
+      useShell: !isDesktop && d.os === 'shell',
+
+      chromeW: shellW, chromeH: shellH, chromeUrl: 'afordal.com',
+      iosWidth: w, iosHeight: h,
+      // IOSDevice's slot is an auto-height flex:1 item, so a percentage height
+      // collapses to 0 — the screen has to be sized in real pixels.
+      iosInnerStyle: 'width:' + w + 'px; height:' + (h - IOS_SAFE_TOP - IOS_SAFE_BOTTOM) + 'px; margin-top:'
+        + IOS_SAFE_TOP + 'px; overflow:hidden;',
+
+      shellStyle: 'position:relative; flex:none; width:' + shellW + 'px; height:' + shellH + 'px; padding:' + bezel + 'px;'
+        + ' background:#161F40; border-radius:' + (radius + 8) + 'px; box-shadow:0 12px 32px rgba(0,0,0,.25);',
+      notchStyle: d.notch !== 'dot'
+        ? 'display:none;'
+        : 'position:absolute; top:' + (bezel + 9) + 'px; left:50%; transform:translateX(-50%); width:11px; height:11px;'
+          + ' background:#07448C; border-radius:999px; z-index:2; pointer-events:none;',
+      handleStyle: 'position:absolute; bottom:' + (bezel + 6) + 'px; left:50%; transform:translateX(-50%); width:'
+        + Math.round(w * (d.cls === 'tablet' ? 0.18 : 0.35)) + 'px; height:4px; background:rgba(255,255,255,.35);'
+        + ' border-radius:999px; z-index:2; pointer-events:none;',
+      screenWrapStyle: 'width:100%; height:100%; border-radius:' + radius + 'px; overflow:hidden; background:#FFFFFF;',
+      frameStyle: 'width:100%; height:100%; border:0; display:block; background:#FFFFFF;'
+    };
+  }
+}
+
+</script>
+</body>
+</html>

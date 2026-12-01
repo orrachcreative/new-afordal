@@ -1,0 +1,205 @@
+<!-- @dsCard group="UI Kit — Marketing" height=900 subtitle="afordal.com hero, pillars, CTA band" page -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Afordal — Marketing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:var(--font-body);color:var(--fg-1)}
+
+/* Top nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-hairline)}
+.nav-inner{max-width:1440px;margin:0 auto;padding:16px 48px;display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav .logo{height:32px}
+.nav .links{display:flex;gap:32px;align-items:center}
+.nav .links a{font-family:var(--font-display);font-weight:500;font-size:14px;color:var(--fg-2);text-decoration:none}
+.nav .links a:hover{color:var(--af-brand-1)}
+.nav .cta{display:flex;gap:12px;align-items:center}
+
+/* Buttons */
+.btn{font-family:var(--font-display);font-weight:600;font-size:16px;line-height:1;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;transition:all 200ms cubic-bezier(.2,.6,.2,1);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--af-brand-1);color:#fff}
+.btn-primary:hover{background:var(--af-navy-plus);box-shadow:var(--shadow-brand)}
+.btn-outline{background:#fff;color:var(--af-brand-1);border:1.5px solid var(--af-brand-1)}
+.btn-ghost{background:transparent;color:var(--fg-1)}
+.btn-sm{font-size:14px;padding:10px 16px}
+
+/* Hero */
+.hero{position:relative;padding:96px 48px 128px;overflow:hidden;background:linear-gradient(180deg,#fff 0%, #F1F7FF 100%)}
+.hero-inner{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--af-brand-1);background:var(--af-blue-ice);padding:8px 14px;border-radius:999px;margin-bottom:24px;letter-spacing:.02em}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--af-brand-1)}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:72px;line-height:1.05;letter-spacing:-1.6px;color:var(--af-navy-plus-plus);margin:0 0 24px}
+.hero h1 em{font-style:normal;background:var(--af-gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:20px;line-height:1.5;color:var(--fg-2);margin:0 0 36px;max-width:540px}
+.hero .buttons{display:flex;gap:12px;align-items:center}
+.hero .trust{display:flex;gap:28px;margin-top:48px;color:var(--fg-3);font-size:13px;align-items:center}
+.hero .trust .material-symbols-rounded{font-size:18px;color:var(--af-success);vertical-align:-3px;margin-right:4px}
+
+/* Hero visual */
+.hero-visual{position:relative;height:540px}
+.hero-card{position:absolute;background:#fff;border-radius:16px;border:1px solid rgba(34,30,31,.05);box-shadow:var(--shadow-md);padding:20px}
+.hc-payment{width:320px;top:40px;right:40px;box-shadow:var(--shadow-brand)}
+.hc-payment .lbl{font-size:12px;color:var(--fg-3);font-family:var(--font-display);font-weight:500}
+.hc-payment .val{font-family:var(--font-display);font-weight:700;font-size:44px;color:var(--af-navy-plus-plus);margin-top:4px;letter-spacing:-.5px}
+.hc-payment .val .unit{font-size:18px;color:var(--fg-3);font-weight:500}
+.hc-payment .bar{height:8px;background:var(--bg-sunken);border-radius:999px;margin-top:16px;overflow:hidden;position:relative}
+.hc-payment .bar span{position:absolute;top:0;left:0;height:100%;background:var(--af-gradient-brand);border-radius:999px}
+.hc-payment .row{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--fg-3)}
+
+.hc-listing{width:260px;bottom:40px;left:0;padding:0;overflow:hidden}
+.hc-listing .img{height:140px;background:linear-gradient(135deg,#6C9AD0,#3973B7);position:relative}
+.hc-listing .tag{position:absolute;top:12px;left:12px;font-family:var(--font-display);font-weight:700;font-size:10px;padding:4px 8px;border-radius:999px;background:#00D6FF;color:#07448C;letter-spacing:.04em}
+.hc-listing .body{padding:14px 16px 16px}
+.hc-listing .addr{font-family:var(--font-display);font-weight:600;font-size:14px;margin:0 0 4px}
+.hc-listing .price{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--af-brand-1);margin:0}
+.hc-listing .meta{font-size:12px;color:var(--fg-3);margin-top:6px}
+
+.hc-stat{width:220px;top:280px;right:0;padding:16px}
+.hc-stat .stat{display:flex;align-items:center;gap:12px}
+.hc-stat .icon{width:44px;height:44px;border-radius:12px;background:var(--af-blue-ice);color:var(--af-brand-1);display:flex;align-items:center;justify-content:center}
+.hc-stat .icon .material-symbols-rounded{font-size:24px}
+.hc-stat .n{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--af-navy-plus-plus)}
+.hc-stat .t{font-size:11px;color:var(--fg-3)}
+
+/* Section */
+.section{padding:96px 48px;max-width:1440px;margin:0 auto}
+.section h2{font-family:var(--font-display);font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-.5px;text-align:center;margin:0 0 12px;color:var(--af-navy-plus-plus)}
+.section .sub{text-align:center;color:var(--fg-3);font-size:18px;margin:0 auto 56px;max-width:640px}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pillar{background:#fff;border:1px solid rgba(34,30,31,.05);border-radius:20px;padding:32px;transition:all 200ms cubic-bezier(.2,.6,.2,1);cursor:pointer}
+.pillar:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.pillar .i{width:56px;height:56px;border-radius:16px;background:var(--af-blue-ice);color:var(--af-brand-1);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.pillar .i .material-symbols-rounded{font-size:30px}
+.pillar h3{font-family:var(--font-display);font-weight:600;font-size:22px;margin:0 0 10px;color:var(--af-navy-plus-plus)}
+.pillar p{color:var(--fg-2);font-size:15px;line-height:1.6;margin:0}
+
+/* CTA section */
+.cta-wrap{padding:48px}
+.cta-band{max-width:1440px;margin:0 auto;background:var(--af-gradient-brand);border-radius:24px;padding:64px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:32px;box-shadow:var(--shadow-brand)}
+.cta-band h2{font-family:var(--font-display);font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-.5px;color:#fff;margin:0 0 8px;text-align:left}
+.cta-band p{color:rgba(255,255,255,.9);font-size:18px;margin:0;max-width:520px}
+.cta-band .btn{background:#fff;color:var(--af-brand-1)}
+
+/* Footer */
+.foot{background:var(--af-navy-plus-plus);color:rgba(255,255,255,.72);padding:64px 48px 32px}
+.foot-inner{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.foot h4{font-family:var(--font-display);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin:0 0 16px}
+.foot a{display:block;color:rgba(255,255,255,.72);text-decoration:none;font-size:14px;padding:4px 0}
+.foot a:hover{color:#fff}
+.foot .tag{max-width:280px;font-size:14px;line-height:1.6;margin-top:16px}
+.foot-bot{max-width:1440px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;font-size:12px}
+</style>
+</head><body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <img class="logo" src="../../assets/logos/afordal-horizontal-v1.svg" alt="Afordal">
+    <div class="links">
+      <a href="#">Home Search</a>
+      <a href="#">Calculators</a>
+      <a href="#">For Agents</a>
+      <a href="#">For Loan Officers</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="cta">
+      <a class="btn btn-ghost btn-sm" href="#">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="#">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Mortgage clarity, in seconds</span>
+      <h1>Home search that starts with <em>what you can afford</em>.</h1>
+      <p>Afordal flips the script: see real monthly payments on every listing, understand your equity, and connect with a real agent or loan officer when you're ready.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#">Search For Homes <span class="material-symbols-rounded" style="font-size:18px">arrow_forward</span></a>
+        <a class="btn btn-outline" href="#">Get Pre-Qualified</a>
+      </div>
+      <div class="trust">
+        <span><span class="material-symbols-rounded">check_circle</span>No hard credit pull</span>
+        <span><span class="material-symbols-rounded">check_circle</span>100% free</span>
+        <span><span class="material-symbols-rounded">check_circle</span>Powered by HomeASAP</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card hc-listing">
+        <div class="img"><span class="tag">NEW</span></div>
+        <div class="body">
+          <p class="addr">2431 Fulton Street</p>
+          <p class="price">$825,000</p>
+          <div class="meta">3 bed · 2 bath · 1,620 sqft</div>
+        </div>
+      </div>
+      <div class="hero-card hc-payment">
+        <div class="lbl">Your estimated monthly payment</div>
+        <div class="val">$4,128<span class="unit">/mo</span></div>
+        <div class="bar"><span style="width:68%"></span></div>
+        <div class="row"><span>Principal & Interest</span><span>$2,846</span></div>
+        <div class="row"><span>Taxes & Insurance</span><span>$1,282</span></div>
+      </div>
+      <div class="hero-card hc-stat">
+        <div class="stat">
+          <div class="icon"><span class="material-symbols-rounded">trending_up</span></div>
+          <div>
+            <div class="n">+$54,200</div>
+            <div class="t">Equity gained (12 mo)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <h2>Everything you need to buy — or stay — smart.</h2>
+  <p class="sub">From the first search to your 100th mortgage payment, Afordal is the honest assistant in your corner.</p>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="i"><span class="material-symbols-rounded">search</span></div>
+      <h3>Search by monthly payment</h3>
+      <p>Every listing shows <b>your</b> real monthly payment — not a generic estimate. Filter by what you can actually afford.</p>
+    </div>
+    <div class="pillar">
+      <div class="i"><span class="material-symbols-rounded">calculate</span></div>
+      <h3>Calculators that answer real questions</h3>
+      <p>"Can I lower my payment?" "Should I refinance?" Clear answers with your real numbers — not sliders and jargon.</p>
+    </div>
+    <div class="pillar">
+      <div class="i"><span class="material-symbols-rounded">handshake</span></div>
+      <h3>Local agents & loan officers, vetted</h3>
+      <p>When you're ready, connect with pros who already understand your situation. No cold calls, no pressure.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-wrap">
+  <div class="cta-band">
+    <div>
+      <h2>Find out what you can afford in 60 seconds.</h2>
+      <p>Plug in an address — we'll show you the payment, the equity trajectory, and the options.</p>
+    </div>
+    <a class="btn" href="#">Get Pre-Qualified <span class="material-symbols-rounded" style="font-size:18px">arrow_forward</span></a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div>
+      <img src="../../assets/logos/afordal-horizontal-v3.svg" style="height:32px" alt="Afordal">
+      <p class="tag">Transform home search by focusing on affordability and seamless mortgage understanding.</p>
+    </div>
+    <div><h4>Product</h4><a>Home Search</a><a>Calculators</a><a>Finance Options</a><a>My Equity</a></div>
+    <div><h4>For pros</h4><a>Agents</a><a>Loan Officers</a><a>Teams</a><a>White Label</a></div>
+    <div><h4>Company</h4><a>About</a><a>Blog</a><a>Careers</a><a>Contact</a></div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Afordal · Powered by HomeASAP</span>
+    <span>Privacy · Terms · Licenses</span>
+  </div>
+</footer>
+
+</body></html>

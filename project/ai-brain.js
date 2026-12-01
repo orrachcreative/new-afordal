@@ -1,0 +1,20 @@
+// Pro Workspace AI icon: swaps every Material "smart_toy" glyph for the AI brain icon (inherits color + font-size).
+(() => {
+const SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="display:block">' + "<path d=\"M6 17.7C5.05 16.8333 4.3125 15.8208 3.7875 14.6625C3.2625 13.5042 3 12.2833 3 11C3 8.5 3.875 6.375 5.625 4.625C7.375 2.875 9.5 2 12 2C14.0833 2 15.9292 2.6125 17.5375 3.8375C19.1458 5.0625 20.1917 6.65833 20.675 8.625L21.975 13.75C22.0583 14.0667 22 14.3542 21.8 14.6125C21.6 14.8708 21.3333 15 21 15H19V18C19 18.55 18.8042 19.0208 18.4125 19.4125C18.0208 19.8042 17.55 20 17 20H15V21C15 21.2833 14.9042 21.5208 14.7125 21.7125C14.5208 21.9042 14.2833 22 14 22C13.7167 22 13.4792 21.9042 13.2875 21.7125C13.0958 21.5208 13 21.2833 13 21V19C13 18.7167 13.0958 18.4792 13.2875 18.2875C13.4792 18.0958 13.7167 18 14 18H17V14C17 13.7167 17.0958 13.4792 17.2875 13.2875C17.4792 13.0958 17.7167 13 18 13H19.7L18.75 9.125C18.3667 7.60833 17.55 6.375 16.3 5.425C15.05 4.475 13.6167 4 12 4C10.0667 4 8.41667 4.675 7.05 6.025C5.68333 7.375 5 9.01667 5 10.95C5 11.95 5.20417 12.9 5.6125 13.8C6.02083 14.7 6.6 15.5 7.35 16.2L8 16.8V21C8 21.2833 7.90417 21.5208 7.7125 21.7125C7.52083 21.9042 7.28333 22 7 22C6.71667 22 6.47917 21.9042 6.2875 21.7125C6.09583 21.5208 6 21.2833 6 21V17.7Z\"></path><path d=\"M8 8.5C8.68496 8.5 9.26087 8.95963 9.44043 9.58691L10.9219 9.95703C11.1946 9.67519 11.5768 9.5 12 9.5C12.8284 9.5 13.5 10.1716 13.5 11C13.5 11.8284 12.8284 12.5 12 12.5C11.3146 12.5 10.7378 12.04 10.5586 11.4121L9.07715 11.042C9.06561 11.0539 9.05391 11.0656 9.04199 11.0771L9.41211 12.5586C10.04 12.7378 10.5 13.3146 10.5 14C10.5 14.8284 9.82843 15.5 9 15.5C8.17157 15.5 7.5 14.8284 7.5 14C7.5 13.5768 7.67519 13.1946 7.95703 12.9219L7.58691 11.4404C6.95963 11.2609 6.5 10.685 6.5 10C6.5 9.17157 7.17157 8.5 8 8.5ZM11 5.5C11.685 5.5 12.2609 5.95963 12.4404 6.58691L13.9219 6.95703C14.1946 6.67519 14.5768 6.5 15 6.5C15.8284 6.5 16.5 7.17157 16.5 8C16.5 8.82843 15.8284 9.5 15 9.5C14.3146 9.5 13.7378 9.03999 13.5586 8.41211L12.0771 8.04199C11.8044 8.32384 11.4232 8.5 11 8.5C10.1716 8.5 9.5 7.82843 9.5 7C9.5 6.17157 10.1716 5.5 11 5.5Z\"></path>" + '</svg>';
+const isIcon = el => el.childElementCount <= 1 && el.firstChild && el.firstChild.nodeType === 3 && el.firstChild.nodeValue.trim() === 'smart_toy' && /Material/i.test(getComputedStyle(el).fontFamily);
+const fix = el => {
+  if (!el || el.nodeType !== 1) return;
+  const has = el.querySelector(':scope > .ai-brain');
+  const text = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join('').trim();
+  if (text === 'smart_toy' && /Material/i.test(getComputedStyle(el).fontFamily)) {
+    if (has) return;
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    el.style.webkitTextFillColor = 'transparent'; el.dataset.aiBrain = '1';
+    const s = document.createElement('span'); s.className = 'ai-brain'; s.style.cssText = 'position:absolute; inset:0; display:flex; align-items:center; justify-content:center; -webkit-text-fill-color:initial; pointer-events:none;'; s.innerHTML = SVG; el.appendChild(s);
+  } else { if (has) has.remove(); if (el.dataset.aiBrain) { el.style.webkitTextFillColor = ''; delete el.dataset.aiBrain; } }
+};
+const scan = r => { if (r.nodeType === 1) { fix(r); r.querySelectorAll('span, i, div').forEach(el => { if (el.childNodes.length && el.textContent.length < 40 && el.textContent.includes('smart_toy')) fix(el); else if (el.querySelector && el.querySelector(':scope > .ai-brain')) fix(el); }); } };
+const start = () => { scan(document.body); new MutationObserver(ms => ms.forEach(m => { if (m.type === 'characterData') fix(m.target.parentElement); else { if (m.target.nodeType === 1) fix(m.target); m.addedNodes.forEach(n => n.nodeType === 1 ? scan(n) : fix(n.parentElement)); } })).observe(document.body, { childList:true, subtree:true, characterData:true }); };
+const go = () => document.fonts && document.fonts.ready ? document.fonts.ready.then(start) : start();
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+})();

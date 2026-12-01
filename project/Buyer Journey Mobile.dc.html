@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="home-ai.js"></script>
+  <link rel="stylesheet" href="workspace-dark.css">
+  <link rel="stylesheet" href="bj-mobile-dark.css">
+  <script src="workspace-dark.js"></script>
+  <style>
+    html,body{margin:0;background:#E9EDF3;} *{box-sizing:border-box;} button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inherit;} input{font:inherit;}
+    a{color:#0063E9;text-decoration:none;} a:hover{color:#07448C;}
+    .ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;display:inline-block;white-space:nowrap;font-feature-settings:'liga';font-size:22px;}
+    .ms.fill{font-variation-settings:'FILL' 1;}
+    .noscroll{scrollbar-width:none;} .noscroll::-webkit-scrollbar{display:none;}
+    @keyframes bjIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+    @keyframes bjFromL{from{opacity:0;transform:translateX(-28px);}to{opacity:1;transform:none;}}
+    @keyframes bjFromR{from{opacity:0;transform:translateX(28px);}to{opacity:1;transform:none;}}
+    @keyframes bjPop{0%{opacity:0;transform:scale(.6);}70%{opacity:1;transform:scale(1.06);}100%{opacity:1;transform:scale(1);}}
+    @keyframes bjDrop{0%{opacity:0;transform:translateY(-36px);}60%{opacity:1;transform:translateY(4px);}100%{opacity:1;transform:none;}}
+    @keyframes bjFill{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+    @keyframes bjWave{from{transform:scaleY(.35);}to{transform:scaleY(1);}}
+    @media (prefers-reduced-motion:reduce){[data-anim]{animation:none !important;}}
+    @keyframes bjConduct{0%{transform:rotate(0);filter:drop-shadow(0 0 0 rgba(0,214,255,0));}14%{transform:rotate(-14deg) translateX(-3px);filter:drop-shadow(0 0 14px rgba(0,214,255,.85));}32%{transform:rotate(-8deg);filter:drop-shadow(0 0 6px rgba(0,214,255,.4));}48%{transform:rotate(12deg) translateY(3px);filter:drop-shadow(0 0 16px rgba(0,214,255,.9));}64%{transform:rotate(-10deg) translateX(-4px) translateY(6px);filter:drop-shadow(0 0 8px rgba(0,214,255,.5));}80%{transform:rotate(4deg);filter:drop-shadow(0 0 14px rgba(0,214,255,.8));}100%{transform:rotate(0);filter:drop-shadow(0 0 4px rgba(0,214,255,.25));}}
+    @keyframes bjSpin{to{transform:rotate(360deg);}}
+    @keyframes bjBlink{50%{opacity:0;}}
+    @keyframes bjHi{from{opacity:0;transform:translateY(6px) scale(.96);}to{opacity:1;transform:none;}}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+  </style>
+</helmet>
+
+<div style="min-height:100vh; display:flex; justify-content:center; align-items:flex-start; flex-wrap:wrap; gap:32px; padding:32px 24px 48px; font-family:'Nunito Sans',sans-serif; color:#161F40;">
+
+  <aside style="position:sticky; top:32px; margin-top:30px; width:540px; max-width:100%; height:844px; flex:none; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; padding:18px; border-radius:18px; background:#FFFFFF; box-shadow:0 1px 2px rgba(0,0,0,.08);">
+    <div style="display:flex; flex-direction:column; gap:16px; min-height:0;">
+    <div>
+      <div style="font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657;">Buyer/Seller Experience</div>
+      <div style="font-family:'Poppins'; font-size:18px; font-weight:600; color:#161F40;">Buyer Journey · Mobile</div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <div style="font-size:12px; font-weight:700; color:#595657;">Device</div>
+      <div role="radiogroup" aria-label="Device" style="display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:3px; border-radius:12px; background:#F1F3F7;">
+        <sc-for list="{{ devOpts }}" as="o" hint-placeholder-count="2"><button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <div style="font-size:12px; font-weight:700; color:#595657;">Who’s signing in</div>
+      <div style="display:flex; flex-direction:column; gap:2px; padding:3px; border-radius:12px; background:#F1F3F7;"><sc-for list="{{ visitOpts }}" as="o" hint-placeholder-count="5"><button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <div style="font-size:12px; font-weight:700; color:#595657;">Theme</div>
+      <div role="radiogroup" aria-label="Theme" style="display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:3px; border-radius:12px; background:#F1F3F7;">
+        <sc-for list="{{ themeOpts }}" as="o" hint-placeholder-count="2"><button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+      </div>
+    </div>
+    
+    <p style="margin:0; font-size:12px; line-height:1.5; color:#595657;">On the Duo each tab gets its own split. Drag a saved home to the right screen to compare it, or drag a search result to the left screen to save it.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; min-height:0; border-left:1px solid #EEEEEE; padding-left:20px;">
+      <div style="font-size:12px; font-weight:700; color:#595657; margin-bottom:6px;">Screens</div>
+      <div class="noscroll" style="flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:2px; margin:0 -6px; padding:0 6px;"><sc-for list="{{ jumps }}" as="j" hint-placeholder-count="12">
+        <button onClick="{{ j.go }}" style="display:flex; align-items:center; gap:10px; min-height:38px; padding:0 10px; border-radius:10px; text-align:left; font-size:13.5px; font-weight:700; color:#161F40;" style-hover="background:#F1F3F7;"><span class="ms" style="font-size:18px; color:#0063E9;">{{ j.icon }}</span>{{ j.label }}</button>
+      </sc-for></div>
+    </div>
+  </aside>
+
+  <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+    <div style="font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657;">{{ deviceLabel }}</div>
+
+    <div data-ws-theme="{{ wsTheme }}" style="{{ frameStyle }}">
+
+      <div style="position:absolute; left:0; right:0; top:0; height:50px; z-index:70; display:flex; align-items:center; justify-content:space-between; padding:0 30px 0 34px; font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40; pointer-events:none;">
+        <span>9:41</span>
+        <span style="display:flex; gap:5px; align-items:center;"><span class="ms fill" style="font-size:17px;">signal_cellular_alt</span><span class="ms fill" style="font-size:17px;">wifi</span><span class="ms fill" style="font-size:17px;">battery_full</span></span>
+      </div>
+
+      <sc-if value="{{ isDuo }}" hint-placeholder-val="{{ false }}">
+        <div aria-hidden="true" data-panel="hinge" style="position:absolute; left:390px; width:1px; top:0; bottom:0; z-index:80; background:#DDE1E8;"></div>
+      </sc-if>
+
+      <!-- MAIN / LEFT PANEL -->
+      <div onDragOver="{{ mainDragOver }}" onDrop="{{ mainDrop }}" style="position:absolute; left:0; top:0; bottom:0; width:390px; overflow:hidden;">
+
+        <sc-if value="{{ isDiscover }}" hint-placeholder-val="{{ true }}">
+          <div ref="{{ chatRef }}" onScroll="{{ onChatScroll }}" class="noscroll" style="position:absolute; left:0; right:0; top:50px; bottom:84px; overflow-y:auto; padding:0 16px 96px; display:flex; flex-direction:column; gap:14px;">
+            <div data-panel="base" style="position:sticky; top:0; z-index:5; margin:0 -16px; padding:6px 16px 8px; height:60px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; background:#F8F8F8; transition:box-shadow .2s; box-shadow:{{ barShadow }};">
+              <span style="position:relative; height:40px; display:flex; align-items:center;">
+                <img src="assets/Afordal_Logo-Horizontal-v1.svg" alt="Afordal" style="position:absolute; left:0; height:24px; width:auto; transform-origin:left center; transition:opacity .25s cubic-bezier(.2,.8,.2,1), transform .25s cubic-bezier(.2,.8,.2,1); opacity:{{ logoOp }}; transform:scale({{ logoScale }});">
+                <img src="assets/logos/afordal-logomark-2.svg" alt="" aria-hidden="true" style="position:absolute; left:0; height:30px; width:auto; transition:opacity .25s cubic-bezier(.2,.8,.2,1), transform .25s cubic-bezier(.2,.8,.2,1); opacity:{{ markOp }}; transform:scale({{ markScale }});">
+              </span>
+              <span style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#161F40; transition:opacity .25s, transform .25s cubic-bezier(.2,.8,.2,1); opacity:{{ markOp }}; transform:translateY({{ titleY }});">Discover</span>
+              <span style="display:flex; justify-content:flex-end;"><button onClick="{{ openProfile }}" aria-label="Profile" style="width:40px; height:40px; flex:none; border-radius:999px; background:#161F40; color:#FFFFFF; font-family:'Poppins'; font-size:14px; font-weight:600;">JR</button></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:12px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05);"><span style="width:28px; height:28px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9; font-family:'Poppins'; font-size:11px; font-weight:600;">DW</span><span style="flex:1; min-width:0; font-size:12px; line-height:1.35; color:#333333;"><b style="color:#161F40;">Dana Whitfield</b>, Bayline Realty Group<br><span style="color:#595657;">Lic. SL3398120 · Broker Lic. CQ1047788</span></span></div>
+
+            <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="2">
+              <sc-if value="{{ m.isMe }}" hint-placeholder-val="{{ false }}">
+                <div style="align-self:flex-end; max-width:80%; padding:10px 14px; border-radius:18px 18px 4px 18px; background:#0063E9; color:#FFFFFF; font-size:14.5px; line-height:1.45;">{{ m.text }}</div>
+              </sc-if>
+              <sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex; gap:8px; align-items:flex-start; max-width:100%;">
+                  <div style="flex:1; min-width:0; padding:12px 14px; border-radius:4px 18px 18px 18px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.4), inset 0 1px 0 rgba(255,255,255,.12); color:#EEF2FF;">
+                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px; font-size:11.5px; font-weight:800;   color:#7FEBFF;"><home-ai size="16" state="{{ m.face }}" variant="line" style="color:#00D6FF;"></home-ai>HOMAi<sc-if value="{{ m.hasTag }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto; height:22px; padding:0 8px; display:inline-flex; align-items:center; gap:4px; border-radius:999px; background:rgba(0,214,255,.14); color:#7FEBFF; font-size:11px; font-weight:800;"><span class="ms" style="font-size:13px;">{{ m.tagIcon }}</span>{{ m.tag }}</span></sc-if></div>
+                    <sc-if value="{{ m.thinking }}" hint-placeholder-val="{{ false }}"><div style="font-size:14.5px; color:#B9C3E3;">Looking through your homes…</div></sc-if>
+                    <div style="font-size:14.5px; line-height:1.5; text-wrap:pretty;">{{ m.text }}</div>
+                    <sc-if value="{{ m.hasPicks }}" hint-placeholder-val="{{ false }}">
+                      <div class="noscroll" style="display:flex; gap:8px; overflow-x:auto; margin:12px -14px 0; padding:0 14px 2px;">
+                        <sc-for list="{{ m.picks }}" as="p" hint-placeholder-count="3">
+                          <button onClick="{{ p.go }}" style="flex:none; width:176px; border-radius:14px; overflow:hidden; background:rgba(255,255,255,.06); border:1px solid rgba(127,235,255,.18); text-align:left;" style-hover="border-color:rgba(0,214,255,.55);">
+                            <img src="{{ p.img }}" alt="" style="display:block; width:100%; height:92px; object-fit:cover;">
+                            <div style="padding:8px 10px 10px;">
+                              <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#FFFFFF;">{{ p.pay }}</div>
+                              <div style="font-size:12px; color:#B9C3E3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ p.street }}</div><span style="display:block; margin-top:2px; font-size:10.5px; line-height:1.3; color:#B9C3E3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ p.courtesy }}</span>
+                              <div style="display:inline-flex; align-items:center; gap:4px; margin-top:6px; height:22px; padding:0 8px; border-radius:999px; background:rgba(0,214,255,.14); color:#7FEBFF; font-size:11px; font-weight:800;"><span class="ms" style="font-size:13px;">{{ p.badgeIcon }}</span>{{ p.badge }}</div>
+                            </div>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ m.hasAlt }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin-top:12px;"><sc-for list="{{ m.alts }}" as="b" hint-placeholder-count="2"><button onClick="{{ b.go }}" style="{{ b.style }}"><span class="ms" style="font-size:17px;">{{ b.icon }}</span>{{ b.label }}</button></sc-for></div>
+                    </sc-if>
+                    <sc-if value="{{ m.hasAction }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ m.act }}" style="display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:42px; margin-top:12px; border-radius:12px; background:linear-gradient(90deg,#0063E9,#00D6FF); color:#04121F; font-family:'Poppins'; font-size:13.5px; font-weight:600;" style-hover="filter:brightness(1.08);"><span class="ms" style="font-size:18px;">{{ m.actIcon }}</span>{{ m.actLabel }}</button>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-if>
+            </sc-for>
+
+            <div style="font-size:11px; line-height:1.5; color:#595657; text-wrap:pretty;">HOMAi is an AI assistant and can make mistakes. Homes it mentions come from NEFAR MLS via Bayline Realty Group’s IDX feed. Always confirm details with your agent.</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.go }}" style="display:flex; align-items:center; min-height:38px; padding:0 14px; border-radius:999px; background:#FFFFFF; border:1px solid #D6E3F8; color:#0063E9; font-size:13px; font-weight:700;" style-hover="background:#EEF3FC;">{{ c.label }}</button></sc-for>
+            </div>
+          </div>
+
+          <form onSubmit="{{ submitQ }}" style="position:absolute; left:0; right:0; bottom:84px; z-index:15; padding:14px 12px 10px; background:linear-gradient(180deg, rgba(248,248,248,0) 0%, #F8F8F8 34%); display:flex; gap:8px; align-items:center;">
+            <label style="flex:1; display:flex; align-items:center; gap:8px; height:50px; padding:0 8px 0 14px; border-radius:25px; background:#FFFFFF; border:1.5px solid rgba(0,160,230,.45); box-shadow:0 4px 14px rgba(0,99,233,.1);">
+              <span onMouseEnter="{{ hiShow }}" onMouseLeave="{{ hiHide }}" style="position:relative; display:flex;"><button type="button" onClick="{{ hiTap }}" aria-label="Meet HOMAi" aria-describedby="homai-hi" style="width:32px; height:32px; margin-left:-6px; border-radius:999px; display:flex; align-items:center; justify-content:center;" style-hover="background:#EEF3FC;"><home-ai size="20" state="{{ hiFace }}" variant="line" style="color:#0063E9;"></home-ai></button>
+                <sc-if value="{{ hiOn }}" hint-placeholder-val="{{ false }}"><span id="homai-hi" role="tooltip" style="position:absolute; left:-8px; bottom:44px; z-index:30; display:flex; flex-direction:column; gap:2px; padding:10px 14px; border-radius:16px 16px 16px 4px; white-space:nowrap; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.5), 0 10px 24px rgba(4,8,22,.3); color:#FFFFFF; animation:bjHi .28s cubic-bezier(.2,.8,.2,1);"><span style="font-family:'Poppins'; font-size:14.5px; font-weight:600;">Hi, I’m HOMAi!</span><span style="font-size:12px; font-weight:700; color:#7FEBFF;">(hoe•may)</span></span></sc-if></span>
+              <span class="sr">Ask HOMAi</span>
+              <input value="{{ q }}" onChange="{{ onQ }}" placeholder="{{ qPlaceholder }}" style="flex:1; min-width:0; height:44px; border:0; outline:0; background:transparent; font-size:15px; color:#161F40;">
+              <button type="button" onClick="{{ micTap }}" aria-label="Talk to HOMAi" style="width:36px; height:36px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; color:#0063E9;" style-hover="background:#EEF3FC;"><span class="ms" style="font-size:22px;">mic</span></button>
+            </label>
+            <button type="submit" aria-label="Send" style="width:50px; height:50px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#0063E9; color:#FFFFFF;" style-hover="background:#07448C;"><span class="ms fill" style="font-size:22px;">arrow_upward</span></button>
+          </form>
+        </sc-if>
+
+        <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute; left:0; right:0; top:50px; bottom:84px;">
+            <sc-if value="{{ showMap }}" hint-placeholder-val="{{ true }}">
+              <div data-map-dim="1" style="position:absolute; inset:0; z-index:0; isolation:isolate;">
+                <x-import component-from-global-scope="search-map" from="./search-map.js" homes="{{ mapHomes }}" selected="{{ mapSel }}" zoom-pos="none" hint-size="100%,100%"></x-import>
+              </div>
+            </sc-if>
+            <div style="position:absolute; left:12px; right:12px; top:8px; z-index:6; display:flex; gap:8px; align-items:center;">
+              <button onClick="{{ toast.filters }}" style="flex:1; min-width:0; display:flex; align-items:center; gap:8px; height:46px; padding:0 14px; border-radius:23px; background:#FFFFFF; box-shadow:0 2px 10px rgba(22,31,64,.14); text-align:left;">
+                <span class="ms" style="font-size:20px; color:#0063E9;">search</span>
+                <span style="flex:1; min-width:0;"><span style="display:block; font-size:14px; font-weight:800; color:#161F40;">Jacksonville</span><span style="display:block; font-size:11.5px; font-weight:600; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ filterSummary }}</span></span>
+                <span class="ms" style="font-size:20px; color:#161F40;">tune</span>
+              </button>
+              <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ toggleSearchView }}" style="display:flex; align-items:center; gap:5px; height:46px; padding:0 14px; border-radius:23px; background:#161F40; color:#FFFFFF; font-size:13px; font-weight:800; box-shadow:0 2px 10px rgba(22,31,64,.2);"><span class="ms" style="font-size:18px;">{{ viewIcon }}</span>{{ viewLabel }}</button>
+              </sc-if>
+              <button onClick="{{ openProfile }}" aria-label="Profile" style="width:46px; height:46px; flex:none; border-radius:999px; background:#161F40; color:#FFFFFF; font-family:'Poppins'; font-size:14px; font-weight:600; box-shadow:0 2px 10px rgba(22,31,64,.2);">JR</button>
+            </div>
+            <div style="position:absolute; left:12px; top:62px; z-index:6; height:24px; padding:0 8px; display:flex; align-items:center; gap:6px; border-radius:6px; background:rgba(255,255,255,.92); box-shadow:0 1px 4px rgba(22,31,64,.14); color:#161F40; font-size:10.5px; font-weight:800;">NEFAR · IDX <span style="font-weight:600; color:#595657;">Updated {{ updatedAt }}</span></div>
+            <sc-if value="{{ phoneCarousel }}" hint-placeholder-val="{{ true }}">
+              <div class="noscroll" style="position:absolute; left:0; right:0; bottom:12px; z-index:6; display:flex; gap:10px; overflow-x:auto; padding:0 12px; scroll-snap-type:x mandatory;">
+                <sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
+                  <button onClick="{{ r.go }}" style="flex:none; width:300px; scroll-snap-align:center; display:flex; gap:10px; padding:8px; border-radius:18px; background:#FFFFFF; box-shadow:0 6px 20px rgba(22,31,64,.18); text-align:left;">
+                    <img src="{{ r.img }}" alt="" style="width:92px; height:92px; flex:none; border-radius:12px; object-fit:cover;">
+                    <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; padding-top:2px;">
+                      <span style="font-family:'Poppins'; font-size:17px; font-weight:600; color:#161F40;">{{ r.pay }}</span>
+                      <span style="font-size:12px; font-weight:700; {{ r.diffStyle }}">{{ r.diffTxt }}</span>
+                      <span style="font-size:13px; font-weight:700; color:#161F40; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.street }}</span>
+                      <span style="font-size:12px; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.specsShort }}</span><span style="display:block; margin-top:2px; font-size:10.5px; line-height:1.3; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.courtesy }}</span>
+                    </span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ dropSaveOn }}" hint-placeholder-val="{{ false }}">
+              <div data-panel="drop" style="position:absolute; inset:64px 12px 12px; z-index:8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; border-radius:22px; border:2px dashed #0063E9; background:rgba(238,243,252,.92); color:#0063E9; font-family:'Poppins'; font-size:16px; font-weight:600; pointer-events:none;"><span class="ms fill" style="font-size:40px;">favorite</span>Drop to save</div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
+          <div class="noscroll" style="position:absolute; left:0; right:0; top:50px; bottom:84px; overflow-y:auto; padding:0 16px 150px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; padding:6px 4px 0;">
+              <div><div style="font-size:13px; font-weight:600; color:#595657;">{{ savedSub }}</div><h1 style="margin:0; font-family:'Poppins'; font-size:28px; font-weight:600; letter-spacing:-1px; color:#161F40;">Saved</h1></div>
+              <button onClick="{{ openProfile }}" aria-label="Profile" style="width:40px; height:40px; border-radius:999px; background:#161F40; color:#FFFFFF; font-family:'Poppins'; font-size:14px; font-weight:600;">JR</button>
+            </div>
+            <sc-if value="{{ isDuo }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:#EEF3FC; color:#07448C; font-size:13px; font-weight:700;"><span class="ms" style="font-size:20px; color:#0063E9;">drag_pan</span>Drag a home to the right screen to compare.</div>
+            </sc-if>
+            <sc-for list="{{ savedCards }}" as="c" hint-placeholder-count="4">
+              <div draggable="{{ c.draggable }}" onDragStart="{{ c.dragStart }}" onDragEnd="{{ dragEnd }}" style="{{ c.cardStyle }}">
+                <button onClick="{{ c.go }}" style="display:flex; gap:12px; width:100%; text-align:left;">
+                  <img src="{{ c.img }}" alt="" draggable="false" style="width:96px; height:96px; flex:none; border-radius:12px; object-fit:cover;">
+                  <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
+                    <span style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Poppins'; font-size:17px; font-weight:600; color:#161F40;">{{ c.pay }}</span><span style="font-size:12px; color:#595657;">{{ c.price }}</span></span>
+                    <span style="font-size:12px; font-weight:700; {{ c.diffStyle }}">{{ c.diffTxt }}</span>
+                    <span style="font-size:13.5px; font-weight:700; color:#161F40; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ c.street }}</span>
+                    <span style="font-size:12px; color:#595657;">{{ c.specsShort }}</span><span style="display:block; margin-top:2px; font-size:10.5px; line-height:1.3; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ c.courtesy }}</span>
+                  </span>
+                </button>
+                <div style="display:flex; gap:6px; margin-top:10px;">
+                  <button onClick="{{ c.toggleCmp }}" aria-pressed="{{ c.cmpPressed }}" style="{{ c.cmpStyle }}"><span class="ms" style="font-size:17px;">{{ c.cmpIcon }}</span>Compare</button>
+                  <button onClick="{{ c.ask }}" style="display:flex; align-items:center; gap:5px; height:36px; padding:0 12px; border-radius:999px; background:#F1F3F7; color:#161F40; font-size:12.5px; font-weight:800;" style-hover="background:#E6E9EF;"><home-ai size="15" state="idle" variant="line" style="color:#0063E9;"></home-ai>Ask</button>
+                  <span style="flex:1;"></span>
+                  <button onClick="{{ c.toggleSave }}" aria-label="Remove from saved" style="width:36px; height:36px; border-radius:999px; display:flex; align-items:center; justify-content:center; color:#E14664;" style-hover="background:#FDECEF;"><span class="ms fill" style="font-size:20px;">favorite</span></button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ phoneCmpBar }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute; left:12px; right:12px; bottom:96px; z-index:16;">
+              <button onClick="{{ openCompare }}" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:52px; border-radius:16px; background:#0063E9; color:#FFFFFF; font-family:'Poppins'; font-size:15px; font-weight:600; box-shadow:0 8px 22px rgba(0,99,233,.35);" style-hover="background:#07448C;"><span class="ms" style="font-size:20px;">compare</span>{{ cmpBarLabel }}</button>
+            </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}">
+          <div class="noscroll" style="position:absolute; left:0; right:0; top:50px; bottom:84px; overflow-y:auto; padding:0 16px 110px; display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; padding:6px 4px 0;">
+              <div><div style="font-size:13px; font-weight:600; color:#595657;">{{ planHead }}</div><h1 style="margin:0; font-family:'Poppins'; font-size:28px; font-weight:600; letter-spacing:-1px; color:#161F40;">Your plan</h1></div>
+              <button onClick="{{ openProfile }}" aria-label="Profile" style="width:40px; height:40px; border-radius:999px; background:#161F40; color:#FFFFFF; font-family:'Poppins'; font-size:14px; font-weight:600;">JR</button>
+            </div>
+            <div style="height:8px; border-radius:8px; background:#E6E9EF; overflow:hidden;"><div style="width:{{ planPct }}; height:100%; border-radius:8px; background:#0063E9; transition:width .4s cubic-bezier(.2,.8,.2,1);"></div></div>
+            <div style="padding:14px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.4), inset 0 1px 0 rgba(255,255,255,.12); color:#EEF2FF;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><home-ai size="20" state="idle" variant="line" style="color:#00D6FF;"></home-ai><span style="font-family:'Poppins'; font-size:14.5px; font-weight:600; color:#FFFFFF;">Next best step</span></div>
+              <div style="font-size:14px; line-height:1.5; color:#DDE3F5;">{{ planAiText }}</div>
+              <button onClick="{{ planStart }}" style="display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:42px; margin-top:12px; border-radius:12px; background:linear-gradient(90deg,#0063E9,#00D6FF); color:#04121F; font-family:'Poppins'; font-size:13.5px; font-weight:600;">{{ planAiCta }}</button>
+            </div>
+            <ol style="margin:0; padding:0; list-style:none; border-radius:18px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); overflow:hidden;">
+              <sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+                <li><button onClick="{{ st.go }}" style="{{ st.rowStyle }}">
+                  <span style="{{ st.dotStyle }}"><span class="ms" style="font-size:18px;">{{ st.dotIcon }}</span></span>
+                  <span style="flex:1; min-width:0;"><span style="display:block; font-size:15px; font-weight:800; color:#161F40;">{{ st.title }}</span><span style="display:block; font-size:12.5px; color:#595657;">{{ st.sub }}</span></span>
+                  <span style="font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; {{ st.tagStyle }}">{{ st.tag }}</span>
+                  <span class="ms" style="font-size:20px; color:#9AA1B2;">chevron_right</span>
+                </button></li>
+              </sc-for>
+            </ol>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showPill }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ openPill }}" style="{{ pillStyle }}" style-hover="filter:brightness(1.12);">
+            <home-ai size="20" state="idle" variant="line" style="color:#00D6FF;"></home-ai>Ask HOMAi
+          </button>
+        </sc-if>
+        <sc-if value="{{ pillOpen }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ closePill }}" style="position:absolute; inset:0; z-index:17; background:rgba(22,31,64,.42);"></div>
+          <form onSubmit="{{ submitPill }}" style="position:absolute; left:10px; right:10px; bottom:94px; z-index:18; padding:14px; border-radius:22px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.5), 0 16px 40px rgba(4,8,22,.45), inset 0 1px 0 rgba(255,255,255,.12); display:flex; flex-direction:column; gap:10px; color:#EEF2FF;">
+            <div style="display:flex; align-items:center; gap:8px;"><home-ai size="22" state="listening" variant="line" style="color:#00D6FF;"></home-ai><span style="flex:1; font-family:'Poppins'; font-size:14.5px; font-weight:600; color:#FFFFFF;">HOMAi</span><span style="display:inline-flex; align-items:center; gap:4px; height:26px; padding:0 9px; border-radius:999px; background:rgba(0,214,255,.14); color:#7FEBFF; font-size:11.5px; font-weight:800;"><span class="ms" style="font-size:14px;">visibility</span>{{ pillCtx }}</span></div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;"><sc-for list="{{ pillChips }}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{ c.go }}" style="min-height:36px; padding:0 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(127,235,255,.22); color:#DDE3F5; font-size:12.5px; font-weight:700;" style-hover="border-color:rgba(0,214,255,.6); color:#FFFFFF;">{{ c.label }}</button></sc-for></div>
+            <div style="display:flex; gap:8px;">
+              <label style="flex:1; display:flex; align-items:center; height:46px; padding:0 14px; border-radius:23px; background:rgba(2,6,18,.5); border:1px solid rgba(127,235,255,.25);"><span class="sr">Ask</span><input value="{{ q }}" onChange="{{ onQ }}" placeholder="Ask anything…" style="flex:1; min-width:0; border:0; outline:0; background:transparent; color:#FFFFFF; font-size:15px;"></label>
+              <button type="submit" aria-label="Send" style="width:46px; height:46px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#0063E9,#00D6FF); color:#04121F;"><span class="ms fill" style="font-size:22px;">arrow_upward</span></button>
+            </div>
+          </form>
+        </sc-if>
+
+        <nav aria-label="Main" style="position:absolute; left:0; right:0; bottom:0; z-index:20; height:84px; display:grid; grid-template-columns:repeat(4,1fr); padding:0 8px 22px; background:rgba(255,255,255,.94); border-top:1px solid #EEEEEE; backdrop-filter:blur(14px);">
+          <button onClick="{{ tabGo.discover }}" aria-current="{{ tabCur.discover }}" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11px; font-weight:800; color:{{ tabColor.discover }}; transition:color .2s;"><span class="{{ tabIcon.discover }}" style="font-size:25px;">explore</span>Discover</button>
+          <button onClick="{{ tabGo.search }}" aria-current="{{ tabCur.search }}" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11px; font-weight:800; color:{{ tabColor.search }}; transition:color .2s;"><span class="{{ tabIcon.search }}" style="font-size:25px;">map</span>Search</button>
+          <button onClick="{{ tabGo.saved }}" aria-current="{{ tabCur.saved }}" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11px; font-weight:800; color:{{ tabColor.saved }}; transition:color .2s;"><span class="{{ tabIcon.saved }}" style="font-size:25px;">favorite</span>Saved</button>
+          <button onClick="{{ tabGo.plan }}" aria-current="{{ tabCur.plan }}" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11px; font-weight:800; color:{{ tabColor.plan }}; transition:color .2s;"><span class="{{ tabIcon.plan }}" style="font-size:25px;">route</span>Plan</button>
+        </nav>
+        <div aria-hidden="true" style="position:absolute; left:50%; bottom:8px; z-index:21; transform:translateX(-50%); width:134px; height:5px; border-radius:5px; background:#161F40; opacity:.8;"></div>
+      </div>
+
+      <!-- RIGHT PANEL (Duo) base content -->
+      <sc-if value="{{ isDuo }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute; left:391px; right:0; top:0; bottom:0; overflow:hidden;">
+          <sc-if value="{{ duoDiscover }}" hint-placeholder-val="{{ true }}">
+            <div class="noscroll" style="position:absolute; inset:50px 0 0; overflow-y:auto; padding:6px 16px 24px; display:flex; flex-direction:column; gap:12px;">
+              <div><div style="font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657;">In this conversation</div><div style="font-family:'Poppins'; font-size:20px; font-weight:600; color:#161F40;">{{ duoPicksTitle }}</div></div>
+              <sc-for list="{{ duoPicks }}" as="r" hint-placeholder-count="3">
+                <button onClick="{{ r.go }}" style="flex:none; display:flex; flex-direction:column; border-radius:18px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); text-align:left;" style-hover="box-shadow:0 6px 18px rgba(22,31,64,.12);">
+                  <img src="{{ r.img }}" alt="" style="width:100%; height:150px; object-fit:cover;">
+                  <span style="display:flex; flex-direction:column; gap:2px; padding:12px 14px 14px;">
+                    <span style="display:flex; align-items:baseline; justify-content:space-between;"><span style="font-family:'Poppins'; font-size:18px; font-weight:600; color:#161F40;">{{ r.pay }}</span><span style="font-size:12px; font-weight:700; {{ r.diffStyle }}">{{ r.diffTxt }}</span></span>
+                    <span style="font-size:14px; font-weight:700; color:#161F40;">{{ r.street }}</span>
+                    <span style="font-size:12.5px; color:#595657;">{{ r.specsShort }} · {{ r.hood }}</span><span style="display:block; margin-top:2px; font-size:10.5px; line-height:1.3; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.courtesy }}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ duoSavedEmpty }}" hint-placeholder-val="{{ false }}"><div></div></sc-if>
+        </div>
+      </sc-if>
+
+      <!-- Results list: phone list view (left) / Duo right panel -->
+      <sc-if value="{{ showResults }}" hint-placeholder-val="{{ false }}">
+        <div data-panel="base" class="noscroll" style="{{ resultsStyle }}">
+          <div style="display:flex; align-items:baseline; justify-content:space-between; padding:0 4px;"><span style="font-family:'Poppins'; font-size:18px; font-weight:600; color:#161F40;">{{ resCount }}</span><span style="font-size:12.5px; font-weight:700; color:#595657;">Sorted by best fit</span></div>
+          <sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
+            <div draggable="{{ r.draggable }}" onDragStart="{{ r.dragStart }}" onDragEnd="{{ dragEnd }}" style="{{ r.cardStyle }}">
+              <button onClick="{{ r.go }}" style="display:flex; gap:12px; width:100%; text-align:left;">
+                <img src="{{ r.img }}" alt="" draggable="false" style="width:100px; height:100px; flex:none; border-radius:12px; object-fit:cover;">
+                <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
+                  <span style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Poppins'; font-size:17px; font-weight:600; color:#161F40;">{{ r.pay }}</span><span style="font-size:12px; color:#595657;">{{ r.price }}</span></span>
+                  <span style="font-size:12px; font-weight:700; {{ r.diffStyle }}">{{ r.diffTxt }}</span>
+                  <span style="font-size:13.5px; font-weight:700; color:#161F40; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.street }}</span>
+                  <span style="font-size:12px; color:#595657;">{{ r.specsShort }}</span><span style="display:block; margin-top:2px; font-size:10.5px; line-height:1.3; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.courtesy }}</span>
+                  <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:4px; margin-top:4px; height:22px; padding:0 8px; border-radius:999px; background:#EEF3FC; color:#07448C; font-size:11px; font-weight:800;"><span class="ms" style="font-size:13px;">{{ r.badgeIcon }}</span>{{ r.badge }}</span>
+                </span>
+              </button>
+              <button onClick="{{ r.toggleSave }}" aria-label="{{ r.saveLabel }}" style="position:absolute; right:10px; top:10px; width:36px; height:36px; border-radius:999px; display:flex; align-items:center; justify-content:center; {{ r.heartStyle }}"><span class="{{ r.heartCls }}" style="font-size:20px;">favorite</span></button>
+            </div>
+          </sc-for>
+          <sc-if value="{{ resEmpty }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:32px 18px; border-radius:18px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); text-align:center;"><span class="ms" style="font-size:40px; color:#9AA1B2;">search_off</span><div style="font-family:'Poppins'; font-size:17px; font-weight:600; color:#161F40;">No homes match these filters</div><div style="font-size:13.5px; line-height:1.5; color:#595657;">Try a higher monthly payment or fewer must-haves.</div><div style="display:flex; gap:8px; margin-top:6px;"><button onClick="{{ toast.filters }}" style="height:44px; padding:0 16px; border-radius:12px; background:#0063E9; color:#FFFFFF; font-size:14px; font-weight:800;">Edit filters</button><button onClick="{{ resetFilters }}" style="height:44px; padding:0 16px; border-radius:12px; background:#F1F3F7; color:#161F40; font-size:14px; font-weight:800;">Reset</button></div></div></sc-if>
+          <div style="display:flex; flex-direction:column; gap:6px; padding:12px 4px 0; font-size:11px; line-height:1.5; color:#595657; text-wrap:pretty;"><span style="align-self:flex-start; height:22px; padding:0 7px; display:flex; align-items:center; border-radius:6px; border:1.5px solid #161F40; color:#161F40; font-family:'Poppins'; font-size:10.5px; font-weight:700;">NEFAR · IDX</span>Listings courtesy of their listing brokerages and Northeast Florida Multiple Listing Service, Inc. Deemed reliable but not guaranteed. Data updated {{ updatedAt }}. Displayed by Bayline Realty Group. Fit badges and payments are Afordal estimates. Equal Housing Opportunity.</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ scrimOn }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ closeSheet }}" style="position:absolute; inset:0; z-index:39; background:rgba(22,31,64,.42);"></div>
+      </sc-if>
+
+      <!-- Listing details -->
+      <sc-if value="{{ listingOpen }}" hint-placeholder-val="{{ false }}">
+        <div data-panel="sheet" style="{{ listingStyle }}">
+          <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}">
+            <div onPointerDown="{{ handleDown }}" style="flex:none; height:22px; display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none;"><span style="width:40px; height:5px; border-radius:5px; background:#CDD2DB;"></span></div>
+          </sc-if>
+          <div style="{{ listingHeadStyle }}">
+            <button onClick="{{ listingBack }}" style="display:flex; align-items:center; gap:2px; height:40px; padding:0 8px 0 4px; border-radius:10px; color:#0063E9; font-size:14px; font-weight:800;" style-hover="background:#EEF3FC;"><span class="ms" style="font-size:20px;">{{ backIcon }}</span>{{ backLabel }}</button>
+            <span style="flex:1;"></span>
+            <button onClick="{{ toast.share }}" aria-label="Share" style="width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; color:#161F40;" style-hover="background:#F1F3F7;"><span class="ms" style="font-size:21px;">ios_share</span></button>
+            <button onClick="{{ ld.toggleSave }}" aria-label="{{ ld.saveLabel }}" style="width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; {{ ld.heartStyle }}" style-hover="background:#F1F3F7;"><span class="{{ ld.heartCls }}" style="font-size:22px;">favorite</span></button>
+            <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleFull }}" aria-label="{{ fullLabel }}" style="width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; color:#161F40;" style-hover="background:#F1F3F7;"><span class="ms" style="font-size:22px;">{{ fullIcon }}</span></button></sc-if>
+          </div>
+          <div class="noscroll" style="flex:1; min-height:0; overflow-y:auto; padding:0 0 96px;">
+            <div style="position:relative; margin:0 12px; border-radius:18px; overflow:hidden;">
+              <img src="{{ ld.img }}" alt="{{ ld.street }}" style="display:block; width:100%; height:210px; object-fit:cover;">
+              <span style="position:absolute; left:10px; bottom:10px; display:inline-flex; align-items:center; gap:4px; height:26px; padding:0 10px; border-radius:999px; background:rgba(22,31,64,.78); color:#FFFFFF; font-size:12px; font-weight:800;"><span class="ms" style="font-size:15px;">{{ ld.badgeIcon }}</span>{{ ld.badge }}</span>
+              <span style="position:absolute; right:10px; bottom:10px; height:26px; padding:0 10px; display:flex; align-items:center; border-radius:999px; background:rgba(22,31,64,.78); color:#FFFFFF; font-size:12px; font-weight:800;">1 / 24</span>
+              <span style="position:absolute; left:10px; top:10px; height:22px; padding:0 8px; display:flex; align-items:center; border-radius:6px; background:rgba(22,31,64,.78); color:#FFFFFF; font-size:10.5px; font-weight:700;">Photo · {{ ld.firm }}</span>
+            </div>
+            <div style="padding:14px 18px 0; display:flex; flex-direction:column; gap:14px;">
+              <div>
+                <div style="display:flex; align-items:baseline; gap:8px;"><span style="font-family:'Poppins'; font-size:26px; font-weight:600; letter-spacing:-.6px; color:#161F40;">{{ ld.pay }}</span><span style="font-size:14px; font-weight:700; color:#595657;">est. · {{ ld.price }}</span></div>
+                <div style="font-size:13px; font-weight:800; {{ ld.diffStyle }}">{{ ld.diffTxt }}</div>
+                <div style="margin-top:6px; font-size:16px; font-weight:800; color:#161F40;">{{ ld.street }}</div>
+                <div style="font-size:13.5px; color:#595657;">{{ ld.hood }}, Jacksonville FL · {{ ld.specs }}</div>
+                <div style="display:flex; align-items:center; gap:6px; margin-top:6px; font-size:12.5px; font-weight:700; color:#333333;"><span class="ms" style="font-size:16px; color:#595657;">apartment</span>Listing courtesy of {{ ld.firm }}</div>
+              </div>
+              <div style="padding:14px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.4), inset 0 1px 0 rgba(255,255,255,.12); color:#EEF2FF;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;"><home-ai size="20" state="success" variant="line" style="color:#00D6FF;"></home-ai><span style="flex:1; font-family:'Poppins'; font-size:14.5px; font-weight:600; color:#FFFFFF;">Why it fits you</span><span style="font-size:12px; font-weight:800; color:#7FEBFF;">{{ ld.conf }}% match</span></div>
+                <div style="margin:-4px 0 8px; font-size:11px; font-weight:700; color:#B9C3E3;">HOMAi analysis, not part of the MLS listing</div>
+                <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;">
+                  <sc-for list="{{ ld.why }}" as="w" hint-placeholder-count="3"><li style="display:flex; gap:8px; font-size:13.5px; line-height:1.45; color:#DDE3F5;"><span class="ms" style="font-size:17px; color:#00D6FF;">check</span>{{ w.t }}</li></sc-for>
+                  <sc-for list="{{ ld.trade }}" as="w" hint-placeholder-count="2"><li style="display:flex; gap:8px; font-size:13.5px; line-height:1.45; color:#B9C3E3;"><span class="ms" style="font-size:17px; color:#FFD36B;">error</span>{{ w.t }}</li></sc-for>
+                </ul>
+              </div>
+              <div style="padding:14px; border-radius:18px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08);">
+                <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40; margin-bottom:8px;">Monthly payment</div>
+                <sc-for list="{{ ld.breakdown }}" as="b" hint-placeholder-count="4"><div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #F1F3F7; font-size:13.5px;"><span style="color:#595657;">{{ b.k }}</span><span style="font-weight:800; color:#161F40;">{{ b.v }}</span></div></sc-for>
+                <div style="margin-top:8px; font-size:11.5px; color:#595657;">Afordal estimate, not from the MLS. 6.75% · 30-year fixed · 10% down. Not a loan offer.</div>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;">
+                <sc-for list="{{ ld.facts }}" as="f" hint-placeholder-count="3"><div style="padding:10px 12px; border-radius:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05);"><span class="ms" style="font-size:18px; color:#0063E9;">{{ f.icon }}</span><div style="font-size:13px; font-weight:800; color:#161F40; margin-top:2px;">{{ f.v }}</div><div style="font-size:11.5px; color:#595657;">{{ f.k }}</div></div></sc-for>
+              </div>
+              <div><div style="font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin-bottom:4px;">From the listing</div><p style="margin:0; font-size:14px; line-height:1.55; color:#333333; text-wrap:pretty;">{{ ld.desc }}</p></div>
+              <div data-panel="base" style="padding:14px; border-radius:14px; background:#F1F3F7; display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:center; gap:10px;"><span style="height:26px; padding:0 8px; display:flex; align-items:center; border-radius:6px; border:1.5px solid #161F40; color:#161F40; font-family:'Poppins'; font-size:11px; font-weight:700; letter-spacing:.04em;">NEFAR · IDX</span><span style="font-size:12px; font-weight:700; color:#333333;">MLS #{{ ld.mls }} · Updated {{ ld.updated }}</span></div>
+                <div style="font-size:12.5px; line-height:1.5; color:#333333;"><b>Listing brokerage:</b> {{ ld.firm }}<br><b>Listing agent:</b> {{ ld.lAgent }} · {{ ld.lPhone }} · Lic. {{ ld.lLic }}</div>
+                <div style="font-size:11px; line-height:1.5; color:#595657; text-wrap:pretty;">Listing data and photos courtesy of {{ ld.firm }} and Northeast Florida Multiple Listing Service, Inc. (NEFAR MLS). Information deemed reliable but not guaranteed and should be independently verified. Listing content is shown as provided; HOMAi and Afordal estimates are labeled separately. Displayed by Bayline Realty Group, Lic. CQ1047788.</div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute; left:0; right:0; bottom:0; display:flex; gap:8px; padding:12px 14px 26px; background:linear-gradient(180deg, rgba(248,248,248,0) 0%, #F8F8F8 30%);">
+            <button onClick="{{ ld.ask }}" style="flex:1; min-width:0; display:flex; align-items:center; gap:8px; height:50px; padding:0 14px; border-radius:25px; background:#0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.5), 0 6px 18px rgba(0,99,233,.22); color:#DDE3F5; font-size:14px; font-weight:700; text-align:left;" style-hover="box-shadow:0 0 0 1px rgba(0,214,255,.9), 0 6px 18px rgba(0,99,233,.3);"><home-ai size="20" state="idle" variant="line" style="color:#00D6FF;"></home-ai><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ask about this home…</span></button>
+            <button onClick="{{ toast.tour }}" style="height:50px; padding:0 20px; border-radius:25px; background:#0063E9; color:#FFFFFF; font-family:'Poppins'; font-size:14.5px; font-weight:600;" style-hover="background:#07448C;">Tour</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Compare -->
+      <sc-if value="{{ compareOpen }}" hint-placeholder-val="{{ false }}">
+        <div data-panel="sheet" onDragOver="{{ cmpDragOver }}" onDrop="{{ cmpDrop }}" style="{{ compareStyle }}">
+          <div style="display:flex; align-items:center; gap:8px; padding:4px 12px 8px 18px;">
+            <div style="flex:1;"><div style="font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657;">Side by side</div><div style="font-family:'Poppins'; font-size:20px; font-weight:600; color:#161F40;">Compare</div></div>
+            <sc-if value="{{ cmpHasAny }}" hint-placeholder-val="{{ true }}"><button onClick="{{ clearCmp }}" style="height:36px; padding:0 12px; border-radius:10px; color:#0063E9; font-size:13px; font-weight:800;" style-hover="background:#EEF3FC;">Clear</button></sc-if>
+            <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}"><button onClick="{{ closeSheet }}" aria-label="Close" style="width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#F1F3F7; color:#161F40;"><span class="ms">close</span></button></sc-if>
+          </div>
+          <div class="noscroll" style="flex:1; min-height:0; overflow-y:auto; padding:0 14px 24px; display:flex; flex-direction:column; gap:12px;">
+            <sc-if value="{{ cmpReady }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:14px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.4), inset 0 1px 0 rgba(255,255,255,.12); color:#EEF2FF;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><home-ai size="20" state="answering" variant="line" style="color:#00D6FF;"></home-ai><span style="font-family:'Poppins'; font-size:14.5px; font-weight:600; color:#FFFFFF;">HOMAi’s take</span></div>
+                <div style="font-size:14px; line-height:1.5; color:#DDE3F5; text-wrap:pretty;">{{ cmpVerdict }}</div>
+              </div>
+            </sc-if>
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px;">
+              <sc-for list="{{ cmpSlots }}" as="sl" hint-placeholder-count="2">
+                <sc-if value="{{ sl.filled }}" hint-placeholder-val="{{ true }}">
+                  <div style="position:relative; border-radius:16px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08);">
+                    <img src="{{ sl.img }}" alt="" style="display:block; width:100%; height:96px; object-fit:cover;">
+                    <button onClick="{{ sl.remove }}" aria-label="Remove" style="position:absolute; right:6px; top:6px; width:30px; height:30px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:rgba(22,31,64,.72); color:#FFFFFF;"><span class="ms" style="font-size:17px;">close</span></button>
+                    <div style="padding:8px 10px 10px;"><div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:#161F40;">{{ sl.pay }}</div><div style="font-size:12px; font-weight:700; color:#161F40; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ sl.street }}</div><span style="display:block; margin-top:2px; font-size:10.5px; line-height:1.3; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ sl.courtesy }}</span></div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ sl.empty }}" hint-placeholder-val="{{ false }}">
+                  <div data-panel="drop" style="{{ sl.dropStyle }}"><span class="ms" style="font-size:30px;">add_home</span><span>{{ sl.hint }}</span></div>
+                </sc-if>
+              </sc-for>
+            </div>
+            <sc-if value="{{ cmpReady }}" hint-placeholder-val="{{ true }}">
+              <div style="border-radius:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); overflow:hidden;">
+                <sc-for list="{{ cmpRows }}" as="row" hint-placeholder-count="7">
+                  <div style="padding:9px 12px; border-bottom:1px solid #F1F3F7;">
+                    <div style="font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#595657; margin-bottom:3px;">{{ row.k }}</div>
+                    <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px;">
+                      <span style="{{ row.aStyle }}">{{ row.a }}</span><span style="{{ row.bStyle }}">{{ row.b }}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="font-size:11px; line-height:1.5; color:#595657; text-wrap:pretty;">{{ cmpCourtesy }} Winners and HOMAi’s take are Afordal analysis, not MLS data.</div>
+              <button onClick="{{ toast.tourBoth }}" style="display:flex; align-items:center; justify-content:center; gap:6px; height:50px; border-radius:14px; background:#0063E9; color:#FFFFFF; font-family:'Poppins'; font-size:14.5px; font-weight:600;" style-hover="background:#07448C;"><span class="ms" style="font-size:20px;">event</span>Tour both on Saturday</button>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Plan step detail -->
+      <sc-if value="{{ stepOpen }}" hint-placeholder-val="{{ false }}">
+        <div data-panel="sheet" style="{{ stepStyle }}">
+          <div style="display:flex; align-items:center; gap:8px; padding:4px 12px 6px 18px;">
+            <span style="flex:1; display:inline-flex;"><span style="{{ sd.tagChip }}">{{ sd.tag }}</span></span>
+            <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}"><button onClick="{{ closeSheet }}" aria-label="Close" style="width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#F1F3F7; color:#161F40;"><span class="ms">close</span></button></sc-if>
+          </div>
+          <div class="noscroll" style="flex:1; min-height:0; overflow-y:auto; padding:0 18px 28px; display:flex; flex-direction:column; gap:14px;">
+            <div><div style="font-size:13px; font-weight:700; color:#595657;">Step {{ sd.n }} of 5</div><h2 style="margin:0; font-family:'Poppins'; font-size:24px; font-weight:600; letter-spacing:-.6px; color:#161F40;">{{ sd.title }}</h2></div>
+            <p style="margin:0; font-size:14.5px; line-height:1.55; color:#333333; text-wrap:pretty;">{{ sd.what }}</p>
+            <div style="padding:14px; border-radius:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08);">
+              <div style="font-family:'Poppins'; font-size:14.5px; font-weight:600; color:#161F40; margin-bottom:8px;">What you’ll need</div>
+              <sc-for list="{{ sd.needs }}" as="nd" hint-placeholder-count="3"><div style="display:flex; align-items:center; gap:10px; padding:7px 0; font-size:13.5px; color:#161F40;"><span class="ms" style="font-size:19px; color:#0063E9;">{{ nd.icon }}</span><span style="flex:1;">{{ nd.t }}</span></div></sc-for>
+            </div>
+            <div style="padding:14px; border-radius:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); display:flex; flex-direction:column; gap:10px;">
+              <div style="font-family:'Poppins'; font-size:14.5px; font-weight:600; color:#161F40;">Who helps</div>
+              <sc-for list="{{ sd.team }}" as="tm" hint-placeholder-count="2"><div style="display:flex; align-items:center; gap:10px;"><span style="width:40px; height:40px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9; font-family:'Poppins'; font-size:14px; font-weight:600;">{{ tm.ini }}</span><span style="flex:1;"><span style="display:block; font-size:14px; font-weight:800; color:#161F40;">{{ tm.name }}</span><span style="display:block; font-size:12px; color:#595657;">{{ tm.role }}</span></span><button onClick="{{ toast.msgTeam }}" aria-label="Message" style="width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#F1F3F7; color:#0063E9;"><span class="ms" style="font-size:20px;">chat</span></button></div></sc-for>
+            </div>
+            <div style="padding:14px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.4), inset 0 1px 0 rgba(255,255,255,.12); color:#EEF2FF; display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; align-items:center; gap:8px;"><home-ai size="20" state="idle" variant="line" style="color:#00D6FF;"></home-ai><span style="font-family:'Poppins'; font-size:14.5px; font-weight:600; color:#FFFFFF;">Ask about this step</span></div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;"><sc-for list="{{ sd.asks }}" as="a" hint-placeholder-count="2"><button onClick="{{ a.go }}" style="min-height:36px; padding:0 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(127,235,255,.22); color:#DDE3F5; font-size:12.5px; font-weight:700;" style-hover="border-color:rgba(0,214,255,.6);">{{ a.label }}</button></sc-for></div>
+            </div>
+            <sc-if value="{{ sd.hasCta }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ sd.cta }}" style="display:flex; align-items:center; justify-content:center; height:52px; border-radius:14px; background:#0063E9; color:#FFFFFF; font-family:'Poppins'; font-size:15px; font-weight:600;" style-hover="background:#07448C;">{{ sd.ctaLabel }}</button>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Profile -->
+      <sc-if value="{{ profileOpen }}" hint-placeholder-val="{{ false }}">
+        <div data-panel="sheet" style="{{ profileStyle }}">
+          <div style="display:flex; align-items:center; padding:4px 12px 6px 18px;"><h2 style="flex:1; margin:0; font-family:'Poppins'; font-size:20px; font-weight:600; color:#161F40;">Profile</h2><button onClick="{{ closeProfile }}" aria-label="Close" style="width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#F1F3F7; color:#161F40;"><span class="ms">close</span></button></div>
+          <div class="noscroll" style="flex:1; min-height:0; overflow-y:auto; padding:0 16px 28px; display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; align-items:center; gap:14px; padding:14px; border-radius:18px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08);"><span style="width:56px; height:56px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9; font-family:'Poppins'; font-size:19px; font-weight:600;">JR</span><div style="flex:1;"><div style="font-family:'Poppins'; font-size:17px; font-weight:600; color:#161F40;">Jordan Reyes</div><div style="font-size:13px; color:#595657;">jordan.reyes@email.com</div></div></div>
+            <div>
+              <div style="font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin:0 4px 8px;">Your team</div>
+              <div style="border-radius:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); overflow:hidden;">
+                <sc-for list="{{ team }}" as="tm" hint-placeholder-count="2"><div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid #F1F3F7;"><span style="width:40px; height:40px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9; font-family:'Poppins'; font-size:14px; font-weight:600;">{{ tm.ini }}</span><span style="flex:1;"><span style="display:block; font-size:14px; font-weight:800; color:#161F40;">{{ tm.name }}</span><span style="display:block; font-size:12px; color:#595657;">{{ tm.role }}</span></span><button onClick="{{ toast.call }}" aria-label="Call" style="width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#F1F3F7; color:#0063E9;"><span class="ms" style="font-size:20px;">call</span></button><button onClick="{{ toast.msgTeam }}" aria-label="Message" style="width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#F1F3F7; color:#0063E9;"><span class="ms" style="font-size:20px;">chat</span></button></div></sc-for>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin:0 4px 8px;">Your numbers</div>
+              <div style="border-radius:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); overflow:hidden;">
+                <sc-for list="{{ numbers }}" as="nb" hint-placeholder-count="3"><button onClick="{{ toast.edit }}" style="display:flex; align-items:center; gap:10px; width:100%; min-height:52px; padding:0 14px; border-bottom:1px solid #F1F3F7; text-align:left;" style-hover="background:#F8F9FB;"><span style="flex:1; font-size:14px; color:#161F40;">{{ nb.k }}</span><span style="font-size:14px; font-weight:800; color:#161F40;">{{ nb.v }}</span><span class="ms" style="font-size:20px; color:#9AA1B2;">chevron_right</span></button></sc-for>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin:0 4px 8px;">Display</div>
+              <div style="padding:12px 14px; border-radius:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); display:flex; flex-direction:column; gap:8px;">
+                <span style="font-size:14px; font-weight:800; color:#161F40;">Theme</span>
+                <div role="radiogroup" aria-label="Theme" style="display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:3px; border-radius:12px; background:#F1F3F7;"><sc-for list="{{ themeOpts }}" as="o" hint-placeholder-count="2"><button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657; margin:0 4px 8px;">Notifications</div>
+              <div style="border-radius:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); overflow:hidden;">
+                <sc-for list="{{ notifs }}" as="nt" hint-placeholder-count="3"><button role="switch" aria-checked="{{ nt.on }}" onClick="{{ nt.go }}" style="display:flex; align-items:center; gap:10px; width:100%; min-height:54px; padding:0 14px; border-bottom:1px solid #F1F3F7; text-align:left;"><span style="flex:1;"><span style="display:block; font-size:14px; font-weight:700; color:#161F40;">{{ nt.k }}</span><span style="display:block; font-size:12px; color:#595657;">{{ nt.sub }}</span></span><span style="{{ nt.track }}"><span style="{{ nt.knob }}"></span></span></button></sc-for>
+              </div>
+            </div>
+            <div style="padding:14px; border-radius:16px; background:#F1F3F7; display:flex; flex-direction:column; gap:6px; font-size:11.5px; line-height:1.5; color:#595657;"><span style="font-size:12.5px; font-weight:800; color:#161F40;">Listing data &amp; licensing</span>Listings provided by Northeast Florida Multiple Listing Service, Inc. through Bayline Realty Group’s IDX program. Bayline Realty Group, 1200 Riverside Ave, Jacksonville FL · Broker Lic. CQ1047788. Harbor Lending NMLS #1839207 · Marcus Oyelaran NMLS #2210456. Equal Housing Opportunity.</div>
+            <button onClick="{{ toast.signout }}" style="height:48px; border-radius:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); color:#C2334F; font-size:14.5px; font-weight:800;">Sign out</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ flowOn }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ flowScrim }}" hint-placeholder-val="{{ false }}"><div onClick="{{ closeFlow }}" style="position:absolute; inset:0; z-index:55; background:rgba(22,31,64,.42);"></div></sc-if>
+        <sc-if value="{{ flowAside }}" hint-placeholder-val="{{ false }}">
+          <div data-panel="base" class="noscroll" style="position:absolute; left:391px; right:0; top:0; bottom:0; z-index:60; padding:62px 18px 24px; background:#F8F8F8; display:flex; flex-direction:column; gap:12px; overflow-y:auto;">
+            <div style="font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657;">{{ asideOver }}</div>
+            <div style="font-family:'Poppins'; font-size:34px; font-weight:600; letter-spacing:-1px; color:#161F40; line-height:1.1;">{{ asideBig }}</div>
+            <div style="font-size:13.5px; color:#595657; margin-top:-6px;">{{ asideSub }}</div>
+            <sc-for list="{{ asideHomes }}" as="h" hint-placeholder-count="3"><div style="display:flex; align-items:center; gap:10px; padding:8px; border-radius:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08);"><img src="{{ h.img }}" alt="" style="width:56px; height:56px; flex:none; border-radius:10px; object-fit:cover;"><span style="flex:1; min-width:0;"><span style="display:block; font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">{{ h.pay }}</span><span style="display:block; font-size:12.5px; font-weight:700; color:#161F40; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ h.street }}</span><span style="display:block; font-size:11.5px; color:#595657;">{{ h.hood }}</span><span style="display:block; margin-top:2px; font-size:10.5px; line-height:1.3; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ h.courtesy }}</span></span></div></sc-for>
+            <sc-if value="{{ asideHasRows }}" hint-placeholder-val="{{ false }}"><div style="border-radius:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); overflow:hidden;"><sc-for list="{{ asideRows }}" as="r" hint-placeholder-count="3"><div style="display:flex; justify-content:space-between; gap:12px; padding:10px 14px; border-bottom:1px solid #F1F3F7; font-size:13.5px;"><span style="color:#595657;">{{ r.k }}</span><span style="font-weight:800; color:#161F40; text-align:right;">{{ r.v }}</span></div></sc-for></div></sc-if>
+          </div>
+        </sc-if>
+        <div data-panel="sheet" style="{{ flowStyle }}">
+          <div style="flex:none; display:flex; align-items:center; gap:8px; padding:0 10px 8px;">
+            <span style="width:40px; height:40px; flex:none;"><sc-if value="{{ flowHasBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ flowBack }}" aria-label="Back" style="width:40px; height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; color:#0063E9;" style-hover="background:#EEF3FC;"><span class="ms" style="font-size:20px;">arrow_back_ios_new</span></button></sc-if></span>
+            <div style="flex:1; min-width:0; text-align:center; font-size:13px; font-weight:800; color:#595657;">{{ flowStepTxt }}</div>
+            <button onClick="{{ closeFlow }}" aria-label="Close" style="width:40px; height:40px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#F1F3F7; color:#161F40;" style-hover="background:#E6E9EF;"><span class="ms">close</span></button>
+          </div>
+          <sc-if value="{{ flowHasProg }}" hint-placeholder-val="{{ false }}"><div style="flex:none; height:4px; margin:0 18px 8px; border-radius:4px; background:#E6E9EF; overflow:hidden;"><div style="height:100%; border-radius:4px; background:#0063E9; width:{{ flowPct }}; transition:width .3s cubic-bezier(.2,.8,.2,1);"></div></div></sc-if>
+          <div class="noscroll" style="flex:1; min-height:0; overflow-y:auto; padding:6px 18px 24px; display:flex; flex-direction:column; gap:18px;">
+            <div><h2 style="margin:0; font-family:'Poppins'; font-size:24px; font-weight:600; letter-spacing:-.6px; color:#161F40; text-wrap:pretty;">{{ flowTitle }}</h2><sc-if value="{{ flowHasSub }}" hint-placeholder-val="{{ true }}"><p style="margin:4px 0 0; font-size:14px; line-height:1.5; color:#595657; text-wrap:pretty;">{{ flowSub }}</p></sc-if></div>
+            <sc-if value="{{ flowHasAi }}" hint-placeholder-val="{{ false }}"><div style="display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.4), inset 0 1px 0 rgba(255,255,255,.12); color:#EEF2FF;"><home-ai size="20" state="idle" variant="line" style="color:#00D6FF; flex:none;"></home-ai><span style="font-size:13.5px; line-height:1.5; color:#DDE3F5;">{{ flowAiText }}</span></div></sc-if>
+            <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;"><span style="font-size:14.5px; font-weight:800; color:#161F40;">{{ g.title }}</span><span style="font-family:'Poppins'; font-size:15px; font-weight:600; color:#0063E9;">{{ g.valLabel }}</span></div>
+                <sc-if value="{{ g.hasSub }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px; line-height:1.45; color:#595657; margin-top:-6px;">{{ g.sub }}</div></sc-if>
+                <sc-if value="{{ g.isChips }}" hint-placeholder-val="{{ true }}"><div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="4"><button role="{{ g.role }}" aria-checked="{{ o.on }}" onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div></sc-if>
+                <sc-if value="{{ g.isSeg }}" hint-placeholder-val="{{ false }}"><div role="radiogroup" aria-label="{{ g.title }}" style="display:flex; gap:2px; padding:3px; border-radius:12px; background:#F1F3F7;"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div></sc-if>
+                <sc-if value="{{ g.isSlider }}" hint-placeholder-val="{{ false }}"><input type="range" aria-label="{{ g.title }}" min="{{ g.min }}" max="{{ g.max }}" step="{{ g.step }}" value="{{ g.val }}" onChange="{{ g.onRange }}" style="width:100%; height:28px; margin:0; accent-color:#0063E9;"><div style="display:flex; justify-content:space-between; margin-top:-6px; font-size:11.5px; font-weight:600; color:#595657;"><span>{{ g.minLabel }}</span><span>{{ g.maxLabel }}</span></div></sc-if>
+                <sc-if value="{{ g.isCards }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; gap:8px;"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="3"><button role="checkbox" aria-checked="{{ o.on }}" onClick="{{ o.go }}" style="{{ o.style }}"><img src="{{ o.img }}" alt="" style="width:56px; height:56px; flex:none; border-radius:10px; object-fit:cover;"><span style="flex:1; min-width:0; text-align:left;"><span style="display:block; font-size:14px; font-weight:800; color:#161F40; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ o.label }}</span><span style="display:block; font-size:12px; color:#595657;">{{ o.sub }}</span><span style="display:block; margin-top:2px; font-size:10.5px; line-height:1.3; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ o.courtesy }}</span></span><span class="{{ o.checkCls }}" style="font-size:24px; color:{{ o.checkColor }};">{{ o.checkIcon }}</span></button></sc-for></div></sc-if>
+                <sc-if value="{{ g.isText }}" hint-placeholder-val="{{ false }}"><label style="display:block; padding:12px 14px; border-radius:14px; background:#FFFFFF; border:1.5px solid #D6DCE6;"><span class="sr">{{ g.title }}</span><textarea value="{{ g.val }}" onChange="{{ g.onText }}" rows="6" style="display:block; width:100%; border:0; outline:0; resize:none; background:transparent; font:inherit; font-size:15px; line-height:1.5; color:#161F40;"></textarea></label></sc-if>
+              </div>
+            </sc-for>
+            <sc-if value="{{ flowHasResult }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:18px; border-radius:18px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); display:flex; flex-direction:column; gap:4px;">
+                <div style="font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#595657;">{{ resOver }}</div>
+                <div style="font-family:'Poppins'; font-size:34px; font-weight:600; letter-spacing:-1px; color:#161F40; line-height:1.15;">{{ resBig }}</div>
+                <div style="font-size:13.5px; line-height:1.5; color:#595657;">{{ resSub }}</div>
+              </div>
+              <sc-if value="{{ flowHasRows }}" hint-placeholder-val="{{ false }}"><div style="border-radius:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); overflow:hidden;"><sc-for list="{{ resRows }}" as="r" hint-placeholder-count="3"><div style="display:flex; justify-content:space-between; gap:12px; padding:10px 14px; border-bottom:1px solid #F1F3F7; font-size:13.5px;"><span style="color:#595657;">{{ r.k }}</span><span style="font-weight:800; color:#161F40; text-align:right;">{{ r.v }}</span></div></sc-for></div></sc-if>
+            </sc-if>
+            <sc-if value="{{ flowHasHomes }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; gap:8px;"><sc-for list="{{ flowHomes }}" as="h" hint-placeholder-count="3"><div style="display:flex; align-items:center; gap:10px; padding:8px; border-radius:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08);"><img src="{{ h.img }}" alt="" style="width:56px; height:56px; flex:none; border-radius:10px; object-fit:cover;"><span style="flex:1; min-width:0;"><span style="display:block; font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40;">{{ h.pay }}</span><span style="display:block; font-size:12.5px; font-weight:700; color:#161F40; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ h.street }}</span><span style="display:block; font-size:11.5px; color:#595657;">{{ h.hood }}</span><span style="display:block; margin-top:2px; font-size:10.5px; line-height:1.3; color:#595657; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ h.courtesy }}</span></span></div></sc-for></div></sc-if>
+            <sc-if value="{{ flowHasNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px; line-height:1.5; color:#595657; text-wrap:pretty;">{{ flowNote }}</div></sc-if>
+          </div>
+          <div style="flex:none; display:flex; gap:8px; padding:12px 16px 28px; border-top:1px solid #EEEEEE; background:#F8F8F8;">
+            <sc-if value="{{ flowHasSec }}" hint-placeholder-val="{{ false }}"><button onClick="{{ flowSec }}" style="height:52px; padding:0 18px; border-radius:14px; background:#FFFFFF; border:1px solid #D6DCE6; color:#161F40; font-size:14.5px; font-weight:800;" style-hover="background:#F1F3F7;">{{ flowSecLabel }}</button></sc-if>
+            <button onClick="{{ flowNext }}" aria-disabled="{{ flowDisabled }}" style="{{ flowCtaStyle }}">{{ flowCta }}</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ welcomeOn }}" hint-placeholder-val="{{ false }}">
+        <div data-panel="base" role="dialog" aria-modal="true" aria-label="Welcome to HOMAi" onPointerDown="{{ wDown }}" style="position:absolute; inset:0; z-index:65; background:#F8F8F8; touch-action:pan-y;">
+          <div style="{{ wIllStyle }}">
+<sc-if value="{{ wIs0 }}" hint-placeholder-val="{{ true }}"><div style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+              <div aria-hidden="true" style="position:absolute; width:320px; height:320px; border-radius:999px; background:radial-gradient(circle, rgba(0,214,255,.20) 0%, rgba(0,99,233,.07) 45%, rgba(0,99,233,0) 70%);"></div>
+              <div style="position:relative; width:340px; height:{{ wStageH }}; transform:scale({{ wSc }}); transform-origin:center; transition:transform .3s cubic-bezier(.2,.8,.2,1);">
+<div data-anim="1" style="position:absolute; left:118px; top:{{ wT.t66 }}; animation:bjPop .7s cubic-bezier(.2,.8,.2,1) 0s both;"><div style="width:104px; height:104px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.4), 0 10px 24px rgba(4,8,22,.22), inset 0 1px 0 rgba(255,255,255,.12); transition:transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="transform:scale(1.05) rotate(-4deg);"><home-ai size="66" state="{{ wFace }}" variant="line" style="color:#00D6FF;"></home-ai></div></div>
+<div data-anim="1" style="position:absolute; left:0; right:0; top:{{ wT.t184 }}; display:flex; justify-content:center; animation:bjIn .6s cubic-bezier(.2,.8,.2,1) .4s both;"><div style="position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; padding:9px 16px; border-radius:14px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10);"><span aria-hidden="true" style="position:absolute; top:-6px; left:50%; width:12px; height:12px; margin-left:-6px; transform:rotate(45deg); background:#FFFFFF; border-left:1px solid rgba(34,30,31,.05); border-top:1px solid rgba(34,30,31,.05);"></span><span style="position:relative; font-family:'Poppins'; font-size:15px; font-weight:600; color:#161F40; white-space:nowrap;">Hi, I’m HOMAi!</span><span style="position:relative; display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:800; color:#0063E9;"><span class="ms" style="font-size:15px;">volume_up</span>hoe•may</span></div></div>
+<div data-anim="1" style="position:absolute; right:180px; top:{{ wT.t14 }}; animation:bjIn .55s cubic-bezier(.2,.8,.2,1) 0.7s both;"><div style="display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 9px 0 5px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:11px; font-weight:800; color:#161F40; white-space:nowrap; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="width:20px; height:20px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9;"><span class="ms" style="font-size:13px;">home_work</span></span>Finds homes</div></div>
+<div data-anim="1" style="position:absolute; right:230px; top:{{ wT.t70 }}; animation:bjFromL .55s cubic-bezier(.2,.8,.2,1) 0.82s both;"><div style="display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 9px 0 5px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:11px; font-weight:800; color:#161F40; white-space:nowrap; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="width:20px; height:20px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9;"><span class="ms" style="font-size:13px;">calculate</span></span>Does the math</div></div>
+<div data-anim="1" style="position:absolute; right:230px; top:{{ wT.t118 }}; animation:bjFromL .55s cubic-bezier(.2,.8,.2,1) 0.94s both;"><div style="display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 9px 0 5px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:11px; font-weight:800; color:#161F40; white-space:nowrap; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="width:20px; height:20px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9;"><span class="ms" style="font-size:13px;">compare</span></span>Compares</div></div>
+<div data-anim="1" style="position:absolute; left:180px; top:{{ wT.t14 }}; animation:bjIn .55s cubic-bezier(.2,.8,.2,1) 0.76s both;"><div style="display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 9px 0 5px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:11px; font-weight:800; color:#161F40; white-space:nowrap; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="width:20px; height:20px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9;"><span class="ms" style="font-size:13px;">event</span></span>Books tours</div></div>
+<div data-anim="1" style="position:absolute; left:230px; top:{{ wT.t70 }}; animation:bjFromR .55s cubic-bezier(.2,.8,.2,1) 0.88s both;"><div style="display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 9px 0 5px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:11px; font-weight:800; color:#161F40; white-space:nowrap; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="width:20px; height:20px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9;"><span class="ms" style="font-size:13px;">forum</span></span>Answers Qs</div></div>
+<div data-anim="1" style="position:absolute; left:230px; top:{{ wT.t118 }}; animation:bjFromR .55s cubic-bezier(.2,.8,.2,1) 1s both;"><div style="display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 9px 0 5px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:11px; font-weight:800; color:#161F40; white-space:nowrap; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="width:20px; height:20px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9;"><span class="ms" style="font-size:13px;">groups</span></span>Loops in Dana</div></div>
+</div></div></sc-if>
+<sc-if value="{{ wIs1 }}" hint-placeholder-val="{{ false }}"><div style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+              <div aria-hidden="true" style="position:absolute; width:320px; height:320px; border-radius:999px; background:radial-gradient(circle, rgba(0,214,255,.20) 0%, rgba(0,99,233,.07) 45%, rgba(0,99,233,0) 70%);"></div>
+              <div style="position:relative; width:340px; height:{{ wStageH }}; transform:scale({{ wSc }}); transform-origin:center; transition:transform .3s cubic-bezier(.2,.8,.2,1);"><sc-if value="{{ wvIdle }}" hint-placeholder-val="{{ true }}">
+<div data-anim="1" style="position:absolute; right:6px; top:{{ wT.t6 }}; animation:bjFromR 0.6s cubic-bezier(.2,.8,.2,1) 0s both;"><div style="max-width:230px; padding:10px 14px; border-radius:18px 18px 4px 18px; background:#0063E9; color:#FFFFFF; font-size:13.5px; line-height:1.4; box-shadow:0 6px 16px rgba(0,99,233,.28);">Can I afford a yard on $2,300 a month?</div></div>
+<div data-anim="1" style="position:absolute; left:6px; top:{{ wT.t68 }}; animation:bjFromL 0.6s cubic-bezier(.2,.8,.2,1) 0.45s both;"><div style="width:290px; padding:12px; border-radius:4px 18px 18px 18px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.4), 0 10px 24px rgba(4,8,22,.22), inset 0 1px 0 rgba(255,255,255,.12); color:#DDE3F5;"><div style="display:flex; align-items:center; gap:6px; margin-bottom:6px; font-size:11.5px; font-weight:800; color:#7FEBFF;"><home-ai size="15" state="answering" variant="line" style="color:#00D6FF;"></home-ai>HOMAi</div><div style="font-size:13px; line-height:1.45;">Yes! 5 homes with a yard fit your budget. This one’s closest to work:</div>
+  <div style="display:flex; gap:10px; margin-top:10px; padding:8px; border-radius:12px; background:rgba(255,255,255,.07); border:1px solid rgba(127,235,255,.2); transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-2px); border-color:rgba(0,214,255,.6);"><img src="{{ wImgA }}" alt="" style="width:62px; height:52px; border-radius:8px; object-fit:cover;"><span style="flex:1; min-width:0;"><span style="display:block; font-family:'Poppins'; font-size:14px; font-weight:600; color:#FFFFFF;">$2,190/mo</span><span style="display:block; font-size:11.5px; color:#B9C3E3;">1428 Silver St · 3 bd · yard</span><span style="display:inline-flex; align-items:center; gap:3px; margin-top:3px; font-size:10.5px; font-weight:800; color:#7FEBFF;"><span class="ms" style="font-size:12px;">schedule</span>8 min to work</span></span></div>
+  <div style="margin-top:6px; font-size:10px; color:#B9C3E3;">Courtesy of Coastal Key Realty</div></div></div>
+<div data-anim="1" style="position:absolute; left:6px; top:{{ wT.t278 }}; animation:bjIn 0.6s cubic-bezier(.2,.8,.2,1) 0.9s both;"><div style="display:flex; gap:6px;"><div style="display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px 0 8px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:12.5px; font-weight:800; color:#161F40; white-space:nowrap; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-3px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="width:22px; height:22px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9;"><span class="ms" style="font-size:15px;">bolt</span></span>Lowest payment?</div></div></div>
+</sc-if><sc-if value="{{ wvActive }}" hint-placeholder-val="{{ false }}">
+<div data-anim="1" style="position:absolute; right:6px; top:0; animation:bjFromR .4s cubic-bezier(.2,.8,.2,1) 0s both;"><div style="max-width:310px; padding:8px 14px; border-radius:18px 18px 4px 18px; background:#0063E9; color:#FFFFFF; font-size:13.5px; line-height:1.4; box-shadow:0 6px 16px rgba(0,99,233,.28);"><span style="display:flex; align-items:center; gap:4px; margin-bottom:2px; font-size:10.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.8);"><span class="ms" style="font-size:13px;">mic</span>{{ wvHeardLabel }}</span>{{ wvHeard }}<sc-if value="{{ wvListening }}" hint-placeholder-val="{{ false }}"><span data-anim="1" style="display:inline-block; width:2px; height:15px; margin-left:2px; vertical-align:-2px; background:#FFFFFF; animation:bjBlink 1s steps(2) infinite;"></span></sc-if></div></div>
+<sc-if value="{{ wvShowCard }}" hint-placeholder-val="{{ false }}">
+<div data-anim="1" style="position:absolute; left:6px; right:6px; top:{{ wT.t62 }}; animation:bjIn .45s cubic-bezier(.2,.8,.2,1) 0s both;"><div style="padding:10px 12px; border-radius:4px 18px 18px 18px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.4), 0 10px 24px rgba(4,8,22,.22), inset 0 1px 0 rgba(255,255,255,.12); color:#DDE3F5;">
+  <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px; font-size:11.5px; font-weight:800; color:#7FEBFF;"><home-ai size="16" state="{{ wvFace }}" variant="line" style="color:#00D6FF;"></home-ai>HOMAi<span style="margin-left:auto; font-size:11px; font-weight:700; color:#B9C3E3;">{{ wvStatus }}</span></div>
+  <div style="display:flex; flex-direction:column; gap:3px;"><sc-for list="{{ wvSteps }}" as="x" hint-placeholder-count="3">
+    <div data-anim="1" style="display:flex; align-items:center; gap:10px; min-height:28px; padding:3px 8px; border-radius:10px; background:rgba(255,255,255,.05); animation:bjIn .35s cubic-bezier(.2,.8,.2,1) 0s both;">
+      <span style="width:24px; height:24px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; background:rgba(0,214,255,.14); color:#7FEBFF;"><span class="ms" style="font-size:15px;">{{ x.icon }}</span></span>
+      <span style="flex:1; min-width:0;"><span style="display:block; font-size:12.5px; font-weight:800; color:#FFFFFF;">{{ x.label }}</span><span style="display:block; font-size:11px; color:#B9C3E3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ x.sub }}</span></span>
+      <sc-if value="{{ x.done }}" hint-placeholder-val="{{ false }}"><span data-anim="1" class="ms fill" style="font-size:20px; color:#00D6FF; animation:bjPop .35s cubic-bezier(.2,.8,.2,1) 0s both;">check_circle</span></sc-if>
+      <sc-if value="{{ x.busy }}" hint-placeholder-val="{{ true }}"><span data-anim="1" class="ms" style="font-size:18px; color:#7FEBFF; animation:bjSpin .8s linear infinite;">progress_activity</span></sc-if>
+    </div></sc-for></div>
+  <sc-if value="{{ wvSms }}" hint-placeholder-val="{{ false }}"><div data-anim="1" style="display:flex; gap:8px; margin-top:6px; padding:6px 10px; border-radius:12px; background:#FFFFFF; color:#161F40; animation:bjIn .4s cubic-bezier(.2,.8,.2,1) 0s both;"><span style="width:24px; height:24px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#E8F6EA; color:#2F6E37; font-family:'Poppins'; font-size:11px; font-weight:600;">RB</span><span style="flex:1; min-width:0; font-size:11.5px; line-height:1.35; color:#333333;"><b style="color:#161F40;">To Rebecca · Text</b><br>Jordan shared 5 homes with you: afordal.com/s/jr5</span></div></sc-if>
+</div></div>
+</sc-if></sc-if><div style="position:absolute; right:6px; top:{{ wT.t275 }}; z-index:4;"><button type="button" onPointerDown="{{ wvDown }}" onPointerUp="{{ wvUp }}" onPointerLeave="{{ wvUp }}" onKeyDown="{{ wvKey }}" aria-label="{{ wvMicLabel }}" aria-pressed="{{ wvPressed }}" style="{{ wvMicStyle }}" style-hover="transform:translateY(-2px); box-shadow:0 8px 20px rgba(22,31,64,.3);"><span class="ms" style="font-size:19px; color:#00D6FF;">mic</span><span style="display:flex; align-items:center; gap:2px; height:18px;"><sc-if value="{{ wvListening }}" hint-placeholder-val="{{ false }}"><span data-anim="1" style="width:3px; height:8px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .45s ease-in-out 0.00s infinite alternate both;"></span><span data-anim="1" style="width:3px; height:14px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .45s ease-in-out 0.06s infinite alternate both;"></span><span data-anim="1" style="width:3px; height:18px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .45s ease-in-out 0.12s infinite alternate both;"></span><span data-anim="1" style="width:3px; height:11px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .45s ease-in-out 0.18s infinite alternate both;"></span><span data-anim="1" style="width:3px; height:16px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .45s ease-in-out 0.24s infinite alternate both;"></span><span data-anim="1" style="width:3px; height:9px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .45s ease-in-out 0.30s infinite alternate both;"></span><span data-anim="1" style="width:3px; height:13px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .45s ease-in-out 0.36s infinite alternate both;"></span></sc-if><sc-if value="{{ wvNotListening }}" hint-placeholder-val="{{ true }}"><span data-anim="1" style="width:3px; height:8px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .7s ease-in-out 1.60s 4 alternate both;"></span><span data-anim="1" style="width:3px; height:14px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .7s ease-in-out 1.68s 4 alternate both;"></span><span data-anim="1" style="width:3px; height:18px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .7s ease-in-out 1.76s 4 alternate both;"></span><span data-anim="1" style="width:3px; height:11px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .7s ease-in-out 1.84s 4 alternate both;"></span><span data-anim="1" style="width:3px; height:16px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .7s ease-in-out 1.92s 4 alternate both;"></span><span data-anim="1" style="width:3px; height:9px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .7s ease-in-out 2.00s 4 alternate both;"></span><span data-anim="1" style="width:3px; height:13px; border-radius:3px; background:#00D6FF; transform-origin:center; animation:bjWave .7s ease-in-out 2.08s 4 alternate both;"></span></sc-if></span>{{ wvMicLabel }}</button></div></div></div></sc-if>
+<sc-if value="{{ wIs2 }}" hint-placeholder-val="{{ false }}"><div style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+              <div aria-hidden="true" style="position:absolute; width:320px; height:320px; border-radius:999px; background:radial-gradient(circle, rgba(0,214,255,.20) 0%, rgba(0,99,233,.07) 45%, rgba(0,99,233,0) 70%);"></div>
+              <div style="position:relative; width:340px; height:{{ wStageH }}; transform:scale({{ wSc }}); transform-origin:center; transition:transform .3s cubic-bezier(.2,.8,.2,1);">
+<div data-anim="1" style="position:absolute; left:24px; top:{{ wT.t14 }}; animation:bjIn 0.6s cubic-bezier(.2,.8,.2,1) 0.30s both;"><div style="width:230px; border-radius:18px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-3px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><img src="{{ wImgA }}" alt="" style="display:block; width:100%; height:84px; object-fit:cover;"><div style="padding:10px 12px;"><div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Poppins'; font-size:18px; font-weight:600; color:#161F40;">$2,190/mo</span><span style="font-size:11.5px; color:#595657;">$268,000</span></div><div style="font-size:12px; font-weight:800; color:#2F6E37;">$110 under your target</div><div style="font-size:10.5px; color:#595657; margin-top:2px;">Courtesy of Coastal Key Realty</div></div></div></div>
+<div data-anim="1" style="position:absolute; left:196px; top:0; animation:bjDrop 0.7s cubic-bezier(.2,.8,.2,1) 0.80s both;"><div style="display:flex; flex-direction:column; align-items:center;"><span style="height:30px; padding:0 12px; display:flex; align-items:center; border-radius:999px; background:#0063E9; border:2px solid #FFFFFF; color:#FFFFFF; font-family:'Poppins'; font-size:13px; font-weight:600; box-shadow:0 6px 14px rgba(0,99,233,.35);">$2,190</span><span style="width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:7px solid #0063E9;"></span></div></div>
+<div data-anim="1" style="position:absolute; left:100px; top:{{ wT.t182 }}; animation:bjFromR 0.6s cubic-bezier(.2,.8,.2,1) 1.05s both;"><div style="width:236px; padding:12px 14px; border-radius:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-3px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800; color:#595657;"><span>YOUR TARGET</span><span style="color:#161F40;">$2,300/mo</span></div>
+  <div style="position:relative; height:10px; margin:8px 0 6px; border-radius:10px; background:#EEEEEE; overflow:hidden;"><div data-anim="1" style="position:absolute; left:0; top:0; bottom:0; width:95%; border-radius:10px; background:linear-gradient(90deg,#1578FF,#00D6FF); transform-origin:left; animation:bjFill .9s cubic-bezier(.2,.8,.2,1) 1.30s both;"></div></div>
+  <div style="display:flex; gap:10px; font-size:11px; color:#595657;"><span><b style="color:#161F40;">$1,612</b> loan</span><span><b style="color:#161F40;">$342</b> taxes</span><span><b style="color:#161F40;">$236</b> insurance</span></div></div></div>
+<div data-anim="1" style="position:absolute; left:0; top:{{ wT.t278 }}; animation:bjFromL 0.6s cubic-bezier(.2,.8,.2,1) 1.35s both;"><div style="display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px 0 8px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:12.5px; font-weight:800; color:#161F40; white-space:nowrap; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-3px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="width:22px; height:22px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9;"><span class="ms" style="font-size:15px;">swap_horiz</span></span>Assumable 4.25%</div></div>
+<div data-anim="1" style="position:absolute; left:256px; top:{{ wT.t92 }}; animation:bjPop .6s cubic-bezier(.2,.8,.2,1) 0s both;"><div data-anim="1" style="animation:bjConduct 2.2s cubic-bezier(.2,.8,.2,1) .35s both;"><div style="display:flex; transition:transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="transform:scale(1.08) rotate(-6deg);"><home-ai size="80" state="answering" variant="line" style="color:#0063E9;"></home-ai></div></div></div></div></div></sc-if>
+<sc-if value="{{ wIs3 }}" hint-placeholder-val="{{ false }}"><div style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+              <div aria-hidden="true" style="position:absolute; width:320px; height:320px; border-radius:999px; background:radial-gradient(circle, rgba(0,214,255,.20) 0%, rgba(0,99,233,.07) 45%, rgba(0,99,233,0) 70%);"></div>
+              <div style="position:relative; width:340px; height:{{ wStageH }}; transform:scale({{ wSc }}); transform-origin:center; transition:transform .3s cubic-bezier(.2,.8,.2,1);">
+<div data-anim="1" role="button" tabindex="0" aria-pressed="{{ wSavedAx }}" aria-label="Save Silver St" onClick="{{ wSaveA }}" style="position:absolute; left:12px; top:{{ wT.t20 }}; cursor:pointer; animation:bjFromL 0.6s cubic-bezier(.2,.8,.2,1) 0s both;"><div style="transform:rotate(-5deg);"><div style="width:150px; border-radius:16px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-3px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><img src="{{ wImgA }}" alt="" style="display:block; width:100%; height:86px; object-fit:cover;"><div style="padding:8px 10px;"><div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">$2,190/mo</div><div style="font-size:10.5px; color:#595657;">Silver St · Coastal Key</div></div></div></div></div>
+<div data-anim="1" role="button" tabindex="0" aria-pressed="{{ wSavedBx }}" aria-label="Save Kingsbury" onClick="{{ wSaveB }}" style="position:absolute; left:150px; top:{{ wT.t30 }}; cursor:pointer; animation:bjFromR 0.6s cubic-bezier(.2,.8,.2,1) 0.15s both;"><div style="transform:rotate(4deg);"><div style="width:150px; border-radius:16px; overflow:hidden; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-3px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><img src="{{ wImgB }}" alt="" style="display:block; width:100%; height:86px; object-fit:cover;"><div style="padding:8px 10px;"><div style="font-family:'Poppins'; font-size:14px; font-weight:600; color:#161F40;">$2,310/mo</div><div style="font-size:10.5px; color:#595657;">Kingsbury · Riverbend</div></div></div></div></div>
+<div data-anim="1" style="position:absolute; left:{{ wHx }}; top:{{ wHy }}; z-index:3; pointer-events:none; transition:left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1); animation:bjPop .6s cubic-bezier(.2,.8,.2,1) .8s both;"><span style="width: 38px; height: 38px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-shadow: 0 4px 12px rgba(0,0,0,.16); color: #E14664; transition: transform .35s cubic-bezier(.34,1.56,.64,1); transform: scale({{ wHs }}); position: absolute; top: -10px; left: 9px"><span class="{{ wHeartCls }}" style="font-size:22px;">favorite</span></span></div>
+<div data-anim="1" style="position:absolute; left:118px; top:{{ wT.t178 }}; animation:bjPop 0.6s cubic-bezier(.2,.8,.2,1) 0.7s both;"><div style="display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px 0 8px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:12.5px; font-weight:800; color:#161F40; white-space:nowrap; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-3px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="width:22px; height:22px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9;"><span class="ms" style="font-size:15px;">compare</span></span>Compare 2</div></div>
+<div data-anim="1" style="position:absolute; left:4px; top:{{ wT.t222 }}; animation:bjFromL 0.6s cubic-bezier(.2,.8,.2,1) 0.9s both;"><div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-3px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="width:40px; flex:none; border-radius:10px; overflow:hidden; text-align:center; border:1px solid #EEEEEE;"><span style="display:block; background:#E76F51; color:#FFFFFF; font-size:9.5px; font-weight:800; line-height:14px;">SAT</span><span style="display:block; font-family:'Poppins'; font-size:16px; font-weight:600; color:#161F40; line-height:22px;">3</span></span><span><span style="display:block; font-size:12.5px; font-weight:800; color:#161F40; white-space:nowrap;">Tour · 10 AM</span><span style="display:block; font-size:11px; color:#595657; white-space:nowrap;">2 homes</span></span></div></div>
+<div data-anim="1" style="position:absolute; right:4px; top:{{ wT.t222 }}; animation:bjFromR 0.6s cubic-bezier(.2,.8,.2,1) 1.05s both;"><div style="display:flex; align-items:center; gap:8px; padding:8px 12px 8px 8px; border-radius:16px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 2px 6px rgba(0,0,0,.10); transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1);" style-hover="transform:translateY(-3px); box-shadow:0 6px 16px rgba(0,0,0,.16);"><span style="display:flex;"><span style="width:32px; height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#EEF3FC; color:#0063E9; font-family:'Poppins'; font-size:11.5px; font-weight:600; border:2px solid #FFFFFF;">DW</span><span style="width:32px; height:32px; margin-left:-8px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#161F40; color:#FFFFFF; font-family:'Poppins'; font-size:11.5px; font-weight:600; border:2px solid #FFFFFF;">MO</span></span><span style="font-size:11px; line-height:1.3; color:#595657;"><b style="display:block; font-size:12px; color:#161F40;">Dana &amp; Marcus</b>Agent · Loan officer</span></div></div>
+<sc-if value="{{ wNoSave }}" hint-placeholder-val="{{ true }}"><div data-anim="1" style="position:absolute; left:44px; top:{{ wT.t284 }}; animation:bjIn 0.6s cubic-bezier(.2,.8,.2,1) 1.35s both;"><div style="display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.4), 0 10px 24px rgba(4,8,22,.22), inset 0 1px 0 rgba(255,255,255,.12); color:#DDE3F5; font-size:12px; white-space:nowrap;"><home-ai size="16" state="success" variant="line" style="color:#00D6FF;"></home-ai><span><b style="color:#FFFFFF;">Dana:</b> Saturday works! See you at 10.</span></div></div></sc-if><sc-if value="{{ wSavedA }}" hint-placeholder-val="{{ false }}"><div data-anim="1" style="position:absolute; left:0; right:0; top:{{ wT.t278 }}; display:flex; justify-content:center; animation:bjIn .45s cubic-bezier(.2,.8,.2,1) 0s both;"><div style="display:flex; align-items:center; gap:8px; padding:8px 14px 8px 10px; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.5), 0 0 18px rgba(0,214,255,.35), inset 0 1px 0 rgba(255,255,255,.12); color:#DDE3F5; font-size:12px; white-space:nowrap;"><home-ai size="22" state="success" variant="line" style="color:#00D6FF;"></home-ai><span><b style="color:#FFFFFF;">Saved Silver St</b> to your favorites. I’ll watch for price drops.</span></div></div></sc-if><sc-if value="{{ wSavedB }}" hint-placeholder-val="{{ false }}"><div data-anim="1" style="position:absolute; left:0; right:0; top:{{ wT.t278 }}; display:flex; justify-content:center; animation:bjIn .45s cubic-bezier(.2,.8,.2,1) 0s both;"><div style="display:flex; align-items:center; gap:8px; padding:8px 14px 8px 10px; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%), radial-gradient(110% 80% at 0% 0%, rgba(0,214,255,.22), rgba(0,214,255,0) 62%), radial-gradient(90% 80% at 100% 100%, rgba(0,99,233,.30), rgba(0,99,233,0) 60%), #0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.5), 0 0 18px rgba(0,214,255,.35), inset 0 1px 0 rgba(255,255,255,.12); color:#DDE3F5; font-size:12px; white-space:nowrap;"><home-ai size="22" state="success" variant="line" style="color:#00D6FF;"></home-ai><span><b style="color:#FFFFFF;">Saved Kingsbury</b> to your favorites. I’ll watch for price drops.</span></div></div></sc-if></div></div></sc-if>
+          </div>
+          <div style="{{ wCopyStyle }}">
+            <div role="tablist" aria-label="Welcome pages" style="display:flex; justify-content:center; gap:6px;"><sc-for list="{{ wDots }}" as="d" hint-placeholder-count="4"><button role="tab" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}" style="{{ d.style }}"></button></sc-for></div>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+              <div style="font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#0063E9;">{{ wOver }}</div>
+              <h1 style="margin:0; font-family:'Poppins'; font-size:28px; font-weight:600; letter-spacing:-.8px; line-height:1.15; color:#161F40; text-wrap:pretty;">{{ wTitle }}</h1>
+              <p style="margin:0; font-size:15px; line-height:1.55; color:#595657; text-wrap:pretty;">{{ wBody }}</p>
+              <sc-if value="{{ wIs0 }}" hint-placeholder-val="{{ true }}"><div style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:#595657;"><span class="ms" style="font-size:16px; color:#66C770;">verified_user</span>Uses only the numbers you share</div></sc-if>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px; margin-top:auto;">
+              <div style="display:flex; gap:8px;">
+                <sc-if value="{{ wNotLast }}" hint-placeholder-val="{{ true }}"><button onClick="{{ wSkip }}" style="height:52px; padding:0 18px; border-radius:14px; color:#595657; font-size:14.5px; font-weight:800;" style-hover="background:#F1F3F7;">Skip</button></sc-if>
+                <button onClick="{{ wNext }}" style="flex:1; height:52px; border-radius:14px; background:#0063E9; color:#FFFFFF; font-family:'Poppins'; font-size:15px; font-weight:600; box-shadow:0 8px 24px rgba(108,154,208,.32);" style-hover="background:#07448C;" style-active="transform:scale(.98);">{{ wCta }}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="{{ toastStyle }}"><span class="ms" style="font-size:18px; color:#7FEBFF;">check_circle</span>{{ toastMsg }}</div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;phone&quot;,&quot;duo&quot;],&quot;default&quot;:&quot;phone&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;},&quot;visit&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;first&quot;,&quot;returning&quot;,&quot;action&quot;,&quot;progress&quot;,&quot;pending&quot;],&quot;default&quot;:&quot;returning&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;User&quot;}}">
+const RAW = [
+  ['l1',268000,2190,'1428 Silver St','Springfield','3 bd · 2 ba · 1,410 sqft · built 1948','Near your rent','trending_flat',94,'1572120360610-d971b9d7767c','8 min',['Estimated payment within $110 of your rent','Fenced back yard, 0.19 acre','Renovated kitchen, no carpet'],['One bathroom is original','No garage, carport only'],30.3455,-81.6572,'A 1948 Springfield bungalow with original heart pine floors, a renovated galley kitchen, and a fully fenced back yard. Walkable to Klutho Park and the Main Street corridor.','Coastal Key Realty','2418833'],
+  ['l2',289000,2310,'2117 Kingsbury St','Murray Hill','3 bd · 2 ba · 1,545 sqft · built 1954','More yard','yard',88,'1480074568708-e7b720bb3f09','14 min',['Quarter-acre lot, largest in your range','Tile and hardwood throughout','14 minutes from downtown'],['No fence on the west line','Kitchen is dated'],30.3040,-81.7080,'Mid-century block home on a deep 0.25-acre lot in Murray Hill, two blocks from Edgewood Avenue. Room for a garden, a workshop, or both.','Riverbend Properties','2417290'],
+  ['l3',255000,2050,'8842 Sanchez Rd','Arlington','3 bd · 2 ba · 1,380 sqft · built 1966','Assumable 4.25%','swap_horiz',91,'1574259392081-dbe3c19cd15e','18 min',['Seller has an assumable VA loan at 4.25%','Payment $250 under your rent','Two-car garage'],['Assumption needs about $46,000 more cash','18 minutes from downtown'],30.3390,-81.5760,'Brick ranch on a quiet Arlington street with mature oaks, a fenced yard and a two-car garage. The seller’s VA loan can be assumed at 4.25%.','First Coast Homes','2419104'],
+  ['l4',242500,1960,'11274 Pine Estates Dr','Westside','3 bd · 2 ba · 1,300 sqft · built 2001','USDA eligible','agriculture',83,'1722020287826-130aac89df7b','28 min',['USDA financing means $0 down here','Lowest payment that fits your must-haves','Newer roof and HVAC'],['28-minute commute','Fewer shops nearby'],30.2560,-81.7700,'Half-acre lot on the Westside with a newer roof and HVAC. USDA eligible, so you could buy with no down payment.','Westside Realty Group','2416652'],
+  ['l5',349900,2780,'5310 Ortega Farms Blvd','Ortega','4 bd · 2 ba · 1,920 sqft · pool','Stretch option','trending_up',71,'1492889971304-ac16ab4a4a5a','12 min',['The extra bedroom and pool you mentioned','Top-rated schools in your area'],['$480/month above your comfortable payment','Pool upkeep adds about $180/month'],30.2650,-81.7180,'Four-bedroom Ortega home with a screened pool and a big kitchen, close to top-rated schools.','Ortega Point Realty','2415987'],
+  ['l6',228000,2140,'3401 Riverside Ave #204','Riverside','2 bd · 2 ba · 1,105 sqft · HOA $310','FHA approved condo','apartment',76,'1508330570239-ce7cabceee22','6 min',['One of few FHA-approved condos in Riverside','Most walkable address in your search'],['HOA adds $310/month','Two bedrooms, not three'],30.3130,-81.6790,'Second-floor corner condo in an FHA-approved building steps from Five Points shops and the river.','River City Condos','2418420'],
+  ['l7',312000,2480,'6620 Cortez Rd','Lakeshore','4 bd · 2 ba · 1,760 sqft · workshop','Detached workshop','handyman',86,'1618179452798-125f6706ba56','16 min',['400 sqft workshop with 240V service','Fourth bedroom works as an office','Fenced 0.28-acre yard'],['$180/month above your comfortable payment','One bathroom upstairs'],30.2880,-81.7360,'Lakeshore four-bedroom with a detached 400 sqft workshop and a fenced yard on 0.28 acre.','Lakeshore Realty','2417733'],
+  ['l8',398000,3120,'14503 Duval Rd','North Jacksonville','4 bd · 2.5 ba · 2,240 sqft · 2023 build','Move-up','stairs',80,'1590354893781-90ed27ce7ce9','22 min',['Fourth bedroom plus a dedicated office','Built 2023, nothing to renovate'],['$820/month above your comfortable payment','CDD fee of $118/month'],30.4560,-81.6480,'Built in 2023 with an open plan, a dedicated office and a covered lanai.','Northside Partners','2419871']
+];
+const LIST = {};
+RAW.forEach(r => { LIST[r[0]] = { id:r[0], price:r[1], pay:r[2], street:r[3], hood:r[4], specs:r[5], badge:r[6], badgeIcon:r[7], conf:r[8], photo:r[9], commute:r[10], why:r[11], trade:r[12], lat:r[13], lng:r[14], desc:r[15], firm:r[16], mls:r[17] }; });
+const BROKERS = { 'Coastal Key Realty':['Alyssa Moreno','(904) 555-0142','SL3241887'], 'Riverbend Properties':['Tomas Reyes','(904) 555-0188','SL3198042'], 'First Coast Homes':['Keisha Lang','(904) 555-0121','SL3305519'], 'Westside Realty Group':['Brent Hall','(904) 555-0166','SL3150027'], 'Ortega Point Realty':['Claire Dubois','(904) 555-0133','SL3287740'], 'River City Condos':['Omar Haddad','(904) 555-0109','SL3312261'], 'Lakeshore Realty':['Nina Patel','(904) 555-0177','SL3264418'], 'Northside Partners':['Greg Owens','(904) 555-0154','SL3229903'] };
+const UPDATED = 'Sep 30, 2026 · 8:40 AM';
+const ORDER = ['l1','l3','l2','l4','l6','l7','l5','l8'];
+const TARGET = 2300, PEEK = 560, FULL = 794;
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const img = id => (window.__resources && window.__resources['ph_' + LIST[id].photo]) || ('https://images.unsplash.com/photo-' + LIST[id].photo + '?w=800&q=70&auto=format&fit=crop');
+const E = 'cubic-bezier(.2,.8,.2,1)';
+const STEPS = [
+  { title:'Set your budget', sub:'Comfortable at $2,300/mo', what:'You told us $2,300 a month feels comfortable, including taxes and insurance. Every home is sorted by how close it lands to that.', needs:[['payments','Your monthly comfort number'],['savings','What you’ve saved for down payment']], team:[], cta:null },
+  { title:'Shortlist homes', sub:'Save the ones you’d tour', what:'Save homes as you browse. HOMAi learns what you like and your agent sees your shortlist, so tours are ready faster.', needs:[['favorite','3–5 saved homes'],['compare','Compare your top two']], team:[['DW','Dana Whitfield','Your agent · Bayline Realty']], cta:['Go to Saved','saved'] },
+  { title:'Get pre-qualified', sub:'Soft check, no credit pull', what:'Share your income and savings, and Marcus estimates what you can borrow. It takes about 3 minutes and doesn’t touch your credit.', needs:[['work','Your yearly income'],['savings','Savings for down payment and closing'],['credit_score','A rough credit range (no pull)']], team:[['MO','Marcus Oyelaran','Loan officer · Harbor Lending'],['DW','Dana Whitfield','Your agent · Bayline Realty']], cta:['Start pre-qualifying','prequal'] },
+  { title:'Meet your agent and loan officer', sub:'Both assigned to you', what:'A short intro call with Dana and Marcus to set your timeline, confirm your numbers and plan your first tours.', needs:[['event','20 minutes for an intro call'],['description','Pay stubs and bank statements for pre-approval']], team:[['DW','Dana Whitfield','Your agent · Bayline Realty'],['MO','Marcus Oyelaran','Loan officer · Harbor Lending']], cta:['Pick a time','call'] },
+  { title:'Tour, offer, close', sub:'Your team drives from here', what:'Tour your favorites, make an offer with Dana, then Marcus finalizes the loan. Closing usually takes 30–45 days.', needs:[['home','Your top homes'],['handshake','Buyer representation agreement'],['key','Closing day']], team:[['DW','Dana Whitfield','Your agent · Bayline Realty'],['MO','Marcus Oyelaran','Loan officer · Harbor Lending']], cta:null }
+];
+const ANSWERS = [
+  [/afford|down|payment|budget/i, 'With $18,000 down, your comfortable $2,300 a month covers homes up to about $300k. Five of your matches fit. Sanchez Rd is the lowest at $2,050 a month.', ['l3','l1','l4'], null],
+  [/compare|kingsbury|silver|vs/i, 'Silver St is $120 a month cheaper and 6 minutes closer to downtown. Kingsbury has the bigger yard. If the yard matters more than $120 a month, tour Kingsbury first.', ['l1','l2'], ['compare','Compare them side by side']],
+  [/work|close|commute|downtown/i, 'Riverside Ave is closest at 6 minutes, then Silver St at 8. Both are under your target.', ['l6','l1'], null],
+  [/tour|see|visit/i, 'Dana can show Silver St and Kingsbury back to back on Saturday at 10. Want me to ask her?', ['l1','l2'], ['tour','Ask Dana for Saturday']],
+  [/pre-?qual|need|approv|step|plan/i, 'Pre-qualifying only needs your income and savings, with no credit pull. It takes about 3 minutes and unlocks tours.', null, ['prequal','Start pre-qualifying']],
+  [/lowest|cheap/i, 'Pine Estates is the lowest payment at $1,960 a month, and it’s USDA eligible, so $0 down is possible.', ['l4','l3'], null],
+  [/roof|old|inspect|nearby|school|legal|lock/i, 'From the listing: built in 1948, renovated kitchen, roof replaced in 2019. For the roof’s real condition, Dana is the right person. I drafted a question for her.', null, ['dana','Ask Dana']]
+];
+
+const WV_WORDS = 'Save these homes and this search, then text them to Rebecca.'.split(' ');
+const GREET = {
+  first:{ from:'ai', tag:'Welcome', tagIcon:'waving_hand', text:'Nice to meet you, Jordan! Based on what you told me, 5 homes already fit. Want to start with the one closest to downtown?', picks:['l1','l6','l3'], action:['search','See them on the map'] },
+  returning:{ from:'ai', tag:'2 new', tagIcon:'fiber_new', text:'Welcome back, Jordan. Two new homes showed up since Tuesday, and both are under your $2,300 target.', picks:['l3','l1'] },
+  action:{ from:'ai', tag:'Needs you', tagIcon:'priority_high', text:'Quick one before you browse: Dana confirmed Saturday at 10 AM for 1428 Silver St. Can you still make it?', picks:['l1'], alts:[['confirm','Yes, confirm','check'],['resched','Pick a new time','schedule']] },
+  progress:{ from:'ai', tag:'In progress', tagIcon:'hourglass_top', text:'You’re halfway through pre-qualifying. About 2 minutes left, and it still won’t touch your credit.', action:['prequal','Pick up where I left off'] },
+  pending:{ from:'ai', tag:'Waiting on Marcus', tagIcon:'schedule', text:'Marcus is reviewing your pre-qualification and usually replies within a day. Meanwhile, Sanchez Rd dropped $5,000.', picks:['l3'], alts:[['textMarcus','Text Marcus','sms'],['prequalView','See my estimate','task_alt']] }
+};
+const WELCOME = [
+  ['Meet your copilot', 'Hi, I’m HOMAi', 'Say it like “hoe•may.” I help you find a home you can afford, and I keep Dana and Marcus in the loop.'],
+  ['Ask anything', 'Type it or just say it', 'Ask about homes, money or next steps in plain words. Hold the mic to talk. I’ll answer with real listings and your real numbers.'],
+  ['Shop by monthly payment', 'See what it costs you each month', 'Every home shows an estimated payment and how it compares to your target, so there are no surprises later.'],
+  ['Your team, built in', 'Save, compare, tour', 'Save the ones you love, compare two side by side and book a tour. Your agent and loan officer step in when it counts.']
+];
+class Component extends DCLogic {
+  state = {
+    device: this.props.device ?? 'phone', theme: this.props.theme ?? 'light',
+    tab:'discover', sel:null, sheet:null, sheetH:PEEK, dragging:false, rightMode:null,
+    saved:['l1','l2','l3','l7'], compare:[], dragId:null, dragFrom:null,
+    searchView:'map', planSel:2, pillOpen:false, q:'', listening:false, face:'idle',
+    visit: this.props.visit ?? 'returning', welcome:null, wSaved:null, wv:{ phase:'idle', w:0, st:0 },
+    msgs:[GREET[this.props.visit ?? 'returning']],
+    notifs:{ matches:true, drops:true, team:true }, toast:null, askCtx:null, lastQ:'', scrolled:false, hi:false,
+    flow:null, fstep:0, pqDone:false,
+    ob:{ goal:'Buy', who:'Just me', pay:2300, down:18000, musts:['3+ bedrooms','Yard'], areas:['Springfield','Murray Hill','Arlington'] },
+    flt:{ max:3200, beds:'2+', types:[], musts:[], fin:[] }, applied:{ max:3200, beds:'2+', types:[], musts:[], fin:[] },
+    pq:{ income:92000, debts:450, savings:18000, credit:'680–739' },
+    tour:{ homes:[], day:'Sat, Oct 3', time:'10:00 AM', who:'Just me' }, dana:{ to:'Dana · agent', text:'' }
+  };
+  componentDidMount() {
+    this._pin = e => this.openListing(e.detail.id);
+    document.addEventListener('af-pin', this._pin);
+    const h = (location.hash || '').slice(1); const j = this.jumpMap()[h]; if (j) j(); else if (this.state.visit === 'first') this.setState({ welcome:0 });
+  }
+  componentWillUnmount() { clearInterval(this._wvI); (this._wvT || []).forEach(clearTimeout); clearTimeout(this._hi); document.removeEventListener('af-pin', this._pin); clearTimeout(this._tt); clearTimeout(this._at); }
+  componentDidUpdate(pp) {
+    if (pp.device !== this.props.device && this.props.device) this.setState({ device:this.props.device });
+    if (pp.theme !== this.props.theme && this.props.theme) this.setState({ theme:this.props.theme });
+  }
+  matchIds(f) { const bd = parseInt(f.beds) || 0; return ORDER.filter(id => { const L = LIST[id], txt = (L.why.join(' ') + ' ' + L.desc + ' ' + L.specs + ' ' + L.badge).toLowerCase();
+    if (L.pay > f.max || parseInt(L.specs) < bd) return false;
+    const type = /hoa|#/.test(L.specs.toLowerCase() + L.street) ? 'Condo' : 'House'; if (f.types.length && !f.types.includes(type)) return false;
+    if (f.musts.includes('Yard') && !/yard|acre|lot/.test(txt)) return false; if (f.musts.includes('Garage') && !/garage/.test(txt)) return false; if (f.musts.includes('Under 15 min to downtown') && parseInt(L.commute) >= 15) return false;
+    if (f.fin.length && !f.fin.some(x => (x === 'FHA approved' && /fha/.test(txt)) || (x === 'Assumable loan' && /assumable/.test(txt)) || (x === 'USDA eligible' && /usda/.test(txt)))) return false; return true; }); }
+  openFlow(k, extra) { this.setState(p => ({ flow:k, fstep:0, pillOpen:false, sheet: this.duo() || k === 'tour' || k === 'dana' ? p.sheet : null, ...(extra || {}) })); }
+  calcPq(pq) { const rate = [7.6, 7.1, 6.75, 6.5][['Under 620','620–679','680–739','740+'].indexOf(pq.credit)] || 6.75, r = rate / 1200, af = (1 - Math.pow(1 + r, -360)) / r;
+    const maxPay = Math.max(0, pq.income / 12 * .43 - pq.debts), down = pq.savings * .75, rd = n => Math.round(n / 1000) * 1000;
+    return { rate, maxPay:Math.round(maxPay / 10) * 10, loan:rd(maxPay * .74 * af), price:rd(maxPay * .74 * af + down), comfort:rd(Math.min(maxPay, TARGET) * .74 * af + down), down }; }
+  flowVals(s, duo, segS) {
+    const k = s.flow; if (!k) return { flowOn:false, flowAside:false, flowScrim:false };
+    const chipS = on => 'display:flex; align-items:center; min-height:40px; padding:0 14px; border-radius:999px; font-size:13.5px; font-weight:700; transition:background .2s, color .2s, border-color .2s; ' + (on ? 'background:#0063E9; color:#FFFFFF; border:1px solid #0063E9;' : 'background:#FFFFFF; color:#161F40; border:1px solid #D6DCE6;');
+    const setK = (o, key, v) => this.setState(p => ({ [o]:{ ...p[o], [key]:v } }));
+    const tog = (o, key, v) => this.setState(p => { const a = p[o][key]; return { [o]:{ ...p[o], [key]: a.includes(v) ? a.filter(x => x !== v) : [...a, v] } }; });
+    const G = (title, sub, x) => ({ title, sub:sub || '', hasSub:!!sub, valLabel:'', isChips:false, isSeg:false, isSlider:false, isCards:false, isText:false, role:'checkbox', ...x });
+    const chips = (title, o, key, list, sub) => G(title, sub, { isChips:true, opts:list.map(label => { const on = s[o][key].includes(label); return { label, on: on ? 'true' : 'false', go: () => tog(o, key, label), style:chipS(on) }; }) });
+    const one = (title, o, key, list, sub) => G(title, sub, { isChips:true, role:'radio', opts:list.map(label => { const on = s[o][key] === label; return { label, on: on ? 'true' : 'false', go: () => setK(o, key, label), style:chipS(on) }; }) });
+    const seg = (title, o, key, list, sub) => G(title, sub, { isSeg:true, opts:list.map(label => { const on = s[o][key] === label; return { label, on: on ? 'true' : 'false', go: () => setK(o, key, label), style:segS(on) + ' flex:1; height:40px;' }; }) });
+    const slider = (title, o, key, min, max, step, fmt, sub) => G(title, sub, { isSlider:true, valLabel:fmt(s[o][key]), val:s[o][key], min, max, step, minLabel:fmt(min), maxLabel:fmt(max), onRange: e => setK(o, key, +e.target.value) });
+    const mini = id => ({ img:img(id), pay: money(LIST[id].pay) + '/mo', street:LIST[id].street, hood:LIST[id].hood, courtesy:'Courtesy of ' + LIST[id].firm });
+    const close = () => this.setState({ flow:null, fstep:0 });
+    const step = s.fstep, next = () => this.setState(p => ({ fstep:p.fstep + 1 }));
+    let v = { title:'', sub:'', groups:[], ai:'', result:null, rows:[], homes:[], note:'', cta:'Continue', go:next, sec:null, disabled:false, total:0, aside:null, place:'full' };
+    if (k === 'onboard') {
+      const ob = s.ob, ids = this.matchIds({ max:ob.pay, beds: ob.musts.includes('3+ bedrooms') ? '3+' : 'Any', types:[], fin:[], musts: ob.musts.filter(m => ['Yard','Garage','Under 15 min to downtown'].includes(m)) }).filter(id => !ob.areas.length || ob.areas.includes(LIST[id].hood));
+      v.total = 4; v.place = 'left';
+      v.aside = { over:'Matching as you go', big: ids.length + (ids.length === 1 ? ' home' : ' homes'), sub:'Under ' + money(ob.pay) + '/mo' + (ob.areas.length ? ' in ' + ob.areas.length + (ob.areas.length === 1 ? ' area' : ' areas') : ''), homes: ids.slice(0, 4).map(mini), rows:[] };
+      if (step === 0) Object.assign(v, { title:'Let’s find your place', sub:'A few quick questions so HOMAi can start looking. You can change any of this later.', groups:[seg('What are you doing?', 'ob', 'goal', ['Buy','Sell','Both']), seg('Who’s buying?', 'ob', 'who', ['Just me','With a partner'], ob.who === 'With a partner' ? 'We’ll invite them after setup so you can save and compare together.' : '')] });
+      if (step === 1) Object.assign(v, { title:'What feels comfortable each month?', sub:'Think monthly, not price. HOMAi does the math.', groups:[slider('Monthly payment', 'ob', 'pay', 1500, 3500, 50, x => money(x) + '/mo', 'Including taxes and insurance'), slider('Saved so far', 'ob', 'down', 0, 60000, 1000, money, 'For down payment and closing costs')] });
+      if (step === 2) Object.assign(v, { title:'What do you need?', sub:'Pick any. HOMAi will treat these as must-haves.', groups:[chips('Must-haves', 'ob', 'musts', ['3+ bedrooms','Yard','Garage','Under 15 min to downtown','Good schools','Pool','Home office','Move-in ready'])] });
+      if (step === 3) Object.assign(v, { title:'Where are you looking?', sub:'Pick a few neighborhoods. You can widen it anytime.', groups:[chips('Neighborhoods', 'ob', 'areas', ['Springfield','Murray Hill','Riverside','Arlington','Ortega','Lakeshore','Westside','North Jacksonville'])], cta:'See my matches' });
+      if (step === 4) Object.assign(v, { title:'You’re all set, Jordan', sub:'', ai: ids.length ? 'I’ll keep watching and let you know the moment something new fits.' : 'Nothing fits every pick yet. Try adding an area or raising your monthly number.', result:{ over:'HOMAi found', big: ids.length + (ids.length === 1 ? ' home' : ' homes'), sub:'Under ' + money(ob.pay) + '/mo with ' + ob.musts.length + ' must-haves' }, homes: duo ? [] : ids.slice(0, 3).map(mini),
+        note: ob.goal !== 'Buy' ? 'Next, HOMAi will estimate what your current home is worth so you can plan the sale.' : (ob.who === 'With a partner' ? 'We’ll send your partner an invite so you can save and compare together.' : ''), cta:'Start exploring',
+        go: () => { const a = { max:ob.pay, beds: ob.musts.includes('3+ bedrooms') ? '3+' : '2+', types:[], fin:[], musts: ob.musts.filter(m => ['Yard','Garage','Under 15 min to downtown'].includes(m)) }; this.setState({ flow:null, fstep:0, applied:a, flt:a, tab:'discover' }); this.toast('HOMAi is on it'); } });
+    }
+    if (k === 'filters') {
+      const n = this.matchIds(s.flt).length; v.place = duo ? 'right' : 'full';
+      Object.assign(v, { title:'Filters', sub:'', groups:[slider('Monthly payment', 'flt', 'max', 1500, 3500, 50, x => 'Up to ' + money(x), 'Estimated per month, including taxes and insurance'), seg('Bedrooms', 'flt', 'beds', ['Any','2+','3+','4+']), chips('Home type', 'flt', 'types', ['House','Condo']), chips('Must-haves', 'flt', 'musts', ['Yard','Garage','Under 15 min to downtown']), chips('Financing', 'flt', 'fin', ['FHA approved','Assumable loan','USDA eligible'], 'Only show homes that work with these loans')],
+        note: duo ? 'The map updates as you change filters.' : '', cta: n ? 'Show ' + n + (n === 1 ? ' home' : ' homes') : 'No matches, loosen a filter', disabled: !n,
+        go: () => { if (!n) return; this.setState({ applied:{ ...s.flt }, flow:null }); }, sec:['Reset', () => this.setState({ flt:{ max:3500, beds:'Any', types:[], musts:[], fin:[] } })] });
+    }
+    if (k === 'prequal') {
+      const c = this.calcPq(s.pq); v.total = 3; v.place = 'left';
+      const loanTypes = [s.pq.credit === 'Under 620' || s.pq.credit === '620–679' || s.pq.savings < 30000 ? 'FHA (3.5% down)' : 'Conventional', 'VA assumable', 'USDA (0% down)'].join(', ');
+      const rws = [['Estimated rate', c.rate + '%'], ['Max monthly payment', money(c.maxPay) + '/mo'], ['At your $2,300/mo', 'Up to ' + money(c.comfort)], ['Down payment used', money(c.down)], ['Loans to look at', loanTypes], ['Credit check', 'None yet']].map(([k2, v2]) => ({ k:k2, v:v2 }));
+      v.aside = { over:'Live estimate', big: money(c.price), sub:'Max home price at about ' + money(c.maxPay) + '/mo', homes:[], rows:rws.slice(0, 4) };
+      if (step === 0) Object.assign(v, { title:'Get pre-qualified', sub:'About 3 minutes. It’s a soft estimate and won’t touch your credit.', ai: s.ob.who === 'With a partner' ? 'Buying together? Include both incomes and both sets of debts for a better estimate.' : 'I’ll estimate what you can borrow. Marcus reviews it before anything is official.', groups:[slider('Yearly income', 'pq', 'income', 30000, 250000, 1000, money, 'Before taxes. Add your partner’s if you’re buying together.'), slider('Monthly debts', 'pq', 'debts', 0, 3000, 50, x => money(x) + '/mo', 'Car, student loans, card minimums')] });
+      if (step === 1) Object.assign(v, { title:'Savings and credit', sub:'A rough range is fine. We don’t pull your credit.', groups:[slider('Savings', 'pq', 'savings', 0, 100000, 1000, money, 'For down payment and closing costs'), seg('Credit range', 'pq', 'credit', ['Under 620','620–679','680–739','740+'])], cta:'See my estimate' });
+      if (step === 2) Object.assign(v, { title:'Here’s your estimate', sub:'', result:{ over:'You could borrow about', big: money(c.loan), sub:'For a home up to ' + money(c.price) + ' at about ' + money(c.maxPay) + '/mo' }, rows: duo ? [] : rws, note:'Estimate only, not a loan offer. Marcus Oyelaran at Harbor Lending reviews it and follows up by text.', cta: s.pqDone ? 'Sent to Marcus' : 'Send to Marcus', disabled: s.pqDone,
+        go: () => { if (s.pqDone) return close(); this.setState({ pqDone:true, flow:null, fstep:0, planSel:3 }); this.toast('Sent to Marcus · step 3 done'); }, sec:['Edit', () => this.setState({ fstep:0 })] });
+    }
+    if (k === 'tour') {
+      const pool = [...new Set([...s.tour.homes, ...(s.sel ? [s.sel] : []), ...s.saved])].slice(0, 5), n = s.tour.homes.length; v.total = 1; v.place = duo ? 'right' : 'sheet';
+      if (step === 0) Object.assign(v, { title:'Book a tour', sub:'With Dana Whitfield · Bayline Realty', ai: n >= 2 ? n + ' homes fit in about ' + (n * 40) + ' minutes. I’ll suggest a route to Dana.' : '',
+        groups:[G('Homes', '', { isCards:true, opts:pool.map(id => { const on = s.tour.homes.includes(id); return { label:LIST[id].street, sub: money(LIST[id].pay) + '/mo · ' + LIST[id].hood, courtesy:'Courtesy of ' + LIST[id].firm, img:img(id), on: on ? 'true' : 'false', checkIcon: on ? 'check_circle' : 'radio_button_unchecked', checkCls: on ? 'ms fill' : 'ms', checkColor: on ? '#0063E9' : '#9AA1B2', go: () => tog('tour', 'homes', id),
+          style:'display:flex; align-items:center; gap:10px; width:100%; padding:8px 12px 8px 8px; border-radius:14px; background:#FFFFFF; transition:box-shadow .2s; ' + (on ? 'box-shadow:0 0 0 2px #0063E9;' : 'box-shadow:0 0 0 1px #E1E5EC;') }; }) }),
+          one('Day', 'tour', 'day', ['Sat, Oct 3','Sun, Oct 4','Mon, Oct 5','Tue, Oct 6']), one('Time', 'tour', 'time', ['9:00 AM','10:00 AM','11:30 AM','1:00 PM','3:00 PM','5:30 PM']), seg('Who’s coming', 'tour', 'who', ['Just me','With my partner'])],
+        cta: n ? 'Request ' + n + (n === 1 ? ' home' : ' homes') : 'Pick a home', disabled: !n });
+      if (step === 1) Object.assign(v, { title:'Tour requested', sub:'', result:{ over:'Request sent to Dana', big:s.tour.day, sub:s.tour.time + ' · ' + n + (n === 1 ? ' home' : ' homes') + (s.tour.who === 'With my partner' ? ' · with your partner' : '') }, homes:s.tour.homes.map(mini), note:'Dana will confirm by text, usually within an hour. Reply there to change anything.', cta:'Done', go:close, sec:['Add to calendar', () => this.toast('Added to your calendar')] });
+    }
+    if (k === 'dana') {
+      const first = s.dana.to.split(' ')[0]; v.place = duo ? 'right' : 'sheet';
+      Object.assign(v, { title:'Ask ' + first, sub:'HOMAi drafted this for you. Edit it, then send it as a text.', groups:[seg('Send to', 'dana', 'to', ['Dana · agent','Marcus · loan officer']), G('Message', '', { isText:true, val:s.dana.text, onText: e => setK('dana', 'text', e.target.value) })],
+        cta:'Text ' + first, go: () => { close(); this.toast('Opening Messages with your draft to ' + first); }, sec:['Call', () => { close(); this.toast('Calling ' + first + '…'); }] });
+    }
+    const place = v.place, sheetH = 720;
+    const flowStyle = place === 'left' && duo ? 'position:absolute; left:0; top:0; bottom:0; width:390px; z-index:60; display:flex; flex-direction:column; padding-top:54px; background:#F8F8F8; overflow:hidden;'
+      : place === 'right' ? 'position:absolute; left:391px; right:0; top:0; bottom:0; z-index:60; display:flex; flex-direction:column; padding-top:54px; background:#F8F8F8; overflow:hidden;'
+      : place === 'sheet' ? 'position:absolute; left:0; right:0; bottom:0; height:' + sheetH + 'px; z-index:60; display:flex; flex-direction:column; padding-top:12px; background:#F8F8F8; border-radius:28px 28px 0 0; box-shadow:0 -12px 40px rgba(22,31,64,.22); overflow:hidden;'
+      : 'position:absolute; inset:0; z-index:60; display:flex; flex-direction:column; padding-top:54px; background:#F8F8F8; overflow:hidden;';
+    const asideOn = duo && !!v.aside;
+    return { flowOn:true, flowStyle, flowScrim: place === 'sheet' && !duo, flowAside: asideOn,
+      asideOver: v.aside ? v.aside.over : '', asideBig: v.aside ? v.aside.big : '', asideSub: v.aside ? v.aside.sub : '', asideHomes: v.aside ? v.aside.homes : [], asideHasRows: !!(v.aside && v.aside.rows.length), asideRows: v.aside ? v.aside.rows : [],
+      closeFlow: close, flowHasBack: step > 0 && step <= v.total && !(k === 'tour' && step === 1), flowBack: () => this.setState(p => ({ fstep:Math.max(0, p.fstep - 1) })),
+      flowStepTxt: v.total > 1 && step < v.total ? 'Step ' + (step + 1) + ' of ' + v.total : ({ onboard:'Setup', filters:'Search', prequal:'Pre-qualification', tour:'Tours', dana:'Your team' })[k],
+      flowHasProg: v.total > 1, flowPct: Math.round(Math.min(1, (step + 1) / (v.total + 1)) * 100) + '%',
+      flowTitle:v.title, flowSub:v.sub, flowHasSub:!!v.sub, flowHasAi:!!v.ai, flowAiText:v.ai, groups:v.groups,
+      flowHasResult:!!v.result, resOver: v.result ? v.result.over : '', resBig: v.result ? v.result.big : '', resSub: v.result ? v.result.sub : '', flowHasRows: v.rows.length > 0, resRows:v.rows,
+      flowHasHomes: v.homes.length > 0, flowHomes:v.homes, flowHasNote:!!v.note, flowNote:v.note,
+      flowHasSec:!!v.sec, flowSecLabel: v.sec ? v.sec[0] : '', flowSec: v.sec ? v.sec[1] : () => {},
+      flowCta:v.cta, flowNext: v.disabled ? () => {} : v.go, flowDisabled: v.disabled ? 'true' : 'false',
+      flowCtaStyle:'flex:1; height:52px; border-radius:14px; font-family:\'Poppins\'; font-size:15px; font-weight:600; transition:background .2s; ' + (v.disabled ? 'background:#E6E9EF; color:#595657; cursor:default;' : 'background:#0063E9; color:#FFFFFF;') };
+  }
+  setVisit(v) { this.setState({ visit:v, msgs:[GREET[v]], tab:'discover', sheet:null, flow:null, pillOpen:false, welcome: v === 'first' ? 0 : null, pqDone: v === 'pending' }); }
+  wGo(n) { if (n >= WELCOME.length) { this.setState({ welcome:null }); if (this.state.visit === 'first') this.openFlow('onboard'); return; } this.wvReset(); this.setState({ welcome:Math.max(0, n), wSaved:null }); }
+  wvReset() { clearInterval(this._wvI); (this._wvT || []).forEach(clearTimeout); this._wvT = []; this.setState({ wv:{ phase:'idle', w:0, st:0 } }); }
+  wvStart() { const ph = this.state.wv.phase; if (ph === 'listen' || ph === 'work') return; this.wvReset(); this._wvHeld = true; this.setState({ wv:{ phase:'listen', w:0, st:0 } });
+    this._wvI = setInterval(() => { const v = this.state.wv; if (v.w >= WV_WORDS.length) { clearInterval(this._wvI); if (!this._wvHeld) this.wvWork(); return; } this.setState({ wv:{ ...v, w:v.w + 1 } }); }, 190); }
+  wvRelease() { if (this.state.wv.phase !== 'listen') return; this._wvHeld = false; if (this.state.wv.w >= WV_WORDS.length) { clearInterval(this._wvI); this.wvWork(); } }
+  wvWork() { this.setState(s => ({ wv:{ ...s.wv, phase:'work', w:WV_WORDS.length, st:0 } })); this._wvT = [1, 2, 3].map(n => setTimeout(() => this.setState(s => ({ wv:{ ...s.wv, st:n, phase: n === 3 ? 'done' : 'work' } })), 500 + n * 750)); }
+  toast(msg) { clearTimeout(this._tt); this.setState({ toast:msg }); this._tt = setTimeout(() => this.setState({ toast:null }), 2400); }
+  duo() { return this.state.device === 'duo'; }
+  goTab(t) { this.setState({ tab:t, sheet:null, pillOpen:false, rightMode: t === 'saved' ? (this.state.compare.length ? 'compare' : null) : (t === 'plan' ? null : this.state.rightMode) }); }
+  openListing(id) { if (this.duo()) this.setState({ sel:id, rightMode:'listing', sheet:null }); else this.setState({ sel:id, sheet:'listing', sheetH:PEEK }); }
+  closeSheet() { this.setState({ sheet:null }); }
+  toggleSave(id) { this.setState(s => ({ saved: s.saved.includes(id) ? s.saved.filter(x => x !== id) : [id, ...s.saved] })); this.toast(this.state.saved.includes(id) ? 'Removed from Saved' : 'Saved · your agent can see it'); }
+  addCompare(id) { this.setState(s => { const c = s.compare.includes(id) ? s.compare : [...s.compare, id].slice(-2); return { compare:c, rightMode: this.duo() ? 'compare' : s.rightMode }; }); }
+  scrollChat() { setTimeout(() => { if (this._chat) this._chat.scrollTop = this._chat.scrollHeight; }, 40); }
+  ask(text, ctx) {
+    if (!text || !text.trim()) return;
+    const hit = ANSWERS.find(a => a[0].test(text)) || [null, 'Here’s what stands out from your search: Sanchez Rd has the lowest payment of your 3-bedroom matches, plus an assumable 4.25% loan.', ['l3'], null];
+    clearTimeout(this._at);
+    this.setState(s => ({ lastQ:text, tab:'discover', pillOpen:false, sheet: this.duo() ? null : null, q:'', face:'thinking', msgs:[...s.msgs, { from:'me', text }, { from:'ai', thinking:true, text:'' }] }));
+    this.scrollChat();
+    this._at = setTimeout(() => {
+      this.setState(s => ({ face:'answering', msgs:[...s.msgs.slice(0, -1), { from:'ai', text:hit[1], picks:hit[2], action:hit[3] }] }));
+      this.scrollChat();
+      this._at = setTimeout(() => this.setState({ face:'idle' }), 1600);
+    }, 1100);
+  }
+  runAction(k) {
+    if (k === 'compare') { this.setState({ compare:['l1','l2'], tab:'saved', rightMode:'compare', sheet: this.duo() ? null : 'compare' }); }
+    else if (k === 'prequal') { this.setState({ tab:'plan', planSel:2 }); this.openFlow('prequal'); }
+    else if (k === 'tour') this.openFlow('tour', { tour:{ ...this.state.tour, homes:['l1','l2'] } });
+    else if (k === 'search') this.goTab('search');
+    else if (k === 'confirm') { this.toast('Confirmed · Dana will see you Saturday at 10'); this.setState(s => ({ msgs:[...s.msgs, { from:'ai', text:'You’re set for Saturday at 10 AM. I’ll remind you Friday evening with directions.' }] })); }
+    else if (k === 'resched') this.openFlow('tour', { tour:{ ...this.state.tour, homes:['l1'], day:'Sun, Oct 4' } });
+    else if (k === 'textMarcus') this.openFlow('dana', { dana:{ to:'Marcus · loan officer', text:'Hi Marcus, it’s Jordan. Just checking in on my pre-qualification. Anything else you need from me?' } });
+    else if (k === 'prequalView') { this.setState({ tab:'plan', planSel:2 }); }
+    else if (k === 'dana') this.openFlow('dana', { dana:{ to:'Dana · agent', text:'Hi Dana, it’s Jordan. Quick question' + (this.state.sel ? ' about ' + LIST[this.state.sel].street : '') + ': ' + (this.state.lastQ || 'how old is the roof?') + ' Could you check on the tour?' } });
+  }
+  handleDown(e) {
+    const y0 = e.clientY, h0 = this.state.sheetH; let moved = false;
+    this.setState({ dragging:true });
+    const mv = ev => { moved = moved || Math.abs(ev.clientY - y0) > 4; this.setState({ sheetH: Math.max(180, Math.min(FULL, h0 + (y0 - ev.clientY))) }); };
+    const up = () => { window.removeEventListener('pointermove', mv); const h = this.state.sheetH;
+      if (!moved) return this.setState({ dragging:false, sheetH: h0 >= FULL - 4 ? PEEK : FULL });
+      if (h < 360) this.setState({ dragging:false, sheet:null, sheetH:PEEK }); else this.setState({ dragging:false, sheetH: h > 660 ? FULL : PEEK }); };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up, { once:true });
+  }
+  jumpMap() {
+    const S = o => () => this.setState({ pillOpen:false, sheet:null, flow:null, fstep:0, welcome:null, ...o });
+    return {
+      discover: S({ tab:'discover' }),
+      answer: () => { this.setState({ tab:'discover', sheet:null }); this.ask('Can I afford Kingsbury or Silver St?'); },
+      search: S({ tab:'search', searchView:'map', rightMode:null }),
+      'search-list': S({ tab:'search', searchView:'list', rightMode:null }),
+      listing: () => { this.setState({ tab:'search', searchView:'map', pillOpen:false }); this.openListing('l1'); },
+      'listing-full': () => { this.setState({ tab:'search', searchView:'map', pillOpen:false }); this.openListing('l1'); this.setState({ sheetH:FULL }); },
+      saved: S({ tab:'saved', rightMode:null, compare:[] }),
+      compare: S({ tab:'saved', compare:['l1','l2'], rightMode:'compare', sheet: this.duo() ? null : 'compare' }),
+      plan: S({ tab:'plan', planSel:2 }),
+      step: S({ tab:'plan', planSel:2, sheet: this.duo() ? null : 'step' }),
+      pill: S({ tab:'saved', pillOpen:true }),
+      profile: S({ sheet:'profile' }),
+      onboard: S({ tab:'discover', flow:'onboard' }),
+      welcome: () => { S({ tab:'discover' })(); this.setState({ welcome:0 }); },
+      filters: () => { S({ tab:'search', searchView:'map' })(); this.openFlow('filters', { flt:{ ...this.state.applied } }); },
+      prequal: () => { S({ tab:'plan', planSel:2, pqDone:false })(); this.openFlow('prequal'); },
+      tour: () => { S({ tab:'saved' })(); this.openFlow('tour', { tour:{ ...this.state.tour, homes:['l1','l2'] } }); },
+      dana: () => { S({ tab:'discover' })(); this.openFlow('dana', { dana:{ to:'Dana · agent', text:'Hi Dana, it’s Jordan. How old is the roof at 1428 Silver St, and was it ever inspected? Could we check on Saturday’s tour?' } }); }
+    };
+  }
+  renderVals() {
+    const s = this.state, duo = s.device === 'duo', phone = !duo, t = s.tab;
+    const segS = on => 'height:34px; border-radius:10px; font-size:13px; font-weight:800; transition:background .2s ' + E + '; ' + (on ? 'background:#FFFFFF; color:#161F40; box-shadow:0 1px 3px rgba(0,0,0,.12);' : 'color:#595657;');
+    const diff = pay => { const d = pay - TARGET; return d <= 0 ? { diffTxt: money(-d) + ' under your target', diffStyle:'color:#2F6E37;' } : { diffTxt: money(d) + ' over your target', diffStyle:'color:#96700B;' }; };
+    const saved = id => s.saved.includes(id);
+    const base = id => { const L = LIST[id]; return { id, img:img(id), pay: money(L.pay) + '/mo', price: money(L.price), street:L.street, hood:L.hood, specsShort: L.specs.split(' · ').slice(0, 3).join(' · '), badge:L.badge, badgeIcon:L.badgeIcon, firm:L.firm, courtesy:'Courtesy of ' + L.firm, ...diff(L.pay), go: () => this.openListing(id) }; };
+    const dragStart = (id, from) => e => { try { e.dataTransfer.setData('text/plain', id); e.dataTransfer.effectAllowed = 'copy'; } catch (x) {} this.setState({ dragId:id, dragFrom:from, rightMode: from === 'saved' ? 'compare' : s.rightMode }); };
+    const card = 'flex:none; position:relative; padding:10px; border-radius:18px; background:#FFFFFF; border:1px solid rgba(34,30,31,.05); box-shadow:0 1px 2px rgba(0,0,0,.08); transition:box-shadow .2s ' + E + ', opacity .2s;';
+    const liveF = s.flow === 'filters' ? s.flt : s.applied, matchList = this.matchIds(liveF);
+    const results = matchList.map(id => ({ ...base(id), draggable: duo ? 'true' : 'false', dragStart: dragStart(id, 'search'),
+      cardStyle: card + (s.sel === id && duo && s.rightMode === 'listing' ? ' box-shadow:0 0 0 2px #0063E9;' : '') + (s.dragId === id ? ' opacity:.5;' : '') + (duo ? ' cursor:grab;' : ''),
+      toggleSave: () => this.toggleSave(id), saveLabel: saved(id) ? 'Remove from saved' : 'Save', heartCls: saved(id) ? 'ms fill' : 'ms', heartStyle: saved(id) ? 'color:#E14664;' : 'color:#595657; background:rgba(255,255,255,.9);' }));
+    const pickObj = id => ({ ...base(id) });
+    const msgs = s.msgs.map((m, i) => ({ isMe: m.from === 'me', isAi: m.from === 'ai', text:m.text, thinking: !!m.thinking, face: m.thinking ? 'thinking' : (i === s.msgs.length - 1 ? s.face : 'idle'),
+      hasPicks: !!(m.picks && m.picks.length), picks: (m.picks || []).map(pickObj),
+      hasTag: !!m.tag, tag:m.tag || '', tagIcon:m.tagIcon || '',
+      hasAlt: !!(m.alts && m.alts.length), alts:(m.alts || []).map(([k, label, icon], bi) => ({ label, icon, go: () => this.runAction(k), style:'display:flex; align-items:center; justify-content:center; gap:5px; min-height:42px; padding:0 10px; border-radius:12px; font-family:\'Poppins\'; font-size:13px; font-weight:600; ' + (bi === 0 ? 'background:linear-gradient(90deg,#0063E9,#00D6FF); color:#04121F;' : 'background:rgba(255,255,255,.06); border:1px solid rgba(127,235,255,.25); color:#FFFFFF;') })),
+      hasAction: !!m.action, actLabel: m.action ? m.action[1] : '', actIcon: m.action ? ({ compare:'compare', prequal:'task_alt', tour:'event', dana:'sms', search:'map' })[m.action[0]] : '', act: () => m.action && this.runAction(m.action[0]) }));
+    const lastPicks = [...s.msgs].reverse().find(m => m.picks && m.picks.length);
+    const chips = ['Which is closest to downtown?','What can I afford with $18k down?','Compare Silver St and Kingsbury','What do I need to pre-qualify?'].map(label => ({ label, go: () => this.ask(label) }));
+    const cmpIds = s.compare;
+    const cA = cmpIds[0] && LIST[cmpIds[0]], cB = cmpIds[1] && LIST[cmpIds[1]];
+    const win = (a, b, lowBetter) => a === b ? [0, 0] : ((lowBetter ? a < b : a > b) ? [1, 0] : [0, 1]);
+    const cell = w => 'font-size:13.5px; line-height:1.35; ' + (w ? 'font-weight:800; color:#2F6E37;' : 'font-weight:600; color:#161F40;');
+    const rows = cA && cB ? [
+      ['Payment', money(cA.pay) + '/mo', money(cB.pay) + '/mo', win(cA.pay, cB.pay, true)],
+      ['Vs your target', diff(cA.pay).diffTxt, diff(cB.pay).diffTxt, win(cA.pay, cB.pay, true)],
+      ['Price', money(cA.price), money(cB.price), win(cA.price, cB.price, true)],
+      ['Home', cA.specs.split(' · ').slice(0, 2).join(' · '), cB.specs.split(' · ').slice(0, 2).join(' · '), [0, 0]],
+      ['Size', cA.specs.split(' · ')[2] || '—', cB.specs.split(' · ')[2] || '—', win(parseInt((cA.specs.split(' · ')[2] || '0').replace(/\D/g, '')), parseInt((cB.specs.split(' · ')[2] || '0').replace(/\D/g, '')), false)],
+      ['To downtown', cA.commute, cB.commute, win(parseInt(cA.commute), parseInt(cB.commute), true)],
+      ['Fit score', cA.conf + '%', cB.conf + '%', win(cA.conf, cB.conf, false)],
+      ['Best thing', cA.why[0], cB.why[0], [0, 0]],
+      ['Watch out', cA.trade[0], cB.trade[0], [0, 0]]
+    ].map(([k, a, b, w]) => ({ k, a, b, aStyle:cell(w[0]), bStyle:cell(w[1]) })) : [];
+    const verdict = cA && cB ? (() => { const cheap = cA.pay <= cB.pay ? cA : cB, other = cheap === cA ? cB : cA; return cheap.street + ' saves you ' + money(other.pay - cheap.pay) + ' a month and fits your target better. ' + other.street + ' wins on ' + other.why[0].toLowerCase().replace(/,.*$/, '') + '. Tour both and see which trade-off feels right.'; })() : '';
+    const dropBase = 'min-height:150px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:12px; border-radius:16px; border:2px dashed #C9D4E6; background:#F4F6F9; color:#595657; font-size:12.5px; font-weight:700; text-align:center; transition:border-color .2s, background .2s;';
+    const cmpSlots = [0, 1].map(i => { const id = cmpIds[i]; return id ? { filled:true, empty:false, img:img(id), pay: money(LIST[id].pay) + '/mo', street:LIST[id].street, courtesy:'Courtesy of ' + LIST[id].firm, remove: () => this.setState(p => ({ compare:p.compare.filter(x => x !== id) })) }
+      : { filled:false, empty:true, hint: duo ? 'Drag a saved home here' : 'Pick another saved home', dropStyle: dropBase + (s.dragId && s.dragFrom === 'saved' ? ' border-color:#0063E9; background:#EEF3FC; color:#0063E9;' : '') }; });
+    const curStep = s.pqDone ? 3 : 2, sdx = STEPS[s.planSel], stat = i => i < curStep ? 'done' : i === curStep ? 'now' : 'next';
+    const steps = STEPS.map((st, i) => { const k = stat(i); return { title:st.title, sub:st.sub, go: () => this.setState({ planSel:i, sheet: duo ? null : 'step' }),
+      rowStyle:'display:flex; align-items:center; gap:12px; width:100%; min-height:68px; padding:10px 12px 10px 14px; border-bottom:1px solid #F1F3F7; text-align:left;' + (duo && s.planSel === i ? ' background:#EEF3FC; box-shadow:inset 3px 0 0 #0063E9;' : ''),
+      dotStyle:'width:32px; height:32px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; ' + (k === 'done' ? 'background:#E8F6EA; color:#2F6E37;' : k === 'now' ? 'background:#0063E9; color:#FFFFFF;' : 'background:#F1F3F7; color:#595657;'),
+      dotIcon: k === 'done' ? 'check' : k === 'now' ? 'arrow_forward' : 'radio_button_unchecked', tag: k === 'done' ? 'Done' : k === 'now' ? 'Now' : '', tagStyle: k === 'now' ? 'color:#0063E9;' : 'color:#2F6E37;' }; });
+    const tabs = [['discover','Discover','explore'],['search','Search','map'],['saved','Saved','favorite'],['plan','Plan','route']].map(([k, label, icon]) => ({ label, icon, cur: t === k ? 'page' : 'false', go: () => this.goTab(k), iconCls: t === k ? 'ms fill' : 'ms',
+      style:'display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11px; font-weight:800; transition:color .2s; ' + (t === k ? 'color:#0063E9;' : 'color:#595657;') }));
+    const listingOpen = !!s.sel && (phone ? s.sheet === 'listing' : (s.rightMode === 'listing' && t !== 'plan'));
+    const compareOpen = phone ? s.sheet === 'compare' : (t === 'saved' && s.rightMode !== 'listing');
+    const stepOpen = phone ? s.sheet === 'step' : t === 'plan';
+    const profileOpen = s.sheet === 'profile';
+    const right = z => 'position:absolute; left:391px; right:0; top:0; bottom:0; z-index:' + z + '; display:flex; flex-direction:column; padding-top:50px; background:#F8F8F8; overflow:hidden;';
+    const sheet = (h, z) => 'position:absolute; left:0; right:0; bottom:0; height:' + h + 'px; z-index:' + z + '; display:flex; flex-direction:column; padding-top:' + (h >= FULL ? 8 : 6) + 'px; background:#F8F8F8; border-radius:28px 28px 0 0; box-shadow:0 -12px 40px rgba(22,31,64,.22); overflow:hidden; transition:' + (s.dragging ? 'none' : 'height .34s ' + E) + ';';
+    const fullScreen = z => 'position:absolute; inset:0; z-index:' + z + '; display:flex; flex-direction:column; padding-top:54px; background:#F8F8F8; overflow:hidden;';
+    const L = s.sel && LIST[s.sel];
+    const ld = L ? (() => { const pi = Math.round(L.pay * .736), tx = Math.round(L.pay * .156); return { ...base(L.id), specs:L.specs, conf:L.conf, desc:L.desc,
+      attr:'Listed by ' + L.firm + ' · NEFAR MLS #' + L.mls, mls:L.mls, updated:UPDATED, lAgent:(BROKERS[L.firm] || [])[0] || 'Listing agent', lPhone:(BROKERS[L.firm] || [])[1] || '', lLic:(BROKERS[L.firm] || [])[2] || '',
+      why: L.why.map(x => ({ t:x })), trade: L.trade.map(x => ({ t:x })),
+      breakdown: [['Principal & interest', money(pi)], ['Property taxes', money(tx)], ['Homeowners insurance', money(L.pay - pi - tx)], ['Mortgage insurance', '$0']].map(([k, v]) => ({ k, v })),
+      facts: [['schedule', L.commute, 'To downtown'], ['straighten', L.specs.split(' · ')[2] || '—', 'Living area'], ['sell', money(L.price / (parseInt((L.specs.split(' · ')[2] || '1').replace(/\D/g, '')) || 1)) , 'Per sqft']].map(([icon, v, k]) => ({ icon, v, k })),
+      toggleSave: () => this.toggleSave(L.id), saveLabel: saved(L.id) ? 'Remove from saved' : 'Save', heartCls: saved(L.id) ? 'ms fill' : 'ms', heartStyle: saved(L.id) ? 'color:#E14664;' : 'color:#161F40;',
+      ask: () => this.setState({ pillOpen:true, askCtx:L.id, sheet: duo ? s.sheet : null, tab: duo ? s.tab : s.tab }) }; })() : {};
+    const ctxName = { discover:'Discover', search:'Search · ' + this.matchIds(s.applied).length + ' homes', saved:'Saved · ' + s.saved.length + ' homes', plan:'Plan · step ' + (s.planSel + 1) }[t];
+    const pillChipsBy = s.askCtx && LIST[s.askCtx] ? ['What would I pay with 5% down?','How old is the roof?','What’s nearby?'] : { search:['Only show homes under $2,200','Which has the biggest yard?','What’s closest to downtown?'], saved:['Which should I tour first?','Compare Silver St and Kingsbury','Any price drops?'], plan:['What do I need to pre-qualify?','How long until I can tour?','Will this hurt my credit?'] }[t] || [];
+    const jm = this.jumpMap();
+    const jumps = [['discover','explore','Discover'],['answer','forum','Discover · AI answering'],['search','map','Search · map'],['search-list','list','Search · list'],['listing','web_asset','Listing · bottom sheet'],['listing-full','fullscreen','Listing · full'],['saved','favorite','Saved'],['compare','compare','Compare'],['plan','route','Plan'],['step','checklist','Plan · step detail'],['pill','bubble_chart','AI pill expanded'],['profile','account_circle','Profile'],['welcome','auto_awesome','Welcome (after login)'],['onboard','waving_hand','Setup questions'],['filters','tune','Search filters'],['prequal','task_alt','Pre-qual flow'],['tour','event','Book a tour'],['dana','sms','Ask Dana (text)']].map(([k, icon, label]) => ({ icon, label, go: () => { history.replaceState(null, '', '#' + k); jm[k](); } }));
+    const showResults = t === 'search' && (duo || s.searchView === 'list');
+    const dark = s.theme === 'dark';
+    return {
+      devOpts: [['phone','iPhone'],['duo','iPhone Duo']].map(([k, label]) => ({ label, on: s.device === k ? 'true' : 'false', style:segS(s.device === k), go: () => this.setState({ device:k, sheet:null, rightMode: k === 'duo' && s.sel ? 'listing' : null }) })),
+      themeOpts: [['light','Light'],['dark','Dark']].map(([k, label]) => ({ label, on: s.theme === k ? 'true' : 'false', style:segS(s.theme === k), go: () => this.setState({ theme:k }) })),
+      jumps, deviceLabel: duo ? 'iPhone Duo · open' : 'iPhone',
+      wsTheme: dark ? 'dark' : 'light',
+      frameStyle:'position:relative; width:' + (duo ? 781 : 390) + 'px; height:844px; flex:none; border-radius:' + (duo ? 40 : 52) + 'px; overflow:hidden; background:#F8F8F8; box-shadow:0 0 0 10px #0B1020, 0 24px 60px rgba(22,31,64,.3); transition:width .35s ' + E + ';',
+      isDuo:duo, isPhone:phone,
+      visitOpts: [['first','First time (after sign-up)'],['returning','Returning'],['action','Something needs them'],['progress','Task in progress'],['pending','Waiting on the team']].map(([k, label]) => ({ label, on: s.visit === k ? 'true' : 'false', go: () => this.setVisit(k), style:segS(s.visit === k) + ' height:36px; text-align:left; padding:0 10px;' })),
+      ...(() => { const w = s.welcome, on = w !== null && w !== undefined, W = WELCOME[on ? w : 0], last = on && w === WELCOME.length - 1;
+        return { welcomeOn:on, wIs0: w === 0, wIs1: w === 1, wIs2: w === 2, wIs3: w === 3, wFace: w === 0 ? 'success' : 'idle', wImgA: img('l1'), wImgB: img('l2'),
+          wOver:W[0], wTitle:W[1], wBody:W[2], wCount: on ? (w + 1) + ' of ' + WELCOME.length : '', wNotLast: !last, wCta: last ? (s.visit === 'first' ? 'Set up my search' : 'Start exploring') : 'Next',
+          wNext: () => this.wGo((w || 0) + 1), wSc: duo ? 1.1 : 1, wStageH: (duo ? 448 : 320) + 'px', wT: Object.fromEntries([66,184,1,14,70,118,6,68,278,62,275,182,92,20,30,178,222,284].map(v => ['t' + v, Math.round(v * (duo ? 1.4 : 1)) + 'px'])),
+          ...(() => { const v = s.wv, ph = v.phase, stp = [['favorite','Saved 5 homes','Silver St, Sanchez Rd and 3 more'],['bookmark_add','Saved this search','Yard · under $2,300/mo · alerts on'],['sms','Texted the links to Rebecca','5 listings · afordal.com/s/jr5']];
+            return { wvIdle: ph === 'idle', wvActive: ph !== 'idle', wvListening: ph === 'listen', wvNotListening: ph !== 'listen', wvPressed: ph === 'listen' ? 'true' : 'false',
+              wvHeard: ph === 'listen' ? (v.w ? WV_WORDS.slice(0, v.w).join(' ') : 'Listening…') : WV_WORDS.join(' '), wvHeardLabel: ph === 'listen' ? 'Listening' : 'You said',
+              wvShowCard: ph === 'work' || ph === 'done', wvFace: ph === 'done' ? 'success' : 'thinking', wvStatus: ph === 'done' ? 'All done' : 'Working…',
+              wvSteps: stp.slice(0, Math.min(3, v.st + 1)).map(([icon, label, sub], i) => ({ icon, label, sub, done: i < v.st, busy: i >= v.st })),
+              wvSms: v.st >= 3, wvMicLabel: ph === 'listen' ? 'Listening… let go' : ph === 'done' ? 'Hold to talk again' : ph === 'work' ? 'Working…' : 'Hold to talk',
+              wvMicStyle: 'display:flex; align-items:center; gap:8px; height:40px; padding:0 14px; border-radius:20px; color:#FFFFFF; font-size:12.5px; font-weight:800; touch-action:none; user-select:none; transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1), background .2s; ' + (ph === 'listen' ? 'background:#07448C; box-shadow:0 0 0 4px rgba(0,214,255,.25), 0 0 22px rgba(0,214,255,.45);' : 'background:#161F40; box-shadow:0 6px 16px rgba(22,31,64,.25);'),
+              wvDown: e => { e.preventDefault(); this.wvStart(); }, wvUp: () => this.wvRelease(),
+              wvKey: e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); this.wvStart(); this._wvHeld = false; } } }; })(),
+          wSaveA: () => this.setState(p => ({ wSaved: p.wSaved === 'a' ? null : 'a' })), wSaveB: () => this.setState(p => ({ wSaved: p.wSaved === 'b' ? null : 'b' })),
+          wSavedA: s.wSaved === 'a', wSavedB: s.wSaved === 'b', wNoSave: !s.wSaved, wSavedAx: s.wSaved === 'a' ? 'true' : 'false', wSavedBx: s.wSaved === 'b' ? 'true' : 'false',
+          wHx: s.wSaved === 'a' ? '-4px' : s.wSaved === 'b' ? '280px' : '132px', wHy: Math.round((s.wSaved === 'a' ? 8 : s.wSaved === 'b' ? 22 : 14) * (duo ? 1.4 : 1)) + 'px', wHs: s.wSaved ? 1.12 : 1, wHeartCls: s.wSaved ? 'ms fill' : 'ms', wSkip: () => this.wGo(WELCOME.length),
+          wDots: WELCOME.map((_, i) => ({ label:'Page ' + (i + 1), on: i === w ? 'true' : 'false', go: () => this.wGo(i), style:'height:8px; border-radius:8px; transition:width .3s cubic-bezier(.2,.8,.2,1), background .3s; ' + (i === w ? 'width:24px; background:#0063E9;' : 'width:8px; background:#CDD2DB;') })),
+          wDown: e => { if (e.target.closest && e.target.closest('button')) return; const x0 = e.clientX; const up = ev => { const dx = ev.clientX - x0; if (dx < -40) this.wGo((w || 0) + 1); else if (dx > 40) this.wGo((w || 0) - 1); }; window.addEventListener('pointerup', up, { once:true }); },
+          wIllStyle: duo ? 'position:absolute; left:0; top:0; bottom:0; width:390px; padding-top:50px; background:linear-gradient(180deg,#EEF3FC 0%,#F8F8F8 100%);' : 'position:absolute; left:0; right:0; top:50px; height:380px; background:linear-gradient(180deg,#EEF3FC 0%,#F8F8F8 100%);',
+          wCopyStyle: duo ? 'position:absolute; left:391px; right:0; top:0; bottom:0; padding:66px 28px 36px; display:flex; flex-direction:column; justify-content:flex-start; gap:20px;' : 'position:absolute; left:0; right:0; top:422px; bottom:0; padding:0 24px 36px; display:flex; flex-direction:column; justify-content:flex-start; gap:20px;' }; })(), updatedAt:UPDATED,
+      cmpCourtesy: cA && cB ? 'Listing data courtesy of ' + cA.firm + (cA.firm !== cB.firm ? ' and ' + cB.firm : '') + ', NEFAR MLS. Deemed reliable but not guaranteed.' : '',
+      tabGo:Object.fromEntries(['discover','search','saved','plan'].map(k => [k, () => this.goTab(k)])), tabCur:Object.fromEntries(['discover','search','saved','plan'].map(k => [k, t === k ? 'page' : 'false'])), tabColor:Object.fromEntries(['discover','search','saved','plan'].map(k => [k, t === k ? '#0063E9' : '#595657'])), tabIcon:Object.fromEntries(['discover','search','saved','plan'].map(k => [k, t === k ? 'ms fill' : 'ms'])),
+      isDiscover: t === 'discover', isSearch: t === 'search', isSaved: t === 'saved', isPlan: t === 'plan',
+      openProfile: () => this.setState({ sheet:'profile', pillOpen:false }), closeProfile: () => this.setState({ sheet:null }),
+      chatRef: el => { this._chat = el; },
+      onChatScroll: e => { const v = e.currentTarget.scrollTop > 24; if (v !== s.scrolled) this.setState({ scrolled:v }); },
+      logoOp: s.scrolled ? 0 : 1, logoScale: s.scrolled ? .85 : 1, markOp: s.scrolled ? 1 : 0, markScale: s.scrolled ? 1 : .7, titleY: s.scrolled ? '0px' : '6px',
+      barShadow: s.scrolled ? '0 1px 0 #EEEEEE' : 'none',
+      hiOn: s.hi, hiFace: s.hi ? 'success' : (s.listening ? 'listening' : (s.q ? 'thinking' : 'idle')),
+      hiShow: () => { clearTimeout(this._hi); this.setState({ hi:true }); }, hiHide: () => { this._hi = setTimeout(() => this.setState({ hi:false }), 250); },
+      hiTap: () => { clearTimeout(this._hi); this.setState({ hi:true }); this._hi = setTimeout(() => this.setState({ hi:false }), 2600); },
+      faceState: s.listening ? 'listening' : s.face, faceCaption: s.listening ? 'Listening…' : s.face === 'thinking' ? 'Thinking…' : 'Your home-buying copilot',
+      inputFace: s.listening ? 'listening' : (s.q ? 'thinking' : 'idle'),
+      msgs, chips,
+      q:s.q, onQ: e => this.setState({ q:e.target.value }), qPlaceholder: s.listening ? 'Listening…' : 'Ask about homes, money or next steps',
+      submitQ: e => { e.preventDefault(); this.ask(s.q); },
+      micTap: () => { if (s.listening) return; this.setState({ listening:true, face:'listening' }); setTimeout(() => { this.setState({ listening:false }); this.ask('Which one has the lowest payment?'); }, 1600); },
+      showMap: phone ? s.searchView === 'map' : true, phoneCarousel: phone && s.searchView === 'map',
+      mapHomes: JSON.stringify(matchList.map(id => ({ id, lat:LIST[id].lat, lng:LIST[id].lng, pay: money(LIST[id].pay) }))), mapSel: s.sel || '',
+      toggleSearchView: () => this.setState({ searchView: s.searchView === 'map' ? 'list' : 'map' }),
+      viewIcon: s.searchView === 'map' ? 'list' : 'map', viewLabel: s.searchView === 'map' ? 'List' : 'Map',
+      results, showResults,
+      resultsStyle: duo ? 'position:absolute; left:391px; right:0; top:0; bottom:0; z-index:5; overflow-y:auto; padding:56px 14px 24px; display:flex; flex-direction:column; gap:10px; background:#F8F8F8;' : 'position:absolute; left:0; width:390px; top:114px; bottom:84px; z-index:5; overflow-y:auto; padding:0 14px 110px; display:flex; flex-direction:column; gap:10px; background:#F8F8F8;',
+      dropSaveOn: duo && t === 'search' && s.dragFrom === 'search' && !!s.dragId,
+      mainDragOver: e => { if (s.dragFrom === 'search' && t === 'search') e.preventDefault(); },
+      mainDrop: e => { if (s.dragFrom !== 'search') return; e.preventDefault(); const id = s.dragId; this.setState({ dragId:null, dragFrom:null }); if (id && !saved(id)) this.toggleSave(id); else this.toast('Already saved'); },
+      dragEnd: () => this.setState({ dragId:null, dragFrom:null }),
+      savedSub: s.saved.length + ' homes · your agent sees these',
+      savedCards: s.saved.map(id => { const on = cmpIds.includes(id); return { ...base(id), draggable: duo ? 'true' : 'false', dragStart: dragStart(id, 'saved'),
+        cardStyle: card + (duo ? ' cursor:grab;' : '') + (s.dragId === id ? ' opacity:.5;' : '') + (duo && s.rightMode === 'listing' && s.sel === id ? ' box-shadow:0 0 0 2px #0063E9;' : ''),
+        cmpPressed: on ? 'true' : 'false', cmpIcon: on ? 'check_box' : 'check_box_outline_blank',
+        cmpStyle:'display:flex; align-items:center; gap:5px; height:36px; padding:0 12px; border-radius:999px; font-size:12.5px; font-weight:800; ' + (on ? 'background:#0063E9; color:#FFFFFF;' : 'background:#F1F3F7; color:#161F40;'),
+        toggleCmp: () => { if (on) this.setState(p => ({ compare:p.compare.filter(x => x !== id) })); else this.addCompare(id); },
+        ask: () => this.setState({ pillOpen:true, askCtx:id }), toggleSave: () => this.toggleSave(id) }; }),
+      phoneCmpBar: phone && cmpIds.length >= 1, cmpBarLabel: cmpIds.length >= 2 ? 'Compare 2 homes' : 'Pick 1 more to compare',
+      openCompare: () => { if (cmpIds.length >= 2) this.setState({ sheet:'compare' }); },
+      compareOpen, compareStyle: duo ? right(25) : fullScreen(45), cmpReady: !!(cA && cB), cmpHasAny: cmpIds.length > 0, cmpSlots, cmpRows:rows, cmpVerdict:verdict,
+      clearCmp: () => this.setState({ compare:[] }),
+      cmpDragOver: e => { if (s.dragFrom === 'saved') e.preventDefault(); },
+      cmpDrop: e => { e.preventDefault(); const id = s.dragId; this.setState({ dragId:null, dragFrom:null }); if (id) this.addCompare(id); },
+      steps, planStart: () => s.pqDone ? this.openFlow('dana', { dana:{ to:'Dana · agent', text:'Hi Dana and Marcus, can we set up a 20-minute intro call this week? Evenings work best for me.' } }) : this.openFlow('prequal'),
+      planHead: 'Step ' + (curStep + 1) + ' of 5 · ' + (curStep * 20) + '% there', planPct: (curStep * 20) + '%',
+      planAiText: s.pqDone ? 'Marcus has your estimate. Next, a 20-minute intro call with Dana and Marcus sets your timeline and first tours.' : 'Pre-qualifying takes about 3 minutes and won’t touch your credit. It lets Dana book tours for you.',
+      planAiCta: s.pqDone ? 'Ask for an intro call' : 'Start pre-qualifying',
+      filterSummary: (() => { const a = s.applied, bits = ['Under ' + money(a.max) + '/mo']; if (a.beds !== 'Any') bits.push(a.beds + ' bd'); a.types.forEach(x => bits.push(x.toLowerCase())); a.musts.forEach(x => bits.push(x === 'Under 15 min to downtown' ? '<15 min' : x.toLowerCase())); a.fin.forEach(x => bits.push(x)); return bits.join(' · '); })(),
+      resCount: matchList.length + (matchList.length === 1 ? ' home' : ' homes'), resEmpty: matchList.length === 0,
+      resetFilters: () => this.setState({ applied:{ max:3500, beds:'Any', types:[], musts:[], fin:[] }, flt:{ max:3500, beds:'Any', types:[], musts:[], fin:[] } }),
+      ...this.flowVals(s, duo, segS),
+      stepOpen, stepStyle: duo ? right(25) : sheet(620, 40),
+      sd: { n: s.planSel + 1, title:sdx.title, what:sdx.what, tag: stat(s.planSel) === 'done' ? 'Done' : stat(s.planSel) === 'now' ? 'Up next' : 'Later',
+        tagChip:'display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:999px; font-size:12px; font-weight:800; ' + (stat(s.planSel) === 'done' ? 'background:#E8F6EA; color:#2F6E37;' : stat(s.planSel) === 'now' ? 'background:#EEF3FC; color:#0063E9;' : 'background:#F1F3F7; color:#595657;'),
+        needs: sdx.needs.map(([icon, x]) => ({ icon, t:x })), team: sdx.team.map(([ini, name, role]) => ({ ini, name, role })),
+        asks: ['What does this step cost?','How long does it take?'].map(label => ({ label, go: () => this.ask(label + ' (' + sdx.title + ')') })),
+        hasCta: !!sdx.cta, ctaLabel: sdx.cta ? sdx.cta[0] : '', cta: () => { const k = sdx.cta && sdx.cta[1]; if (k === 'saved') this.goTab('saved'); else if (k === 'prequal') this.openFlow('prequal'); else this.openFlow('dana', { dana:{ to:'Dana · agent', text:'Hi Dana and Marcus, can we set up a 20-minute intro call this week? Evenings work best for me.' } }); } },
+      showPill: t !== 'discover' && !s.pillOpen && !(phone && s.sheet),
+      pillStyle:'position:absolute; right:14px; bottom:' + (t === 'search' && phone && s.searchView === 'map' ? 222 : t === 'saved' && phone && cmpIds.length ? 160 : 98) + 'px; z-index:16; display:flex; align-items:center; gap:7px; height:46px; padding:0 16px 0 12px; border-radius:23px; background:#0A1128; box-shadow:0 0 0 1px rgba(0,214,255,.55), 0 8px 22px rgba(4,8,22,.35); color:#FFFFFF; font-family:\'Poppins\'; font-size:13.5px; font-weight:600; transition:bottom .3s ' + E + ';',
+      pillOpen: s.pillOpen && !(phone && s.sheet === 'listing'),
+      openPill: () => this.setState({ pillOpen:true, askCtx:null }), closePill: () => this.setState({ pillOpen:false, askCtx:null }),
+      pillCtx: s.askCtx && LIST[s.askCtx] ? LIST[s.askCtx].street : ctxName,
+      pillChips: pillChipsBy.map(label => ({ label, go: () => this.ask(label) })),
+      submitPill: e => { e.preventDefault(); this.ask(s.q); },
+      duoDiscover: t === 'discover', duoSavedEmpty:false,
+      duoPicksTitle: (lastPicks ? lastPicks.picks.length : 0) + ' homes HOMAi mentioned',
+      duoPicks: (lastPicks ? lastPicks.picks : []).map(pickObj),
+      scrimOn: phone && (s.sheet === 'listing' || s.sheet === 'step' || s.sheet === 'profile'),
+      closeSheet: () => this.closeSheet(),
+      listingOpen, listingStyle: duo ? right(30) : sheet(s.sheetH, 40), ld,
+      listingHeadStyle:'flex:none; display:flex; align-items:center; gap:2px; padding:' + (duo ? '4px 10px 8px' : '0 10px 8px') + ';',
+      listingBack: () => duo ? this.setState({ rightMode: t === 'saved' ? 'compare' : null }) : this.closeSheet(),
+      backIcon: duo ? 'arrow_back_ios_new' : 'close', backLabel: duo ? ({ search:'Results', saved:'Compare', discover:'Homes' }[t] || 'Back') : 'Close',
+      handleDown: e => this.handleDown(e), toggleFull: () => this.setState({ sheetH: s.sheetH >= FULL ? PEEK : FULL }),
+      fullIcon: s.sheetH >= FULL ? 'close_fullscreen' : 'open_in_full', fullLabel: s.sheetH >= FULL ? 'Collapse' : 'Expand',
+      profileOpen, profileStyle: duo ? right(35) : sheet(FULL, 46),
+      team: [['DW','Dana Whitfield','Your agent · Bayline Realty'],['MO','Marcus Oyelaran','Loan officer · Harbor Lending']].map(([ini, name, role]) => ({ ini, name, role })),
+      numbers: [['Comfortable payment','$2,300/mo'],['Saved for down payment','$18,000'],['Pre-qualification', s.pqDone ? 'Sent to Marcus' : 'Not started']].map(([k, v]) => ({ k, v })),
+      notifs: [['matches','New matches','When a home fits your search'],['drops','Price drops','On homes you saved'],['team','Messages from your team','Dana and Marcus']].map(([k, label, sub]) => { const on = s.notifs[k]; return { k:label, sub, on: on ? 'true' : 'false', go: () => this.setState(p => ({ notifs:{ ...p.notifs, [k]:!p.notifs[k] } })),
+        track:'width:48px; height:28px; flex:none; border-radius:999px; padding:3px; transition:background .2s; ' + (on ? 'background:#0063E9;' : 'background:#CDD2DB;'), knob:'display:block; width:22px; height:22px; border-radius:999px; background:#FFFFFF; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:transform .2s ' + E + '; transform:translateX(' + (on ? 20 : 0) + 'px);' }; }),
+      toast: { filters: () => this.openFlow('filters', { flt:{ ...s.applied } }), share: () => this.toast('Share sheet'), tour: () => this.openFlow('tour', { tour:{ ...s.tour, homes: s.sel ? [s.sel] : [] } }), tourBoth: () => this.openFlow('tour', { tour:{ ...s.tour, homes:[...s.compare] } }), msgTeam: () => this.openFlow('dana', { dana:{ to:'Dana · agent', text:'Hi Dana, it’s Jordan. ' } }), call: () => this.toast('Calling…'), edit: () => this.toast('Edit your numbers'), signout: () => this.toast('Signed out (prototype)') },
+      toastOn: !!s.toast, toastMsg: s.toast || '',
+      toastStyle:'position:absolute; left:50%; top:60px; z-index:90; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:#161F40; color:#FFFFFF; font-size:13.5px; font-weight:700; white-space:nowrap; box-shadow:0 8px 24px rgba(22,31,64,.3);'
+    };
+  }
+}
+</script>
+</body>
+</html>
