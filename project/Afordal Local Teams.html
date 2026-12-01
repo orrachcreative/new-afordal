@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Local Team · Afordal</title>
+<link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Nunito Sans', sans-serif; color: #221E1F; background: #FFFFFF; }
+  a { color: #0063E9; text-decoration: none; }
+  a:hover { color: #07448C; }
+  .ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; line-height: 1; display: inline-block; white-space: nowrap; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 64px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0063E9; }
+  h1, h2, h3 { font-family: 'Poppins', sans-serif; color: #161F40; margin: 0; text-wrap: pretty; }
+  h2 { font-size: 40px; line-height: 1.1; letter-spacing: -1.1px; font-weight: 600; }
+  h3 { font-size: 19px; font-weight: 600; }
+  p { margin: 0; text-wrap: pretty; }
+  .lede { font-size: 17px; line-height: 1.65; color: #595657; }
+
+  header.top { background: #161F40; }
+  header.top .wrap { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+  header.top a.back { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,.86); font-family: 'Poppins'; font-size: 14px; font-weight: 600; }
+  header.top a.back:hover { color: #FFFFFF; }
+
+  .hero { background: linear-gradient(180deg, #161F40 0%, #1d2a57 100%); color: #FFFFFF; padding: 72px 0 96px; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #1578FF, #00D6FF); }
+  .hero .grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 56px; align-items: center; }
+  .hero h1 { color: #FFFFFF; font-size: 56px; line-height: 1.05; letter-spacing: -1.5px; font-weight: 600; margin: 14px 0 18px; }
+  .hero p { font-size: 19px; line-height: 1.6; color: rgba(255,255,255,.86); max-width: 560px; }
+  .hero .eyebrow { color: #00D6FF; }
+  .pair { display: flex; flex-direction: column; gap: 14px; }
+  .pro { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: rgba(255,255,255,.96); border-radius: 16px; color: #221E1F; box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+  .pro .av { width: 56px; height: 56px; flex: none; border-radius: 999px; background: #DDE3EC center/cover no-repeat; box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px rgba(0,214,255,.5); }
+  .pro .n { font-family: 'Poppins'; font-size: 16px; font-weight: 600; color: #161F40; }
+  .pro .r { font-size: 13px; font-weight: 700; color: #0063E9; margin-top: 2px; }
+  .link { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.86); }
+  .link .ms { color: #00D6FF; font-size: 20px; }
+
+  section { padding: 96px 0; }
+  section.alt { background: #F8F8F8; }
+  .head { max-width: 720px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
+  .card { background: #FFFFFF; border: 1px solid rgba(34,30,31,.05); border-radius: 16px; padding: 28px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .card .ic { width: 48px; height: 48px; border-radius: 14px; background: #E8F1FD; color: #0063E9; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .card .ic .ms { font-size: 26px; }
+  .card h3 { margin-bottom: 6px; }
+  .card .sub { font-size: 14px; color: #595657; margin-bottom: 14px; }
+  .card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .card li { display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: #333333; }
+  .card li .ms { color: #66C770; font-size: 20px; flex: none; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; counter-reset: s; }
+  .step { position: relative; padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #EEEEEE; }
+  .step .num { font-family: 'Poppins'; font-size: 13px; font-weight: 700; color: #0063E9; margin-bottom: 10px; }
+  .step h3 { font-size: 17px; margin-bottom: 6px; }
+  .step p { font-size: 14px; line-height: 1.55; color: #595657; }
+
+  .roots { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
+  .root { padding: 28px; border-radius: 16px; background: #161F40; color: #FFFFFF; }
+  .root .tag { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #00D6FF; }
+  .root h3 { color: #FFFFFF; margin: 8px 0 8px; }
+  .root p { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.82); }
+
+  .promise { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .pr { display: flex; gap: 12px; align-items: flex-start; }
+  .pr .ms { font-size: 24px; color: #0063E9; flex: none; }
+  .pr b { display: block; font-family: 'Poppins'; font-size: 15px; font-weight: 600; color: #161F40; margin-bottom: 4px; }
+  .pr span.t { font-size: 14px; line-height: 1.55; color: #595657; }
+
+  .cta { background: #161F40; color: #FFFFFF; border-radius: 24px; padding: 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .cta h2 { color: #FFFFFF; font-size: 32px; }
+  .cta p { color: rgba(255,255,255,.8); margin-top: 8px; font-size: 16px; }
+  .btn { height: 52px; padding: 0 26px; display: inline-flex; align-items: center; gap: 8px; border-radius: 12px; background: #0063E9; color: #FFFFFF; font-family: 'Poppins'; font-size: 15px; font-weight: 600; }
+  .btn:hover { background: #07448C; color: #FFFFFF; }
+
+  footer { padding: 32px 0 48px; font-size: 12px; line-height: 1.6; color: #595657; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding: 48px 0 64px; }
+    .hero .grid, .cols, .roots, .promise { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 38px; }
+    h2 { font-size: 30px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    section { padding: 64px 0; }
+    .cta { padding: 28px; }
+  }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="Afordal%20Consumer%20Landing%20Page.dc.html"><img src="assets/logos/afordal-horizontal-v3.svg" alt="Afordal" style="height:26px; display:block;"></a>
+    <a class="back" href="Afordal%20Consumer%20Landing%20Page.dc.html"><span class="ms" style="font-size:20px;">arrow_back</span>Back to home search</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Your local team</div>
+      <h1>An agent and a loan officer, working as one team.</h1>
+      <p>Most buyers juggle an agent and a lender who barely talk. On Afordal, your agent and loan officer share the same picture of your budget, your programs, and the homes you love, so nothing gets lost between "I like this one" and "you're approved."</p>
+    </div>
+    <div class="pair">
+      <div class="pro">
+        <div class="av" style="background-image:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=75&auto=format&fit=crop');"></div>
+        <div><div class="n">Your agent</div><div class="r">Knows the streets, the sellers, the market</div></div>
+      </div>
+      <div class="link"><span class="ms">sync_alt</span>Same budget · same homes · same plan</div>
+      <div class="pro">
+        <div class="av" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=75&auto=format&fit=crop');"></div>
+        <div><div class="n">Your loan officer</div><div class="r">Turns your estimate into a real number</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Who does what</div>
+      <h2>Local knowledge on one side. Real financing on the other.</h2>
+      <p class="lede">Each one covers what the other can't, and HOMAi keeps them both up to date on what you're looking for.</p>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <div class="ic"><span class="ms">real_estate_agent</span></div>
+        <h3>Your agent</h3>
+        <div class="sub">Lives and works where you want to live</div>
+        <ul>
+          <li><span class="ms">check_circle</span>Often knows the sellers before a home ever lists</li>
+          <li><span class="ms">check_circle</span>Knows which nearby banks offer CRA programs, special pricing, and flexible underwriting</li>
+          <li><span class="ms">check_circle</span>Tours homes with you and tells you what the listing photos don't</li>
+          <li><span class="ms">check_circle</span>Represents you in the offer, never the seller</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ic"><span class="ms">account_balance</span></div>
+        <h3>Your loan officer</h3>
+        <div class="sub">Licensed (NMLS) and focused on what you can actually afford</div>
+        <ul>
+          <li><span class="ms">check_circle</span>Turns Afordal's estimate into a pre-approval a seller will take seriously</li>
+          <li><span class="ms">check_circle</span>Checks which programs fit you: FHA, VA, USDA, CRA, assumable loans, and down-payment assistance</li>
+          <li><span class="ms">check_circle</span>Confirms the financing a specific home qualifies for before you fall for it</li>
+          <li><span class="ms">check_circle</span>Keeps your agent in the loop, so your offer is backed by real numbers</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">How it works</div>
+      <h2>From browsing to closing, together.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>You search on your terms</h3><p>Browse by payment and financing with HOMAi. No account, no calls until you ask.</p></div>
+      <div class="step"><div class="num">02</div><h3>We match a local team</h3><p>An agent and loan officer who work your area, your price range, and your language.</p></div>
+      <div class="step"><div class="num">03</div><h3>HOMAi makes the introduction</h3><p>When you say you're ready, both get your answers so far, so you never repeat yourself.</p></div>
+      <div class="step"><div class="num">04</div><h3>They work it as one</h3><p>Your loan officer firms up the numbers while your agent lines up tours and the offer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Why it works</div>
+      <h2>Built on two networks agents and lenders already use.</h2>
+      <p class="lede">Afordal brings together the agent network behind HomeASAP and the lender rate and program data behind RatePlug, so your team starts from the same information.</p>
+    </div>
+    <div class="roots">
+      <div class="root">
+        <div class="tag">HomeASAP</div>
+        <h3>Local agents and live listings</h3>
+        <p>Home search and listing data from local MLSs, shown under each participating broker's license, with agents who work the neighborhoods they serve.</p>
+      </div>
+      <div class="root">
+        <div class="tag">RatePlug</div>
+        <h3>Lenders, rates, and programs</h3>
+        <p>Loan officers and their programs matched to specific listings, so you see which homes carry the better financing, not just a lower price.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Our promise</div>
+      <h2>Your team, your choice.</h2>
+    </div>
+    <div class="promise">
+      <div class="pr"><span class="ms">swap_horiz</span><div><b>Switch anytime</b><span class="t">Change your agent or loan officer whenever you like. You're never required to use the ones we suggest.</span></div></div>
+      <div class="pr"><span class="ms">notifications_off</span><div><b>No calls until you ask</b><span class="t">We ask permission in plain words before sharing your details with anyone.</span></div></div>
+      <div class="pr"><span class="ms">star</span><div><b>Featured, and labeled</b><span class="t">Some Pros pay Afordal to be featured in their area. They're always labeled, and they're matched to you the same way as everyone else.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Ready to see what you can afford?</h2>
+        <p>Start with a sentence. HOMAi will match you with a local team when you're ready.</p>
+      </div>
+      <a class="btn" href="Afordal%20Consumer%20Landing%20Page.dc.html">Start my search<span class="ms" style="font-size:20px;">arrow_forward</span></a>
+    </div>
+    <footer>Agents and loan officers shown on Afordal are licensed in their states. Loan officers are NMLS-licensed. Afordal is neither a broker nor a lender · Equal Housing Opportunity. Estimates are verified by a licensed loan officer.</footer>
+  </div>
+</section>
+
+</body>
+</html>
