@@ -949,7 +949,7 @@
           <div>
             <div data-reveal="1" style="font-family:'Nunito Sans'; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#0063E9; margin-bottom:14px;">Your local team</div>
             <h2 class="m-h2" data-reveal="1" style="font-family:'Poppins'; font-size:44px; line-height:1.1; letter-spacing:-1.2px; font-weight:600; color:#161F40; margin:0 0 16px; text-wrap:pretty;">Real people who know these streets.</h2>
-            <p data-reveal="1" style="font-family:'Nunito Sans'; font-size:17px; line-height:1.65; color:#595657; margin:0 0 32px; max-width:560px; text-wrap:pretty;">Local agents often know the sellers before a home ever lists, and which nearby banks offer CRA programs, special pricing, and flexible underwriting. Most of them live here too. When you're ready, you're matched with a local agent and loan officer by where you want to live, what you're trying to do, and the language you'd rather talk in. You decide when to say hi.</p>
+            <p data-reveal="1" style="font-family:'Nunito Sans'; font-size:17px; line-height:1.65; color:#595657; margin:0 0 32px; max-width:560px; text-wrap:pretty;">Local agents often know the sellers before a home ever lists, and which nearby banks offer CRA programs, special pricing, and flexible underwriting. Most of them live here too. When you're ready, you're matched with a local agent and loan officer by where you want to live, what you're trying to do, and the language you'd rather talk in. You decide when to reach out.</p>
             <div data-reveal="1" style="display:flex; flex-direction:column; gap:14px; max-width:600px;">
                 <div style="display:flex; align-items:center; gap:16px; padding:18px 20px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.08);">
                   <div style="width:64px; height:64px; flex:none; border-radius:999px; background:#DDE3EC url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=75&auto=format&fit=crop') center/cover no-repeat; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(0,214,255,.5);"></div>
@@ -4615,7 +4615,7 @@ class Component extends DCLogic {
       menuSignUp: () => { this.setState({ navOpen:false }); this.renderVals().signIn(); },
       navHow: () => this.jumpTo('how-it-works'),
       navFinancing: () => this.jumpTo('financing'),
-      navAgent: () => { window.location.href = 'Afordal%20Agent%20Search.html'; },
+      navAgent: () => this.jumpTo('your-team'), // Phase 1: scroll to Your local team. Later: window.location.href = 'Afordal%20Agent%20Search.html'
       signIn: () => this.setState({ signInOpen:true, signInStep:0, signInMode:'signin' })
     };
   }
