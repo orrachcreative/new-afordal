@@ -525,7 +525,8 @@
       </div>
 
       <!-- ===== REAL HOMES, REAL PAYMENTS ===== -->
-      <div style="background:#FFFFFF;">
+      <!-- Phase 1: section hidden. Remove display:none (and aria-hidden) to restore. -->
+      <div aria-hidden="true" style="display:none; background:#FFFFFF;">
         <div class="m-pad" style="max-width:1800px; margin:0 auto; padding:96px 64px 88px; box-sizing:border-box;">
           <div class="m-col" style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; margin-bottom:36px;">
             <div>
@@ -954,23 +955,22 @@
                   <div style="width:64px; height:64px; flex:none; border-radius:999px; background:#DDE3EC url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=75&auto=format&fit=crop') center/cover no-repeat; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(0,214,255,.5);"></div>
                   <div style="flex:1; min-width:0;">
                     <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;"><div style="font-family:'Poppins'; font-size:17px; font-weight:600; color:#161F40;">Dana Whitfield</div><span style="display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 9px; border-radius:999px; background:#FFF4D6; color:#8A5A00; font-family:'Nunito Sans'; font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;"><span class="ms" style="font-size:14px;">star</span>Featured in your area</span></div>
-                    <div style="font-family:'Nunito Sans'; font-size:13px; font-weight:700; color:#0063E9; margin-top:2px;">Buyer's agent · your area</div>
+                    <div style="font-family:'Nunito Sans'; font-size:13px; font-weight:700; color:#0063E9; margin-top:2px;">Buyer's agent · License #000000 (sample)</div>
                     <div style="font-family:'Nunito Sans'; font-size:13px; color:#595657; margin-top:4px;">Knows your neighborhoods · 120+ first-time buyers</div>
                   </div>
-                  <div onClick="{{ startBuyer }}" style="height:40px; padding:0 16px; flex:none; display:flex; align-items:center; gap:6px; border:1.5px solid #0063E9; border-radius:999px; font-family:'Poppins'; font-size:13px; font-weight:600; color:#0063E9; cursor:pointer;" style-hover="background:#0063E9; color:#FFFFFF;"><span class="ms" style="font-size:17px;">waving_hand</span>Say hi</div>
                 </div>
                 <div style="display:flex; align-items:center; gap:16px; padding:18px 20px; background:#FFFFFF; border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.08);">
                   <div style="width:64px; height:64px; flex:none; border-radius:999px; background:#DDE3EC url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=75&auto=format&fit=crop') center/cover no-repeat; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(0,214,255,.5);"></div>
                   <div style="flex:1; min-width:0;">
                     <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;"><div style="font-family:'Poppins'; font-size:17px; font-weight:600; color:#161F40;">Marcus Bell</div><span style="display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 9px; border-radius:999px; background:#FFF4D6; color:#8A5A00; font-family:'Nunito Sans'; font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;"><span class="ms" style="font-size:14px;">star</span>Featured in your area</span></div>
-                    <div style="font-family:'Nunito Sans'; font-size:13px; font-weight:700; color:#0063E9; margin-top:2px;">Loan officer · NMLS #482019</div>
+                    <div style="font-family:'Nunito Sans'; font-size:13px; font-weight:700; color:#0063E9; margin-top:2px;">Loan officer · NMLS #000000 (sample)</div>
                     <div style="font-family:'Nunito Sans'; font-size:13px; color:#595657; margin-top:4px;">FHA, VA & down-payment assistance · Habla español</div>
                   </div>
-                  <div onClick="{{ startBuyer }}" style="height:40px; padding:0 16px; flex:none; display:flex; align-items:center; gap:6px; border:1.5px solid #0063E9; border-radius:999px; font-family:'Poppins'; font-size:13px; font-weight:600; color:#0063E9; cursor:pointer;" style-hover="background:#0063E9; color:#FFFFFF;"><span class="ms" style="font-size:17px;">waving_hand</span>Say hi</div>
                 </div>
             </div>
             <div data-reveal="1" style="margin-top:18px; display:flex; align-items:center; gap:8px; font-family:'Nunito Sans'; font-size:13px; color:#595657;"><span class="ms" style="font-size:18px; color:#66C770;">verified_user</span>Featured Pros pay Afordal to appear in their area. Sample Pros shown. You're never required to use the agent or lender we suggest.</div>
-            <a data-reveal="1" href="Afordal%20Local%20Teams.html" style="margin-top:14px; display:inline-flex; align-items:center; gap:6px; font-family:'Poppins'; font-size:15px; font-weight:600; color:#0063E9; text-decoration:none;">How your agent and loan officer work together<span class="ms" style="font-size:19px;">arrow_forward</span></a>
+            <!-- Phase 1: link to Local Teams hidden. Change display:none back to display:inline-flex to restore. -->
+            <a data-reveal="1" href="Afordal%20Local%20Teams.html" aria-hidden="true" tabindex="-1" style="margin-top:14px; display:none; align-items:center; gap:6px; font-family:'Poppins'; font-size:15px; font-weight:600; color:#0063E9; text-decoration:none;">How your agent and loan officer work together<span class="ms" style="font-size:19px;">arrow_forward</span></a>
           </div>
         </div>
       </div>
