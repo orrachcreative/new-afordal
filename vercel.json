@@ -1,0 +1,7 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/landing", "destination": "/project/Afordal%20Consumer%20Landing%20Page.dc.html", "permanent": false },
+    { "source": "/local-teams", "destination": "/project/Afordal%20Local%20Teams.html", "permanent": false }
+  ]
+}
