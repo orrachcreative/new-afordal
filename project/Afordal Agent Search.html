@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a Local Agent · Afordal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap">
+<style>
+  /* Afordal Design System tokens (design-system/tokens.css) */
+  :root {
+    --af-black: #221E1F; --af-gray-1: #333333; --af-gray-2: #595657; --af-gray-3: #BABABA; --af-gray-4: #EEEEEE; --af-off-white: #F8F8F8;
+    --af-brand-1: #0063E9; --af-brand-2: #00D6FF; --af-navy-pp: #161F40; --af-navy-p: #07448C; --af-blue-ice: #CEE3FF;
+    --af-success: #66C770; --af-error: #E14664;
+    --soft: #E8F1FD; --chip: #F1F3F6; --line-2: #DDE3EC; --gold-bg: #FFF1D6; --gold: #8A5A00;
+    --shadow-xs: 0 1px 2px rgba(0,0,0,.10); --shadow-sm: 0 2px 6px rgba(0,0,0,.10); --shadow-md: 0 6px 16px rgba(0,0,0,.16);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,.25); --shadow-brand: 0 8px 24px rgba(108,154,208,.32);
+    --ease: cubic-bezier(.2,.6,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Nunito Sans', sans-serif; color: var(--af-black); background: var(--af-off-white); }
+  a { color: var(--af-brand-1); text-decoration: none; }
+  a:hover { color: var(--af-navy-p); }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--af-brand-1); outline-offset: 2px; }
+  .ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; line-height: 1; display: inline-block; white-space: nowrap; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0; }
+  .ms.fill { font-variation-settings: 'FILL' 1; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 64px; }
+  h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; margin: 0; text-wrap: pretty; }
+
+  /* Buttons — design-system pairings: pill radius, Poppins 600 */
+  .btn { height: 44px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 999px; background: var(--af-brand-1); color: #FFFFFF; font-family: 'Poppins'; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .2s var(--ease), box-shadow .2s var(--ease); }
+  .btn:hover { background: var(--af-navy-p); color: #FFFFFF; box-shadow: var(--shadow-brand); }
+  .btn.outline { background: #FFFFFF; color: var(--af-brand-1); box-shadow: inset 0 0 0 1.5px var(--af-brand-1); }
+  .btn.outline:hover { background: var(--soft); color: var(--af-navy-p); }
+  .btn.ghost { background: transparent; color: var(--af-brand-1); }
+  .btn.ghost:hover { background: var(--soft); box-shadow: none; }
+  .btn.lg { height: 52px; padding: 0 26px; font-size: 15px; }
+  .btn .ms { font-size: 18px; }
+  .icon-btn { width: 44px; height: 44px; flex: none; border-radius: 999px; border: none; background: #FFFFFF; color: var(--af-brand-1); box-shadow: inset 0 0 0 1.5px var(--af-brand-1); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s var(--ease); }
+  .icon-btn:hover { background: var(--soft); }
+  .icon-btn.on { background: var(--af-brand-1); color: #FFFFFF; box-shadow: none; }
+  .icon-btn .ms { font-size: 21px; }
+
+  /* Header */
+  header.top { background: var(--af-navy-pp); position: sticky; top: 0; z-index: 30; }
+  header.top .wrap { height: 72px; display: flex; align-items: center; gap: 28px; }
+  header.top nav { display: flex; gap: 24px; margin-left: auto; align-items: center; }
+  header.top nav a { color: rgba(255,255,255,.86); font-size: 14px; font-weight: 600; white-space: nowrap; }
+  header.top nav a:hover { color: #FFFFFF; }
+  header.top nav a.join { height: 38px; padding: 0 16px; display: inline-flex; align-items: center; border: 1.5px solid rgba(255,255,255,.4); border-radius: 999px; }
+
+  /* Hero + search */
+  .hero { background: linear-gradient(180deg, var(--af-navy-pp) 0%, #1d2a57 100%); color: #FFFFFF; padding: 56px 0 72px; position: relative; }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #1578FF, var(--af-brand-2)); }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--af-brand-2); }
+  .hero h1 { color: #FFFFFF; font-size: 52px; line-height: 1.06; letter-spacing: -1.4px; font-weight: 600; margin: 12px 0 14px; max-width: 760px; }
+  .hero p.lede { font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.84); max-width: 640px; margin: 0 0 28px; }
+  .count { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.86); margin-bottom: 6px; }
+  .count b { font-family: 'Poppins'; color: #FFFFFF; font-size: 16px; }
+  .searchbar { display: flex; gap: 10px; flex-wrap: wrap; background: #FFFFFF; border-radius: 16px; padding: 10px; box-shadow: var(--shadow-lg); max-width: 920px; }
+  .field { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 14px; border-radius: 12px; background: var(--af-off-white); color: var(--af-gray-2); }
+  .field .ms { font-size: 22px; color: var(--af-brand-1); flex: none; }
+  .field select, .field input { border: none; outline: none; background: transparent; font-family: 'Nunito Sans'; font-size: 15px; color: var(--af-black); min-width: 0; width: 100%; height: 100%; }
+  .field.spec { flex: 0 1 240px; }
+  .field.loc { flex: 1 1 260px; }
+  .field:focus-within { box-shadow: inset 0 0 0 2px var(--af-brand-1); background: #FFFFFF; }
+  .searchbar .btn { height: 52px; border-radius: 12px; padding: 0 24px; font-size: 15px; }
+  .locate { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; background: none; border: none; color: rgba(255,255,255,.9); font-weight: 700; font-size: 14px; cursor: pointer; padding: 0; }
+  .locate .ms { font-size: 18px; color: var(--af-brand-2); }
+  .locnote { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.72); min-height: 18px; }
+
+  /* Results chrome */
+  main { padding: 40px 0 120px; }
+  .tabs { display: inline-flex; padding: 4px; background: #FFFFFF; border: 1px solid var(--af-gray-4); border-radius: 999px; gap: 4px; }
+  .tab { height: 40px; padding: 0 18px; border: none; border-radius: 999px; background: transparent; color: var(--af-gray-2); font-family: 'Poppins'; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .tab[aria-selected="true"] { background: var(--af-brand-1); color: #FFFFFF; }
+  .tab .ms { font-size: 18px; }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip { height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line-2); background: #FFFFFF; color: var(--af-gray-1); font-family: 'Poppins'; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .chip:hover { border-color: var(--af-brand-1); }
+  .chip[aria-pressed="true"] { background: var(--af-brand-1); border-color: var(--af-brand-1); color: #FFFFFF; }
+  .lang { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--af-gray-2); }
+  .lang select { height: 40px; border: 1.5px solid var(--line-2); border-radius: 999px; padding: 0 14px; font-family: 'Nunito Sans'; font-size: 14px; background: #FFFFFF; color: var(--af-black); }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .head h2 { font-size: 24px; font-weight: 600; color: var(--af-navy-pp); }
+  .head .sub { font-size: 14px; color: var(--af-gray-2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+
+  /* Pro card — Afordal card: white, 16px radius, subtle border, shadow sm → md on hover */
+  .card { position: relative; background: #FFFFFF; border-radius: 16px; border: 1px solid rgba(34,30,31,.05); box-shadow: var(--shadow-sm); padding: 12px; display: flex; flex-direction: column; gap: 12px; height: 588px; transition: box-shadow .2s var(--ease), transform .2s var(--ease); }
+  .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .card.on { box-shadow: 0 0 0 2px var(--af-brand-1), var(--shadow-md); }
+  .seg { display: flex; gap: 6px; flex-wrap: nowrap; }
+  .seg button { flex: 1; height: 34px; border: none; border-radius: 999px; background: var(--chip); color: var(--af-gray-1); font-family: 'Poppins'; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: background .2s var(--ease); }
+  .seg button .ms { font-size: 16px; }
+  .seg button:hover { background: #E6EAF0; }
+  .seg button[aria-selected="true"] { background: var(--af-brand-1); color: #FFFFFF; }
+  .viewport { position: relative; flex: 1; overflow: hidden; touch-action: pan-y; min-height: 0; }
+  .track { display: flex; height: 100%; transition: transform .32s var(--ease); }
+  .panel { flex: 0 0 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 2px; }
+  .arrow { position: absolute; top: 110px; transform: translateY(-50%); z-index: 3; width: 32px; height: 32px; border-radius: 999px; border: none; background: rgba(255,255,255,.94); box-shadow: var(--shadow-sm); color: var(--af-navy-pp); cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s var(--ease); }
+  .arrow .ms { font-size: 20px; }
+  .arrow.prev { left: 10px; } .arrow.next { right: 10px; }
+  .card:hover .arrow, .arrow:focus-visible { opacity: 1; }
+  .arrow[disabled] { display: none; }
+
+  .photo { position: relative; height: 220px; flex: none; border-radius: 12px; overflow: hidden; background: var(--line-2) center 22%/cover no-repeat; }
+  .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(22,31,64,.45), transparent 45%); }
+  .save { position: absolute; top: 10px; right: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 999px; border: none; background: rgba(255,255,255,.94); color: var(--af-navy-pp); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-xs); }
+  .save .ms { font-size: 21px; }
+  .save[aria-pressed="true"] { color: var(--af-error); }
+  .feat { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: var(--gold-bg); color: var(--gold); font-family: 'Poppins'; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
+  .feat .ms { font-size: 13px; }
+  .photo .feat { position: absolute; left: 10px; top: 10px; z-index: 2; }
+  .score { position: absolute; left: 10px; bottom: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 10px; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--af-navy-pp); box-shadow: var(--shadow-xs); font-size: 12px; font-weight: 700; }
+  .score b { font-family: 'Poppins'; font-size: 14px; font-weight: 700; color: var(--af-brand-1); }
+  .score button { width: 22px; height: 22px; border: none; border-radius: 999px; background: var(--chip); color: var(--af-gray-1); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+  .score button .ms { font-size: 15px; }
+  .tip { position: absolute; left: 10px; bottom: 48px; z-index: 4; width: 240px; padding: 12px 14px; background: #FFFFFF; color: var(--af-gray-1); border-radius: 12px; box-shadow: var(--shadow-md); font-size: 13px; line-height: 1.5; display: none; }
+  .tip.show { display: block; }
+  .tip b { color: var(--af-navy-pp); }
+
+  .nm { display: flex; align-items: center; gap: 6px; }
+  .nm h3 { font-size: 18px; font-weight: 600; color: var(--af-navy-pp); }
+  .nm .ms { font-size: 19px; color: var(--af-brand-1); }
+  .firm { font-size: 14px; font-weight: 600; color: var(--af-brand-1); }
+  .role { font-size: 13px; color: var(--af-gray-2); }
+  .tagline { font-size: 14px; line-height: 1.55; color: var(--af-gray-1); }
+  .quick { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--af-gray-2); }
+  .quick span { display: inline-flex; align-items: center; gap: 5px; }
+  .quick .ms { font-size: 17px; color: var(--af-brand-1); }
+  .lbl { font-family: 'Poppins'; font-size: 13px; font-weight: 600; color: var(--af-navy-pp); display: flex; align-items: center; gap: 6px; }
+  .lbl .ms { font-size: 18px; color: var(--af-brand-1); }
+  .lbl .n { margin-left: auto; font-family: 'Nunito Sans'; font-size: 12px; font-weight: 700; color: var(--af-gray-2); }
+  .bio { font-size: 14px; line-height: 1.6; color: var(--af-gray-1); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .link { background: none; border: none; padding: 0; color: var(--af-brand-1); font-family: 'Poppins'; font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 999px; border: 1.5px solid var(--af-blue-ice); background: #FFFFFF; font-size: 12px; font-weight: 700; color: var(--af-navy-p); }
+  .tag.more { background: var(--soft); border-color: var(--soft); cursor: pointer; }
+  .tag.plain { border-color: transparent; background: var(--chip); color: var(--af-gray-1); }
+  .certs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cert { height: 28px; padding: 0 10px; display: inline-flex; align-items: center; gap: 5px; border-radius: 8px; background: var(--soft); color: var(--af-navy-p); font-size: 12px; font-weight: 800; }
+  .cert .ms { font-size: 15px; color: var(--af-brand-1); }
+  .lic { font-size: 12px; color: var(--af-gray-2); margin-top: auto; }
+  .divider { height: 1px; background: var(--af-gray-4); }
+  .foot { display: flex; gap: 8px; align-items: center; }
+  .foot .btn { flex: 1; min-width: 0; padding: 0 12px; font-size: 13px; gap: 6px; }
+  .foot .btn.outline { flex: none; padding: 0 16px; }
+  .foot .btn span.t { overflow: hidden; text-overflow: ellipsis; }
+
+  .empty { grid-column: 1 / -1; padding: 40px; text-align: center; background: #FFFFFF; border-radius: 16px; border: 1px dashed var(--line-2); color: var(--af-gray-2); }
+  .disclose { margin-top: 22px; display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.55; color: var(--af-gray-2); }
+  .disclose .ms { font-size: 18px; color: var(--af-success); flex: none; }
+  .teamlink { margin-top: 28px; padding: 22px 24px; border-radius: 16px; background: var(--af-navy-pp); color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .teamlink b { font-family: 'Poppins'; font-size: 17px; font-weight: 600; display: block; margin-bottom: 4px; }
+  .teamlink span.t { font-size: 14px; color: rgba(255,255,255,.8); }
+  .teamlink a { color: #FFFFFF; font-family: 'Poppins'; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+  /* Team tray */
+  .tray { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%) translateY(140%); z-index: 40; width: calc(100% - 32px); max-width: 720px; background: var(--af-navy-pp); color: #FFFFFF; border-radius: 999px; padding: 8px 8px 8px 12px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-lg); transition: transform .32s var(--ease); }
+  .tray.show { transform: translateX(-50%) translateY(0); }
+  .tray .faces { display: flex; }
+  .av { width: 40px; height: 40px; flex: none; border-radius: 999px; background: var(--line-2) center/cover no-repeat; box-shadow: 0 0 0 2px var(--af-navy-pp); }
+  .tray .faces .av + .av { margin-left: -10px; }
+  .tray .txt { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
+  .tray .txt b { font-family: 'Poppins'; font-weight: 600; }
+  .tray .btn { background: #FFFFFF; color: var(--af-navy-p); }
+  .tray .btn:hover { background: var(--soft); }
+
+  /* Profile drawer — modeled on the Afordal agent profile */
+  .shade { position: fixed; inset: 0; z-index: 45; background: rgba(22,31,64,.5); opacity: 0; pointer-events: none; transition: opacity .24s var(--ease); }
+  .shade.show { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 46; width: min(600px, 100%); background: var(--af-off-white); box-shadow: -12px 0 32px rgba(0,0,0,.25); transform: translateX(105%); transition: transform .32s var(--ease); display: flex; flex-direction: column; }
+  .drawer.show { transform: translateX(0); }
+  .dscroll { flex: 1; overflow: auto; scroll-behavior: smooth; }
+  .dhero { background: linear-gradient(180deg, #DCEBFF 0%, #EEF5FF 70%, var(--af-off-white) 100%); padding: 20px 24px 22px; position: relative; }
+  .dclose { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: none; border-radius: 999px; background: #FFFFFF; color: var(--af-navy-pp); box-shadow: var(--shadow-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .dwho { display: flex; gap: 16px; align-items: center; padding-right: 44px; }
+  .dav { width: 96px; height: 96px; flex: none; border-radius: 999px; background: var(--line-2) center 22%/cover no-repeat; box-shadow: 0 0 0 4px #FFFFFF, var(--shadow-md); }
+  .dkicker { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--af-gray-2); }
+  .dwho h2 { font-size: 28px; font-weight: 600; color: var(--af-navy-pp); display: flex; align-items: center; gap: 8px; margin: 2px 0; letter-spacing: -.3px; }
+  .dwho h2 .ms { font-size: 24px; color: var(--af-brand-1); }
+  .dwho .firm { font-size: 15px; }
+  .dbroker { margin-top: 16px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border-radius: 12px; box-shadow: var(--shadow-xs); font-size: 13px; color: var(--af-gray-2); }
+  .dbroker .logo { width: 44px; height: 44px; flex: none; border-radius: 10px; background: var(--soft); color: var(--af-brand-1); display: flex; align-items: center; justify-content: center; }
+  .dbroker b { display: block; font-family: 'Poppins'; font-size: 14px; font-weight: 600; color: var(--af-navy-pp); }
+  .dactions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .dactions .btn { height: 42px; padding: 0 16px; }
+  .dfacts { padding: 0 24px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .fact { display: flex; gap: 10px; align-items: center; padding: 12px 14px; background: #FFFFFF; border-radius: 12px; box-shadow: var(--shadow-xs); min-width: 0; }
+  .fact .ms { font-size: 22px; color: var(--af-brand-1); flex: none; }
+  .fact span { display: block; font-size: 12px; color: var(--af-gray-2); }
+  .fact b { display: block; font-family: 'Poppins'; font-size: 14px; font-weight: 600; color: var(--af-navy-pp); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fact button { margin-left: auto; width: 24px; height: 24px; flex: none; border: none; border-radius: 999px; background: var(--chip); color: var(--af-gray-1); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+  .fact button .ms { font-size: 15px; color: var(--af-gray-1); }
+  .dnav { position: sticky; top: 0; z-index: 2; background: var(--af-off-white); padding: 14px 24px 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .dnav button { height: 34px; padding: 0 12px; border: none; border-radius: 999px; background: var(--chip); color: var(--af-gray-1); font-family: 'Poppins'; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .dnav button .ms { font-size: 16px; color: var(--af-brand-1); }
+  .dnav button[aria-current="true"] { background: var(--af-brand-1); color: #FFFFFF; }
+  .dnav button[aria-current="true"] .ms { color: #FFFFFF; }
+  .dsecs { padding: 4px 24px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .sec { background: #FFFFFF; border-radius: 16px; border: 1px solid rgba(34,30,31,.05); box-shadow: var(--shadow-xs); padding: 18px 20px; scroll-margin-top: 64px; }
+  .sec h4 { font-size: 16px; font-weight: 600; color: var(--af-navy-p); display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .sec h4 .ms { font-size: 20px; color: var(--af-brand-1); }
+  .sec p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--af-gray-1); }
+  .sec .bio { -webkit-line-clamp: unset; display: block; }
+  .edu { display: flex; flex-direction: column; gap: 10px; }
+  .edu div b { display: block; font-family: 'Poppins'; font-size: 14px; font-weight: 600; color: var(--af-navy-pp); }
+  .edu div span { font-size: 13px; color: var(--af-gray-2); }
+  .orgs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .orgs li { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--af-gray-1); }
+  .orgs li .ms { font-size: 18px; color: var(--af-brand-1); }
+  .pair { display: flex; align-items: center; gap: 12px; }
+  .pair .av { width: 48px; height: 48px; box-shadow: none; }
+  .pair .t { flex: 1; font-size: 13px; color: var(--af-gray-2); }
+  .pair .t b { display: block; font-family: 'Poppins'; font-size: 15px; font-weight: 600; color: var(--af-navy-pp); }
+  .listings { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .lcard { border-radius: 12px; overflow: hidden; border: 1px solid var(--af-gray-4); background: #FFFFFF; }
+  .lphoto { height: 120px; background: var(--line-2) center/cover no-repeat; position: relative; }
+  .lstatus { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; background: #E6F7E7; color: #2E8A38; font-family: 'Poppins'; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .lstatus i { width: 6px; height: 6px; border-radius: 999px; background: var(--af-success); }
+  .lstatus.pend { background: var(--gold-bg); color: var(--gold); }
+  .lstatus.pend i { background: #FFC01C; }
+  .lbody { padding: 10px 12px 12px; }
+  .lprice { font-family: 'Poppins'; font-size: 18px; font-weight: 700; color: var(--af-brand-1); }
+  .lpay { display: inline-block; margin-top: 4px; padding: 3px 8px; border-radius: 8px; background: var(--soft); color: var(--af-navy-p); font-size: 12px; font-weight: 700; }
+  .lmeta { font-size: 12px; color: var(--af-gray-2); margin-top: 6px; }
+  .lcred { font-size: 11px; color: var(--af-gray-2); margin-top: 6px; line-height: 1.4; }
+  .dfine { font-size: 12px; line-height: 1.55; color: var(--af-gray-2); }
+
+  /* Say-hi modal + toast */
+  .scrim { position: fixed; inset: 0; z-index: 50; background: rgba(22,31,64,.5); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .scrim.show { display: flex; }
+  .modal { width: 100%; max-width: 460px; background: #FFFFFF; border-radius: 20px; padding: 24px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 14px; }
+  .modal h3 { font-size: 18px; font-weight: 600; color: var(--af-navy-pp); }
+  .bubble { padding: 14px 16px; background: var(--af-off-white); border-radius: 12px; font-size: 14px; line-height: 1.55; color: var(--af-black); }
+  .modal .small { font-size: 12px; line-height: 1.5; color: var(--af-gray-2); }
+  .modal .row { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+  .toast { position: fixed; top: 88px; left: 50%; transform: translateX(-50%); z-index: 60; background: var(--af-navy-pp); color: #FFFFFF; padding: 12px 18px; border-radius: 12px; font-size: 14px; box-shadow: var(--shadow-md); display: none; max-width: calc(100% - 32px); }
+  .toast.show { display: block; }
+
+  footer { padding: 24px 0 120px; font-size: 12px; line-height: 1.6; color: var(--af-gray-2); }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 16px; }
+    header.top nav a:not(.join):not(.keep) { display: none; }
+    .hero { padding: 36px 0 52px; }
+    .hero h1 { font-size: 34px; }
+    .field.spec, .field.loc, .searchbar .btn { flex: 1 1 100%; }
+    .arrow { opacity: 1; }
+  }
+  @media (max-width: 600px) {
+    header.top .wrap { gap: 12px; }
+    header.top nav a.keep { display: none; }
+    header.top nav a.join { height: 34px; padding: 0 12px; font-size: 13px; }
+    .dhero, .dfacts, .dnav, .dsecs { padding-left: 16px; padding-right: 16px; }
+    .dav { width: 72px; height: 72px; }
+    .dwho h2 { font-size: 22px; }
+    .listings { grid-template-columns: 1fr; }
+    .dfacts { gap: 8px; }
+    .fact { padding: 10px; gap: 8px; }
+    .fact .ms { font-size: 20px; }
+    .fact b { font-size: 13px; white-space: normal; overflow: visible; }
+    .tray { border-radius: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .track, .drawer, .tray, .card, .dscroll { transition: none; scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="Afordal%20Consumer%20Landing%20Page.dc.html"><img src="assets/logos/afordal-horizontal-v3.svg" alt="Afordal" style="height:26px; display:block;"></a>
+    <nav>
+      <a class="keep" href="Afordal%20Consumer%20Landing%20Page.dc.html">Home search</a>
+      <a href="Afordal%20Local%20Teams.html">How teams work</a>
+      <a class="join" href="Afordal%20for%20Pros.dc.html">Agents join free</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="count"><span class="ms" style="font-size:18px; color:var(--af-brand-2);">groups</span><b>711,893</b> real estate professionals nationwide</div>
+    <div class="eyebrow">Find a local agent</div>
+    <h1>Find an agent who already knows your streets.</h1>
+    <p class="lede">Search by where you want to live and what you need help with. Every agent works alongside a loan officer, so your budget and your home search stay in sync.</p>
+    <form class="searchbar" id="search" autocomplete="off">
+      <label class="field spec"><span class="ms">workspace_premium</span>
+        <select id="spec" aria-label="Area of expertise">
+          <option value="">Any expertise</option>
+          <option>First-time buyers</option>
+          <option>Move-up buyers</option>
+          <option>Selling a home</option>
+          <option>VA &amp; military</option>
+          <option>New construction</option>
+          <option>Condos &amp; townhomes</option>
+          <option>Investors</option>
+          <option>Relocation</option>
+        </select>
+      </label>
+      <label class="field loc"><span class="ms">location_on</span>
+        <input id="loc" type="text" placeholder="City, neighborhood, ZIP, or agent name" aria-label="Location or agent name">
+      </label>
+      <button class="btn" type="submit"><span class="ms" style="font-size:20px;">search</span>Search</button>
+    </form>
+    <button class="locate" id="locate" type="button"><span class="ms">my_location</span>Use my current location</button>
+    <div class="locnote" id="locnote" aria-live="polite"></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Kind of Pro">
+        <button class="tab" role="tab" aria-selected="true" data-tab="agent"><span class="ms">real_estate_agent</span>Agents</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="lo"><span class="ms">account_balance</span>Loan officers</button>
+      </div>
+      <label class="lang">Speaks
+        <select id="lang">
+          <option value="">Any language</option>
+          <option>English</option><option>Spanish</option><option>French</option><option>Tamil</option><option>Vietnamese</option><option>Mandarin</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="chips"></div>
+
+    <div class="head">
+      <h2 id="title">Agents on Afordal</h2>
+      <div class="sub" id="sub">Enter a place above to see who serves it.</div>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <div class="disclose"><span class="ms">verified_user</span><span>Featured Pros pay Afordal to appear in their area and are always labeled; they're matched to you the same way as everyone else. Profile scores reflect how complete and active a profile is, not reviews. Sample Pros shown in this prototype. You're never required to use the agent or loan officer we suggest.</span></div>
+
+    <div class="teamlink">
+      <div><b>Your agent and loan officer work as one team.</b><span class="t">See how local knowledge and real financing come together on Afordal.</span></div>
+      <a href="Afordal%20Local%20Teams.html">How it works<span class="ms" style="font-size:20px;">arrow_forward</span></a>
+    </div>
+
+    <footer>Agents and loan officers shown on Afordal are licensed in their states; loan officers are NMLS-licensed. Afordal is neither a broker nor a lender · Equal Housing Opportunity.</footer>
+  </div>
+</main>
+
+<div class="tray" id="tray" aria-live="polite">
+  <div class="faces" id="faces"></div>
+  <div class="txt" id="traytxt"></div>
+  <a class="btn" id="traygo" href="Afordal%20Consumer%20Landing%20Page.dc.html">Start my search<span class="ms">arrow_forward</span></a>
+</div>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true"></aside>
+
+<div class="scrim" id="scrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <h3 id="mtitle"></h3>
+    <div class="bubble" id="mbody"></div>
+    <div class="small">HOMAi sends this with your answers so far. Nobody contacts you until you send it. (Prototype: nothing is sent.)</div>
+    <div class="row">
+      <button class="btn outline" id="mclose" type="button">Not yet</button>
+      <button class="btn" id="msend" type="button">Send</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const img = (id, w) => 'https://images.unsplash.com/photo-' + id + '?w=' + (w || 600) + '&q=75&auto=format&fit=crop';
+const HOUSES = [
+  'https://media.istockphoto.com/id/1415886887/photo/freshly-painted-craftsman-bungalow-house.jpg',
+  'https://media.istockphoto.com/id/174767378/photo/suburban-family-home.jpg',
+  'https://media.istockphoto.com/id/856794670/photo/beautiful-luxury-home-exterior-with-green-grass-and-landscaped-yard.jpg',
+  'https://media.istockphoto.com/id/1222625117/photo/beautiful-craftsman-home-exterior-on-bright-sunny-day-with-green-grass-and-blue-sky.jpg',
+  'https://media.istockphoto.com/id/2186896400/photo/modern-home-exterior-at-sunset.jpg',
+  'https://media.istockphoto.com/id/174764619/photo/modern-family-home-.jpg'
+];
+const THIS_YEAR = 2026;
+// Sample Pros (prototype). Location-free; same people as the landing page onboarding.
+// score = profile completeness + verification + responsiveness (0–100), not a review.
+const AREAS = ['Downtown','Northside','Lakeview','Westfield','Old Town','Eastgate','Riverbend','Maple Heights','Southpark','Harbor District','Midtown','Cedar Hills'];
+const NAR = 'National Association of REALTORS®', STATE = 'State Association of REALTORS®', LOCAL = 'Local Board of REALTORS®';
+const PROS = [
+  { id:'dana', kind:'agent', name:'Dana Whitfield', first:'Dana', firm:'Keystone Realty Partners', featured:true, verified:true, score:96, since:2014, rep:'Buyers and sellers',
+    tagline:'First homes, done right. I explain every step.', spec:['First-time buyers','Move-up buyers','Condos & townhomes','Down-payment assistance','Relocation','Resales'],
+    areas:[0,1,2,3,4,6,10], certs:['REALTOR®','ABR®','SRS'], langs:['English','Spanish'], helped:'120+ first-time buyers', reply:'Replies within a few hours',
+    bio:'I started in real estate after my own first purchase went sideways, so I know how confusing it can feel. I walk every buyer through the numbers with their loan officer before we tour, so you only fall for homes you can actually afford. Most of my clients are first-time buyers, and many of them buy with down-payment assistance they didn’t know they qualified for.',
+    services:'Buyer representation from first search to closing, with a payment plan built alongside your loan officer. For sellers: pricing strategy, staging guidance, and listing marketing.',
+    edu:[['Bachelor’s, Business Administration','State University']], orgs:[NAR, STATE, LOCAL],
+    lic:'License SL3409921', partner:'marcus', photo:'1573497019940-1c28c88b4f3e', listings:[[0,329000,2310,'3 bd · 2 ba · 1,540 sqft','Active'],[3,412000,2890,'4 bd · 3 ba · 2,120 sqft','Pending']] },
+  { id:'andre', kind:'agent', name:'Andre Coleman', first:'Andre', firm:'Riverbend Properties', verified:true, score:88, since:2017, rep:'Buyers',
+    tagline:'Served for 8 years. Now I help veterans come home.', spec:['VA & military','First-time buyers','USDA homes','Relocation','New construction'],
+    areas:[1,3,5,7,8,9], certs:['REALTOR®','MRP'], langs:['English'], helped:'85 VA and USDA closings', reply:'Replies within the hour',
+    bio:'Army veteran and Military Relocation Professional. I specialize in VA and USDA purchases, including assumable VA loans that can cut a monthly payment by hundreds. I know the inspection and appraisal quirks that trip up VA buyers and how to keep your offer competitive anyway.',
+    services:'VA and USDA buyer representation, PCS relocation planning, and assumable-loan searches with your loan officer.',
+    edu:[['Bachelor’s, Logistics','State University'],['Military Relocation Professional (MRP)','NAR certification']], orgs:[NAR, STATE, 'Veterans Association of Real Estate Professionals'],
+    lic:'License SL3387410', partner:'sam', photo:'1500648767791-00dcc994a43e', listings:[[1,268000,2190,'3 bd · 2 ba · 1,410 sqft','Active']] },
+  { id:'priya', kind:'agent', name:'Priya Natarajan', first:'Priya', firm:'Cornerstone Realty', verified:true, score:81, since:2019, rep:'Buyers and sellers',
+    tagline:'Condos, townhomes, and the HOA fine print.', spec:['Condos & townhomes','Investors','First-time buyers','FHA-approved condos'],
+    areas:[0,2,6,10,11], certs:['REALTOR®','CIPS'], langs:['English','Tamil'], helped:'60+ condo sales', reply:'Replies same day',
+    bio:'I read the HOA budget so you don’t have to. I focus on condos and townhomes, including FHA-approved projects that open the door for buyers with smaller down payments, and I help small investors find units that cash-flow.',
+    services:'Condo and townhome purchases and sales, HOA document reviews, and rental analysis for small investors.',
+    edu:[['Master’s, Urban Planning','State University']], orgs:[NAR, STATE],
+    lic:'License SL3412207', partner:'elena', photo:'1494790108377-be9c29b29330', listings:[[4,228000,2140,'2 bd · 2 ba · 1,105 sqft','Active']] },
+  { id:'marisol', kind:'agent', name:'Marisol Vega', first:'Marisol', firm:'Bayline Realty Group', featured:true, verified:true, score:93, since:2011, rep:'Buyers and sellers',
+    tagline:'Sell smart, buy next. One plan for both moves.', spec:['Move-up buyers','Selling a home','Buy-before-you-sell','Pricing strategy','Luxury'],
+    areas:[2,3,4,7,11], certs:['REALTOR®','SRS','CRS'], langs:['English','Spanish'], helped:'140 homes sold', reply:'Replies within a few hours',
+    bio:'Most of my clients are moving up, which means two transactions on one timeline. I coordinate the sale and the purchase with your loan officer so you know exactly what your equity buys before you list.',
+    services:'Listing and marketing for sellers, buy-before-you-sell planning, and move-up purchases timed with your sale.',
+    edu:[['Bachelor’s, Marketing','State University']], orgs:[NAR, STATE, LOCAL],
+    lic:'License SL3421185', partner:'marcus', photo:'1580489944761-15a19d654956', listings:[[2,549000,3780,'4 bd · 3 ba · 2,640 sqft','Active'],[5,398000,3120,'4 bd · 2.5 ba · 2,240 sqft','Active']] },
+  { id:'jordan', kind:'agent', name:'Jordan Brooks', first:'Jordan', firm:'Harbor & Main Realty', verified:true, score:74, since:2021, rep:'Buyers',
+    tagline:'New builds without the builder spin.', spec:['New construction','Relocation','Builder incentives'],
+    areas:[5,8,9,11], certs:['REALTOR®'], langs:['English'], helped:'45 new-build contracts', reply:'Replies same day',
+    bio:'Builders have their own agents. I make sure you have yours. I compare incentives across communities, push for rate buydowns, and walk every new build with you before closing.',
+    services:'New-construction buyer representation, builder incentive comparisons, and pre-closing walkthroughs.',
+    edu:[['Bachelor’s, Construction Management','State University']], orgs:[NAR, STATE],
+    lic:'License SL3398824', partner:'grace', photo:'1506794778202-cad84cf45f1d', listings:[] },
+  { id:'keisha', kind:'agent', name:'Keisha Monroe', first:'Keisha', firm:'Riverbend Properties', verified:true, score:85, since:2020, rep:'Buyers',
+    tagline:'Your first keys, without the stress.', spec:['First-time buyers','Condos & townhomes','Down-payment assistance'],
+    areas:[0,1,6,9,10], certs:['REALTOR®','ABR®'], langs:['English','French'], helped:'70+ first homes', reply:'Replies within the hour',
+    bio:'I love first-time buyers. We’ll start with what you pay in rent today and find homes where that same money builds equity, then I’ll stay with you through every inspection and every signature.',
+    services:'First-time buyer coaching, down-payment assistance searches, and offer strategy.',
+    edu:[['Bachelor’s, Communications','State University']], orgs:[NAR, STATE],
+    lic:'License SL3405596', partner:'elena', photo:'1544005313-94ddf0286df2', listings:[] },
+  { id:'minh', kind:'agent', name:'Minh Tran', first:'Minh', firm:'Keystone Realty Partners', verified:true, score:79, since:2015, rep:'Buyers and sellers',
+    tagline:'Numbers first. Investors and sellers welcome.', spec:['Investors','Selling a home','Multifamily','1031 exchanges'],
+    areas:[0,4,5,8,10], certs:['REALTOR®','CCIM'], langs:['English','Vietnamese'], helped:'95 investor deals', reply:'Replies same day',
+    bio:'I run the rent comps, cap rate, and cash-to-close before we ever schedule a showing. Whether it’s your first rental or a 1031 exchange, you’ll know the math.',
+    services:'Investment property analysis, multifamily acquisitions, 1031 exchange coordination, and seller representation.',
+    edu:[['Bachelor’s, Finance','State University'],['CCIM designation','CCIM Institute']], orgs:[NAR, STATE, 'CCIM Institute'],
+    lic:'License SL3410078', partner:'grace', photo:'1472099645785-5658abf4ff4e', listings:[[5,445000,3390,'Duplex · 2,300 sqft','Active']] },
+  { id:'marcus', kind:'lo', name:'Marcus Hale', first:'Marcus', firm:'Keystone Home Lending', featured:true, verified:true, score:94, since:2016, rep:'Purchase and refinance',
+    tagline:'Your estimate becomes a real number, fast.', spec:['FHA','VA','Down-payment assistance','First-time buyers','CRA programs'],
+    areas:[0,1,2,3,4,6,10], certs:['NMLS licensed'], langs:['English'], helped:'FHA, VA and down-payment assistance', reply:'Pre-approval in one business day',
+    bio:'I work hand in hand with buyer’s agents so your pre-approval matches the homes you’re touring. I check every program you might qualify for, including local CRA and down-payment assistance, before we settle on a number.',
+    services:'Pre-qualification and pre-approval, FHA, VA, conventional and CRA loans, and down-payment assistance applications.',
+    edu:[['Bachelor’s, Economics','State University']], orgs:['Mortgage Bankers Association'],
+    lic:'NMLS 1840275', partner:'dana', photo:'1507003211169-0a1dd7228f2d', listings:[] },
+  { id:'elena', kind:'lo', name:'Elena Ruiz', first:'Elena', firm:'Northbridge Mortgage Co.', verified:true, score:87, since:2018, rep:'Purchase',
+    tagline:'First-time buyers and the programs built for them.', spec:['First-time buyers','CRA programs','Conventional 3% down','Move-up buyers'],
+    areas:[0,2,6,9,10], certs:['NMLS licensed'], langs:['English','Spanish'], helped:'CRA and first-time buyer programs', reply:'Replies within a few hours',
+    bio:'I specialize in first-time buyers and the bank programs that make the math work, including CRA loans with reduced rates or no mortgage insurance. Hablo español.',
+    services:'First-time buyer loans, CRA and 3%-down conventional programs, and credit-readiness plans.',
+    edu:[['Bachelor’s, Accounting','State University']], orgs:['Mortgage Bankers Association'],
+    lic:'NMLS 2017783', partner:'keisha', photo:'1438761681033-6461ffad8d80', listings:[] },
+  { id:'grace', kind:'lo', name:'Grace Chen', first:'Grace', firm:'Northbridge Mortgage Co.', verified:true, score:80, since:2014, rep:'Purchase and construction',
+    tagline:'Construction and investor loans, explained.', spec:['New construction','Investors','Rate buydowns','DSCR loans'],
+    areas:[4,5,8,11], certs:['NMLS licensed'], langs:['English','Mandarin'], helped:'Construction and investor loans', reply:'Replies same day',
+    bio:'New builds and rentals have their own loan rules. I structure construction-to-perm and investor loans, and I compare builder buydowns against a standard rate so you see the real savings.',
+    services:'Construction-to-permanent loans, investor and DSCR loans, and builder buydown comparisons.',
+    edu:[['Master’s, Finance','State University']], orgs:['Mortgage Bankers Association'],
+    lic:'NMLS 2104456', partner:'jordan', photo:'1534528741775-53994a69daeb', listings:[] },
+  { id:'sam', kind:'lo', name:'Sam Ortiz', first:'Sam', firm:'Keystone Home Lending', verified:true, score:86, since:2012, rep:'Purchase and refinance',
+    tagline:'VA loans from a veteran.', spec:['VA & military','USDA','Assumable loans','Relocation'],
+    areas:[1,3,5,7,8], certs:['NMLS licensed'], langs:['English','Spanish'], helped:'VA, USDA and assumable loans', reply:'Replies within the hour',
+    bio:'Navy veteran. I handle VA, USDA, and assumable-loan takeovers, including the paperwork most lenders avoid. If a seller has a low-rate VA loan, I’ll tell you whether you can assume it.',
+    services:'VA and USDA purchase loans, assumable-loan takeovers, and VA streamline refinances.',
+    edu:[['Bachelor’s, Business','State University']], orgs:['Mortgage Bankers Association','Veterans Association of Real Estate Professionals'],
+    lic:'NMLS 1932210', partner:'andre', photo:'1519085360753-af0119f7cbe7', listings:[] }
+];
+const SPECS = ['First-time buyers','Move-up buyers','Selling a home','VA & military','New construction','Condos & townhomes','Investors','Relocation'];
+const PANELS = [['Overview','person'],['About','article'],['Areas','map']];
+const SHOW = 3;
+
+const state = { tab:'agent', place:'', name:'', spec:'', lang:'', team:{ agent:null, lo:null }, saved:{}, panel:{}, tip:null, hi:null, open:null };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const byId = id => PROS.find(p => p.id === id);
+const areaLabel = () => state.place || 'your area';
+const areasOf = p => p.areas.map(i => AREAS[i]);
+const roleOf = p => p.kind === 'agent' ? 'Agent' : 'Loan officer';
+const money = n => '$' + n.toLocaleString('en-US');
+
+function matches() {
+  const n = state.name.toLowerCase();
+  return PROS.filter(p => p.kind === state.tab)
+    .filter(p => !state.spec || p.spec.some(s => s === state.spec || (state.spec === 'VA & military' && /^VA/.test(s))))
+    .filter(p => !state.lang || p.langs.includes(state.lang))
+    .filter(p => !n || p.name.toLowerCase().includes(n) || p.firm.toLowerCase().includes(n))
+    .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.score - a.score);
+}
+function tagList(items, cls, focus, id) {
+  const shown = items.slice(0, SHOW), rest = items.length - shown.length;
+  return shown.map(t => `<span class="tag ${cls}">${esc(t)}</span>`).join('') +
+    (rest > 0 ? `<button class="tag more" type="button" data-profile="${id}" data-focus="${focus}">+${rest} more</button>` : '');
+}
+function card(p) {
+  const on = state.team[p.kind] === p.id, idx = state.panel[p.id] || 0, saved = !!state.saved[p.id];
+  const pid = i => `p-${p.id}-${i}`;
+  const verified = p.verified ? '<span class="ms fill" title="License verified" aria-label="License verified">verified</span>' : '';
+  return `<article class="card${on ? ' on' : ''}" data-card="${p.id}" aria-label="${esc(p.name)}">
+    <div class="seg" role="tablist" aria-label="${esc(p.first)}'s profile">
+      ${PANELS.map(([t, ic], i) => `<button role="tab" type="button" id="t-${p.id}-${i}" aria-controls="${pid(i)}" aria-selected="${i === idx}" tabindex="${i === idx ? 0 : -1}" data-panel="${p.id}:${i}"><span class="ms">${ic}</span>${i === 2 && p.kind === 'lo' ? 'Coverage' : t}</button>`).join('')}
+    </div>
+    <div class="viewport" data-swipe="${p.id}">
+      <button class="arrow prev" type="button" aria-label="Previous panel" data-step="${p.id}:-1" ${idx === 0 ? 'disabled' : ''}><span class="ms">chevron_left</span></button>
+      <button class="arrow next" type="button" aria-label="Next panel" data-step="${p.id}:1" ${idx === 2 ? 'disabled' : ''}><span class="ms">chevron_right</span></button>
+      <div class="track" style="transform:translateX(-${idx * 100}%)">
+        <section class="panel" id="${pid(0)}" role="tabpanel" aria-labelledby="t-${p.id}-0" ${idx !== 0 ? 'aria-hidden="true"' : ''}>
+          <div class="photo" style="background-image:url('${img(p.photo)}')">
+            ${p.featured ? '<span class="feat"><span class="ms fill">star</span>Featured in your area</span>' : ''}
+            <button class="save" type="button" aria-pressed="${saved}" aria-label="${saved ? 'Remove' : 'Save'} ${esc(p.first)}" data-save="${p.id}"><span class="ms${saved ? ' fill' : ''}">favorite</span></button>
+            <div class="score"><b>${p.score}</b>Profile score<button type="button" aria-label="What is a profile score?" data-tip="${p.id}"><span class="ms">info</span></button></div>
+            <div class="tip${state.tip === p.id ? ' show' : ''}" role="note"><b>Profile score: ${p.score}/100</b><br>How complete, verified, and responsive this profile is. It isn’t a review or a ranking of their work.</div>
+          </div>
+          <div>
+            <div class="nm"><h3>${esc(p.name)}</h3>${verified}</div>
+            <div class="firm">${esc(p.firm)}</div>
+          </div>
+          <div class="tagline">${esc(p.tagline)}</div>
+          <div class="quick">
+            <span><span class="ms">location_on</span>Serves ${esc(areaLabel())}</span>
+            <span><span class="ms">schedule</span>${esc(p.reply)}</span>
+            <span><span class="ms">event_available</span>Licensed since ${p.since}</span>
+            <span><span class="ms">translate</span>${esc(p.langs.join(', '))}</span>
+          </div>
+          <div class="tags">${p.spec.slice(0, 2).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        </section>
+        <section class="panel" id="${pid(1)}" role="tabpanel" aria-labelledby="t-${p.id}-1" ${idx !== 1 ? 'aria-hidden="true"' : ''}>
+          <div>
+            <div class="nm"><h3>${esc(p.name)}</h3>${verified}</div>
+            <div class="role">${roleOf(p)} · Licensed since ${p.since} · ${esc(p.rep)}</div>
+          </div>
+          <div class="bio">${esc(p.bio)}</div>
+          <button class="link" type="button" data-profile="${p.id}">Read full profile<span class="ms" style="font-size:16px;">arrow_forward</span></button>
+          <div class="divider"></div>
+          <div class="lbl"><span class="ms">verified</span>${p.kind === 'agent' ? 'Expertise' : 'Programs'}<span class="n">${p.spec.length}</span></div>
+          <div class="tags">${tagList(p.spec, '', 'expertise', p.id)}</div>
+        </section>
+        <section class="panel" id="${pid(2)}" role="tabpanel" aria-labelledby="t-${p.id}-2" ${idx !== 2 ? 'aria-hidden="true"' : ''}>
+          <div class="lbl"><span class="ms">location_on</span>${p.kind === 'agent' ? 'Areas served' : 'Lends in'}<span class="n">${p.areas.length}</span></div>
+          <div class="tags">${tagList(areasOf(p), '', 'areas', p.id)}</div>
+          <div class="lbl"><span class="ms">workspace_premium</span>Certifications</div>
+          <div class="certs">${p.certs.map(c => `<span class="cert"><span class="ms">workspace_premium</span>${esc(c)}</span>`).join('')}</div>
+          <div class="lbl"><span class="ms">translate</span>Speaks</div>
+          <div class="tags">${p.langs.map(l => `<span class="tag plain">${esc(l)}</span>`).join('')}</div>
+          <div class="quick"><span><span class="ms">emoji_events</span>${esc(p.helped)}</span></div>
+          <div class="lic">${esc(p.lic)}</div>
+        </section>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="btn outline" type="button" data-profile="${p.id}">Profile</button>
+      <button class="btn" type="button" data-searchwith="${p.id}"><span class="ms">home</span><span class="t">Search with ${esc(p.first)}</span></button>
+      <button class="icon-btn${on ? ' on' : ''}" type="button" data-pick="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Remove ' + esc(p.first) + ' from my team' : 'Add ' + esc(p.first) + ' to my team'}" title="${on ? 'On my team' : 'Add to my team'}"><span class="ms${on ? ' fill' : ''}">${on ? 'check' : 'group_add'}</span></button>
+    </div>
+  </article>`;
+}
+function renderChips() {
+  $('chips').innerHTML = SPECS.map(s => `<button class="chip" type="button" aria-pressed="${state.spec === s}" data-spec="${esc(s)}">${esc(s)}</button>`).join('');
+}
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === state.tab)));
+  renderChips();
+  const list = matches(), noun = state.tab === 'agent' ? 'agent' : 'loan officer';
+  $('title').textContent = state.place
+    ? `${list.length} ${noun}${list.length === 1 ? '' : 's'} serving ${state.place}`
+    : (state.tab === 'agent' ? 'Agents on Afordal' : 'Loan officers on Afordal');
+  $('sub').textContent = state.place ? 'Featured Pros first, then by profile score.' : 'Enter a place above to see who serves it.';
+  $('grid').innerHTML = list.length ? list.map(card).join('') : `<div class="empty">No ${noun}s match those filters yet. Try another expertise or language.</div>`;
+  renderTray();
+}
+function renderCard(id) {
+  const el = document.querySelector(`[data-card="${id}"]`); if (!el) return;
+  const hadFocus = el.contains(document.activeElement);
+  el.outerHTML = card(byId(id));
+  if (hadFocus) { const f = document.querySelector(`[data-card="${id}"] [data-panel="${id}:${state.panel[id] || 0}"]`); if (f) f.focus(); }
+}
+function setPanel(id, i) { state.panel[id] = Math.max(0, Math.min(2, i)); state.tip = null; renderCard(id); }
+function renderTray() {
+  const a = byId(state.team.agent), l = byId(state.team.lo), picked = [a, l].filter(Boolean);
+  $('tray').classList.toggle('show', picked.length > 0);
+  $('faces').innerHTML = picked.map(p => `<div class="av" style="background-image:url('${img(p.photo, 120)}')"></div>`).join('');
+  if (!picked.length) { $('traytxt').innerHTML = ''; return; }
+  $('traytxt').innerHTML = picked.length === 2
+    ? `<b>Your team: ${esc(a.first)} and ${esc(l.first)}</b><br>Ready when you are. Change either anytime.`
+    : a ? `<b>${esc(a.first)} is your agent.</b><br>Add a loan officer to confirm your numbers.`
+    : `<b>${esc(l.first)} is your loan officer.</b><br>Add an agent who knows the streets.`;
+  const q = new URLSearchParams(); if (a) q.set('agent', a.id); if (l) q.set('lo', l.id);
+  $('traygo').href = 'Afordal%20Consumer%20Landing%20Page.dc.html?' + q.toString();
+}
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function searchWith(p) {
+  const q = new URLSearchParams({ [p.kind === 'agent' ? 'agent' : 'lo']: p.id });
+  const other = byId(state.team[p.kind === 'agent' ? 'lo' : 'agent']);
+  if (other) q.set(other.kind === 'agent' ? 'agent' : 'lo', other.id);
+  window.location.href = 'Afordal%20Consumer%20Landing%20Page.dc.html?' + q.toString();
+}
+function pick(p) { state.team[p.kind] = state.team[p.kind] === p.id ? null : p.id; }
+function ask(p) {
+  state.hi = p;
+  $('mtitle').textContent = 'Ask ' + p.first + ' a question';
+  $('mbody').textContent = `"Hi ${p.first}, I'm looking in ${areaLabel()}${state.spec ? ' (' + state.spec.toLowerCase() + ')' : ''}. How do you usually work with new ${p.kind === 'agent' ? 'buyers' : 'borrowers'}?"`;
+  $('scrim').classList.add('show'); $('msend').focus();
+}
+
+/* ----- profile drawer, modeled on the Afordal agent profile ----- */
+const SECTIONS = [['about','About','person'],['services','Services','handshake'],['expertise','Expertise','verified'],['certs','Certifications','workspace_premium'],['education','Education','school'],['orgs','Organizations','groups'],['areas','Areas','location_on'],['listings','Listings','home']];
+let lastFocus = null;
+function openProfile(id, focus) {
+  const p = byId(id), partner = byId(p.partner), on = state.team[p.kind] === p.id;
+  const secs = SECTIONS.filter(([k]) => k !== 'listings' || (p.kind === 'agent' && p.listings.length));
+  if (!state.open) lastFocus = document.activeElement;
+  state.open = id;
+  const years = THIS_YEAR - p.since;
+  $('drawer').innerHTML = `
+    <div class="dscroll" id="dscroll">
+      <div class="dhero">
+        <button class="dclose" type="button" aria-label="Close profile" data-close><span class="ms">close</span></button>
+        <div class="dwho">
+          <div class="dav" style="background-image:url('${img(p.photo, 300)}')"></div>
+          <div style="min-width:0;">
+            <div class="dkicker">${roleOf(p)} · ${esc(p.firm)}</div>
+            <h2 id="dtitle">${esc(p.name)}${p.verified ? '<span class="ms fill" aria-label="License verified">verified</span>' : ''}</h2>
+            <div class="firm">${esc(p.firm)}</div>
+            ${p.featured ? '<div style="margin-top:8px;"><span class="feat"><span class="ms fill">star</span>Featured in your area</span></div>' : ''}
+          </div>
+        </div>
+        <div class="dbroker">
+          <div class="logo"><span class="ms">${p.kind === 'agent' ? 'apartment' : 'account_balance'}</span></div>
+          <div><b>${esc(p.firm)}</b>${p.kind === 'agent' ? 'Brokerage' : 'Lender'} · office details shown on live profiles</div>
+        </div>
+        <div class="dactions">
+          <button class="btn" type="button" data-hi="${p.id}"><span class="ms">chat</span>Ask a question</button>
+          <button class="btn outline" type="button" data-searchwith="${p.id}"><span class="ms">home</span>Start searching</button>
+          <button class="btn outline" type="button" data-call="${p.id}"><span class="ms">call</span>Call</button>
+          <button class="btn ${on ? '' : 'outline'}" type="button" data-pick="${p.id}" aria-pressed="${on}"><span class="ms${on ? ' fill' : ''}">${on ? 'check_circle' : 'group_add'}</span>${on ? 'On my team' : 'Add to my team'}</button>
+        </div>
+      </div>
+      <div class="dfacts">
+        <div class="fact"><span class="ms">event_available</span><div style="min-width:0;"><span>Licensed since</span><b>${p.since} · ${years} years</b></div></div>
+        <div class="fact"><span class="ms">${p.kind === 'agent' ? 'handshake' : 'request_quote'}</span><div style="min-width:0;"><span>${p.kind === 'agent' ? 'Representing' : 'Loan types'}</span><b>${esc(p.rep)}</b></div></div>
+        <div class="fact"><span class="ms">translate</span><div style="min-width:0;"><span>Languages</span><b>${esc(p.langs.join(', '))}</b></div></div>
+        <div class="fact"><span class="ms">location_on</span><div style="min-width:0;"><span>Service areas</span><b>Serves ${esc(areaLabel())}</b></div></div>
+        <div class="fact"><span class="ms">badge</span><div style="min-width:0;"><span>License</span><b>${esc(p.lic.replace(/^License /, ''))}</b></div></div>
+        <div class="fact"><span class="ms">speed</span><div style="min-width:0;"><span>Profile score</span><b>${p.score} / 100</b></div><button type="button" aria-label="What is a profile score?" data-facttip><span class="ms">info</span></button></div>
+      </div>
+      <nav class="dnav" aria-label="Profile sections">
+        ${secs.map(([k, t, ic], i) => `<button type="button" data-goto="${k}" aria-current="${i === 0}"><span class="ms">${ic}</span>${t}</button>`).join('')}
+      </nav>
+      <div class="dsecs">
+        <div class="dfine" id="facttip" hidden>Profile score: how complete, verified, and responsive this profile is (0–100). It isn’t a review or a ranking of their work.</div>
+        <section class="sec" id="s-about"><h4><span class="ms">person</span>About</h4><div class="bio">${esc(p.bio)}</div>
+          <p style="margin-top:10px; color:var(--af-gray-2); font-size:13px;"><span class="ms" style="font-size:16px; vertical-align:-3px; color:var(--af-brand-1);">schedule</span> ${esc(p.reply)} · <span class="ms" style="font-size:16px; vertical-align:-3px; color:var(--af-brand-1);">emoji_events</span> ${esc(p.helped)}</p></section>
+        <section class="sec" id="s-services"><h4><span class="ms">handshake</span>Services</h4><p>${esc(p.services)}</p></section>
+        <section class="sec" id="s-expertise"><h4><span class="ms">verified</span>${p.kind === 'agent' ? 'Expertise' : 'Programs'}</h4><div class="tags">${p.spec.map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div></section>
+        <section class="sec" id="s-certs"><h4><span class="ms">workspace_premium</span>Certifications</h4><div class="certs">${p.certs.map(c => `<span class="cert"><span class="ms">workspace_premium</span>${esc(c)}</span>`).join('')}</div></section>
+        <section class="sec" id="s-education"><h4><span class="ms">school</span>Education</h4><div class="edu">${p.edu.map(([d, s]) => `<div><b>${esc(d)}</b><span>${esc(s)}</span></div>`).join('')}</div></section>
+        <section class="sec" id="s-orgs"><h4><span class="ms">groups</span>Organizations</h4><ul class="orgs">${p.orgs.map(o => `<li><span class="ms">check_circle</span>${esc(o)}</li>`).join('')}</ul></section>
+        <section class="sec" id="s-areas"><h4><span class="ms">location_on</span>${p.kind === 'agent' ? 'Areas' : 'Lends in'}</h4><div class="tags">${areasOf(p).map(a => `<span class="tag">${esc(a)}</span>`).join('')}</div></section>
+        ${partner ? `<section class="sec"><h4><span class="ms">diversity_3</span>${p.kind === 'agent' ? 'Often works with this loan officer' : 'Often works with this agent'}</h4>
+          <div class="pair"><div class="av" style="background-image:url('${img(partner.photo, 120)}')"></div>
+            <div class="t"><b>${esc(partner.name)}</b>${roleOf(partner)} · ${esc(partner.firm)}</div>
+            <button class="btn outline" type="button" data-profile="${partner.id}" style="height:38px;">View</button></div>
+          <p style="margin-top:10px; font-size:13px; color:var(--af-gray-2);">A suggestion, not a requirement. You can pair ${esc(p.first)} with anyone.</p></section>` : ''}
+        ${secs.some(([k]) => k === 'listings') ? `<section class="sec" id="s-listings"><h4><span class="ms">home</span>Featured listings</h4>
+          <div class="listings">${p.listings.map(([h, price, pay, specs, status], i) => `<div class="lcard">
+            <div class="lphoto" style="background-image:url('${HOUSES[h]}')"><span class="lstatus${status === 'Pending' ? ' pend' : ''}"><i></i>${status}</span></div>
+            <div class="lbody"><div class="lprice">${money(price)}</div><span class="lpay">Est. ${money(pay)}/mo</span>
+              <div class="lmeta">${esc(specs)} · Sample listing</div>
+              <div class="lcred">Listed by ${esc(p.firm)} · MLS #${2418800 + i * 37 + h}</div></div></div>`).join('')}</div>
+          <p class="dfine" style="margin-top:10px;">Sample listings. Live listings show the listing broker and each MLS’s disclaimer. Payment estimates include taxes and insurance at today’s average rate and aren’t a loan offer.</p></section>` : ''}
+        <p class="dfine">${p.featured ? 'Featured Pros pay Afordal to appear in their area. ' : ''}Sample profile shown in this prototype. ${p.kind === 'agent' ? 'Agents' : 'Loan officers'} on Afordal are licensed in their states. Afordal is neither a broker nor a lender · Equal Housing Opportunity.</p>
+      </div>
+    </div>`;
+  $('drawer').classList.add('show'); $('drawer').setAttribute('aria-hidden', 'false'); $('shade').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  const sc = $('dscroll');
+  sc.addEventListener('scroll', () => spy(sc), { passive: true });
+  if (focus) goTo(focus, false);
+  $('drawer').querySelector('[data-close]').focus();
+}
+function goTo(k, smooth) {
+  const sc = $('dscroll'), el = $('s-' + k); if (!sc || !el) return;
+  const nav = $('drawer').querySelector('.dnav');
+  sc.scrollTo({ top: el.offsetTop - nav.offsetHeight - 8, behavior: smooth === false ? 'auto' : 'smooth' });
+  setCurrent(k);
+}
+function setCurrent(k) { $('drawer').querySelectorAll('.dnav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.goto === k))); }
+function spy(sc) {
+  const nav = $('drawer').querySelector('.dnav'), y = sc.scrollTop + nav.offsetHeight + 24;
+  let cur = null;
+  $('drawer').querySelectorAll('.dnav button').forEach(b => { const el = $('s-' + b.dataset.goto); if (el && el.offsetTop <= y) cur = b.dataset.goto; });
+  if (cur) setCurrent(cur);
+}
+function closeProfile() {
+  if (!state.open) return;
+  state.open = null; $('drawer').classList.remove('show'); $('drawer').setAttribute('aria-hidden', 'true'); $('shade').classList.remove('show');
+  document.body.style.overflow = '';
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+}
+
+/* ----- events ----- */
+$('search').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('loc').value.trim();
+  state.spec = $('spec').value;
+  const isName = v && PROS.some(p => p.name.toLowerCase().includes(v.toLowerCase()) || p.firm.toLowerCase().includes(v.toLowerCase()));
+  if (isName) state.name = v; else { state.name = ''; state.place = v; }
+  $('locnote').textContent = '';
+  render();
+  document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+});
+$('spec').addEventListener('change', e => { state.spec = e.target.value; render(); });
+$('lang').addEventListener('change', e => { state.lang = e.target.value; render(); });
+$('locate').addEventListener('click', () => {
+  if (!navigator.geolocation) { $('locnote').textContent = 'Location isn’t available in this browser. Type a place instead.'; return; }
+  $('locnote').textContent = 'Asking your browser for your location…';
+  navigator.geolocation.getCurrentPosition(
+    () => { state.place = 'your current location'; $('loc').value = ''; $('locnote').textContent = 'Showing Pros who serve where you are now.'; render(); },
+    () => { $('locnote').textContent = 'Location is turned off. Type a city, neighborhood, or ZIP instead.'; },
+    { timeout: 8000 });
+});
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { state.tab = b.dataset.tab; render(); } });
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  state.spec = state.spec === b.dataset.spec ? '' : b.dataset.spec; $('spec').value = state.spec; render();
+});
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-panel],[data-step],[data-save],[data-tip],[data-profile],[data-searchwith],[data-pick],[data-hi],[data-close],[data-goto],[data-call],[data-facttip]');
+  if (!t) { if (state.tip) { const id = state.tip; state.tip = null; renderCard(id); } return; }
+  if (t.dataset.panel) { const [id, i] = t.dataset.panel.split(':'); setPanel(id, +i); return; }
+  if (t.dataset.step) { const [id, d] = t.dataset.step.split(':'); setPanel(id, (state.panel[id] || 0) + +d); return; }
+  if (t.dataset.save) { const id = t.dataset.save; state.saved[id] = !state.saved[id]; renderCard(id); toast(state.saved[id] ? 'Saved ' + byId(id).first + ' to your list.' : 'Removed from your list.'); return; }
+  if (t.dataset.tip) { const id = t.dataset.tip; state.tip = state.tip === id ? null : id; renderCard(id); return; }
+  if (t.dataset.profile) { openProfile(t.dataset.profile, t.dataset.focus); return; }
+  if (t.dataset.searchwith) { searchWith(byId(t.dataset.searchwith)); return; }
+  if (t.dataset.pick) { const p = byId(t.dataset.pick); pick(p); render(); if (state.open) { const y = $('dscroll').scrollTop; openProfile(state.open); const sc = $('dscroll'); sc.style.scrollBehavior = 'auto'; sc.scrollTop = y; sc.style.scrollBehavior = ''; } return; }
+  if (t.dataset.hi) { ask(byId(t.dataset.hi)); return; }
+  if (t.dataset.goto) { goTo(t.dataset.goto); return; }
+  if (t.dataset.call) { toast('Calling ' + byId(t.dataset.call).first + '… (Prototype: live profiles show a real number.)'); return; }
+  if (t.hasAttribute('data-facttip')) { const f = $('facttip'); f.hidden = !f.hidden; return; }
+  if (t.hasAttribute('data-close')) { closeProfile(); return; }
+});
+$('shade').addEventListener('click', closeProfile);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if ($('scrim').classList.contains('show')) $('scrim').classList.remove('show'); else closeProfile(); return; }
+  const tab = e.target.closest && e.target.closest('.seg [role="tab"]');
+  if (tab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    const [id, i] = tab.dataset.panel.split(':'); e.preventDefault();
+    setPanel(id, +i + (e.key === 'ArrowRight' ? 1 : -1));
+    const f = document.querySelector(`[data-card="${id}"] [data-panel="${id}:${state.panel[id]}"]`); if (f) f.focus();
+  }
+});
+
+let sx = null, sid = null;
+document.addEventListener('pointerdown', e => { const v = e.target.closest('[data-swipe]'); if (v && e.pointerType !== 'mouse') { sx = e.clientX; sid = v.dataset.swipe; } });
+document.addEventListener('pointerup', e => {
+  if (sx === null) return; const dx = e.clientX - sx; const id = sid; sx = null; sid = null;
+  if (Math.abs(dx) > 40) setPanel(id, (state.panel[id] || 0) + (dx < 0 ? 1 : -1));
+});
+
+const closeModal = () => $('scrim').classList.remove('show');
+$('mclose').addEventListener('click', closeModal);
+$('scrim').addEventListener('click', e => { if (e.target === $('scrim')) closeModal(); });
+$('msend').addEventListener('click', () => { closeModal(); toast('Question ready for ' + state.hi.first + '. (Prototype: nothing was sent.)'); });
+
+render();
+</script>
+</body>
+</html>

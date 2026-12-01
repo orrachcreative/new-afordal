@@ -247,12 +247,24 @@ const FIRM_NAMES = { 'First Coast Realty Partners':'Keystone Realty Partners', '
 const MORE_AGENTS = [
   { id:'marisol', name:'Marisol Vega', first:'Marisol', firm:'Bayline Realty Group', area:'Ortega, Lakeshore', note:'Move-up buyers · English, Spanish', lic:'FL SL3421185', photo:unsplash('1580489944761-15a19d654956') },
   { id:'jordan', name:'Jordan Brooks', first:'Jordan', firm:'Harbor & Main Realty', area:'Mandarin, Southside', note:'New construction · replies same day', lic:'FL SL3398824', photo:unsplash('1506794778202-cad84cf45f1d') },
-  { id:'keisha', name:'Keisha Monroe', first:'Keisha', firm:'Riverbend Properties', area:'Beaches, Intracoastal', note:'Condos and first homes · English, French', lic:'FL SL3405596', photo:unsplash('1544005313-94ddf0286df2') }
+  { id:'keisha', name:'Keisha Monroe', first:'Keisha', firm:'Riverbend Properties', area:'Beaches, Intracoastal', note:'Condos and first homes · English, French', lic:'FL SL3405596', photo:unsplash('1544005313-94ddf0286df2') },
+  { id:'minh', name:'Minh Tran', first:'Minh', firm:'Keystone Realty Partners', area:'', note:'Investors and sellers · English, Vietnamese', lic:'License SL3410078', photo:unsplash('1472099645785-5658abf4ff4e') }
+];
+// Extra loan officers, so everyone on the Agent Search page can be handed in.
+const MORE_LOS = [
+  { id:'grace', name:'Grace Chen', first:'Grace', firm:'Northbridge Mortgage Co.', area:'', note:'Construction and investor loans · English, Mandarin', lic:'NMLS 2104456', photo:unsplash('1534528741775-53994a69daeb') },
+  { id:'sam', name:'Sam Ortiz', first:'Sam', firm:'Keystone Home Lending', area:'', note:'VA, USDA and assumable loans · English, Spanish', lic:'NMLS 1932210', photo:unsplash('1519085360753-af0119f7cbe7') }
 ];
 class Component extends DCLogic {
   state = { i:0, hi:null, a:{ goal:null, area:"", when:null, pay:2200, income:null, savings:null, credit:null, fin:[], musts:[], account:null, name:"", email:"", agent:"dana", lo:"marcus", notif:["newHomes","price","msgs"] } };
   componentDidMount() {
     if (this.props.initialArea) this.setState(s => ({ a:{ ...s.a, area:this.props.initialArea } }));
+    // Team handed in from Agent Search ("Search with Dana"): preselect, and open "more agents" if needed.
+    const ag = this.props.initialAgent, lo = this.props.initialLo;
+    const isMore = MORE_AGENTS.some(x => x.id === ag);
+    if (ag && (['dana','andre','priya'].includes(ag) || isMore))
+      this.setState(s => ({ a:{ ...s.a, agent:ag }, moreAgents: isMore || s.moreAgents, handedAgent: ag }));
+    if (lo && (['marcus','elena'].includes(lo) || MORE_LOS.some(x => x.id === lo))) this.setState(s => ({ a:{ ...s.a, lo }, handedLo: lo }));
     const g = this.props.initialGoal;
     if (g) this.setState(s => ({ a:{ ...s.a, goal:g }, i:1 }));
     if (!window.AF_ONB) this._t = setInterval(() => { if (window.AF_ONB) { clearInterval(this._t); this.forceUpdate(); } }, 60);
@@ -272,14 +284,17 @@ class Component extends DCLogic {
     if (!window.AF_ONB) return {};
     const O = window.AF_ONB, a = this.state.a, base = this.shared();
     const all = O.AGENTS.concat(MORE_AGENTS), chosen = all.find(x => x.id === a.agent);
-    const lo = O.LOS.find(x => x.id === a.lo);
-    const extra = this.state.moreAgents ? MORE_AGENTS.map(x => {
-      const on = a.agent === x.id;
+    const lo = O.LOS.concat(MORE_LOS).find(x => x.id === a.lo);
+    const card = (x, key) => {
+      const on = a[key] === x.id;
       return { ...x, on, bg: 'url("' + x.photo + '")', cardStyle: O.card(on),
         check: on ? 'check_circle' : 'radio_button_unchecked', checkColor: on ? '#0063E9' : '#BABABA',
-        pick: () => this.setState(s => ({ a: { ...s.a, agent: x.id } })),
+        pick: () => this.setState(s => ({ a: { ...s.a, [key]: x.id } })),
         sayHi: e => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ hi: x.first }); } };
-    }) : [];
+    };
+    const extra = this.state.moreAgents ? MORE_AGENTS.map(x => card(x, 'agent')) : [];
+    const extraLos = MORE_LOS.map(x => card(x, 'lo'));
+    const first = (list, id) => id ? list.filter(x => x.id === id).concat(list.filter(x => x.id !== id)) : list; // handed-in Pro goes on top
     const onAgent = base.step && base.step.id === 'agent';
     const areaLabel = a.area || 'your area';
     const plain = x => x && ({ ...x, firm: FIRM_NAMES[x.firm] || x.firm, note: String(x.note || '').replace('Hometown Heroes', 'down-payment assistance'), lic: String(x.lic || '').replace(/^FL /, 'License '),
@@ -301,7 +316,7 @@ class Component extends DCLogic {
           { timeout: 8000 });
       },
       locNoteOn: !!this.state.locNote, locNote: this.state.locNote || '',
-      los: base.los.map(plain),
+      los: first(base.los.concat(extraLos), this.state.handedLo).map(plain),
       showSkip: base.showSkip || onAgent,
       skip: onAgent ? () => this.setState({ teamOpen: true }) : base.skip,
       teamOpen: !!this.state.teamOpen,
@@ -312,7 +327,7 @@ class Component extends DCLogic {
         this.setState({ teamOpen: false, a: done });
         if (this.props.onDone) this.props.onDone(done, O.calc(done)); else base.finish();
       },
-      agents: base.agents.concat(extra).map(plain),
+      agents: first(base.agents.concat(extra), this.state.handedAgent).map(plain),
       toggleAgents: () => this.setState(s => ({ moreAgents: !s.moreAgents })),
       moreAgentsLabel: this.state.moreAgents ? 'Show fewer agents' : 'See ' + MORE_AGENTS.length + ' more agents',
       moreAgentsIcon: this.state.moreAgents ? 'expand_less' : 'expand_more',

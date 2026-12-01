@@ -412,6 +412,13 @@
                 </div>
               </div>
             </div>
+            <sc-if value="{{ teamPillOn }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:14px; display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 14px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.24); border-radius:999px; font-family:'Nunito Sans'; font-size:14px; color:#FFFFFF; backdrop-filter:blur(12px);">
+                <span class="ms" style="font-size:18px; color:#00D6FF;">verified</span>
+                <span>Searching with <b>{{ teamPillText }}</b></span>
+                <a href="Afordal%20Agent%20Search.html" style="color:#00D6FF; font-weight:700; text-decoration:none;">Change</a>
+              </div>
+            </sc-if>
             <div style="margin-top:30px;">
               <div style="font-family:'Nunito Sans'; font-size:13px; font-weight:700; color:rgba(255,255,255,.72); margin-bottom:12px;">Or pick where you're standing right now</div>
               <div class="m-chips" style="display:flex; flex-wrap:wrap; gap:10px;">
@@ -2811,7 +2818,7 @@
 
   <sc-if value="{{ onbGuided }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed; inset:0; z-index:120; background:#FFFFFF;">
-      <dc-import name="Onboarding-Guided Landing" initial-goal="{{ onbGoal }}" initial-area="{{ onbArea }}" on-done="{{ onbDone }}" on-skip="{{ onbSkip }}" hint-size="100%,100%" style="position:absolute; inset:0;"></dc-import>
+      <dc-import name="Onboarding-Guided Landing" initial-goal="{{ onbGoal }}" initial-area="{{ onbArea }}" initial-agent="{{ onbAgent }}" initial-lo="{{ onbLo }}" on-done="{{ onbDone }}" on-skip="{{ onbSkip }}" hint-size="100%,100%" style="position:absolute; inset:0;"></dc-import>
     </div>
   </sc-if>
   <sc-if value="{{ onbChat }}" hint-placeholder-val="{{ false }}">
@@ -3715,6 +3722,16 @@ class Component extends DCLogic {
   }
 
   // ---------- interaction ----------
+  // ----- Team handed in from Agent Search (?agent=dana&lo=marcus) -----
+  urlTeam() {
+    const NAMES = { dana:'Dana Whitfield', andre:'Andre Coleman', priya:'Priya Natarajan', marisol:'Marisol Vega', jordan:'Jordan Brooks', keisha:'Keisha Monroe', minh:'Minh Tran',
+      marcus:'Marcus Hale', elena:'Elena Ruiz', grace:'Grace Chen', sam:'Sam Ortiz' };
+    let q; try { q = new URLSearchParams(window.location.search); } catch (e) { q = new URLSearchParams(''); }
+    const ag = NAMES[q.get('agent')] ? q.get('agent') : '', lo = NAMES[q.get('lo')] ? q.get('lo') : '';
+    const parts = [ag && NAMES[ag] + ' (agent)', lo && NAMES[lo] + ' (loan officer)'].filter(Boolean);
+    return { onbAgent: ag, onbLo: lo, teamPillOn: parts.length > 0, teamPillText: parts.join(' and ') };
+  }
+
   // ----- Landing HOMAi: ask for a location before going into search -----
   findPlace(t) {
     const zip = t.match(/\b\d{5}\b/);
@@ -4598,7 +4615,7 @@ class Component extends DCLogic {
       menuSignUp: () => { this.setState({ navOpen:false }); this.renderVals().signIn(); },
       navHow: () => this.jumpTo('how-it-works'),
       navFinancing: () => this.jumpTo('financing'),
-      navAgent: () => this.jumpTo('find-an-agent'),
+      navAgent: () => { window.location.href = 'Afordal%20Agent%20Search.html'; },
       signIn: () => this.setState({ signInOpen:true, signInStep:0, signInMode:'signin' })
     };
   }
@@ -5133,6 +5150,7 @@ class Component extends DCLogic {
       askUseLocation: () => this.askLocate(),
       askClose: () => { clearTimeout(this._askT); this.setState({ ask:null }); },
       onbArea: this.state.onbArea || '',
+      ...this.urlTeam(),
       journeys: [
         { label:'I rent and I am tired of it', short:'I rent', icon:'key', pick: () => this.openAsk('renter', 'I rent and I am tired of it') },
         { label:'I own and want to move', short:'I own', icon:'home_work', pick: () => this.openAsk('owner', 'I own a home and I want to move') },
