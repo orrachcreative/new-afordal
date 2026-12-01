@@ -90,18 +90,27 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
 
   /* Pro card — Afordal card: white, 16px radius, subtle border, shadow sm → md on hover */
-  .card { position: relative; background: #FFFFFF; border-radius: 16px; border: 1px solid rgba(34,30,31,.05); box-shadow: var(--shadow-sm); padding: 12px; display: flex; flex-direction: column; gap: 12px; height: 588px; transition: box-shadow .2s var(--ease), transform .2s var(--ease); }
+  .card { position: relative; background: #FFFFFF; border-radius: 16px; border: 1px solid rgba(34,30,31,.05); box-shadow: var(--shadow-sm); padding: 12px; display: flex; flex-direction: column; gap: 12px; transition: box-shadow .2s var(--ease), transform .2s var(--ease); }
   .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
   .card.on { box-shadow: 0 0 0 2px var(--af-brand-1), var(--shadow-md); }
-  .seg { display: flex; gap: 6px; flex-wrap: nowrap; }
-  .seg button { flex: 1; height: 34px; border: none; border-radius: 999px; background: var(--chip); color: var(--af-gray-1); font-family: 'Poppins'; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: background .2s var(--ease); }
-  .seg button .ms { font-size: 16px; }
-  .seg button:hover { background: #E6EAF0; }
-  .seg button[aria-selected="true"] { background: var(--af-brand-1); color: #FFFFFF; }
-  .viewport { position: relative; flex: 1; overflow: hidden; touch-action: pan-y; min-height: 0; }
+  .dots { display: flex; justify-content: center; gap: 2px; margin-top: -4px; }
+  .dots button { width: 22px; height: 22px; border: none; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .dots button::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background: var(--af-gray-3); transition: width .2s var(--ease), background .2s var(--ease); }
+  .dots button[aria-selected="true"]::before { width: 18px; background: var(--af-brand-1); }
+  .meta { font-size: 13px; line-height: 1.5; color: var(--af-gray-2); }
+  .meta b { color: var(--af-brand-1); }
+  .kicker { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--af-gray-2); }
+  .facts { display: flex; flex-direction: column; gap: 10px; }
+  .facts > div { font-size: 14px; line-height: 1.5; color: var(--af-gray-1); }
+  .facts > div > span:first-child { display: block; font-size: 12px; font-weight: 700; color: var(--af-gray-2); }
+  .facts .more { color: var(--af-gray-2); }
+  .textlink { background: none; border: none; padding: 0 4px; height: 44px; color: var(--af-brand-1); font-family: 'Poppins'; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .textlink:hover { color: var(--af-navy-p); text-decoration: underline; }
+  .card { cursor: pointer; }
+  .viewport { position: relative; height: 344px; overflow: hidden; touch-action: pan-y; }
   .track { display: flex; height: 100%; transition: transform .32s var(--ease); }
-  .panel { flex: 0 0 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 2px; }
-  .arrow { position: absolute; top: 110px; transform: translateY(-50%); z-index: 3; width: 32px; height: 32px; border-radius: 999px; border: none; background: rgba(255,255,255,.94); box-shadow: var(--shadow-sm); color: var(--af-navy-pp); cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s var(--ease); }
+  .panel { flex: 0 0 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 2px; }
+  .arrow { position: absolute; top: 112px; transform: translateY(-50%); z-index: 3; width: 32px; height: 32px; border-radius: 999px; border: none; background: rgba(255,255,255,.94); box-shadow: var(--shadow-sm); color: var(--af-navy-pp); cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s var(--ease); }
   .arrow .ms { font-size: 20px; }
   .arrow.prev { left: 10px; } .arrow.next { right: 10px; }
   .card:hover .arrow, .arrow:focus-visible { opacity: 1; }
@@ -115,8 +124,8 @@
   .feat { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: var(--gold-bg); color: var(--gold); font-family: 'Poppins'; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
   .feat .ms { font-size: 13px; }
   .photo .feat { position: absolute; left: 10px; top: 10px; z-index: 2; }
-  .score { position: absolute; left: 10px; bottom: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 10px; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--af-navy-pp); box-shadow: var(--shadow-xs); font-size: 12px; font-weight: 700; }
-  .score b { font-family: 'Poppins'; font-size: 14px; font-weight: 700; color: var(--af-brand-1); }
+  .score { position: absolute; left: 12px; bottom: 10px; z-index: 2; color: #FFFFFF; font-size: 12px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .score b { font-family: 'Poppins'; font-size: 15px; font-weight: 700; }
   .score button { width: 22px; height: 22px; border: none; border-radius: 999px; background: var(--chip); color: var(--af-gray-1); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
   .score button .ms { font-size: 15px; }
   .tip { position: absolute; left: 10px; bottom: 48px; z-index: 4; width: 240px; padding: 12px 14px; background: #FFFFFF; color: var(--af-gray-1); border-radius: 12px; box-shadow: var(--shadow-md); font-size: 13px; line-height: 1.5; display: none; }
@@ -146,9 +155,8 @@
   .cert .ms { font-size: 15px; color: var(--af-brand-1); }
   .lic { font-size: 12px; color: var(--af-gray-2); margin-top: auto; }
   .divider { height: 1px; background: var(--af-gray-4); }
-  .foot { display: flex; gap: 8px; align-items: center; }
-  .foot .btn { flex: 1; min-width: 0; padding: 0 12px; font-size: 13px; gap: 6px; }
-  .foot .btn.outline { flex: none; padding: 0 16px; }
+  .foot { display: flex; gap: 8px; align-items: center; justify-content: space-between; border-top: 1px solid var(--af-gray-4); padding-top: 12px; }
+  .foot .btn { padding: 0 18px; font-size: 14px; }
   .foot .btn span.t { overflow: hidden; text-overflow: ellipsis; }
 
   .empty { grid-column: 1 / -1; padding: 40px; text-align: center; background: #FFFFFF; border-radius: 16px; border: 1px dashed var(--line-2); color: var(--af-gray-2); }
@@ -169,6 +177,46 @@
   .tray .txt b { font-family: 'Poppins'; font-weight: 600; }
   .tray .btn { background: #FFFFFF; color: var(--af-navy-p); }
   .tray .btn:hover { background: var(--soft); }
+  /* Compare */
+  .namebtn { background: none; border: none; padding: 0; cursor: pointer; text-align: left; color: inherit; }
+  .namebtn:hover h3 { color: var(--af-brand-1); text-decoration: underline; text-underline-offset: 3px; }
+  .cmp { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px; font-size: 14px; font-weight: 700; color: var(--af-gray-1); cursor: pointer; user-select: none; }
+  .cmp input { width: 18px; height: 18px; margin: 0; accent-color: var(--af-brand-1); cursor: pointer; }
+  .cmp.dim { color: var(--af-gray-3); }
+  .cmpbar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%) translateY(160%); z-index: 41; width: calc(100% - 32px); max-width: 720px; background: #FFFFFF; border-radius: 999px; padding: 8px 8px 8px 14px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-lg); border: 1px solid var(--af-gray-4); transition: transform .32s var(--ease); }
+  .cmpbar.show { transform: translateX(-50%) translateY(0); }
+  .cmpbar .faces { display: flex; }
+  .cmpbar .av { box-shadow: 0 0 0 2px #FFFFFF; }
+  .cmpbar .faces .av + .av { margin-left: -10px; }
+  .cmpbar .txt { flex: 1; min-width: 0; font-size: 14px; color: var(--af-gray-1); }
+  .cmpbar .txt b { font-family: 'Poppins'; font-weight: 600; color: var(--af-navy-pp); }
+  .tray.raise { bottom: 84px; }
+  .cmpsheet { position: fixed; inset: 0; z-index: 55; background: rgba(22,31,64,.5); display: none; align-items: center; justify-content: center; padding: 24px; }
+  .cmpsheet.show { display: flex; }
+  .cmpbox { width: 100%; max-width: 1080px; max-height: calc(100vh - 48px); background: var(--af-off-white); border-radius: 20px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; }
+  .cmphead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; background: #FFFFFF; border-bottom: 1px solid var(--af-gray-4); }
+  .cmphead h2 { font-size: 20px; font-weight: 600; color: var(--af-navy-pp); }
+  .cmphead .sub { font-size: 13px; color: var(--af-gray-2); }
+  .cmpscroll { overflow: auto; padding: 0 24px 24px; }
+  .cmpcols { display: grid; gap: 12px; }
+  .cmppro { position: sticky; top: 0; z-index: 1; background: var(--af-off-white); padding-top: 18px; }
+  .cmppro .in { background: #FFFFFF; border-radius: 16px; box-shadow: var(--shadow-xs); padding: 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; height: 100%; }
+  .cmppro .av { width: 72px; height: 72px; box-shadow: 0 0 0 3px #FFFFFF, var(--shadow-sm); }
+  .cmppro h3 { font-size: 16px; font-weight: 600; color: var(--af-navy-pp); display: flex; align-items: center; gap: 4px; justify-content: center; }
+  .cmppro h3 .ms { font-size: 17px; color: var(--af-brand-1); }
+  .cmppro .firm { font-size: 13px; }
+  .cmppro .rm { background: none; border: none; color: var(--af-gray-2); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 6px; }
+  .cmppro .rm:hover { color: var(--af-error); }
+  .cmprow { margin-top: 14px; }
+  .cmprow > .k { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--af-gray-2); margin-bottom: 6px; }
+  .cmprow .vals { display: grid; gap: 12px; }
+  .cmprow .v { background: #FFFFFF; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.5; color: var(--af-gray-1); }
+  .cmprow .v b { font-family: 'Poppins'; font-weight: 600; color: var(--af-navy-pp); }
+  .cmprow .v .hl { background: var(--soft); color: var(--af-navy-p); font-weight: 700; border-radius: 6px; padding: 0 4px; }
+  .best { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #E6F7E7; color: #2E8A38; font-size: 11px; font-weight: 800; vertical-align: 1px; }
+  .cmpacts .v { display: flex; flex-direction: column; gap: 8px; background: transparent; padding: 0; }
+  .cmpacts .btn { width: 100%; }
+  .cmpnote { margin-top: 16px; font-size: 12px; line-height: 1.55; color: var(--af-gray-2); }
 
   /* Profile drawer — modeled on the Afordal agent profile */
   .shade { position: fixed; inset: 0; z-index: 45; background: rgba(22,31,64,.5); opacity: 0; pointer-events: none; transition: opacity .24s var(--ease); }
@@ -264,7 +312,17 @@
     .fact { padding: 10px; gap: 8px; }
     .fact .ms { font-size: 20px; }
     .fact b { font-size: 13px; white-space: normal; overflow: visible; }
-    .tray { border-radius: 18px; }
+    .tray { border-radius: 18px; flex-wrap: wrap; padding: 12px; gap: 10px 12px; bottom: 12px; width: calc(100% - 24px); }
+    .tray .txt { flex: 1 1 0; font-size: 13px; }
+    .tray .btn { flex: 1 1 100%; height: 44px; }
+    .cmpbar { border-radius: 18px; flex-wrap: wrap; padding: 12px; gap: 10px 12px; bottom: 12px; width: calc(100% - 24px); }
+    .cmpbar .txt { flex: 1 1 0; font-size: 13px; }
+    .cmpbar .btn.ghost { flex: none; }
+    .cmpbar #cmpgo { flex: 1 1 auto; }
+    .tray.raise { bottom: 12px; transform: translateX(-50%) translateY(calc(100% + 48px)); }
+    .cmpsheet { padding: 0; align-items: stretch; }
+    .cmpbox { max-height: none; height: 100%; border-radius: 0; }
+    .cmphead, .cmpscroll { padding-left: 16px; padding-right: 16px; }
   }
   @media (prefers-reduced-motion: reduce) { .track, .drawer, .tray, .card, .dscroll { transition: none; scroll-behavior: auto; } }
 </style>
@@ -285,7 +343,6 @@
 <div class="hero">
   <div class="wrap">
     <div class="count"><span class="ms" style="font-size:18px; color:var(--af-brand-2);">groups</span><b>711,893</b> real estate professionals nationwide</div>
-    <div class="eyebrow">Find a local agent</div>
     <h1>Find an agent who already knows your streets.</h1>
     <p class="lede">Search by where you want to live and what you need help with. Every agent works alongside a loan officer, so your budget and your home search stay in sync.</p>
     <form class="searchbar" id="search" autocomplete="off">
@@ -351,6 +408,21 @@
   <a class="btn" id="traygo" href="Afordal%20Consumer%20Landing%20Page.dc.html">Start my search<span class="ms">arrow_forward</span></a>
 </div>
 
+<div class="cmpbar" id="cmpbar" aria-live="polite">
+  <div class="faces" id="cmpfaces"></div>
+  <div class="txt" id="cmptxt"></div>
+  <button class="btn ghost" type="button" data-cmpclear>Clear</button>
+  <button class="btn" type="button" id="cmpgo" data-cmpopen><span class="ms">compare_arrows</span>Compare</button>
+</div>
+<div class="cmpsheet" id="cmpsheet">
+  <div class="cmpbox" role="dialog" aria-modal="true" aria-labelledby="cmptitle">
+    <div class="cmphead">
+      <div><h2 id="cmptitle">Compare</h2><div class="sub" id="cmpsub"></div></div>
+      <button class="dclose" type="button" style="position:static;" aria-label="Close compare" data-cmpclose><span class="ms">close</span></button>
+    </div>
+    <div class="cmpscroll" id="cmpbody"></div>
+  </div>
+</div>
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true"></aside>
 
@@ -465,7 +537,7 @@ const SPECS = ['First-time buyers','Move-up buyers','Selling a home','VA & milit
 const PANELS = [['Overview','person'],['About','article'],['Areas','map']];
 const SHOW = 3;
 
-const state = { tab:'agent', place:'', name:'', spec:'', lang:'', team:{ agent:null, lo:null }, saved:{}, panel:{}, tip:null, hi:null, open:null };
+const state = { tab:'agent', place:'', name:'', spec:'', lang:'', team:{ agent:null, lo:null }, compare:{ agent:[], lo:[] }, saved:{}, panel:{}, tip:null, hi:null, open:null };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const byId = id => PROS.find(p => p.id === id);
@@ -491,61 +563,51 @@ function card(p) {
   const on = state.team[p.kind] === p.id, idx = state.panel[p.id] || 0, saved = !!state.saved[p.id];
   const pid = i => `p-${p.id}-${i}`;
   const verified = p.verified ? '<span class="ms fill" title="License verified" aria-label="License verified">verified</span>' : '';
-  return `<article class="card${on ? ' on' : ''}" data-card="${p.id}" aria-label="${esc(p.name)}">
-    <div class="seg" role="tablist" aria-label="${esc(p.first)}'s profile">
-      ${PANELS.map(([t, ic], i) => `<button role="tab" type="button" id="t-${p.id}-${i}" aria-controls="${pid(i)}" aria-selected="${i === idx}" tabindex="${i === idx ? 0 : -1}" data-panel="${p.id}:${i}"><span class="ms">${ic}</span>${i === 2 && p.kind === 'lo' ? 'Coverage' : t}</button>`).join('')}
-    </div>
+  const list = (items, n) => esc(items.slice(0, n).join(', ')) + (items.length > n ? `<span class="more"> +${items.length - n} more</span>` : '');
+  return `<article class="card${on ? ' on' : ''}" data-card="${p.id}" data-open="${p.id}" aria-label="${esc(p.name)}">
     <div class="viewport" data-swipe="${p.id}">
-      <button class="arrow prev" type="button" aria-label="Previous panel" data-step="${p.id}:-1" ${idx === 0 ? 'disabled' : ''}><span class="ms">chevron_left</span></button>
-      <button class="arrow next" type="button" aria-label="Next panel" data-step="${p.id}:1" ${idx === 2 ? 'disabled' : ''}><span class="ms">chevron_right</span></button>
+      <button class="arrow prev" type="button" aria-label="Previous" data-step="${p.id}:-1" ${idx === 0 ? 'disabled' : ''}><span class="ms">chevron_left</span></button>
+      <button class="arrow next" type="button" aria-label="Next" data-step="${p.id}:1" ${idx === 2 ? 'disabled' : ''}><span class="ms">chevron_right</span></button>
       <div class="track" style="transform:translateX(-${idx * 100}%)">
-        <section class="panel" id="${pid(0)}" role="tabpanel" aria-labelledby="t-${p.id}-0" ${idx !== 0 ? 'aria-hidden="true"' : ''}>
+        <section class="panel" id="${pid(0)}" role="tabpanel" aria-label="Overview" ${idx !== 0 ? 'aria-hidden="true"' : ''}>
           <div class="photo" style="background-image:url('${img(p.photo)}')">
-            ${p.featured ? '<span class="feat"><span class="ms fill">star</span>Featured in your area</span>' : ''}
+            ${p.featured ? '<span class="feat"><span class="ms fill">star</span>Featured</span>' : ''}
             <button class="save" type="button" aria-pressed="${saved}" aria-label="${saved ? 'Remove' : 'Save'} ${esc(p.first)}" data-save="${p.id}"><span class="ms${saved ? ' fill' : ''}">favorite</span></button>
-            <div class="score"><b>${p.score}</b>Profile score<button type="button" aria-label="What is a profile score?" data-tip="${p.id}"><span class="ms">info</span></button></div>
-            <div class="tip${state.tip === p.id ? ' show' : ''}" role="note"><b>Profile score: ${p.score}/100</b><br>How complete, verified, and responsive this profile is. It isn’t a review or a ranking of their work.</div>
+            <span class="score"><b>${p.score}</b> profile score</span>
           </div>
           <div>
-            <div class="nm"><h3>${esc(p.name)}</h3>${verified}</div>
+            <button class="namebtn" type="button" data-profile="${p.id}" aria-label="View ${esc(p.name)}'s profile"><div class="nm"><h3>${esc(p.name)}</h3>${verified}</div></button>
             <div class="firm">${esc(p.firm)}</div>
           </div>
           <div class="tagline">${esc(p.tagline)}</div>
-          <div class="quick">
-            <span><span class="ms">location_on</span>Serves ${esc(areaLabel())}</span>
-            <span><span class="ms">schedule</span>${esc(p.reply)}</span>
-            <span><span class="ms">event_available</span>Licensed since ${p.since}</span>
-            <span><span class="ms">translate</span>${esc(p.langs.join(', '))}</span>
-          </div>
-          <div class="tags">${p.spec.slice(0, 2).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <div class="meta">Serves ${esc(areaLabel())} · ${esc(p.reply)}${on ? ' · <b>On your team</b>' : ''}</div>
         </section>
-        <section class="panel" id="${pid(1)}" role="tabpanel" aria-labelledby="t-${p.id}-1" ${idx !== 1 ? 'aria-hidden="true"' : ''}>
-          <div>
-            <div class="nm"><h3>${esc(p.name)}</h3>${verified}</div>
-            <div class="role">${roleOf(p)} · Licensed since ${p.since} · ${esc(p.rep)}</div>
-          </div>
+        <section class="panel" id="${pid(1)}" role="tabpanel" aria-label="About" ${idx !== 1 ? 'aria-hidden="true"' : ''}>
+          <div class="kicker">About ${esc(p.first)}</div>
           <div class="bio">${esc(p.bio)}</div>
-          <button class="link" type="button" data-profile="${p.id}">Read full profile<span class="ms" style="font-size:16px;">arrow_forward</span></button>
-          <div class="divider"></div>
-          <div class="lbl"><span class="ms">verified</span>${p.kind === 'agent' ? 'Expertise' : 'Programs'}<span class="n">${p.spec.length}</span></div>
-          <div class="tags">${tagList(p.spec, '', 'expertise', p.id)}</div>
+          <div class="facts">
+            <div><span>${p.kind === 'agent' ? 'Expertise' : 'Programs'}</span>${list(p.spec, 3)}</div>
+            <div><span>Licensed since</span>${p.since} · ${esc(p.rep)}</div>
+          </div>
         </section>
-        <section class="panel" id="${pid(2)}" role="tabpanel" aria-labelledby="t-${p.id}-2" ${idx !== 2 ? 'aria-hidden="true"' : ''}>
-          <div class="lbl"><span class="ms">location_on</span>${p.kind === 'agent' ? 'Areas served' : 'Lends in'}<span class="n">${p.areas.length}</span></div>
-          <div class="tags">${tagList(areasOf(p), '', 'areas', p.id)}</div>
-          <div class="lbl"><span class="ms">workspace_premium</span>Certifications</div>
-          <div class="certs">${p.certs.map(c => `<span class="cert"><span class="ms">workspace_premium</span>${esc(c)}</span>`).join('')}</div>
-          <div class="lbl"><span class="ms">translate</span>Speaks</div>
-          <div class="tags">${p.langs.map(l => `<span class="tag plain">${esc(l)}</span>`).join('')}</div>
-          <div class="quick"><span><span class="ms">emoji_events</span>${esc(p.helped)}</span></div>
-          <div class="lic">${esc(p.lic)}</div>
+        <section class="panel" id="${pid(2)}" role="tabpanel" aria-label="Areas and credentials" ${idx !== 2 ? 'aria-hidden="true"' : ''}>
+          <div class="kicker">${p.kind === 'agent' ? 'Areas & credentials' : 'Coverage & credentials'}</div>
+          <div class="facts">
+            <div><span>${p.kind === 'agent' ? 'Areas served' : 'Lends in'}</span>${list(areasOf(p), 4)}</div>
+            <div><span>Certifications</span>${esc(p.certs.join(', '))}</div>
+            <div><span>Speaks</span>${esc(p.langs.join(', '))}</div>
+            <div><span>Track record</span>${esc(p.helped)}</div>
+            <div><span>License</span>${esc(p.lic.replace(/^License /, ''))}</div>
+          </div>
         </section>
       </div>
     </div>
+    <div class="dots" role="tablist" aria-label="${esc(p.first)}'s card">
+      ${['Overview','About','Areas'].map((t, i) => `<button type="button" role="tab" aria-selected="${i === idx}" aria-controls="${pid(i)}" aria-label="${t}" tabindex="${i === idx ? 0 : -1}" data-panel="${p.id}:${i}"></button>`).join('')}
+    </div>
     <div class="foot">
-      <button class="btn outline" type="button" data-profile="${p.id}">Profile</button>
-      <button class="btn" type="button" data-searchwith="${p.id}"><span class="ms">home</span><span class="t">Search with ${esc(p.first)}</span></button>
-      <button class="icon-btn${on ? ' on' : ''}" type="button" data-pick="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Remove ' + esc(p.first) + ' from my team' : 'Add ' + esc(p.first) + ' to my team'}" title="${on ? 'On my team' : 'Add to my team'}"><span class="ms${on ? ' fill' : ''}">${on ? 'check' : 'group_add'}</span></button>
+      ${(() => { const inCmp = state.compare[p.kind].includes(p.id), full = !inCmp && state.compare[p.kind].length >= MAX_CMP; return `<label class="cmp${full ? ' dim' : ''}"><input type="checkbox" data-compare="${p.id}" ${inCmp ? 'checked' : ''} aria-label="Compare ${esc(p.name)}">Compare</label>`; })()}
+      <button class="btn" type="button" data-searchwith="${p.id}"><span class="ms">home</span>Search with ${esc(p.first)}</button>
     </div>
   </article>`;
 }
@@ -562,6 +624,7 @@ function render() {
   $('sub').textContent = state.place ? 'Featured Pros first, then by profile score.' : 'Enter a place above to see who serves it.';
   $('grid').innerHTML = list.length ? list.map(card).join('') : `<div class="empty">No ${noun}s match those filters yet. Try another expertise or language.</div>`;
   renderTray();
+  renderCompareBar();
 }
 function renderCard(id) {
   const el = document.querySelector(`[data-card="${id}"]`); if (!el) return;
@@ -725,14 +788,17 @@ $('chips').addEventListener('click', e => {
 
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-panel],[data-step],[data-save],[data-tip],[data-profile],[data-searchwith],[data-pick],[data-hi],[data-close],[data-goto],[data-call],[data-facttip]');
-  if (!t) { if (state.tip) { const id = state.tip; state.tip = null; renderCard(id); } return; }
+  const cm = e.target.closest('[data-cmpopen],[data-cmpclear],[data-cmpclose],[data-compare-rm]');
+  if (cm) { if (cm.hasAttribute('data-cmpopen')) openCompare(); else if (cm.hasAttribute('data-cmpclear')) { state.compare[state.tab] = []; render(); } else if (cm.hasAttribute('data-cmpclose')) closeCompare(); else toggleCompare(cm.dataset.compareRm); return; }
+  if (e.target === $('cmpsheet')) { closeCompare(); return; }
+  if (!t) { const c = e.target.closest('[data-open]'); if (c && !e.target.closest('a,button,input,select,label')) openProfile(c.dataset.open); return; }
   if (t.dataset.panel) { const [id, i] = t.dataset.panel.split(':'); setPanel(id, +i); return; }
   if (t.dataset.step) { const [id, d] = t.dataset.step.split(':'); setPanel(id, (state.panel[id] || 0) + +d); return; }
   if (t.dataset.save) { const id = t.dataset.save; state.saved[id] = !state.saved[id]; renderCard(id); toast(state.saved[id] ? 'Saved ' + byId(id).first + ' to your list.' : 'Removed from your list.'); return; }
   if (t.dataset.tip) { const id = t.dataset.tip; state.tip = state.tip === id ? null : id; renderCard(id); return; }
-  if (t.dataset.profile) { openProfile(t.dataset.profile, t.dataset.focus); return; }
+  if (t.dataset.profile) { closeCompare(); openProfile(t.dataset.profile, t.dataset.focus); return; }
   if (t.dataset.searchwith) { searchWith(byId(t.dataset.searchwith)); return; }
-  if (t.dataset.pick) { const p = byId(t.dataset.pick); pick(p); render(); if (state.open) { const y = $('dscroll').scrollTop; openProfile(state.open); const sc = $('dscroll'); sc.style.scrollBehavior = 'auto'; sc.scrollTop = y; sc.style.scrollBehavior = ''; } return; }
+  if (t.dataset.pick) { const p = byId(t.dataset.pick); pick(p); render(); if ($('cmpsheet').classList.contains('show')) { const y = $('cmpbody').scrollTop; openCompare(); $('cmpbody').scrollTop = y; } if (state.open) { const y = $('dscroll').scrollTop; openProfile(state.open); const sc = $('dscroll'); sc.style.scrollBehavior = 'auto'; sc.scrollTop = y; sc.style.scrollBehavior = ''; } return; }
   if (t.dataset.hi) { ask(byId(t.dataset.hi)); return; }
   if (t.dataset.goto) { goTo(t.dataset.goto); return; }
   if (t.dataset.call) { toast('Calling ' + byId(t.dataset.call).first + '… (Prototype: live profiles show a real number.)'); return; }
@@ -742,8 +808,8 @@ document.addEventListener('click', e => {
 $('shade').addEventListener('click', closeProfile);
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if ($('scrim').classList.contains('show')) $('scrim').classList.remove('show'); else closeProfile(); return; }
-  const tab = e.target.closest && e.target.closest('.seg [role="tab"]');
+  if (e.key === 'Escape') { if ($('scrim').classList.contains('show')) $('scrim').classList.remove('show'); else if (state.open) closeProfile(); else closeCompare(); return; }
+  const tab = e.target.closest && e.target.closest('.dots [role="tab"]');
   if (tab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
     const [id, i] = tab.dataset.panel.split(':'); e.preventDefault();
     setPanel(id, +i + (e.key === 'ArrowRight' ? 1 : -1));
@@ -762,6 +828,69 @@ const closeModal = () => $('scrim').classList.remove('show');
 $('mclose').addEventListener('click', closeModal);
 $('scrim').addEventListener('click', e => { if (e.target === $('scrim')) closeModal(); });
 $('msend').addEventListener('click', () => { closeModal(); toast('Question ready for ' + state.hi.first + '. (Prototype: nothing was sent.)'); });
+
+/* ----- compare (up to 3 of the same kind) ----- */
+const MAX_CMP = 3;
+const cmpList = () => state.compare[state.tab];
+function toggleCompare(id) {
+  const p = byId(id), list = state.compare[p.kind], i = list.indexOf(id);
+  if (i >= 0) list.splice(i, 1);
+  else if (list.length >= MAX_CMP) { toast('You can compare up to ' + MAX_CMP + ' at a time. Remove one first.'); }
+  else list.push(id);
+  render();
+  if ($('cmpsheet').classList.contains('show')) { if (cmpList().length < 2) closeCompare(); else openCompare(); }
+}
+function renderCompareBar() {
+  const list = cmpList().map(byId), noun = state.tab === 'agent' ? 'agent' : 'loan officer';
+  const show = list.length > 0;
+  $('cmpbar').classList.toggle('show', show);
+  $('tray').classList.toggle('raise', show);
+  $('cmpfaces').innerHTML = list.map(p => `<div class="av" style="background-image:url('${img(p.photo, 120)}')"></div>`).join('');
+  $('cmptxt').innerHTML = list.length >= 2 ? `<b>${list.length} ${noun}s</b> selected` : `<b>${list.length ? esc(list[0].first) + ' selected.' : ''}</b> Pick one more to compare.`;
+  $('cmpgo').disabled = list.length < 2; $('cmpgo').style.opacity = list.length < 2 ? .45 : 1;
+}
+function openCompare() {
+  const list = cmpList().map(byId); if (list.length < 2) return;
+  const n = list.length, cols = `grid-template-columns: repeat(${n}, minmax(150px, 1fr));`;
+  const agent = list[0].kind === 'agent';
+  const maxScore = Math.max(...list.map(p => p.score)), minSince = Math.min(...list.map(p => p.since));
+  const speed = r => /hour\b|one business day/.test(r) && !/few/.test(r) ? 0 : /few hours/.test(r) ? 1 : 2;
+  const fastest = Math.min(...list.map(p => speed(p.reply)));
+  const hl = (items, match) => items.map(x => match && (x === match || (match === 'VA & military' && /^VA/.test(x))) ? `<span class="hl">${esc(x)}</span>` : esc(x)).join(', ');
+  const row = (k, f) => `<div class="cmprow"><div class="k">${k}</div><div class="vals" style="${cols}">${list.map(p => `<div class="v">${f(p)}</div>`).join('')}</div></div>`;
+  $('cmptitle').textContent = 'Compare ' + (agent ? 'agents' : 'loan officers');
+  $('cmpsub').textContent = (state.place ? 'Serving ' + state.place + ' · ' : '') + 'Sample Pros shown in this prototype.';
+  $('cmpbody').innerHTML = `
+    <div class="cmpcols cmppro" style="${cols}">${list.map(p => `<div class="in">
+      <div class="av" style="background-image:url('${img(p.photo, 200)}')"></div>
+      <h3>${esc(p.name)}${p.verified ? '<span class="ms fill" aria-label="License verified">verified</span>' : ''}</h3>
+      <div class="firm">${esc(p.firm)}</div>
+      ${p.featured ? '<span class="feat"><span class="ms fill">star</span>Featured</span>' : ''}
+      <button class="rm" type="button" data-compare-rm="${p.id}">Remove</button></div>`).join('')}</div>
+    ${row('Profile score', p => `<b>${p.score}</b> / 100${p.score === maxScore ? '<span class="best">Highest</span>' : ''}`)}
+    ${row('Experience', p => `<b>${THIS_YEAR - p.since} years</b> · since ${p.since}${p.since === minSince ? '<span class="best">Most</span>' : ''}`)}
+    ${row(agent ? 'Represents' : 'Loan types', p => esc(p.rep))}
+    ${row('Response time', p => esc(p.reply) + (speed(p.reply) === fastest && list.filter(x => speed(x.reply) === fastest).length < n ? '<span class="best">Fastest</span>' : ''))}
+    ${row(agent ? 'Expertise' : 'Programs', p => hl(p.spec, state.spec))}
+    ${row(agent ? 'Areas served' : 'Lends in', p => `<b>${p.areas.length}</b> · ${esc(areasOf(p).join(', '))}`)}
+    ${row('Certifications', p => esc(p.certs.join(', ')))}
+    ${row('Speaks', p => hl(p.langs, state.lang))}
+    ${row('Track record', p => esc(p.helped))}
+    ${row('License', p => esc(p.lic.replace(/^License /, '')))}
+    <div class="cmprow cmpacts"><div class="vals" style="${cols}">${list.map(p => { const on = state.team[p.kind] === p.id; return `<div class="v">
+      <button class="btn" type="button" data-searchwith="${p.id}"><span class="ms">home</span>Search with ${esc(p.first)}</button>
+      <button class="btn ${on ? '' : 'outline'}" type="button" data-pick="${p.id}"><span class="ms${on ? ' fill' : ''}">${on ? 'check_circle' : 'group_add'}</span>${on ? 'On my team' : 'Add to my team'}</button>
+      <button class="btn ghost" type="button" data-profile="${p.id}">View profile</button></div>`; }).join('')}</div></div>
+    <p class="cmpnote">${state.spec || state.lang ? 'Highlighted items match your filters. ' : ''}Profile scores reflect how complete, verified, and responsive a profile is, not reviews.${list.some(p => p.featured) ? ' Featured Pros pay Afordal to appear in their area.' : ''} You're never required to use the agent or loan officer we suggest.</p>`;
+  if (!$('cmpsheet').classList.contains('show')) { cmpLastFocus = document.activeElement; $('cmpsheet').classList.add('show'); document.body.style.overflow = 'hidden'; $('cmpsheet').querySelector('[data-cmpclose]').focus(); }
+}
+let cmpLastFocus = null;
+function closeCompare() {
+  if (!$('cmpsheet').classList.contains('show')) return;
+  $('cmpsheet').classList.remove('show'); if (!state.open) document.body.style.overflow = '';
+  if (cmpLastFocus && document.contains(cmpLastFocus)) cmpLastFocus.focus();
+}
+document.addEventListener('change', e => { const c = e.target.closest('input[data-compare]'); if (c) toggleCompare(c.dataset.compare); });
 
 render();
 </script>
