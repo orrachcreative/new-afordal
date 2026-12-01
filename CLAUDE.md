@@ -8,8 +8,16 @@ before editing anything in `project/`.
 ## Layout
 - `index.html` — catalog of every page, grouped Flows / Pages / Components & Specs / Static States.
   When you add, rename, or retire a page in `project/`, update the `SECTIONS` array here.
-- `project/` — the Claude Design export, kept **flat and intact**. Do not move files into
-  subfolders: pages reference each other and shared files by flat relative paths.
+- `project/` — the Claude Design export. **All pages must stay flat in `project/`**: the runtime
+  (`support.js`, `COMPONENT_DIR = "."`) loads `<dc-import name="X">` from `./X.dc.html` next to
+  the page, so Pro Workspace, the journeys and Anonymous Onboarding break if split up.
+  - `_old-*.dc.html` — superseded versions (the Program Map's "archive" tier). When retiring a
+    page, rename it `_old-…` and update its `"file"` in `program-map-data.json`, any `src:`
+    strings (Device Preview, Figma Export Board), and `index.html`.
+  - `_reference/` — files no page loads: `uploads/` (incl. the AI Home Search Vision doc),
+    `screenshots/`, `scraps/`, unused background/stock `images/`, `bj-mobile-data.json`.
+  - Known gap from the export: the 6 brokerage logos on Afordal for Pros (Redfin, Sotheby's,
+    Keller Williams, Century 21, Exit, Watson) were never exported.
   - `*.dc.html` — live prototype pages. They run on Claude Design's runtime `support.js`
     (`<x-dc>` / `<helmet>` markup, `{{ }}` bindings); edit them as plain HTML/JS.
   - `export-*.html`, `figma/` — frozen single-state snapshots made for Figma import.

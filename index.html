@@ -42,21 +42,13 @@
 const SECTIONS = [
   ["Flows", "Multi-step journeys: onboarding, signup, buyer journeys", [
     ["Desktop Journey v5.dc.html", "Desktop buyer journey", "latest"],
-    ["Desktop Journey v4.dc.html", "", "old"],
-    ["Desktop Journey v3 Compliant.dc.html", "", "old"],
-    ["Desktop Journey v2 Compliant.dc.html", "", "old"],
-    ["Desktop Journey v1.1.dc.html", "", "old"],
-    ["Desktop Journey v1.dc.html", "", "old"],
+    ["Desktop Journey v4.dc.html", "", ""],
+    ["Desktop Journey v3 Compliant.dc.html", "Program Map's source of truth", ""],
     ["Mobile Chat Journey v4.dc.html", "Mobile chat-first journey", "latest"],
-    ["Mobile : Chat Journey v3.dc.html", "", "old"],
     ["One Journey v2.dc.html", "Unified buyer/seller journey with HOMAi", "latest"],
-    ["One Journey - OG.dc.html", "", "old"],
-    ["Buyer Journey v2.dc.html", "Buyer journey", "latest"],
-    ["Buyer Journey -standalone-.dc.html", "", ""],
-    ["Buyer Journey Mobile.dc.html", "", ""],
+    ["Buyer Journey Mobile.dc.html", "Mobile buyer journey", "latest"],
     ["Afordal Buyer Journey.html", "Bundled single-file build", ""],
     ["Organic Signup Flow v2.dc.html", "Organic signup", "latest"],
-    ["Organic Signup Flow.dc.html", "", "old"],
     ["Anonymous Onboarding.dc.html", "Onboarding without an account", ""],
     ["Onboarding-Chat.dc.html", "Onboarding: chat path", ""],
     ["Onboarding-Guided.dc.html", "Onboarding: guided path", ""],
@@ -75,7 +67,6 @@ const SECTIONS = [
     ["Listing Details.dc.html", "", ""],
     ["Listing Details Standalone.dc.html", "", ""],
     ["Afordal for Pros.dc.html", "Pros marketing page", "latest"],
-    ["Afordal for Pros v1.dc.html", "", "old"],
     ["Landing Photo Picker.dc.html", "", ""],
   ]],
   ["Components & Specs", "Component library, audits, wireframes, maps", [
@@ -93,6 +84,17 @@ const SECTIONS = [
     ...["arrange","bento","carousel","map","tax"].map(s => [`export-listing-${s}.html`, "Listing state", ""]),
     ...["workspace","pipeline","modal","sharing","lo"].map(s => [`export-pro-${s}.html`, "Pro state", ""]),
   ]],
+  ["Archive", "Superseded versions (archive tier in the Program Map), prefixed _old-", [
+    ["_old-Desktop Journey v2 Compliant.dc.html", "Still embedded by Device Preview & Figma Export Board", "old"],
+    ["_old-Desktop Journey v1.1.dc.html", "", "old"],
+    ["_old-Desktop Journey v1.dc.html", "", "old"],
+    ["_old-Mobile Chat Journey v3.dc.html", "", "old"],
+    ["_old-One Journey - OG.dc.html", "", "old"],
+    ["_old-Buyer Journey v2.dc.html", "", "old"],
+    ["_old-Buyer Journey -standalone-.dc.html", "", "old"],
+    ["_old-Organic Signup Flow.dc.html", "", "old"],
+    ["_old-Afordal for Pros v1.dc.html", "", "old"],
+  ]],
 ];
 const out = document.getElementById("out");
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
@@ -100,7 +102,7 @@ out.innerHTML = SECTIONS.map(([title, sub, items]) => `
   <section><h2>${title} <span class="meta">(${items.length})</span></h2><p class="sub">${sub}</p>
   <div class="grid">${items.map(([f, note, st]) => `
     <a class="card" href="project/${encodeURIComponent(f)}" data-k="${esc((f+" "+note).toLowerCase())}">
-      <span class="name">${esc(f.replace(/\.dc\.html$|\.html$/, ""))}</span>${st ? `<span class="tag ${st}">${st}</span>` : ""}
+      <span class="name">${esc(f.replace(/^_old-/, "").replace(/\.dc\.html$|\.html$/, ""))}</span>${st ? `<span class="tag ${st}">${st}</span>` : ""}
       ${note ? `<div class="meta">${esc(note)}</div>` : ""}
     </a>`).join("")}</div></section>`).join("");
 document.getElementById("q").addEventListener("input", e => {
