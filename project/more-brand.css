@@ -5,104 +5,220 @@
 
    The page's markup uses --more-* tokens everywhere it used to hard-code
    Afordal hex values, fonts and corner radii. Change a value here and the
-   whole page follows.
+   whole page follows. Full rationale and specs: /MORE_Design_System.md.
 
-   Source: computed styles and :root custom properties on mutualmortgage.com
-   (Dec 2026). Values marked "derived" are not on their site; they are tints
-   or shades built from their palette to fill roles the Afordal page needs.
+   Sources (Dec 2026):
+   [DS]  design.mutualofomaha.com/digital — Core Styles + toolkit CSS
+   [MO]  mutualofomaha.com computed styles
+   [MM]  mutualmortgage.com computed styles
+   Values marked "derived" are not published; they fill a role the Afordal
+   page needs and are built from the palette.
    ========================================================================== */
 
 :root {
-  /* ---- Brand blues ------------------------------------------------------ */
-  --more-blue:            #105FA8;  /* MoO --blue: primary CTA, links */
+  /* ---- Primary palette [DS] ------------------------------------------- */
+  --more-blue:            #105FA8;  /* Blue — call to action: links, buttons */
   --more-blue-rgb:        16, 95, 168;
-  --more-blue-dark:       #003A70;  /* MoO --blue-dark: top bar, hover */
+  --more-blue-dark:       #003A70;  /* BlueDark — corporate blue, hover */
   --more-blue-dark-rgb:   0, 58, 112;
-  --more-blue-bright:     #3B8AD3;  /* derived: lighter blue for glows and gradient starts */
-  --more-blue-bright-rgb: 59, 138, 211;
-  --more-blue-tint:       #D6E6F5;  /* derived: soft blue fills */
-  --more-blue-wash:       #F4F9FC;  /* MoO --light-blue */
+  --more-blue-active:     #002B53;  /* toolkit :active */
+  --more-teal:            #03746E;  /* TealDark — accent, H3/H5 color */
+  --more-white:           #FFFFFF;
 
-  /* Dark surfaces (hero, footer, menus). MoO uses --blue-dark for these. */
+  /* ---- Signature gradient [DS toolkit: cards, overlays, hero, tabs] ----- */
+  --more-grad-start:      #105EA6;
+  --more-grad-end:        #03A0AD;
+  --more-gradient:        linear-gradient(90deg, #105EA6 0, #03A0AD);
+  --more-hero-box:        linear-gradient(135deg, #19517F, #0073AD);   /* .Hero-box */
+
+  /* Gradient tokens the page still references by their old names */
+  --more-blue-bright:     #105EA6;
+  --more-blue-bright-rgb: 16, 94, 166;
+
+  /* ---- Dark surfaces ---------------------------------------------------- */
+  /* BlueDark is used as a flood on [MO] (corporate bar, Advice search band).
+     Never Blue #105FA8 as a large flood [DS]. */
   --more-navy:            #003A70;
-  --more-navy-rgb:        0, 58, 112;
-  --more-navy-deep:       #00264A;  /* derived */
+  --more-navy-raised:     #0A4A86;  /* derived, dark mode only */
+  --more-navy-deep:       #00264A;  /* derived, dark mode only */
   --more-navy-deep-rgb:   0, 38, 74;
-  --more-navy-raised:     #0A4A86;  /* derived */
+  /* Photo scrims and shadows are neutral, not blue: [MM] hero scrim
+     rgba(33,33,33,.8) → transparent; [DS] overlay rgba(68,68,68,.8). */
+  --more-navy-rgb:        33, 33, 33;
 
-  /* ---- Accent: MoO gold replaces Afordal's cyan ------------------------- */
-  --more-accent:          #F5B93C;  /* MoO --gold: secondary CTA */
-  --more-accent-rgb:      245, 185, 60;
-  --more-accent-soft:     #FFD98A;  /* derived */
-  --more-gold:            #F5B93C;
+  /* ---- Text on dark: white. Gold is never typography [DS]. ------------- */
+  --more-accent:          #FFFFFF;
+  --more-accent-rgb:      255, 255, 255;
+  --more-accent-soft:     #FFFFFF;
+
+  /* ---- Supporting palette [DS] — fills only, never text ----------------- */
+  --more-gold:            #F5B93C;  /* Gold — secondary CTA fill [MM] */
   --more-gold-rgb:        245, 185, 60;
-  --more-gold-dark:       #F99E01;  /* MoO --gold-dark */
-  --more-sand:            #FFFBF2;  /* MoO --sand */
+  --more-gold-dark:       #F99E01;  /* [MM] --gold-dark */
+  --more-sand:            #FFFBF2;  /* Sand — background */
 
-  /* ---- Status ----------------------------------------------------------- */
-  --more-success:         #2E9A8F;  /* derived from MoO --teal-dark */
-  --more-success-rgb:     46, 154, 143;
-  --more-success-dark:    #03746E;  /* MoO --teal-dark */
-  --more-error:           #C8102E;  /* derived */
+  /* ---- Status [DS toolkit] ---------------------------------------------- */
+  --more-success:         #03A0AD;  /* toolkit checked / toggle teal */
+  --more-success-rgb:     3, 160, 173;
+  --more-success-dark:    #03746E;  /* TealDark: passes AA as text */
+  --more-error:           #C12506;  /* .Field-error, critical */
+  --more-error-bg:        #FDF4F2;
+  --more-info-bg:         #F2F8FE;
 
-  /* ---- Neutrals --------------------------------------------------------- */
-  --more-ink:             #222222;  /* MoO --gray-darkest / --contrast */
+  /* ---- Grays [DS] -------------------------------------------------------- */
+  --more-ink:             #222222;  /* GrayDarkest */
   --more-ink-rgb:         34, 34, 34;
-  --more-text:            #444444;  /* MoO --gray-darker: headings, CTA text on gold */
-  --more-text-muted:      #5D5D5D;  /* MoO --gray-dark: body copy */
-  --more-gray-light:      #BABABA;  /* MoO --gray-light */
-  --more-border:          #E5E5E5;  /* MoO --gray-lighter */
-  --more-border-cool:     #DCE3EA;  /* derived */
-  --more-bg:              #F7F8F9;  /* MoO --base-2 */
+  --more-heading:         #444444;  /* GrayDarker — H1, H2, H4, H6 */
+  --more-text:            #444444;  /* GrayDarker */
+  --more-text-muted:      #5D5D5D;  /* GrayDark — body copy */
+  --more-gray:            #838383;  /* Gray — AA only above 24px */
+  --more-gray-light:      #BABABA;  /* GrayLight — input + card borders */
+  --more-border:          #E5E5E5;  /* GrayLighter — dividers, card borders */
+  --more-border-cool:     #E5E5E5;
+  --more-bg:              #F7F7F7;  /* GrayLightest */
+  --more-blue-tint:       #F2F8FE;  /* toolkit info background */
+  --more-blue-wash:       #F2F8FE;
 
-  /* ---- Type: MoO runs Source Sans Pro for everything --------------------- */
-  --more-font-display: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
-  --more-font-body:    'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
+  /* ---- Type [DS]: Source Sans 3; 300 hero only, 400, 600, 700/800 -------- */
+  --more-font-display: 'Source Sans 3', 'Source Sans Pro', Helvetica, Arial, sans-serif;
+  --more-font-body:    'Source Sans 3', 'Source Sans Pro', Helvetica, Arial, sans-serif;
 
-  /* ---- Shape: squarer than Afordal's pills and 16px cards ---------------- */
-  --more-radius-pill: 6px;   /* MoO buttons */
-  --more-radius-sm:   4px;
+  /* ---- Shape [DS Rounded Corners] --------------------------------------- */
+  --more-radius-pill: 6px;   /* buttons, inputs: "small items" */
+  --more-radius-sm:   6px;
   --more-radius-md:   6px;
-  --more-radius-lg:   8px;   /* cards */
-  --more-radius-xl:   12px;  /* modals, large panels */
+  --more-radius-lg:   8px;   /* cards, call-outs, modals: "larger items" */
+  --more-radius-xl:   8px;
+  --more-radius-hero: 18px;  /* [MM] inset hero photo card */
 }
 
-/* ---- Base ----------------------------------------------------------------- */
+/* ---- Base [DS body] ------------------------------------------------------ */
 html, body {
   font-family: var(--more-font-body);
   color: var(--more-text-muted);
+  letter-spacing: .02em;
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 body { background: #FFFFFF; }
 a { color: var(--more-blue); }
 a:hover { color: var(--more-blue-dark); }
 .leaflet-container { font-family: var(--more-font-body); }
 
-/* Source Sans sets smaller and narrower than Poppins at the same size, and
-   MoO headlines are not tightly tracked: undo Afordal's negative tracking. */
+/* Source Sans headlines are not tightly tracked: undo Afordal's negative tracking. */
 [style*="--more-font-display"] { letter-spacing: normal !important; }
 
-/* ---- Buttons -------------------------------------------------------------- */
-/* Solid blue CTAs: MoO weight and a darker hover. */
+/* ---- Focus [DS toolkit] -------------------------------------------------- */
+:focus-visible { outline: 1px dotted var(--more-ink); outline-offset: 1px; }
+
+/* ---- Buttons [DS .Button] ------------------------------------------------ */
 [style*="background:var(--more-blue);"],
 [style*="background: var(--more-blue);"] {
   font-weight: 600 !important;
-  transition: background-color .15s ease, border-color .15s ease;
+  transition: background-color .4s, color .4s;
 }
-[style*="background:var(--more-blue);"][onclick]:hover,
-[style*="background:var(--more-blue);"][onClick]:hover { background: var(--more-blue-dark) !important; }
+[style*="background:var(--more-blue);"]:hover { background: var(--more-blue-dark) !important; }
+[style*="background:var(--more-blue);"]:active { background: var(--more-blue-active) !important; }
+/* Gold fills always carry GrayDarker text [MM "Tap Into My Equity"]. */
+[style*="background:var(--more-gold);"] { color: var(--more-text) !important; }
 
-/* Gold fills (accent swaps) take MoO's dark-gray text, never white. */
-[style*="background:var(--more-accent);"],
-[style*="background: var(--more-accent);"] { color: var(--more-text) !important; }
+/* ---- Universal corporate bar [DS pattern, MM content] -------------------- */
+.more-corpbar {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+  height: 40px; padding: 0 64px;
+  background: var(--more-blue-dark);
+  font-size: 14px; line-height: 20px; color: #FFFFFF;
+}
+@media (max-width: 760px) { .more-corpbar { padding: 0 16px; justify-content: center; } }
+.more-corpbar a { color: #FFFFFF; text-decoration: none; }
+.more-corpbar a:hover { color: #FFFFFF; text-decoration: underline; }
 
-/* ---- Focus ---------------------------------------------------------------- */
-:focus-visible { outline: 2px solid var(--more-blue); outline-offset: 2px; }
+/* ---- Global header: white bar, primary logo [DS, MM] --------------------- */
+.more-header {
+  height: 84px !important;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--more-border) !important;
+}
+.more-header .m-navlinks > span {
+  color: var(--more-text-muted) !important;
+  font-size: 16px !important; font-weight: 600 !important;
+}
+.more-header .m-navlinks > span:hover { color: var(--more-blue-dark) !important; }
+.more-header .m-navlinks > a { color: var(--more-blue) !important; font-size: 16px !important; font-weight: 600 !important; }
+.more-header .m-navlinks > a:hover { color: var(--more-blue-dark) !important; }
+/* Sign In: outline button */
+.more-header .m-navlinks > div {
+  height: 44px !important;
+  border: 1px solid var(--more-blue) !important;
+  color: var(--more-blue) !important;
+  background: #FFFFFF !important;
+}
+.more-header .m-navlinks > div:hover { background: #F0F0F0 !important; border-color: var(--more-blue-dark) !important; color: var(--more-blue-dark) !important; }
+.more-header [aria-label="Menu"] { border: 1px solid var(--more-blue) !important; color: var(--more-blue) !important; border-radius: var(--more-radius-pill) !important; }
+@media (min-width: 1301px) {
+  .more-header .m-navlinks > span, .more-header .m-navlinks > a { font-size: 18px !important; }
+}
 
-/* ---- Composer glow: Afordal's cyan aura becomes a quiet blue/gold one ------ */
+/* ---- Sticky bar: lowest nav level stays sticky, white [DS] --------------- */
+.m-stickybar {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid var(--more-border);
+  box-shadow: 0 10px 16px 3px hsla(0,0%,62%,.06), 0 6px 6px -2px hsla(0,0%,62%,.21) !important;
+}
+.m-stickybar .m-field {
+  background: #FFFFFF !important;
+  border: 1px solid var(--more-gray-light) !important;
+  border-radius: var(--more-radius-pill) !important;
+  box-shadow: none !important;
+}
+.m-stickybar .m-field:focus-within { border-color: var(--more-ink) !important; }
+.m-stickybar input { color: var(--more-ink) !important; }
+.m-stickybar input::placeholder { color: var(--more-text-muted) !important; opacity: 1 !important; }
+.m-stickybar home-ai { color: var(--more-blue) !important; }
+.m-stickybar [title="Speak instead of typing"] { color: var(--more-blue) !important; background: transparent !important; border-color: var(--more-border) !important; }
+.m-stickybar .m-hide > div {
+  background: #FFFFFF !important;
+  border: 1px solid var(--more-blue) !important;
+  color: var(--more-blue) !important;
+}
+.m-stickybar .m-hide > div:hover { background: #F0F0F0 !important; color: var(--more-blue-dark) !important; }
+.m-stickybar .m-hide > div .ms { color: inherit !important; }
+.m-stickybar .m-progress { background: var(--more-border) !important; }
+
+/* ---- Mobile menu drawer: white, like [DS] SiteNav container -------------- */
+.more-drawer { background: #FFFFFF !important; }
+.more-drawer [aria-label="Close menu"] { color: var(--more-text-muted) !important; }
+.more-drawer > div:nth-child(2) > div {
+  color: var(--more-heading) !important;
+  border-bottom-color: var(--more-border) !important;
+}
+.more-drawer > div:nth-child(2) > div:hover { color: var(--more-blue-dark) !important; }
+.more-drawer > div:nth-child(2) > a { color: var(--more-blue) !important; }
+.more-drawer > div:last-child > div:last-child {
+  border: 1px solid var(--more-blue) !important;
+  color: var(--more-blue) !important;
+}
+
+/* ---- Footer [DS .Footer, MO]: GrayLightest band, primary logo ------------ */
+.more-footer {
+  background: var(--more-bg);
+  border-top: 1px solid var(--more-border) !important;
+}
+.more-footer div { color: var(--more-text) !important; }
+.more-footer .m-footpad > div:last-child { font-size: 15px !important; line-height: 21px !important; }
+
+/* ---- Hero type [MO home hero 48/52 Bold; DS mobile H1 32/40] ------------- */
+@media (max-width: 766px) {
+  .m-h1 { font-size: 32px !important; line-height: 40px !important; letter-spacing: normal !important; }
+}
+
+/* ---- Composer glow: quiet blue, toolkit teal at the peak ----------------- */
 @keyframes aiAura {
-  0%, 100% { box-shadow: 0 12px 32px rgba(0,58,112,.14), 0 0 0 1px rgba(16,95,168,.12), 0 0 20px rgba(16,95,168,.12); }
-  50%      { box-shadow: 0 12px 32px rgba(0,58,112,.16), 0 0 0 1px rgba(16,95,168,.22), 0 0 32px rgba(245,185,60,.24); }
+  0%, 100% { box-shadow: 0 12px 32px rgba(0,0,0,.12), 0 0 0 1px rgba(16,95,168,.12), 0 0 20px rgba(16,95,168,.12); }
+  50%      { box-shadow: 0 12px 32px rgba(0,0,0,.14), 0 0 0 1px rgba(16,95,168,.22), 0 0 32px rgba(3,160,173,.24); }
 }
 @keyframes micRing {
   0%   { box-shadow: 0 0 0 0 rgba(16,95,168,.34); }
