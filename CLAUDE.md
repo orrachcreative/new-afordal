@@ -27,6 +27,8 @@ before editing anything in `project/`.
     `neighborhood-map.js`, `onboarding-data.js`, `workspace-dark.{js,css}`, `ios-frame.jsx`,
     `browser-window.jsx`. Data: `bj-mobile-data.json`, `program-map-data.json`.
   - `uploads/`, `screenshots/`, `scraps/` — reference images and working captures.
+- `MORE_Design_System.md` — Mutual of Omaha Mortgage ("MORE") brand spec and rebrand checklist.
+  Read it before making any MORE page; `project/more-brand.css` is the implementation.
 - `design-system/` — newer Afordal Design System pulled from the claude.ai Design System artifact
   (tokens.css/json, Poppins fonts, logos, brand README). Reference and source of truth for tokens;
   if tokens change, mirror them into `project/_ds/…/colors_and_type.css`.
