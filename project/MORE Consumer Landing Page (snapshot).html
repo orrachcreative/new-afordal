@@ -143,7 +143,7 @@
   .wk { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
   .wrange { font-family: var(--display); font-size: clamp(24px, 3vw, 30px); font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
   .wrate { text-align: right; }
-  .wrate b { font-family: var(--display); font-size: 18px; color: var(--ok-ink); display: inline-flex; align-items: center; gap: 4px; }
+  .wrate b { font-family: var(--display); font-size: 18px; color: var(--navy); display: inline-flex; align-items: center; gap: 4px; }
   .wrate b i { width: 7px; height: 7px; border-radius: 999px; background: var(--ok); }
   .slider { margin-top: 18px; }
   .slider input { width: 100%; accent-color: var(--brand); }
@@ -476,7 +476,6 @@
       <div class="heroart" aria-hidden="true">
         <div class="lcard">
           <div class="house">
-            <span class="stat"><i></i>Active</span>
             <svg viewBox="0 0 220 120"><rect x="30" y="50" width="160" height="66" rx="4" fill="#FFFFFF"/><path d="M18 56 L110 8 L202 56 Z" fill="#003A70"/><rect x="96" y="76" width="28" height="40" rx="3" fill="#105FA8"/><rect x="48" y="68" width="30" height="24" rx="3" fill="#F2F8FE"/><rect x="142" y="68" width="30" height="24" rx="3" fill="#F2F8FE"/><rect x="146" y="20" width="14" height="24" fill="#003A70"/></svg>
           </div>
           <div class="lbody">
@@ -490,7 +489,7 @@
           <div class="k">Your local team</div>
           <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
             <div class="faces"><div class="av a">DW</div><div class="av b">MB</div></div>
-            <div><b style="font-family:var(--display); font-size:15px; color:var(--navy);">Dana &amp; Marcus</b><div style="font-size:12px; color:var(--ink-3);">Agent &amp; loan officer · near you</div></div>
+            <div><b style="font-family:var(--display); font-size:15px; color:var(--navy);">Dana &amp; Marcus</b><div style="font-size:12px; color:var(--ink-3);">Sample agent &amp; loan officer</div></div>
           </div>
           <div style="margin-top:8px; font-size:12px; font-weight:700; color:var(--ok-ink); display:flex; align-items:center; gap:6px;"><span style="width:7px; height:7px; border-radius:999px; background:var(--ok);"></span>Ready when you are</div>
         </div>
@@ -524,7 +523,7 @@
     <div class="widget" aria-label="Payment range demo">
       <div class="wtop">
         <div><div class="wk">Monthly payment range</div><div class="wrange" id="range">$2,000 – $2,400</div></div>
-        <div class="wrate"><div class="wk">Live rate</div><b><i></i>6.75%</b></div>
+        <div class="wrate"><div class="wk">Example rate</div><b>6.75%</b></div>
       </div>
       <div class="slider">
         <label for="pay" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Center of monthly payment range</label>
@@ -556,7 +555,7 @@
       <div class="verify"><span class="ms">shield_question</span><span>Every figure traces back to MLS data and live lender rates. If we can't verify something, we say so instead of guessing.</span></div>
     </div>
     <div class="console" aria-live="polite">
-      <div class="ctop"><span>Natural language search</span><b>Live MLS · 6.75%</b></div>
+      <div class="ctop"><span>Natural language search</span><b>Sample data · 6.75% example rate</b></div>
       <div class="cinput"><span class="ms homai">real_estate_agent</span><span class="q" id="cq"></span><span class="go"><span class="ms" style="font-size:18px;">arrow_upward</span></span></div>
       <div class="parsed" id="parsed"></div>
       <div class="cresult"><span id="cres"></span><span class="r">Ranked by fit, not price</span></div>
@@ -576,7 +575,7 @@
       <div class="zero"><b>$0 down</b><span>is realistic on more homes near you than most buyers are ever told.</span></div>
     </div>
     <div class="progs" id="progs"></div>
-    <div class="verify finnote"><span class="ms">shield_question</span><span>Eligibility depends on the property, the seller's loan, and your file. A licensed loan officer confirms every program before it becomes a number you can rely on.</span></div>
+    <div class="verify finnote"><span class="ms">shield_question</span><span>Eligibility depends on the property, the seller's loan, and your file. A licensed loan officer confirms every program before it becomes a number you can rely on. Home counts and savings shown are from a sample market, for illustration.</span></div>
   </div></section>
 
   <!-- Audiences -->
@@ -693,11 +692,11 @@
 
   // AI search demo
   const QUERIES = [
-    { q:'Three bedrooms under $2,300 a month near downtown, fenced yard', chips:[['payments','Payment ceiling','$2,300 / month'],['bed','Must-haves','3 bedrooms · fenced yard'],['location_on','Area','Near downtown']], res:'41 homes match · 12 carry special financing',
+    { q:'Three bedrooms under $2,300 a month near downtown, fenced yard', chips:[['payments','Payment ceiling','$2,300 / month'],['bed','Must-haves','3 bedrooms · fenced yard'],['location_on','Area','Near downtown']], res:'41 sample homes match · 12 carry special financing',
       homes:[['$228,000','$2,140','2 bd · 2 ba · 1,105 sqft','FHA-approved condo','#0A4A86 var(--ph3) center/cover no-repeat'],['$268,000','$2,190','3 bd · 2 ba · 1,410 sqft','Within $110 of your rent','#105FA8 var(--ph1) center/cover no-repeat'],['$289,000','$2,310','3 bd · 2 ba · 1,545 sqft','Quarter-acre lot','#105EA6 var(--ph4) center/cover no-repeat']] },
-    { q:'I only have about $8,000 saved and no VA benefit', chips:[['savings','Cash to close','About $8,000'],['account_balance','Programs that fit','FHA 3.5% · USDA $0 down'],['block','Ruled out','VA, not eligible']], res:'27 homes need $8,000 or less at the table',
+    { q:'I only have about $8,000 saved and no VA benefit', chips:[['savings','Cash to close','About $8,000'],['account_balance','Programs that fit','FHA 3.5% · USDA $0 down'],['block','Ruled out','VA, not eligible']], res:'27 sample homes need $8,000 or less at the table',
       homes:[['$255,000','$1,980','3 bd · 2 ba · 1,380 sqft','USDA: $0 down here','#03746E var(--ph5) center/cover no-repeat'],['$228,000','$2,140','2 bd · 2 ba · 1,105 sqft','FHA 3.5% down','#0A4A86 var(--ph3) center/cover no-repeat'],['$268,000','$2,190','3 bd · 2 ba · 1,410 sqft','Down-payment assistance','#105FA8 var(--ph1) center/cover no-repeat']] },
-    { q:'Something with a workshop that stays close to what I pay in rent', chips:[['handyman','Must-haves','Detached workshop'],['trending_flat','Payment target','Within $150 of rent'],['straighten','Willing to trade','Commute up to 20 min']], res:'9 homes with a workshop near your rent',
+    { q:'Something with a workshop that stays close to what I pay in rent', chips:[['handyman','Must-haves','Detached workshop'],['trending_flat','Payment target','Within $150 of rent'],['straighten','Willing to trade','Commute up to 20 min']], res:'9 sample homes with a workshop near your rent',
       homes:[['$312,000','$2,420','3 bd · 2 ba · 1,690 sqft','400 sqft workshop, 240V','#19517F var(--ph8) center/cover no-repeat'],['$289,000','$2,310','3 bd · 2 ba · 1,545 sqft','Room for a workshop','#105EA6 var(--ph4) center/cover no-repeat'],['$268,000','$2,190','3 bd · 2 ba · 1,410 sqft','Detached garage','#105FA8 var(--ph1) center/cover no-repeat']] }
   ];
   function renderAI(i) {
@@ -713,12 +712,12 @@
 
   // Special financing programs
   const PROGS = [
-    ['military_tech','0%','VA loan','No down payment, no mortgage insurance, and an assumable note the next buyer may inherit.','318 eligible homes','Saves ~$210/mo'],
-    ['agriculture','0%','USDA rural','Whole pockets just outside most cities qualify. Most buyers never check.','142 eligible homes','$0 at closing'],
-    ['foundation','3.5%','FHA','The realistic path with fair credit, and the reason condo approval status matters.','906 eligible homes','Lower credit floor'],
-    ['swap_horiz','varies','Assumable notes',"Take over a seller's 2.9–4.25% mortgage. The cheapest money on any listing page.",'23 homes right now','Saves ~$410/mo'],
+    ['military_tech','0%','VA loan','No down payment, no mortgage insurance, and an assumable note the next buyer may inherit.','318 in a sample market','Saves ~$210/mo'],
+    ['agriculture','0%','USDA rural','Whole pockets just outside most cities qualify. Most buyers never check.','142 in a sample market','$0 at closing'],
+    ['foundation','3.5%','FHA','The realistic path with fair credit, and the reason condo approval status matters.','906 in a sample market','Lower credit floor'],
+    ['swap_horiz','varies','Assumable notes',"Take over a seller's 2.9–4.25% mortgage. The cheapest money on any listing page.",'23 in a sample market','Saves ~$410/mo'],
     ['volunteer_activism','1–3%','First-time buyer','State, county, and city down-payment assistance, stacked where allowed.','Up to $35k assistance','Grants, not loans'],
-    ['percent','seller paid','Rate buydowns','A 2-1 buydown drops your payment for two years, often cheaper than a price cut.','Negotiable on 61 homes','Saves ~$290/mo yr 1']
+    ['percent','seller paid','Rate buydowns','A 2-1 buydown drops your payment for two years, often cheaper than a price cut.','61 in a sample market','Saves ~$290/mo yr 1']
   ];
   $('progs').innerHTML = PROGS.map(([ic, down, name, sub, elig, save]) => `<article class="prog">
     <div class="top"><div class="ic"><span class="ms">${ic}</span></div><div class="down">${down}<small>down</small></div></div>
