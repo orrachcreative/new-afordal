@@ -392,7 +392,8 @@
   .prog { position: relative; overflow: hidden; border-radius: 8px; border: 1px solid var(--line-2); box-shadow: none; padding-top: 30px; }
   .prog .down { color: var(--brand); }
   .prog h4 { font-size: 20px; }
-  .prog .foot span:first-child { color: var(--heading); }
+  .prog .foot { justify-content: flex-end; }
+  .prog .foot span { color: var(--ok-ink); }
 
   /* Audiences */
   .audc { position: relative; border-radius: 8px; border: 1px solid var(--line-2); box-shadow: none; }
@@ -575,7 +576,7 @@
       <div class="zero"><b>$0 down</b><span>is realistic on more homes near you than most buyers are ever told.</span></div>
     </div>
     <div class="progs" id="progs"></div>
-    <div class="verify finnote"><span class="ms">shield_question</span><span>Eligibility depends on the property, the seller's loan, and your file. A licensed loan officer confirms every program before it becomes a number you can rely on. Home counts and savings shown are from a sample market, for illustration.</span></div>
+    <div class="verify finnote"><span class="ms">shield_question</span><span>Eligibility depends on the property, the seller's loan, and your file. A licensed loan officer confirms every program before it becomes a number you can rely on. Savings shown are examples, for illustration.</span></div>
   </div></section>
 
   <!-- Audiences -->
@@ -712,16 +713,16 @@
 
   // Special financing programs
   const PROGS = [
-    ['military_tech','0%','VA loan','No down payment, no mortgage insurance, and an assumable note the next buyer may inherit.','318 in a sample market','Saves ~$210/mo'],
-    ['agriculture','0%','USDA rural','Whole pockets just outside most cities qualify. Most buyers never check.','142 in a sample market','$0 at closing'],
-    ['foundation','3.5%','FHA','The realistic path with fair credit, and the reason condo approval status matters.','906 in a sample market','Lower credit floor'],
-    ['swap_horiz','varies','Assumable notes',"Take over a seller's 2.9–4.25% mortgage. The cheapest money on any listing page.",'23 in a sample market','Saves ~$410/mo'],
-    ['volunteer_activism','1–3%','First-time buyer','State, county, and city down-payment assistance, stacked where allowed.','Up to $35k assistance','Grants, not loans'],
-    ['percent','seller paid','Rate buydowns','A 2-1 buydown drops your payment for two years, often cheaper than a price cut.','61 in a sample market','Saves ~$290/mo yr 1']
+    ['military_tech','0%','VA loan','No down payment, no mortgage insurance, and an assumable note the next buyer may inherit.','Saves ~$210/mo'],
+    ['agriculture','0%','USDA rural','Whole pockets just outside most cities qualify. Most buyers never check.','$0 at closing'],
+    ['foundation','3.5%','FHA','The realistic path with fair credit, and the reason condo approval status matters.','Lower credit floor'],
+    ['swap_horiz','varies','Assumable notes',"Take over a seller's 2.9–4.25% mortgage. The cheapest money on any listing page.",'Saves ~$410/mo'],
+    ['volunteer_activism','1–3%','First-time buyer','State, county, and city down-payment assistance, stacked where allowed.','Grants, not loans'],
+    ['percent','seller paid','Rate buydowns','A 2-1 buydown drops your payment for two years, often cheaper than a price cut.','Saves ~$290/mo yr 1']
   ];
-  $('progs').innerHTML = PROGS.map(([ic, down, name, sub, elig, save]) => `<article class="prog">
+  $('progs').innerHTML = PROGS.map(([ic, down, name, sub, save]) => `<article class="prog">
     <div class="top"><div class="ic"><span class="ms">${ic}</span></div><div class="down">${down}<small>down</small></div></div>
-    <h4>${name}</h4><p>${sub}</p><div class="foot"><span>${elig}</span><span>${save}</span></div></article>`).join('');
+    <h4>${name}</h4><p>${sub}</p><div class="foot"><span>${save}</span></div></article>`).join('');
 </script>
 
 <style>

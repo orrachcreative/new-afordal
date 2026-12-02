@@ -221,6 +221,12 @@ a:hover { color: var(--more-blue-dark); }
   .m-h1 { font-size: 32px !important; line-height: 40px !important; letter-spacing: normal !important; }
 }
 
+/* ---- Section H2 [DS 32/40 desktop, 24/32 below 767px; semibold] ---------- */
+.m-h2 { font-size: 32px !important; line-height: 40px !important; letter-spacing: normal !important; }
+@media (max-width: 766px) {
+  .m-h2 { font-size: 24px !important; line-height: 32px !important; }
+}
+
 /* ---- Composer glow: quiet blue, toolkit teal at the peak ----------------- */
 @keyframes aiAura {
   0%, 100% { box-shadow: 0 12px 32px rgba(0,0,0,.12), 0 0 0 1px rgba(16,95,168,.12), 0 0 20px rgba(16,95,168,.12); }
