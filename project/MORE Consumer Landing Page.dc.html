@@ -383,7 +383,6 @@
             <p class="m-herop" style="font-family:var(--more-font-body); font-size:19px; line-height:1.6; color:rgba(255,255,255,.86); margin:0 0 34px; max-width:540px; text-wrap:pretty;">Tell me where you are today. I'll show you real homes you can actually afford, wherever you want to live — then introduce the local agent and loan officer who'll get you there.</p>
             <div style="display:flex; gap:12px; align-items:center; max-width:640px;">
               <div class="m-herofield" style="flex:1; display:flex; align-items:center; gap:10px; height:64px; padding:0 8px 0 20px; background:#FFFFFF; border:1.5px solid #FFFFFF; border-radius:var(--more-radius-pill); box-shadow:0 12px 32px rgba(0,0,0,.28);">
-                <home-ai size="25" state="idle" variant="line" style="color:var(--more-blue);"></home-ai>
                 <input value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="{{ micPlaceholderHero }}" onFocus="{{ onHeroFocus }}" style="flex:1; min-width:0; border:none; outline:none; font-family:var(--more-font-body); font-size:16px; color:var(--more-ink); background:transparent;">
                 <div onClick="{{ toggleMic }}" style="{{ micBtnStyle }}" style-hover="background:#F1F2F4;" title="Speak instead of typing">
                   <sc-if value="{{ micIdle }}" hint-placeholder-val="{{ true }}">
@@ -472,7 +471,6 @@
         <div class="m-stickyrow" style="position:relative; height:76px; padding:0 40px; display:flex; align-items:center; gap:20px; width:100%; margin:0 auto; box-sizing:border-box;">
           <img class="m-logo" src="assets/logos/moo-mortgage-horizontal-on-light.png" alt="Mutual of Omaha Mortgage" style="height:40px; width:auto; flex:none; display:block;">
           <div class="m-field" style="flex:1; display:flex; align-items:center; gap:10px; height:52px; padding:0 7px 0 18px; background:rgba(255,255,255,.14); border:1.5px solid rgba(var(--more-accent-rgb),.45); border-radius:var(--more-radius-lg); box-shadow:0 0 0 5px rgba(var(--more-accent-rgb),.07);">
-            <home-ai size="23" state="idle" variant="line" style="color:var(--more-accent);"></home-ai>
             <input class="dark-ph" value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="{{ micPlaceholderHero }}" onFocus="{{ onHeroFocus }}" style="flex:1; border:none; outline:none; font-family:var(--more-font-body); font-size:15px; font-weight:600; color:#FFFFFF; background:transparent;">
             <div onClick="{{ toggleMic }}" style="{{ micBtnStyleDark }}" title="Speak instead of typing">
               <sc-if value="{{ micIdle }}" hint-placeholder-val="{{ true }}">
