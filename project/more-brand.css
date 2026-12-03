@@ -151,7 +151,15 @@ a:hover { color: var(--more-blue-dark); }
   color: var(--more-text-muted) !important;
   font-size: 16px !important; font-weight: 600 !important;
 }
-.more-header .m-navlinks > span:hover { color: var(--more-blue-dark) !important; }
+/* Nav items run the full header height; hover fills GrayLighter with BlueDark text [DS Global Header] */
+.more-header .m-navlinks { align-self: stretch; gap: 0 !important; }
+.more-header .m-navlinks > span {
+  display: flex; align-items: center; align-self: stretch;
+  padding: 0 18px !important; border-bottom: 0 !important;
+  transition: background .2s, color .2s !important;
+}
+.more-header .m-navlinks > span:hover { background: var(--more-border); color: var(--more-blue-dark) !important; }
+.more-header .m-navlinks > div { margin-left: 16px; }
 .more-header .m-navlinks > a { color: var(--more-blue) !important; font-size: 16px !important; font-weight: 600 !important; }
 .more-header .m-navlinks > a:hover { color: var(--more-blue-dark) !important; }
 /* Sign In: outline button */
@@ -235,4 +243,9 @@ a:hover { color: var(--more-blue-dark); }
 @keyframes micRing {
   0%   { box-shadow: 0 0 0 0 rgba(16,95,168,.34); }
   100% { box-shadow: 0 0 0 12px rgba(16,95,168,0); }
+}
+
+/* ---- Section CTAs: primary button, full width on phones [DS Buttons] ------ */
+@media (max-width: 766px) {
+  .m-sectioncta { width: 100%; max-width: 500px; justify-content: center; }
 }

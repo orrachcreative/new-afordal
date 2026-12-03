@@ -338,6 +338,13 @@
   header.top nav a { color: var(--ink-3); font-size: 16px; font-weight: 600; }
   @media (min-width: 1301px) { header.top nav a { font-size: 18px; } }
   header.top nav a:hover { color: #003A70; }
+  /* Nav items run the full header height; hover fills GrayLighter with BlueDark text (MORE DS, Global Header) */
+  @media (min-width: 981px) {
+    header.top nav { align-self: stretch; gap: 0; }
+    header.top nav a { display: flex; align-items: center; align-self: stretch; padding: 0 18px; transition: background .2s, color .2s; }
+    header.top nav a:hover, header.top nav a:focus-visible { background: var(--line); color: #003A70; }
+    header.top nav a[hidden] { display: none; }
+  }
   header.top .signin { height: 44px; border-radius: 6px; border: 1px solid var(--brand); color: var(--brand); background: #fff; font-size: 16px; padding: 0 23px; }
   @media (min-width: 981px) { header.top .signin { font-size: 18px; } }
   header.top .signin:hover { background: #F0F0F0; color: #003A70; border-color: #003A70; }
@@ -412,6 +419,11 @@
   .pro .role { color: var(--brand); font-weight: 600; }
   .feat-badge { background: var(--gold-fill); color: #222; font-weight: 600; border-radius: 13px; }
   .disclose .ms { color: var(--teal); }
+  /* Section CTAs: one primary button per section that starts a search */
+  .secta { margin-top: 6px; }
+  .secta.center { margin-top: 28px; display: flex; justify-content: center; }
+  .secta .btn[disabled] { opacity: .6; cursor: default; }
+  @media (max-width: 760px) { .secta .btn { width: 100%; max-width: 500px; } }
 
   /* Closer */
   .closer { background: #003A70; }
@@ -431,7 +443,7 @@
 </style>
 
 
-<div class="ribbon"><div class="wrap"><span class="ms">visibility</span><span>Phase 1 prototype snapshot. Sample homes and Pros; the live search, HOMAi and onboarding aren't included in this copy.</span></div></div>
+<div class="ribbon"><div class="wrap"><span class="ms">visibility</span><span>Phase 1 prototype snapshot. Sample homes and Pros; the live search, our A.I. and onboarding aren't included in this copy.</span></div></div>
 
 <div class="corpbar"><div class="wrap"><span>Contact Us:</span><a href="tel:18002472837">1-800-24-RATES</a></div></div>
 <header class="top">
@@ -457,7 +469,7 @@
         <h1>The Home You're Picturing is Closer Than You Think.</h1>
         <p class="sub">Tell me where you are today. I'll show you real homes you can actually afford, wherever you want to live, then introduce the local agent and loan officer who'll get you there.</p>
         <form class="askbox" id="ask" autocomplete="off">
-          <label for="askq" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Ask HOMAi</label>
+          <label for="askq" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Ask our A.I.</label>
           <input id="askq" type="text" placeholder="I pay $2,300 in rent and want something walkable">
           <button class="mic" type="button" aria-label="Speak instead of typing" data-demo><span class="ms">mic</span></button>
           <button class="btn" type="submit">Start<span class="ms">arrow_forward</span></button>
@@ -519,6 +531,7 @@
         <div class="feat"><div class="ic"><span class="ms">bolt</span></div><div><b>Live rates, not last month's</b><span>Payments recalculate against today's rates from real lenders, so the number doesn't go stale while you shop.</span></div></div>
         <div class="feat"><div class="ic"><span class="ms">filter_alt</span></div><div><b>Filter by program, not guesswork</b><span>Screen for VA, FHA, USDA, assumable notes, and first-time buyer incentives the way you screen for bedrooms.</span></div></div>
       </div>
+      <div class="secta"><button class="btn" type="button" id="cta-pay" data-demo>Search This Payment Range<span class="ms">arrow_forward</span></button></div>
     </div>
     <div class="widget" aria-label="Payment range demo">
       <div class="wtop">
@@ -553,6 +566,7 @@
         <button class="step" type="button" aria-pressed="false" data-q="2"><span class="num">03</span><span class="k">Trade what you don't need</span><b>Name the tradeoff out loud</b><span class="d">Give up ten minutes of commute, gain a workshop. Say the trade and the ranking rebuilds around it.</span><q>Something with a workshop that stays close to what I pay in rent</q></button>
       </div>
       <div class="verify"><span class="ms">shield_question</span><span>Every figure traces back to MLS data and live lender rates. If we can't verify something, we say so instead of guessing.</span></div>
+      <div class="secta"><button class="btn" type="button" id="cta-sentence" data-demo>Search With This Sentence<span class="ms">arrow_forward</span></button></div>
     </div>
     <div class="console" aria-live="polite">
       <div class="ctop"><span>Natural language search</span><b>Sample data · 6.75% example rate</b></div>
@@ -576,6 +590,7 @@
     </div>
     <div class="progs" id="progs"></div>
     <div class="verify finnote"><span class="ms">shield_question</span><span>Eligibility depends on the property, the seller's loan, and your file. A licensed loan officer confirms every program before it becomes a number you can rely on. Savings shown are examples, for illustration.</span></div>
+    <div class="secta center"><button class="btn" type="button" id="cta-financing" data-demo>Find Homes With $0 or Low Down<span class="ms">arrow_forward</span></button></div>
   </div></section>
 
   <!-- Audiences -->
@@ -608,7 +623,7 @@
       <div class="home"><span class="ms fill">home</span></div>
       <div class="big av a" style="width:76px; height:76px; font-size:24px; left:14%; top:16%;">DW</div>
       <div class="big av b" style="width:76px; height:76px; font-size:24px; right:14%; top:30%;">MB</div>
-      <div class="intro"><span class="ms">real_estate_agent</span><span><b>HOMAi makes the introduction</b>, only when you say you're ready. Until then, it's just you and the homes.</span></div>
+      <div class="intro"><span class="ms">real_estate_agent</span><span><b>Our A.I. makes the introduction</b>, only when you say you're ready. Until then, it's just you and the homes.</span></div>
     </div>
     <div class="stack">
       <div class="eyebrow">Your local team</div>
@@ -619,6 +634,7 @@
         <div class="pro"><div class="av b">MB</div><div style="min-width:0;"><div class="nm"><b>Marcus Bell</b><span class="feat-badge"><span class="ms fill">star</span>Featured in your area</span></div><div class="role">Loan officer · NMLS #000000 (sample)</div><div class="sub">FHA, VA &amp; down-payment assistance · Habla español</div></div></div>
       </div>
       <div class="disclose"><span class="ms">verified_user</span><span>Featured agents pay HomeASAP to appear in their area. Sample Pros shown. You're never required to use the agent or lender we suggest.</span></div>
+      <div class="secta"><button class="btn" type="button" id="cta-team" data-demo>Find Homes and Meet Your Team<span class="ms">arrow_forward</span></button></div>
     </div>
   </div></section>
 
@@ -657,8 +673,8 @@
   const $ = id => document.getElementById(id);
   const money = n => '$' + n.toLocaleString('en-US');
   const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); };
-  document.addEventListener('click', e => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('In the live prototype, this opens HOMAi or the home search.'); } });
-  $('ask').addEventListener('submit', e => { e.preventDefault(); toast('In the live prototype, HOMAi asks where you want to live and starts your search.'); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-demo]')) { e.preventDefault(); toast('In the live prototype, this opens our A.I. or the home search.'); } });
+  $('ask').addEventListener('submit', e => { e.preventDefault(); toast('In the live prototype, our A.I. asks where you want to live and starts your search.'); });
 
   // Payment range demo: sample homes (no real addresses)
   const HOMES = [
