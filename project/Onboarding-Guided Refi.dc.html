@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/colors_and_type.css">
+<script src="_ds/afordal-design-system-4b46a490-626d-414c-8b2c-0beb3843bd35/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..900;1,300..900&amp;display=swap">
+<link rel="stylesheet" href="more-brand.css">
+<style>
+  /* Refinance guided onboarding for the MORE Refi landing page.
+     Four short screens: goal (skipped when the landing page already knows it),
+     home, loan, you, then the estimate and the loan officer pick. Every answer
+     is one a loan officer needs to quote a refinance; nothing else is asked. */
+  html, body { margin:0; height:100%; }
+  body { font-family:var(--more-font-body); color:var(--more-ink); background:#FFFFFF; }
+  .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; -webkit-font-smoothing:antialiased; }
+  .rf-range { -webkit-appearance:none; appearance:none; width:100%; height:28px; background:transparent; margin:0; cursor:pointer; }
+  .rf-range::-webkit-slider-runnable-track { height:6px; border-radius:999px; background:var(--more-border); }
+  .rf-range::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; margin-top:-10px; border-radius:999px; background:#FFFFFF; border:3px solid var(--more-blue); box-shadow:0 2px 6px rgba(0,0,0,.15); }
+  .rf-range::-moz-range-track { height:6px; border-radius:999px; background:var(--more-border); }
+  .rf-range::-moz-range-thumb { width:20px; height:20px; border-radius:999px; background:#FFFFFF; border:3px solid var(--more-blue); }
+  .rf-split { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); height:100%; }
+  .rf-lbl { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--more-text-muted); }
+  .rf-field { display:flex; flex-direction:column; gap:10px; }
+  .rf-row { display:flex; flex-wrap:wrap; gap:8px; }
+  @media (max-width:860px) {
+    .rf-split { grid-template-columns:1fr; grid-template-rows:120px minmax(0,1fr); }
+    .rf-sum { display:none !important; }
+    .rf-pad { padding:20px 16px 24px !important; }
+    .rf-h2 { font-size:26px !important; }
+    .rf-q { margin-top:20px !important; }
+  }
+</style>
+</helmet>
+<div data-screen-label="Onboarding Guided Refi" style="height:100vh; height:100dvh; background:#FFFFFF; overflow:hidden;">
+  <div class="rf-split">
+    <!-- Left: photo + what the loan officer will see -->
+    <div style="position:relative; background:var(--more-border-cool) center/cover no-repeat; background-image:{{ stepPhoto }};">
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(var(--more-navy-rgb),.7) 0%, rgba(var(--more-navy-rgb),.1) 30%, rgba(var(--more-navy-rgb),.2) 50%, rgba(var(--more-navy-rgb),.88) 100%);"></div>
+      <div style="position:absolute; top:20px; left:24px; padding:8px 12px; background:#FFFFFF; border-radius:var(--more-radius-md); box-shadow:0 2px 6px rgba(0,0,0,.15);"><img src="assets/logos/moo-mortgage-horizontal-on-light.png" alt="Mutual of Omaha Mortgage" style="height:30px; display:block;"></div>
+      <div class="rf-sum" style="position:absolute; left:28px; right:28px; bottom:28px; background:rgba(255,255,255,.96); backdrop-filter:blur(12px); border-radius:var(--more-radius-lg); padding:18px 20px; display:flex; flex-direction:column; gap:12px; box-shadow:0 12px 32px rgba(0,0,0,.25);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div class="rf-lbl">What your loan officer will see</div>
+          <span class="ms" style="font-size:18px; color:var(--more-success);">lock</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <sc-for list="{{ sheet }}" as="r" hint-placeholder-count="6">
+            <div style="display:flex; align-items:baseline; gap:10px; font-size:14px; line-height:1.4;">
+              <span class="ms" style="{{ r.iconStyle }}">{{ r.icon }}</span>
+              <span style="flex:none; width:84px; font-weight:700; color:var(--more-heading);">{{ r.k }}</span>
+              <span style="{{ r.vStyle }}">{{ r.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size:12px; line-height:1.5; color:var(--more-text-muted);">Shared only with the loan officer you pick, and only when you say so.</div>
+      </div>
+    </div>
+
+    <!-- Right: the question -->
+    <div style="overflow-y:auto; overflow-x:hidden; min-height:0;">
+      <div class="rf-pad" style="min-height:100%; display:flex; flex-direction:column; padding:32px clamp(24px,5vw,72px); max-width:760px; margin:0 auto; box-sizing:border-box;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div style="font-size:14px; font-weight:700; color:var(--more-text-muted);">{{ stepLabel }}</div>
+          <sc-if value="{{ showSkip }}" hint-placeholder-val="{{ true }}"><div onClick="{{ skip }}" style="font-size:15px; font-weight:700; color:var(--more-blue); cursor:pointer;" style-hover="color:var(--more-blue-dark);">Skip to homes</div></sc-if>
+        </div>
+        <div style="margin-top:12px; height:6px; border-radius:999px; background:var(--more-border); overflow:hidden;"><div style="{{ pctStyle }}"></div></div>
+
+        <div class="rf-q" style="margin-top:clamp(28px,6vh,56px); display:flex; flex-direction:column; gap:12px;">
+          <h2 class="rf-h2" style="margin:0; font-family:var(--more-font-display); font-size:34px; line-height:1.15; font-weight:700; color:var(--more-heading); text-wrap:pretty;">{{ step.q }}</h2>
+          <div style="display:flex; gap:10px; align-items:flex-start; font-size:16px; line-height:1.55; color:var(--more-text-muted);"><span>{{ step.help }}</span></div>
+        </div>
+
+        <div style="margin-top:28px; display:flex; flex-direction:column; gap:22px;">
+
+          <!-- 0. Goal -->
+          <sc-if value="{{ is.goal }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,230px),1fr)); gap:12px;">
+              <sc-for list="{{ goals }}" as="g" hint-placeholder-count="0">
+                <div onClick="{{ g.pick }}" style="{{ g.cardStyle }}">
+                  <div style="width:44px; height:44px; flex:none; border-radius:var(--more-radius-md); background:rgba(var(--more-blue-rgb),.08); color:var(--more-blue); display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:24px;">{{ g.icon }}</span></div>
+                  <div style="min-width:0;"><div style="font-size:17px; font-weight:700; color:var(--more-heading);">{{ g.t }}</div><div style="font-size:14px; color:var(--more-text-muted); margin-top:2px;">{{ g.s }}</div></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- 1. Home -->
+          <sc-if value="{{ is.home }}" hint-placeholder-val="{{ false }}">
+            <div class="rf-field"><div class="rf-lbl">Where is it?</div>
+              <input placeholder="City, neighborhood, or ZIP" value="{{ a.area }}" onChange="{{ onArea }}" style="height:50px; padding:0 16px; border:1px solid var(--more-border-cool); border-radius:var(--more-radius-md); font-family:var(--more-font-body); font-size:16px; color:var(--more-ink); outline:none; box-sizing:border-box; background:#FFFFFF;" style-focus="border-color:var(--more-blue);">
+            </div>
+            <div class="rf-field"><div class="rf-lbl">How do you use it?</div>
+              <div class="rf-row"><sc-for list="{{ occs }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</div></sc-for></div>
+            </div>
+            <div class="rf-field">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px;"><div class="rf-lbl">What it's worth</div><div style="font-size:26px; font-weight:700; color:var(--more-heading);">{{ valueText }}</div></div>
+              <input class="rf-range" type="range" min="150000" max="900000" step="5000" value="{{ a.value }}" onChange="{{ onValue }}" aria-label="Home value">
+              <div style="display:flex; gap:8px; align-items:center; font-size:14px; color:var(--more-text-muted);"><span class="ms" style="font-size:18px; color:var(--more-blue);">insights</span>Our estimate from nearby sales. Move it if you know better.</div>
+            </div>
+          </sc-if>
+
+          <!-- 2. Loan -->
+          <sc-if value="{{ is.loan }}" hint-placeholder-val="{{ false }}">
+            <div class="rf-field">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px;"><div class="rf-lbl">What you still owe</div><div style="font-size:26px; font-weight:700; color:var(--more-heading);">{{ balanceText }}</div></div>
+              <input class="rf-range" type="range" min="0" max="800000" step="5000" value="{{ a.balance }}" onChange="{{ onBalance }}" aria-label="Loan balance">
+            </div>
+            <div class="rf-field">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px;"><div class="rf-lbl">Your rate</div><div style="font-size:26px; font-weight:700; color:var(--more-heading);">{{ rateText }}</div></div>
+              <input class="rf-range" type="range" min="2.5" max="9" step="0.125" value="{{ a.rate }}" onChange="{{ onRate }}" aria-label="Interest rate">
+            </div>
+            <div class="rf-field"><div class="rf-lbl">Loan type</div>
+              <div class="rf-row"><sc-for list="{{ types }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</div></sc-for></div>
+            </div>
+            <div class="rf-field"><div class="rf-lbl">When you got it</div>
+              <div class="rf-row"><sc-for list="{{ years }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</div></sc-for></div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; font-size:14px; color:var(--more-text-muted);"><span class="ms" style="font-size:18px; color:var(--more-blue);">description</span>Close is fine. It's all on your mortgage statement.</div>
+          </sc-if>
+
+          <!-- 3. You -->
+          <sc-if value="{{ is.you }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ isCash }}" hint-placeholder-val="{{ false }}">
+              <div class="rf-field">
+                <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px;"><div class="rf-lbl">Cash you'd like</div><div style="font-size:26px; font-weight:700; color:var(--more-heading);">{{ cashText }}</div></div>
+                <input class="rf-range" type="range" min="5000" max="{{ cashMax }}" step="5000" value="{{ cashVal }}" onChange="{{ onCash }}" aria-label="Cash out amount">
+                <div style="font-size:14px; color:var(--more-text-muted);">Up to {{ usableText }} available while keeping 20% equity in your home.</div>
+              </div>
+            </sc-if>
+            <div class="rf-field"><div class="rf-lbl">Your credit, roughly</div>
+              <div class="rf-row"><sc-for list="{{ credits }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</div></sc-for></div>
+            </div>
+            <div class="rf-field"><div class="rf-lbl">When would you move on this?</div>
+              <div class="rf-row"><sc-for list="{{ whens }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</div></sc-for></div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; font-size:14px; color:var(--more-text-muted);"><span class="ms" style="font-size:18px; color:var(--more-success);">verified_user</span>No credit pull. Your best guess is fine.</div>
+          </sc-if>
+
+          <!-- 4. Estimate -->
+          <sc-if value="{{ is.results }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--more-navy); border-radius:var(--more-radius-xl); padding:24px; color:#FFFFFF; display:flex; flex-direction:column; gap:6px;">
+              <div style="font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--more-accent);">{{ r.kicker }}</div>
+              <div style="font-size:40px; line-height:1.1; font-weight:700;">{{ r.headline }}</div>
+              <div style="font-size:15px; line-height:1.5; color:rgba(255,255,255,.86);">{{ r.line }}</div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px;">
+              <sc-for list="{{ r.stats }}" as="t" hint-placeholder-count="3">
+                <div style="padding:14px 16px; background:#FFFFFF; border:1px solid var(--more-border); border-radius:var(--more-radius-lg);">
+                  <div class="rf-lbl" style="font-size:11px;">{{ t.k }}</div>
+                  <div style="font-size:20px; font-weight:700; color:var(--more-heading); margin-top:4px;">{{ t.v }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ r.hasTips }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <sc-for list="{{ r.tips }}" as="t" hint-placeholder-count="0">
+                  <div style="display:flex; gap:12px; align-items:flex-start; padding:14px 16px; background:rgba(var(--more-blue-rgb),.06); border-radius:var(--more-radius-lg);"><span class="ms" style="font-size:22px; color:var(--more-blue);">{{ t.icon }}</span><div><div style="font-size:15px; font-weight:700; color:var(--more-heading);">{{ t.t }}</div><div style="font-size:14px; line-height:1.5; color:var(--more-text-muted); margin-top:2px;">{{ t.s }}</div></div></div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <div style="font-size:13px; line-height:1.5; color:var(--more-text-muted);">An estimate, not a loan offer. Rates shown are illustrative for your credit range and include estimated closing costs. A licensed loan officer confirms income, credit, and your home's value.</div>
+          </sc-if>
+
+          <!-- 5. Loan officer -->
+          <sc-if value="{{ is.lo }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <sc-for list="{{ los }}" as="p" hint-placeholder-count="0">
+                <div onClick="{{ p.pick }}" style="{{ p.cardStyle }}">
+                  <div style="width:56px; height:56px; flex:none; border-radius:999px; background:var(--more-border-cool) center/cover no-repeat; background-image:{{ p.bg }};"></div>
+                  <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;">
+                    <div style="font-size:17px; font-weight:700; color:var(--more-heading);">{{ p.name }}</div>
+                    <div style="font-size:14px; color:var(--more-text-muted);">{{ p.note }}</div>
+                    <div style="font-size:13px; color:var(--more-text-muted);">Mutual of Omaha Mortgage · {{ p.lic }}</div>
+                  </div>
+                  <span class="ms" style="font-size:24px; flex:none; color:{{ p.checkColor }};">{{ p.check }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div class="rf-field"><div class="rf-lbl">How should they reach you?</div>
+              <div class="rf-row"><sc-for list="{{ contacts }}" as="o" hint-placeholder-count="0"><div onClick="{{ o.pick }}" style="{{ o.style }}"><span class="ms" style="font-size:18px;">{{ o.icon }}</span>{{ o.t }}</div></sc-for></div>
+            </div>
+            <sc-if value="{{ needsContact }}" hint-placeholder-val="{{ false }}">
+              <div class="rf-row">
+                <input placeholder="First name" value="{{ a.name }}" onChange="{{ onName }}" style="flex:1 1 160px; min-width:0; height:50px; padding:0 16px; border:1px solid var(--more-border-cool); border-radius:var(--more-radius-md); font-family:var(--more-font-body); font-size:16px; color:var(--more-ink); outline:none; box-sizing:border-box;" style-focus="border-color:var(--more-blue);">
+                <input placeholder="{{ contactPh }}" value="{{ a.contact }}" onChange="{{ onContact }}" style="flex:2 1 220px; min-width:0; height:50px; padding:0 16px; border:1px solid var(--more-border-cool); border-radius:var(--more-radius-md); font-family:var(--more-font-body); font-size:16px; color:var(--more-ink); outline:none; box-sizing:border-box;" style-focus="border-color:var(--more-blue);">
+              </div>
+            </sc-if>
+            <div style="font-size:13px; line-height:1.5; color:var(--more-text-muted);">{{ contactNote }}</div>
+          </sc-if>
+        </div>
+
+        <div style="margin-top:auto; padding-top:32px;"><div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}"><div onClick="{{ back }}" style="height:48px; padding:0 14px; display:flex; align-items:center; gap:6px; border-radius:var(--more-radius-md); font-size:16px; font-weight:600; color:var(--more-text-muted); cursor:pointer;" style-hover="background:var(--more-bg);"><span class="ms" style="font-size:20px;">arrow_back</span>Back</div></sc-if>
+          <div style="flex:1;"></div>
+          <div onClick="{{ next }}" style="{{ nextStyle }}">{{ nextLabel }}<span class="ms" style="font-size:20px;">arrow_forward</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;initialGoal&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;&quot;,&quot;lower&quot;,&quot;cash&quot;,&quot;term&quot;,&quot;mi&quot;,&quot;watch&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;initialArea&quot;:{&quot;editor&quot;:&quot;string&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;initialLo&quot;:{&quot;editor&quot;:&quot;string&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onDone&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(answers, results) => void&quot;},&quot;onSkip&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(answers, results) => void&quot;}}">
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const kk = n => '$' + (n >= 1e6 ? (n / 1e6).toFixed(2).replace(/0$/, '') + 'M' : Math.round(n / 1000) + 'K');
+const pct = r => (Math.round(r * 1000) / 1000).toString().replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + '%';
+const pmt = (P, r, n) => { if (P <= 0 || n <= 0) return 0; const i = r / 100 / 12; return P * i / (1 - Math.pow(1 + i, -n)); };
+const ist = (id, slug) => 'https://media.istockphoto.com/id/' + id + '/photo/' + slug + '.jpg';
+const uns = id => 'https://images.unsplash.com/photo-' + id + '?w=400&q=75&auto=format&fit=crop';
+const NOW = 2026;
+
+const STEPS = [
+  { id:'goal',    q:'What do you want your home to do?', help:'Pick the closest one. Your loan officer starts from this.', photo:'assets/more/refi-onb-1-goal.jpg' },
+  { id:'home',    q:'Tell me about your home.', help:'Where it is and how you use it change which loans and rates you can get.', photo:'assets/more/refi-onb-2-home.jpg' },
+  { id:'loan',    q:'And the loan you have now.', help:'This is how I tell whether a refinance actually comes out ahead.', photo:'assets/more/refi-onb-3-loan.jpg' },
+  { id:'you',     q:'Two last questions.', help:'They set the rate you would likely see and how fast your loan officer should move.', photo:'assets/more/refi-onb-4-you.jpg' },
+  { id:'results', q:'Here’s what today’s rates mean for you.', help:'An estimate from your answers. Your loan officer turns it into a real number.', photo:'assets/more/refi-onb-5-results.jpg' },
+  { id:'lo',      q:'Who should check these numbers?', help:'Pick a loan officer and how they may reach you. Nobody calls unless you say so.', photo:'assets/more/refi-onb-6-lo.jpg' }
+];
+const GOALS = [
+  { id:'lower', icon:'trending_down', t:'Lower my payment', s:'Same loan, better rate' },
+  { id:'cash', icon:'account_balance_wallet', t:'Use my equity', s:'Cash for a project or debt' },
+  { id:'term', icon:'event_available', t:'Pay it off sooner', s:'Shorter term, less interest' },
+  { id:'mi', icon:'block', t:'Drop mortgage insurance', s:'If my home has gained value' },
+  { id:'watch', icon:'visibility', t:'Just keeping an eye on it', s:'Tell me when it’s worth it' }
+];
+const OCC = [['primary','I live in it'],['second','Second home'],['rental','Rental property']];
+const TYPES = [['conv','Conventional'],['fha','FHA'],['va','VA'],['usda','USDA'],['unsure','Not sure']];
+const YEARS = [['2025','2025 or later',2025],['2023','2023–2024',2023],['2020','2020–2022',2021],['2015','2015–2019',2017],['old','Before 2015',2011]];
+const CREDIT = [['exc','740+',0],['good','680–739',0.25],['fair','620–679',0.625],['build','Under 620',1.0],['unsure','Not sure',0.25]];
+const WHEN = [['now','As soon as it makes sense'],['3mo','In the next 3 months'],['watch','Just watching rates']];
+const CONTACT = [['none','Only when I ask','do_not_disturb_on'],['email','Email','mail'],['text','Text','sms'],['call','Phone call','call']];
+const LOS = [
+  { id:'marcus', name:'Marcus Hale', first:'Marcus', note:'Refinance and VA IRRRL · English', lic:'NMLS 1840275', photo:uns('1507003211169-0a1dd7228f2d') },
+  { id:'elena', name:'Elena Ruiz', first:'Elena', note:'Cash-out and FHA Streamline · English, Spanish', lic:'NMLS 2017783', photo:uns('1438761681033-6461ffad8d80') },
+  { id:'grace', name:'Grace Chen', first:'Grace', note:'Second homes and rentals · English, Mandarin', lic:'NMLS 2104456', photo:uns('1534528741775-53994a69daeb') }
+];
+const MARKET = { r30:6.75, r20:6.375, cash:6.875 };
+const OCC_ADJ = { primary:0, second:0.375, rental:0.75 };
+
+// Everything the estimate needs. Returned to the host as `results` on done.
+function calc(a) {
+  const adj = ((CREDIT.find(c => c[0] === a.credit) || [])[2] || 0) + (OCC_ADJ[a.occ] || 0);
+  const yr = (YEARS.find(y => y[0] === a.year) || [0,0,2023])[2];
+  const left = Math.max(12, (30 - (NOW - yr)) * 12);
+  const cur = pmt(a.balance, a.rate, left);
+  const equity = Math.max(0, a.value - a.balance), ltv = a.value ? a.balance / a.value : 0;
+  const maxLtv = a.occ === 'rental' ? 0.75 : 0.8;
+  const usable = Math.max(0, Math.floor((a.value * maxLtv - a.balance) / 5000) * 5000);
+  const cash = Math.min(a.cash || 40000, usable);
+  const r30 = MARKET.r30 + adj, r20 = MARKET.r20 + adj, rc = MARKET.cash + adj;
+  const costs = Math.max(3500, Math.round(a.balance * 0.02 / 100) * 100);
+  const n30 = pmt(a.balance, r30, 360), save = cur - n30;
+  const breakEven = save > 0 ? Math.ceil(costs / save) : 0;
+  const worth = save >= 75 && breakEven <= 36;
+  // Rate that would make a 30-year refinance pay back within 36 months.
+  let target = r30;
+  while (target > 2 && (cur - pmt(a.balance, target, 360) < 75 || costs / (cur - pmt(a.balance, target, 360)) > 36)) target -= 0.125;
+  const mi = a.type === 'fha' ? a.balance * 0.0055 / 12 : (a.type === 'conv' && yr >= 2015 ? a.balance * 0.005 / 12 : 0);
+  return { cur, curText: money(cur), left, yearsLeft: Math.round(left / 12), equity, ltv, usable, cash, costs, r30, r20, rc, n30, save, breakEven, worth, target,
+    n20: pmt(a.balance, r20, 240), ncash: pmt(a.balance + cash, rc, 360), mi,
+    interestSaved20: cur * left - pmt(a.balance, r20, 240) * 240, pay: Math.round(cur), payText: money(cur), range: kk(a.value), progs: [] };
+}
+
+class Component extends DCLogic {
+  state = { i:0, a:{ goal:null, area:'', occ:'primary', value:392000, balance:224000, rate:7.625, type:'conv', year:'2023', credit:null, when:null, cash:40000, lo:'marcus', contactBy:'none', name:'', contact:'' } };
+  componentDidMount() {
+    const g = this.props.initialGoal, area = this.props.initialArea, lo = this.props.initialLo;
+    this.setState(s => ({ a:{ ...s.a, ...(area ? { area } : {}), ...(GOALS.some(x => x.id === g) ? { goal:g } : {}), ...(LOS.some(x => x.id === lo) ? { lo } : {}) },
+      i: GOALS.some(x => x.id === g) ? 1 : 0, preset: GOALS.some(x => x.id === g) }));
+  }
+  set(patch) { this.setState(s => ({ a:{ ...s.a, ...patch } })); }
+  go(n) { this.setState({ i: Math.max(this.state.preset ? 1 : 0, Math.min(STEPS.length - 1, n)) }); }
+
+  results(a, c) {
+    const g = a.goal || 'lower';
+    const tips = [];
+    if (a.type === 'va') tips.push({ icon:'military_tech', t:'You may qualify for a VA IRRRL', s:'A VA streamline refinance usually needs less paperwork and often no appraisal.' });
+    if (a.type === 'fha') tips.push({ icon:'foundation', t:'You may qualify for an FHA Streamline', s:'Reduced documentation and no new appraisal in most cases.' });
+    if (c.mi > 0 && c.ltv <= 0.8 && g !== 'mi') tips.push({ icon:'block', t:'Your mortgage insurance could come off', s:'At ' + Math.round(c.ltv * 100) + '% loan-to-value, that’s about ' + money(c.mi) + '/mo back.' });
+    if (a.occ !== 'primary') tips.push({ icon:'info', t:'Rates run a little higher on ' + (a.occ === 'rental' ? 'rentals' : 'second homes'), s:'The estimate already includes that. Your loan officer will shop it.' });
+    const base = { tips, hasTips: tips.length > 0 };
+    const stats = [ { k:'Your payment now', v:c.curText + '/mo' }, { k:'Equity', v:money(c.equity) }, { k:'Est. closing costs', v:money(c.costs) } ];
+    if (g === 'cash') {
+      const d = c.ncash - c.cur;
+      return { ...base, kicker:'Cash-out refinance', headline: c.cash > 0 ? money(c.cash) + ' in cash' : 'Not enough equity yet',
+        line: c.cash > 0 ? 'New payment about ' + money(c.ncash) + '/mo (' + (d >= 0 ? '+' : '−') + money(Math.abs(d)) + ') at ' + pct(c.rc) + ', 30-year fixed.' : 'A cash-out usually needs 20% equity left in the home. A HELOC may still work.',
+        stats:[ stats[0], { k:'Usable equity', v:money(c.usable) }, stats[2] ] };
+    }
+    if (g === 'term') {
+      return { ...base, kicker:'20-year fixed refinance', headline:'Save ' + kk(Math.max(0, c.interestSaved20)) + ' in interest',
+        line:'Payment about ' + money(c.n20) + '/mo at ' + pct(c.r20) + ', paid off ' + Math.max(0, c.yearsLeft - 20) + ' years sooner.', stats };
+    }
+    if (g === 'mi') {
+      const ok = c.mi > 0 && c.ltv <= 0.8;
+      return { ...base, kicker:'Mortgage insurance', headline: ok ? 'About ' + money(c.mi) + '/mo back' : c.mi > 0 ? 'Not yet at 20% equity' : 'No mortgage insurance found',
+        line: ok ? 'At ' + Math.round(c.ltv * 100) + '% loan-to-value, an appraisal or new loan may end it.' : c.mi > 0 ? 'You’re at ' + Math.round(c.ltv * 100) + '% loan-to-value. I’ll tell you when your home’s value gets you to 80%.' : 'Based on your loan type, there may be nothing to remove. Your loan officer can confirm.',
+        stats:[ stats[0], { k:'Loan-to-value', v:Math.round(c.ltv * 100) + '%' }, stats[1] ] };
+    }
+    return { ...base, kicker: c.worth ? 'Worth a look today' : 'Not worth it yet',
+      headline: c.worth ? 'Save about ' + money(c.save) + '/mo' : 'I’ll watch for ' + pct(c.target),
+      line: c.worth ? 'At ' + pct(c.r30) + ', 30-year fixed. Closing costs pay back in ' + c.breakEven + ' months.' : 'At today’s ' + pct(c.r30) + ' the savings don’t cover closing costs fast enough. Rate watch will tell you when they do.',
+      stats };
+  }
+
+  renderVals() {
+    const s = this.state, a = s.a, i = s.i, step = STEPS[i], c = calc(a);
+    const chip = on => 'min-height:44px; padding:0 16px; display:flex; align-items:center; gap:8px; border-radius:999px; cursor:pointer; font-size:15px; font-weight:600; box-sizing:border-box; transition:background .2s, border-color .2s, color .2s; ' +
+      (on ? 'background:var(--more-blue); color:#FFFFFF; border:1px solid var(--more-blue);' : 'background:#FFFFFF; color:var(--more-ink); border:1px solid var(--more-border-cool);');
+    const card = on => 'display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:var(--more-radius-lg); cursor:pointer; box-sizing:border-box; min-height:68px; transition:background .2s, border-color .2s; ' +
+      (on ? 'background:rgba(var(--more-blue-rgb),.06); border:2px solid var(--more-blue);' : 'background:#FFFFFF; border:2px solid var(--more-border);');
+    const opts = (list, key, auto) => list.map(x => ({ t:x[1], icon:x[2], style:chip(a[key] === x[0]), pick: () => this.set({ [key]: x[0] }) }));
+    const qSteps = ['home','loan','you'], qi = qSteps.indexOf(step.id);
+    const canNext = step.id === 'goal' ? !!a.goal : step.id === 'you' ? !!(a.credit && a.when) : step.id === 'home' ? !!a.area.trim() : true;
+    const total = STEPS.length - (s.preset ? 1 : 0), pos = i - (s.preset ? 1 : 0) + 1;
+    const goal = GOALS.find(x => x.id === a.goal), lo = LOS.find(x => x.id === a.lo);
+    const done = () => { const out = { ...a, results: undefined }; if (this.props.onDone) this.props.onDone(out, { ...c, summary: this.results(a, c) }); };
+    const val = (v, ok) => ({ v: ok ? v : 'Not yet', vStyle: 'flex:1; min-width:0; color:' + (ok ? 'var(--more-ink)' : 'var(--more-gray-light)') + ';',
+      iconStyle: 'font-size:16px; flex:none; align-self:center; color:' + (ok ? 'var(--more-success)' : 'var(--more-border-cool)') + ';', icon: ok ? 'check_circle' : 'radio_button_unchecked' });
+    const seen = n => i >= n;
+    const cr = CREDIT.find(x => x[0] === a.credit), wh = WHEN.find(x => x[0] === a.when);
+    const sheet = [
+      { k:'Goal', ...val(goal ? goal.t : '', !!goal) },
+      { k:'Home', ...val((a.area || 'Area not set') + ' · ' + OCC.find(x => x[0] === a.occ)[1].replace('I live in it', 'Primary home') + ' · ' + kk(a.value), seen(2) && !!a.area) },
+      { k:'Loan', ...val(kk(a.balance) + ' at ' + pct(a.rate) + ' · ' + TYPES.find(x => x[0] === a.type)[1] + ' · ' + YEARS.find(x => x[0] === a.year)[1], seen(3)) },
+      { k:'Equity', ...val(money(c.equity) + ' · ' + Math.round(c.ltv * 100) + '% LTV', seen(3)) },
+      { k:'Credit', ...val(cr ? cr[1] + ' (self-reported)' : '', !!cr) },
+      { k:'Timing', ...val(wh ? wh[1] : '', !!wh) }
+    ];
+    const ct = CONTACT.find(x => x[0] === a.contactBy);
+    if (i >= 5) sheet.push({ k:'Contact', ...val(a.contactBy === 'none' ? 'Only when I ask' : ct[1] + (a.contact ? ' · ' + a.contact : ''), true) });
+    if (a.goal === 'cash') sheet.splice(4, 0, { k:'Cash', ...val(money(c.cash), seen(4)) });
+    const needsContact = a.contactBy !== 'none';
+    const contactOk = !needsContact || (!!a.name.trim() && (a.contactBy === 'email' ? /.+@.+\..+/.test(a.contact) : a.contact.replace(/\D/g, '').length >= 10));
+    const isLast = step.id === 'lo';
+    const nextOk = canNext && (!isLast || contactOk);
+    return {
+      a, step, is: { [step.id]: true }, r: this.results(a, c), sheet,
+      stepLabel: qi >= 0 ? 'Question ' + (qi + 1) + ' of 3 · about a minute' : step.id === 'goal' ? 'Before we start' : step.id === 'results' ? 'Your estimate' : 'Your loan officer',
+      pctStyle: 'width:' + Math.round(pos / total * 100) + '%; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--more-grad-start),var(--more-grad-end)); transition:width .32s cubic-bezier(.2,.6,.2,1);',
+      stepPhoto: 'url("' + step.photo + '")',
+      showSkip: !isLast, skip: () => { if (this.props.onSkip) this.props.onSkip(a, c); },
+      hasBack: i > (s.preset ? 1 : 0), back: () => this.go(i - 1),
+      nextLabel: isLast ? (needsContact ? 'Send To ' + (lo ? lo.first : 'My Loan Officer') : 'Turn On Rate Watch') : step.id === 'results' ? 'Pick My Loan Officer' : step.id === 'you' ? 'See My Estimate' : 'Continue',
+      nextStyle: 'height:52px; padding:0 26px; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:var(--more-radius-pill); font-size:var(--more-btn-size); font-weight:600; transition:background .2s; ' + (nextOk ? 'background:var(--more-blue); color:#FFFFFF; cursor:pointer;' : 'background:var(--more-border); color:var(--more-gray-light); cursor:not-allowed;'),
+      next: () => { if (!nextOk) return; isLast ? done() : this.go(i + 1); },
+      goals: GOALS.map(g => ({ ...g, cardStyle: card(a.goal === g.id), pick: () => { this.set({ goal: g.id }); setTimeout(() => this.go(1), 220); } })),
+      onArea: e => this.set({ area: e && e.target ? e.target.value : '' }),
+      occs: opts(OCC, 'occ'), types: opts(TYPES, 'type'), years: opts(YEARS, 'year'), credits: opts(CREDIT, 'credit'), whens: opts(WHEN, 'when'), contacts: opts(CONTACT, 'contactBy'),
+      valueText: money(a.value), onValue: e => this.set({ value: +e.target.value }),
+      balanceText: money(a.balance), onBalance: e => this.set({ balance: +e.target.value }),
+      rateText: pct(a.rate), onRate: e => this.set({ rate: +e.target.value }),
+      isCash: a.goal === 'cash', cashText: money(c.cash), cashVal: c.cash, cashMax: Math.max(5000, c.usable), usableText: money(c.usable), onCash: e => this.set({ cash: +e.target.value }),
+      los: LOS.map(x => { const on = a.lo === x.id; return { ...x, bg: 'url("' + x.photo + '")', cardStyle: card(on), check: on ? 'check_circle' : 'radio_button_unchecked', checkColor: on ? 'var(--more-blue)' : 'var(--more-gray-light)', pick: () => this.set({ lo: x.id }) }; }),
+      needsContact, onName: e => this.set({ name: e.target.value }), onContact: e => this.set({ contact: e.target.value }),
+      contactPh: a.contactBy === 'email' ? 'Email' : 'Mobile number',
+      contactNote: needsContact
+        ? (lo ? lo.first : 'Your loan officer') + ' gets the summary on the left and reaches out by ' + (a.contactBy === 'call' ? 'phone' : a.contactBy) + '. You’re never required to use the loan officer we suggest.'
+        : 'Nothing is shared yet. Rate watch runs in the background, and you can send your summary to ' + (lo ? lo.first : 'a loan officer') + ' anytime.'
+    };
+  }
+}
+</script>
+</body>
+</html>
