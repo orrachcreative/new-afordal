@@ -336,7 +336,7 @@
     <div class="m-clip" style="min-height:100vh; display:flex; flex-direction:column; background:var(--more-bg);">
       <div style="position:relative; overflow:hidden; background:var(--more-navy);">
         <div style="position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1600&q=75&auto=format&fit=crop') 70% 60%/cover no-repeat;"></div>
-        <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(var(--more-navy-rgb),.95) 0%, rgba(var(--more-navy-rgb),.84) 34%, rgba(var(--more-navy-rgb),.42) 62%, rgba(var(--more-navy-rgb),.12) 100%);"></div>
+        <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.55) 40%, rgba(0,0,0,.15) 75%, rgba(0,0,0,.05) 100%);"></div>
         <div style="position:absolute; left:0; right:0; bottom:0; height:200px; background:linear-gradient(180deg, transparent, rgba(var(--more-navy-rgb),.6));"></div>
         <div class="more-corpbar"><span>Contact Us:</span><a href="tel:18002472837">1-800-24-RATES</a></div>
         <div class="m-navpad more-header" style="position:relative; height:76px; flex:none; padding:0 64px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.12);">
@@ -502,7 +502,8 @@
       </div>
 
       <!-- ===== trust strip ===== -->
-      <div id="afordalTrustStrip" style="border-top: 1px solid var(--more-border); border-bottom: 1px solid var(--more-border); background-color: #CEE3FFC1">
+      <!-- Phase 1: section hidden. Remove display:none (and aria-hidden) to restore. -->
+      <div id="afordalTrustStrip" aria-hidden="true" style="display:none; border-top: 1px solid var(--more-border); border-bottom: 1px solid var(--more-border); background-color: #CEE3FFC1">
         <div class="m-scroll m-col" style="max-width:1600px; margin:0 auto; padding:26px 64px; display:flex; align-items:center; gap:40px; box-sizing:border-box;">
           <div style="font-family:var(--more-font-body); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--af-navy-plus); flex: none">Built on the rate data agents already trust</div>
           <div class="m-namesrow" style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:28px;">
@@ -714,36 +715,35 @@
                 </div>
               </sc-for>
             </div>
-            <div style="position:relative; background:var(--more-navy); border-radius:var(--more-radius-xl); box-shadow:0 12px 32px rgba(0,0,0,.25); overflow:hidden;">
-              <div style="position:absolute; inset:0; background:radial-gradient(80% 60% at 15% 0%, rgba(var(--more-blue-bright-rgb),.35), transparent 60%); pointer-events:none;"></div>
+            <div style="position:relative; background:#FFFFFF; border:1px solid var(--more-border); border-radius:var(--more-radius-xl); box-shadow:0 1px 2px rgba(0,0,0,.10); overflow:hidden;">
               <div style="height:5px; background:linear-gradient(90deg,var(--more-grad-start) 0%,var(--more-grad-end) 100%);"></div>
 
-              <div class="m-panelhead" style="position: relative; padding: 22px 30px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid rgba(255,255,255,.1); height: 4px; padding-top: 20px; padding-bottom: 20px; padding-left: 24px; padding-right: 24px">
+              <div class="m-panelhead" style="position: relative; padding: 22px 30px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--more-border); height: 4px; padding-top: 20px; padding-bottom: 20px; padding-left: 24px; padding-right: 24px">
                 <div style="display:flex; gap:7px;">
-                  <div style="width:10px; height:10px; border-radius:999px; background:rgba(255,255,255,.22);"></div>
-                  <div style="width:10px; height:10px; border-radius:999px; background:rgba(255,255,255,.22);"></div>
-                  <div style="width:10px; height:10px; border-radius:999px; background:rgba(255,255,255,.22);"></div>
+                  <div style="width:10px; height:10px; border-radius:999px; background:var(--more-gray-light);"></div>
+                  <div style="width:10px; height:10px; border-radius:999px; background:var(--more-gray-light);"></div>
+                  <div style="width:10px; height:10px; border-radius:999px; background:var(--more-gray-light);"></div>
                 </div>
-                <div style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.5);">Natural language search</div>
+                <div style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--more-text-muted);">Natural language search</div>
                 <div class="m-eq" style="flex:1; display:flex; align-items:flex-end; gap:3px; height:18px; justify-content:center;">
                   <sc-for list="{{ aiEq }}" as="b" hint-placeholder-count="9">
                     <div style="{{ b.style }}"></div>
                   </sc-for>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <span style="font-family:var(--more-font-body); font-size:12px; font-weight:600; color:rgba(255,255,255,.6);">Sample data · 6.75% example rate</span>
+                  <span style="font-family:var(--more-font-body); font-size:12px; font-weight:600; color:var(--more-text-muted);">Sample data · 6.75% example rate</span>
                 </div>
               </div>
 
               <div class="m-panelbody" style="position: relative; padding: 32px 34px 36px; padding-right: 24px; padding-left: 24px; padding-top: 24px; padding-bottom: 24px">
-                <div class="m-fieldrow" style="display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 24px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(var(--more-accent-rgb),.35); border-radius:var(--more-radius-lg); box-shadow: 0 0 0 6px rgba(var(--more-accent-rgb),.06); padding-right: 8px; padding-left: 20px">
-                  <home-ai size="29" state="idle" variant="line" style="color:var(--more-accent);"></home-ai>
-                  <div class="m-query" style="flex:1; min-width:0; font-family:var(--more-font-body); font-size:18px; color:#FFFFFF; white-space:nowrap; overflow:hidden;">{{ aiTyped }}<span style="{{ aiCaret }}"></span></div>
+                <div class="m-fieldrow" style="display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 24px; background: #FFFFFF; border: 1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); box-shadow: none; padding-right: 8px; padding-left: 20px">
+                  <home-ai size="29" state="idle" variant="line" style="color:var(--more-blue);"></home-ai>
+                  <div class="m-query" style="flex:1; min-width:0; font-family:var(--more-font-body); font-size:18px; color:var(--more-ink); white-space:nowrap; overflow:hidden;">{{ aiTyped }}<span style="{{ aiCaret }}"></span></div>
                   <div class="m-send" style="width:46px; height:46px; flex:none; display:flex; align-items:center; justify-content:center; background:var(--more-blue); border-radius:var(--more-radius-lg);">
                     <span class="ms" style="font-size:21px; color:#FFFFFF;">arrow_upward</span>
                   </div>
                 </div>
-                <div style="height:2px; margin:10px 4px 0; background:rgba(255,255,255,.1); border-radius:999px; overflow:hidden;"><div style="{{ aiProgress }}"></div></div>
+                <div style="height:2px; margin:10px 4px 0; background:var(--more-border); border-radius:999px; overflow:hidden;"><div style="{{ aiProgress }}"></div></div>
 
                 <div class="m-hide" style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:6px;">
                   <sc-for list="{{ aiConnectors }}" as="k" hint-placeholder-count="3">
@@ -761,12 +761,12 @@
                         <div style="{{ c.labelStyle }}">{{ c.label }}</div>
                       </div>
                       <sc-if value="{{ c.ready }}" hint-placeholder-val="{{ true }}">
-                        <div style="font-family:var(--more-font-display); font-size:16px; font-weight:600; color:#FFFFFF; margin-top:10px; line-height:1.35;">{{ c.value }}</div>
+                        <div style="font-family:var(--more-font-display); font-size:16px; font-weight:600; color:var(--more-heading); margin-top:10px; line-height:1.35;">{{ c.value }}</div>
                       </sc-if>
                       <sc-if value="{{ c.pending }}" hint-placeholder-val="{{ false }}">
                         <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
-                          <div style="height:9px; width:78%; border-radius:999px; background:linear-gradient(90deg,rgba(255,255,255,.07) 0%,rgba(var(--more-accent-rgb),.22) 50%,rgba(255,255,255,.07) 100%); background-size:220px 100%; animation:shimmer 1.5s linear infinite;"></div>
-                          <div style="height:9px; width:52%; border-radius:999px; background:linear-gradient(90deg,rgba(255,255,255,.07) 0%,rgba(var(--more-accent-rgb),.16) 50%,rgba(255,255,255,.07) 100%); background-size:220px 100%; animation:shimmer 1.5s .3s linear infinite;"></div>
+                          <div style="height:9px; width:78%; border-radius:999px; background:linear-gradient(90deg,var(--more-bg) 0%,rgba(var(--more-blue-rgb),.22) 50%,var(--more-bg) 100%); background-size:220px 100%; animation:shimmer 1.5s linear infinite;"></div>
+                          <div style="height:9px; width:52%; border-radius:999px; background:linear-gradient(90deg,var(--more-bg) 0%,rgba(var(--more-blue-rgb),.16) 50%,var(--more-bg) 100%); background-size:220px 100%; animation:shimmer 1.5s .3s linear infinite;"></div>
                         </div>
                       </sc-if>
                     </div>
@@ -776,9 +776,9 @@
                 <div class="m-row2" style="{{ aiResultStyle }}">
                   <div style="display:flex; align-items:center; gap:11px;">
                     <span class="ms" style="{{ aiResultIconStyle }}">{{ aiResultIcon }}</span>
-                    <div style="font-family:var(--more-font-display); font-size:15px; font-weight:600; color:#FFFFFF;">{{ aiResult }}</div>
+                    <div style="font-family:var(--more-font-display); font-size:15px; font-weight:600; color:var(--more-heading);">{{ aiResult }}</div>
                   </div>
-                  <div style="font-family:var(--more-font-body); font-size:12px; color:rgba(255,255,255,.55);">{{ aiResultNote }}</div>
+                  <div style="font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted);">{{ aiResultNote }}</div>
                 </div>
 
                 <div class="m-dots" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:22px;">
@@ -788,15 +788,15 @@
                 </div>
 
                 <div class="m-row2" style="display:flex; align-items:center; gap:10px; margin:30px 0 0;">
-                  <span class="ms" style="font-size:18px; color:rgba(255,255,255,.5);">info</span>
-                  <div style="font-family:var(--more-font-body); font-size:13px; line-height:1.5; color:rgba(255,255,255,.58);">Sample homes shown to illustrate how our search works. Live MLS listings, with full broker attribution, appear once you start a search.</div>
+                  <span class="ms" style="font-size:18px; color:var(--more-text-muted);">info</span>
+                  <div style="font-family:var(--more-font-body); font-size:13px; line-height:1.5; color:var(--more-text-muted);">Sample homes shown to illustrate how our search works. Live MLS listings, with full broker attribution, appear once you start a search.</div>
                 </div>
-                <div class="m-row2" style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:22px 0 16px; padding-top:26px; border-top:1px solid rgba(255,255,255,.1);">
+                <div class="m-row2" style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:22px 0 16px; padding-top:26px; border-top:1px solid var(--more-border);">
                   <div>
-                    <div style="font-family:var(--more-font-display); font-size:20px; font-weight:600; letter-spacing:-0.4px; color:#FFFFFF;">{{ aiListTitle }}</div>
-                    <div style="font-family:var(--more-font-body); font-size:13px; color:rgba(255,255,255,.6); margin-top:3px;">{{ aiListSub }}</div>
+                    <div style="font-family:var(--more-font-display); font-size:20px; font-weight:600; letter-spacing:-0.4px; color:var(--more-heading);">{{ aiListTitle }}</div>
+                    <div style="font-family:var(--more-font-body); font-size:13px; color:var(--more-text-muted); margin-top:3px;">{{ aiListSub }}</div>
                   </div>
-                  <div style="display:flex; align-items:center; gap:7px; flex:none; padding:8px 14px; background:rgba(var(--more-accent-rgb),.12); border:1px solid rgba(var(--more-accent-rgb),.3); border-radius:var(--more-radius-pill); font-family:var(--more-font-body); font-size:12px; font-weight:700; color:var(--more-accent);">
+                  <div style="display:flex; align-items:center; gap:7px; flex:none; padding:8px 14px; background:rgba(var(--more-blue-rgb),.12); border:1px solid rgba(var(--more-blue-rgb),.3); border-radius:var(--more-radius-pill); font-family:var(--more-font-body); font-size:12px; font-weight:700; color:var(--more-blue);">
                     <home-ai size="17" state="idle" variant="line"></home-ai>Re-ranked live
                   </div>
                 </div>
@@ -835,9 +835,9 @@
                 </div>
               </div>
 
-              <div class="m-row2 m-panelbody" style="position:relative; padding:16px 34px; background:rgba(0,0,0,.18); border-top:1px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:space-between; gap:14px;">
-                <div style="font-family:var(--more-font-body); font-size:12px; font-weight:600; color:rgba(255,255,255,.68);">{{ aiSourceNote }} · IDX data courtesy of {{ mlsName }} · last refreshed {{ lastRefreshed }} · we never edit listing content</div>
-                <div style="display:flex; align-items:center; gap:8px; font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--more-accent);">
+              <div class="m-row2 m-panelbody" style="position:relative; padding:16px 34px; background:var(--more-bg); border-top:1px solid var(--more-border); display:flex; align-items:center; justify-content:space-between; gap:14px;">
+                <div style="font-family:var(--more-font-body); font-size:12px; font-weight:600; color:var(--more-text-muted);">{{ aiSourceNote }} · IDX data courtesy of {{ mlsName }} · last refreshed {{ lastRefreshed }} · we never edit listing content</div>
+                <div style="display:flex; align-items:center; gap:8px; font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--more-blue);">
                   <span class="ms" style="font-size:16px;">bolt</span>{{ aiSourceTag }}
                 </div>
               </div>
@@ -898,9 +898,11 @@
             <sc-for list="{{ audiences }}" as="a" hint-placeholder-count="3">
               <div data-reveal="1" onClick="{{ a.pick }}" style="{{ a.cardStyle }}" style-hover="box-shadow:0 6px 16px rgba(0,0,0,.16);">
                 <div style="{{ a.photoStyle }}"></div>
-                <span class="ms" style="font-size:28px; color:var(--more-blue);">{{ a.icon }}</span>
-                <div style="font-family:var(--more-font-body); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--more-text-muted); margin-top:18px;">{{ a.who }}</div>
-                <div style="font-family:var(--more-font-display); font-size:24px; font-weight:600; letter-spacing:-0.5px; color:var(--more-heading); margin-top:6px; line-height:1.2;">{{ a.title }}</div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span class="ms" style="font-size:24px; color:var(--more-blue);">{{ a.icon }}</span>
+                  <div style="font-family:var(--more-font-body); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--more-text-muted);">{{ a.who }}</div>
+                </div>
+                <div style="font-family:var(--more-font-display); font-size:24px; font-weight:600; letter-spacing:-0.5px; color:var(--more-heading); margin-top:12px; line-height:1.2;">{{ a.title }}</div>
                 <div style="font-family:var(--more-font-body); font-size:15px; line-height:1.6; color:var(--more-text-muted); margin-top:10px;">{{ a.sub }}</div>
                 <div style="display:flex; flex-direction:column; gap:8px; margin-top:20px;">
                   <sc-for list="{{ a.bullets }}" as="b" hint-placeholder-count="3">
@@ -999,7 +1001,7 @@
           </div>
         </div>
       </div>
-      <div style="position:relative; overflow:hidden; background:linear-gradient(100deg, rgba(var(--more-navy-rgb),.96) 0%, rgba(var(--more-navy-rgb),.86) 38%, rgba(var(--more-blue-dark-rgb),.55) 70%, rgba(var(--more-blue-rgb),.25) 100%), url('https://media.istockphoto.com/id/1756140433/photo/big-happy-family-at-the-door-of-their-new-house.jpg') center 35%/cover no-repeat var(--more-navy);">
+      <div style="position:relative; overflow:hidden; background:linear-gradient(100deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.6) 38%, rgba(0,0,0,.5) 70%, rgba(0,0,0,.45) 100%), url('https://media.istockphoto.com/id/1756140433/photo/big-happy-family-at-the-door-of-their-new-house.jpg') center 35%/cover no-repeat var(--more-navy);">
         <div style="position:absolute; inset:0; background:radial-gradient(70% 60% at 85% 10%, rgba(var(--more-accent-rgb),.18), transparent 62%);"></div>
         <div class="m-grid1 m-pad" style="position: relative; max-width: 1800px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,420px); gap: 64px; align-items: center">
           <div>
@@ -4497,17 +4499,17 @@ class Component extends DCLogic {
     const chips = q.chips.map((c, i) => {
       const on = ready(i);
       return { ...c, ready:on, pending:!on,
-        style:'padding:20px; background:rgba(255,255,255,' + (on ? '.08' : '.035') + '); border:1px solid rgba(var(--more-accent-rgb),' + (on ? '.3' : '.1') + '); border-radius:var(--more-radius-lg); transform:translateY(' + (on ? '0' : '4px') + '); transition:background .35s cubic-bezier(.2,.6,.2,1), border-color .35s cubic-bezier(.2,.6,.2,1), transform .35s cubic-bezier(.2,.6,.2,1);',
-        iconStyle:'font-size:18px; color:' + (on ? 'var(--more-accent)' : 'rgba(255,255,255,.28)') + '; transition:color .3s;',
-        labelStyle:'font-family:var(--more-font-body); font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:rgba(255,255,255,' + (on ? '.52' : '.3') + '); transition:color .3s;' };
+        style:'padding:20px; background:' + (on ? '#FFFFFF' : 'var(--more-bg)') + '; border:1px solid ' + (on ? 'rgba(var(--more-blue-rgb),.35)' : 'var(--more-border)') + '; border-radius:var(--more-radius-lg); transform:translateY(' + (on ? '0' : '4px') + '); transition:background .35s cubic-bezier(.2,.6,.2,1), border-color .35s cubic-bezier(.2,.6,.2,1), transform .35s cubic-bezier(.2,.6,.2,1);',
+        iconStyle:'font-size:18px; color:' + (on ? 'var(--more-blue)' : 'var(--more-gray-light)') + '; transition:color .3s;',
+        labelStyle:'font-family:var(--more-font-body); font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:' + (on ? 'var(--more-text-muted)' : 'var(--more-gray-light)') + '; transition:color .3s;' };
     });
     const connectors = [0, 1, 2].map(i => ({
-      style:'width:1.5px; height:' + (ready(i) ? '100%' : '0') + '; background:linear-gradient(180deg,rgba(var(--more-accent-rgb),.65),rgba(var(--more-accent-rgb),.05)); transition:height .35s cubic-bezier(.2,.6,.2,1);' }));
+      style:'width:1.5px; height:' + (ready(i) ? '100%' : '0') + '; background:linear-gradient(180deg,rgba(var(--more-blue-rgb),.5),rgba(var(--more-blue-rgb),.05)); transition:height .35s cubic-bezier(.2,.6,.2,1);' }));
     const qDots = AI_QUERIES.map((x, i) => ({
-      style:'height:6px; width:' + (i === s.aiI ? '28px' : '6px') + '; border-radius:999px; background:' + (i === s.aiI ? 'var(--more-accent)' : 'rgba(255,255,255,.22)') + '; transition:all .3s cubic-bezier(.2,.6,.2,1);' }));
+      style:'height:6px; width:' + (i === s.aiI ? '28px' : '6px') + '; border-radius:999px; background:' + (i === s.aiI ? 'var(--more-blue)' : 'var(--more-gray-light)') + '; transition:all .3s cubic-bezier(.2,.6,.2,1);' }));
     const eq = [0,1,2,3,4,5,6,7,8].map(i => {
       const h = 4 + Math.abs(Math.sin(t * 1.6 + i * 0.7)) * (full ? 14 : 6);
-      return { style:'width:3px; height:' + h.toFixed(1) + 'px; border-radius:2px; background:rgba(var(--more-accent-rgb),' + (full ? '.85' : '.35') + '); transition:height .12s linear;' };
+      return { style:'width:3px; height:' + h.toFixed(1) + 'px; border-radius:2px; background:rgba(var(--more-blue-rgb),' + (full ? '.85' : '.35') + '); transition:height .12s linear;' };
     });
 
     return {
@@ -4524,28 +4526,28 @@ class Component extends DCLogic {
         { icon:'filter_alt', title:'Filter by program, not guesswork', sub:'Screen for VA, FHA, USDA, assumable notes, and first-time buyer incentives the way you screen for bedrooms.' }
       ].map((p, i) => ({ ...p, revealStyle: rv(i + 2, 18, 'display:flex; gap:14px; align-items:flex-start;') })),
       aiTyped: typed,
-      aiCaret:'display:inline-block; width:2px; height:21px; margin-left:3px; vertical-align:-4px; background:var(--more-accent); opacity:' + (Math.floor(s.afT * 2) % 2 ? '1' : '.15') + ';',
+      aiCaret:'display:inline-block; width:2px; height:21px; margin-left:3px; vertical-align:-4px; background:var(--more-blue); opacity:' + (Math.floor(s.afT * 2) % 2 ? '1' : '.15') + ';',
       aiChips: chips, aiConnectors: connectors, aiDots: qDots, aiEq: eq,
       aiProgress:'height:100%; width:' + Math.round(s.aiLen / q.q.length * 100) + '%; background:linear-gradient(90deg,var(--more-grad-start),var(--more-grad-end)); transition:width .1s linear;',
       aiResult: full ? q.result : 'Reading your sentence — ' + Math.round(prog * 100) + '% parsed',
       aiResultNote: full ? 'Ranked by fit, not price' : 'Extracting payment, must-haves, and programs',
       aiResultIcon: full ? 'check_circle' : 'progress_activity',
-      aiResultIconStyle:'font-size:20px; color:' + (full ? 'var(--more-accent)' : 'rgba(255,255,255,.45)') + ';' + (full ? '' : ' animation:spin 1.1s linear infinite;'),
-      aiResultStyle:'margin-top:22px; padding:18px 22px; background:rgba(var(--more-accent-rgb),' + (full ? '.1' : '.04') + '); border:1px solid rgba(var(--more-accent-rgb),' + (full ? '.28' : '.12') + '); border-radius:var(--more-radius-lg); display:flex; align-items:center; justify-content:space-between; gap:16px; transition:background .35s, border-color .35s;',
+      aiResultIconStyle:'font-size:20px; color:' + (full ? 'var(--more-success-dark)' : 'var(--more-text-muted)') + ';' + (full ? '' : ' animation:spin 1.1s linear infinite;'),
+      aiResultStyle:'margin-top:22px; padding:18px 22px; background:' + (full ? 'var(--more-blue-tint)' : 'var(--more-bg)') + '; border:1px solid ' + (full ? 'rgba(var(--more-blue-rgb),.28)' : 'var(--more-border)') + '; border-radius:var(--more-radius-lg); display:flex; align-items:center; justify-content:space-between; gap:16px; transition:background .35s, border-color .35s;',
       aiSteps: AI_META.map((m, i) => {
         const on = i === s.aiI;
         return { num:m.num, step:m.step, icon:m.icon, title:m.title, sub:m.sub, quote:AI_QUERIES[i].q,
           pick: () => this.pickAiStep(i),
           style:'padding:20px 22px; border-radius:var(--more-radius-lg); cursor:pointer; transition:all .32s cubic-bezier(.2,.6,.2,1); ' +
-            (on ? 'background:var(--more-navy); border:1px solid rgba(var(--more-accent-rgb),.4); box-shadow:0 8px 24px rgba(108,154,208,.32);'
+            (on ? 'background:#FFFFFF; border:1px solid var(--more-blue); box-shadow:inset 4px 0 0 var(--more-blue), 0 4px 12px rgba(0,0,0,.08);'
                 : 'background:#FFFFFF; border:1px solid rgba(var(--more-ink-rgb),0.05); box-shadow:0 1px 2px rgba(0,0,0,.10);'),
           numStyle:'width:28px; height:28px; flex:none; border-radius:var(--more-radius-sm); display:flex; align-items:center; justify-content:center; font-family:var(--more-font-display); font-size:12px; font-weight:600; transition:all .3s; ' +
-            (on ? 'background:rgba(var(--more-accent-rgb),.16); color:var(--more-accent);' : 'background:rgba(var(--more-blue-rgb),.08); color:var(--more-blue);'),
-          stepStyle:'font-family:var(--more-font-display); font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:' + (on ? 'var(--more-accent)' : 'var(--more-blue)') + ';',
-          iconStyle:'font-size:18px; color:' + (on ? 'rgba(255,255,255,.7)' : 'var(--more-gray-light)') + ';',
-          titleStyle:'font-family:var(--more-font-display); font-size:18px; font-weight:600; letter-spacing:-0.3px; margin-top:14px; color:' + (on ? '#FFFFFF' : 'var(--more-navy)') + ';',
-          subStyle:'font-family:var(--more-font-body); font-size:13px; line-height:1.55; margin-top:6px; color:' + (on ? 'rgba(255,255,255,.72)' : 'var(--more-text-muted)') + ';',
-          quoteStyle:'font-family:var(--more-font-body); font-size:12px; font-style:italic; line-height:1.5; margin-top:12px; padding-top:12px; border-top:1px solid ' + (on ? 'rgba(255,255,255,.14)' : 'var(--more-border)') + '; color:' + (on ? 'var(--more-accent)' : 'var(--more-text-muted)') + ';' };
+            (on ? 'background:var(--more-blue); color:#FFFFFF;' : 'background:rgba(var(--more-blue-rgb),.08); color:var(--more-blue);'),
+          stepStyle:'font-family:var(--more-font-display); font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--more-blue);',
+          iconStyle:'font-size:18px; color:' + (on ? 'var(--more-blue)' : 'var(--more-gray-light)') + ';',
+          titleStyle:'font-family:var(--more-font-display); font-size:18px; font-weight:600; letter-spacing:-0.3px; margin-top:14px; color:' + 'var(--more-navy)' + ';',
+          subStyle:'font-family:var(--more-font-body); font-size:13px; line-height:1.55; margin-top:6px; color:' + 'var(--more-text-muted)' + ';',
+          quoteStyle:'font-family:var(--more-font-body); font-size:12px; font-style:italic; line-height:1.5; margin-top:12px; padding-top:12px; border-top:1px solid ' + 'var(--more-border)' + '; color:' + (on ? 'var(--more-blue)' : 'var(--more-text-muted)') + ';' };
       }),
       aiSourceNote: AI_META[s.aiI].note,
       aiSourceTag: AI_META[s.aiI].tag,
@@ -4562,7 +4564,7 @@ class Component extends DCLogic {
           statusDot: 'width:8px; height:8px; border-radius:999px; background:' + (STATUS_COLOR[STATUS[l.id]] || 'var(--more-success)') + ';',
           photoStyle:'position:relative; height:172px; background:var(--more-border-cool) url(' + PHOTOS[id] + ') center/cover no-repeat;',
           pill, pillStyle:'padding:4px 10px; border-radius:var(--more-radius-pill); font-family:var(--more-font-body); font-size:11px; font-weight:700; background:' + (i === 0 ? 'var(--more-blue)' : 'rgba(var(--more-blue-rgb),.1)') + '; color:' + (i === 0 ? '#FFFFFF' : 'var(--more-blue-dark)') + ';',
-          cardStyle:'background:#FFFFFF; border:1px solid rgba(255,255,255,.12); border-radius:var(--more-radius-lg); box-shadow:0 6px 16px rgba(0,0,0,.28); overflow:hidden; animation:listIn' + (s.aiI % 2 ? 'A' : 'B') + ' .55s cubic-bezier(.2,.6,.2,1) ' + (i * 0.5).toFixed(2) + 's both;' };
+          cardStyle:'background:#FFFFFF; border:1px solid var(--more-border); border-radius:var(--more-radius-lg); box-shadow:0 1px 2px rgba(0,0,0,.10); overflow:hidden; animation:listIn' + (s.aiI % 2 ? 'A' : 'B') + ' .55s cubic-bezier(.2,.6,.2,1) ' + (i * 0.5).toFixed(2) + 's both;' };
       }),
       programs: PROGRAMS.map((p, i) => ({ ...p,
         cardStyle: rv(i % 3, 26, 'position:relative; overflow:hidden; padding:30px 20px 20px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-xl); display:flex; flex-direction:column; gap:8px;') })),
