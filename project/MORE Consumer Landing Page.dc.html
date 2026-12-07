@@ -378,7 +378,7 @@
             </div>
           </div>
         </sc-if>
-        <div class="m-col m-pad m-heropad" style="position:relative; width:100%; margin:0 auto; padding:88px 64px 104px; box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:56px; align-items:center;">
+        <div class="m-col m-pad m-heropad" style="position:relative; width:100%; max-width:1900px; margin:0 auto; padding:88px 64px 104px; box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:56px; align-items:center;">
           <div style="min-width:0;">
             
             <h1 class="m-h1" style="font-family:var(--more-font-display); font-size:48px; line-height:52px; letter-spacing:normal; font-weight:700; color:#FFFFFF; margin:0 0 18px; text-wrap:pretty;">The Home You're Picturing is Closer Than You Think.</h1>
@@ -504,7 +504,7 @@
       <!-- ===== trust strip ===== -->
       <!-- Phase 1: section hidden. Remove display:none (and aria-hidden) to restore. -->
       <div id="afordalTrustStrip" aria-hidden="true" style="display:none; border-top: 1px solid var(--more-border); border-bottom: 1px solid var(--more-border); background-color: #CEE3FFC1">
-        <div class="m-scroll m-col" style="max-width:1600px; margin:0 auto; padding:26px 64px; display:flex; align-items:center; gap:40px; box-sizing:border-box;">
+        <div class="m-scroll m-col" style="max-width: 1280px; margin:0 auto; padding:26px 64px; display:flex; align-items:center; gap:40px; box-sizing:border-box;">
           <div style="font-family:var(--more-font-body); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--af-navy-plus); flex: none">Built on the rate data agents already trust</div>
           <div class="m-namesrow" style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:28px;">
             <sc-for list="{{ trustNames }}" as="t" hint-placeholder-count="5">
@@ -517,7 +517,7 @@
       <!-- ===== REAL HOMES, REAL PAYMENTS ===== -->
       <!-- Phase 1: section hidden. Remove display:none (and aria-hidden) to restore. -->
       <div aria-hidden="true" style="display:none; background:#FFFFFF;">
-        <div class="m-pad" style="max-width:1800px; margin:0 auto; padding:96px 64px 88px; box-sizing:border-box;">
+        <div class="m-pad" style="max-width: 1280px; margin:0 auto; padding:96px 64px 88px; box-sizing:border-box;">
           <div class="m-col" style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; margin-bottom:36px;">
             <div>
               <div data-reveal="1" style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--more-blue); margin-bottom:14px;">Real homes, real payments</div>
@@ -580,7 +580,7 @@
 
       <!-- ===== 1. AFFORDABILITY SEARCH ===== -->
       <div style="background-color: var(--af-off-white)">
-        <div class="m-grid1 m-pad" style="max-width: 1800px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 64px; align-items: center">
+        <div class="m-grid1 m-pad" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 64px; align-items: center">
           <div>
             <div data-reveal="1" style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--more-blue); opacity:0; transform:translateY(14px); transition:opacity .5s cubic-bezier(.2,.6,.2,1), transform .5s cubic-bezier(.2,.6,.2,1);">Search by affordability</div>
             <h2 class="m-h2" data-reveal="1" style="font-family:var(--more-font-display); font-size:44px; line-height:1.1; letter-spacing:-1.2px; font-weight:600; color:var(--more-heading); margin:16px 0 14px; text-wrap:pretty; opacity:0; transform:translateY(26px); transition:opacity .6s cubic-bezier(.2,.6,.2,1) .08s, transform .6s cubic-bezier(.2,.6,.2,1) .08s;">Affordability is a feature of the home.</h2>
@@ -663,7 +663,7 @@
       <!-- ===== 2. AI SEARCH BAR ===== -->
       <div id="how-it-works" class="m-clip m-sec2" style="position:relative; background:var(--more-bg); border-top:1px solid var(--more-border); overflow:hidden;">
         
-        <div class="m-grid1 m-pad" style="position: relative; max-width: 1800px; margin: 0 auto; padding: 110px 64px 104px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); gap: 56px; align-items: start; padding-top: 40px; z-index: 3">
+        <div class="m-grid1 m-pad" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 110px 64px 104px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); gap: 56px; align-items: start; padding-top: 40px; z-index: 3">
 
           <div class="m-nosticky" style="position:sticky; top:112px;">
             
@@ -671,7 +671,6 @@
             
 
             <div class="m-fluid" style="box-sizing:border-box; max-width:550px; padding-bottom:24px;"><div data-reveal="1" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #FFFFFF; border: 1px solid rgba(var(--more-blue-rgb),.2); border-radius:var(--more-radius-pill); opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .5s cubic-bezier(.2,.6,.2,1), transform .5s cubic-bezier(.2,.6,.2,1);">
-              <home-ai size="20" state="idle" variant="line" style="color:var(--more-blue);"></home-ai>
               <span style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--more-blue);">The AI search bar</span>
             </div><h2 class="m-h2" data-reveal="1" style="font-family:var(--more-font-display); font-size: 40px; line-height: 1.08; letter-spacing: -1.2px; font-weight: 600; color: var(--more-heading); margin: 20px 0 14px; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .6s cubic-bezier(.2,.6,.2,1) .08s, transform .6s cubic-bezier(.2,.6,.2,1) .08s;">No filters. No dropdowns. Just say what you need.</h2><p data-reveal="1" style="font-family:var(--more-font-body); font-size: 16px; line-height: 1.65; color: var(--more-text-muted); margin: 0 0 28px; text-wrap: pretty; opacity: 0; transform: translateY(20px); transition: opacity .6s cubic-bezier(.2,.6,.2,1) .16s, transform .6s cubic-bezier(.2,.6,.2,1) .16s;">Pick a sentence and watch it get parsed into a search — payment ceiling, must-haves, neighborhood, and the financing you qualify for.</p></div>
             
@@ -737,7 +736,6 @@
 
               <div class="m-panelbody" style="position: relative; padding: 32px 34px 36px; padding-right: 24px; padding-left: 24px; padding-top: 24px; padding-bottom: 24px">
                 <div class="m-fieldrow" style="display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 24px; background: #FFFFFF; border: 1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); box-shadow: none; padding-right: 8px; padding-left: 20px">
-                  <home-ai size="29" state="idle" variant="line" style="color:var(--more-blue);"></home-ai>
                   <div class="m-query" style="flex:1; min-width:0; font-family:var(--more-font-body); font-size:18px; color:var(--more-ink); white-space:nowrap; overflow:hidden;">{{ aiTyped }}<span style="{{ aiCaret }}"></span></div>
                   <div class="m-send" style="width:46px; height:46px; flex:none; display:flex; align-items:center; justify-content:center; background:var(--more-blue); border-radius:var(--more-radius-lg);">
                     <span class="ms" style="font-size:21px; color:#FFFFFF;">arrow_upward</span>
@@ -797,7 +795,7 @@
                     <div style="font-family:var(--more-font-body); font-size:13px; color:var(--more-text-muted); margin-top:3px;">{{ aiListSub }}</div>
                   </div>
                   <div style="display:flex; align-items:center; gap:7px; flex:none; padding:8px 14px; background:rgba(var(--more-blue-rgb),.12); border:1px solid rgba(var(--more-blue-rgb),.3); border-radius:var(--more-radius-pill); font-family:var(--more-font-body); font-size:12px; font-weight:700; color:var(--more-blue);">
-                    <home-ai size="17" state="idle" variant="line"></home-ai>Re-ranked live
+                    Re-ranked live
                   </div>
                 </div>
 
@@ -824,7 +822,6 @@
                       <div style="color:var(--more-text-muted);">Example listing · not live MLS data</div>
                     </div>
                     <div style="display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; background: var(--more-bg); border-radius:var(--more-radius-md); margin-top: 2px">
-                      <home-ai size="17" state="idle" variant="line" style="color:var(--more-blue); margin-top:1px;"></home-ai>
                       <div style="font-family:var(--more-font-body); font-size:12px; line-height:1.5; color:var(--more-text);">{{ l.reason }}</div>
                     </div>
                     <div style="padding: 9px 11px; background: rgba(var(--more-blue-rgb),.06); border: 1px dashed rgba(var(--more-blue-rgb),.28); border-radius:var(--more-radius-sm); font-family:var(--more-font-body); font-size: 11px; line-height: 1.45; color: var(--more-text); display: none"><span style="font-weight:700; color:var(--more-blue);">Estimate —</span> payment figures use a 30-year fixed national average rate. Actual rates vary.</div>
@@ -848,7 +845,7 @@
 
       <!-- ===== 3. SPECIAL FINANCING ===== -->
       <div id="financing" style="border-top: 1px solid var(--more-border); opacity: 1; overflow: visible; background-color: var(--af-off-white)">
-        <div class="m-pad" style="max-width: 1800px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box">
+        <div class="m-pad" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box">
           <div class="m-col" style="display:flex; align-items:flex-end; justify-content:space-between; gap:48px;">
             <div>
               <div data-reveal="1" style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--more-blue); opacity:0; transform:translateY(14px); transition:opacity .5s cubic-bezier(.2,.6,.2,1), transform .5s cubic-bezier(.2,.6,.2,1);">Special financing</div>
@@ -889,7 +886,7 @@
 
       <!-- ===== 4. WHO IT'S FOR ===== -->
       <div id="find-an-agent" style="background:#FFFFFF; border-top: 1px solid var(--more-border)">
-        <div class="m-pad" style="max-width: 1800px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box">
+        <div class="m-pad" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box">
           <div>
             <div data-reveal="1" style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--more-blue); opacity:0; transform:translateY(14px); transition:opacity .5s cubic-bezier(.2,.6,.2,1), transform .5s cubic-bezier(.2,.6,.2,1);">Where you're starting</div>
             <h2 class="m-h2" data-reveal="1" style="font-family:var(--more-font-display); font-size:44px; line-height:1.1; letter-spacing:-1.2px; font-weight:600; color:var(--more-heading); margin:16px 0 0; max-width:700px; text-wrap:pretty; opacity:0; transform:translateY(26px); transition:opacity .6s cubic-bezier(.2,.6,.2,1) .08s, transform .6s cubic-bezier(.2,.6,.2,1) .08s;">Renting, owning, or just watching — the first question is the same.</h2>
@@ -921,7 +918,7 @@
 
       <!-- ===== MEET YOUR LOCAL TEAM ===== -->
       <div id="your-team" style="background:#FFFFFF; border-top:1px solid var(--more-border);">
-        <div class="m-grid1 m-pad" style="max-width:1800px; margin:0 auto; padding:96px 64px; box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px; align-items:center;">
+        <div class="m-grid1 m-pad" style="max-width: 1280px; margin:0 auto; padding:96px 64px; box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px; align-items:center;">
           <div data-reveal="1" class="m-tall" style="position:relative; min-height:540px; border-radius:var(--more-radius-xl); overflow:hidden; background:var(--more-border-cool) url('assets/more/team.jpg') center/cover no-repeat; box-shadow:0 12px 32px rgba(0,0,0,.18); opacity:0; transform:translateY(24px); transition:opacity .65s cubic-bezier(.2,.6,.2,1), transform .65s cubic-bezier(.2,.6,.2,1);">
             <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(var(--more-navy-rgb),.7) 100%);"></div>
             <div style="position:absolute; left:24px; right:24px; bottom:24px; display:flex; align-items:center; gap:12px; padding:16px 18px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-radius:var(--more-radius-lg);">
@@ -964,7 +961,7 @@
 
       <!-- ===== 05. COMPLIANCE, BUILT IN ===== -->
       <div class="m-clip" style="background: var(--more-bg); border-top: 1px solid var(--more-border); display: none">
-        <div class="m-grid1 m-pad" style="max-width: 1800px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 56px; align-items: start">
+        <div class="m-grid1 m-pad" style="max-width: 1280px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 56px; align-items: start">
           <div>
             <div data-reveal="1" style="display:inline-flex; align-items:center; gap:8px; padding:8px 14px; background:#FFFFFF; border:1px solid rgba(var(--more-blue-rgb),.2); border-radius:var(--more-radius-pill); opacity:0; transform:translateY(14px); transition:opacity .5s cubic-bezier(.2,.6,.2,1), transform .5s cubic-bezier(.2,.6,.2,1);">
               <span class="ms" style="font-size:17px; color:var(--more-blue);">verified_user</span>
@@ -1002,7 +999,7 @@
         </div>
       </div>
       <div style="position:relative; overflow:hidden; background:linear-gradient(100deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.6) 38%, rgba(0,0,0,.5) 70%, rgba(0,0,0,.45) 100%), url('assets/more/closer.jpg') center 35%/cover no-repeat var(--more-navy);">
-        <div class="m-grid1 m-pad" style="position: relative; max-width: 1800px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,420px); gap: 64px; align-items: center">
+        <div class="m-grid1 m-pad" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 96px 64px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,420px); gap: 64px; align-items: center">
           <div>
             <h2 class="m-h2" data-reveal="1" style="font-family:var(--more-font-display); font-size: 48px; line-height: 1.08; letter-spacing: -1.4px; font-weight: 600; color: #FFFFFF; margin: 0 0 16px; max-width: 800px; text-wrap: pretty; opacity: 0; transform: translateY(28px); transition: opacity .65s cubic-bezier(.2,.6,.2,1), transform .65s cubic-bezier(.2,.6,.2,1)">Find out what you can actually afford — in one sentence.</h2>
             <p data-reveal="1" style="font-family:var(--more-font-body); font-size: 17px; line-height: 1.65; color: rgba(255,255,255,.78); margin: 0 0 32px; max-width: 680px; text-wrap: pretty; opacity: 0; transform: translateY(22px); transition: opacity .65s cubic-bezier(.2,.6,.2,1) .1s, transform .65s cubic-bezier(.2,.6,.2,1) .1s">No account, no credit pull, no calls until you ask for one. When you're ready, a licensed agent and loan officer take it from browsing to closing.</p>
