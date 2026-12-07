@@ -326,7 +326,7 @@
   </style>
   <script src="home-ai.js" data-replace-robot=""></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..900;1,300..900&amp;display=swap">
-<link rel="stylesheet" href="more-brand.css">
+<link rel="stylesheet" href="more-brand.css?v=2026-12-07">
 </helmet>
 
 <div style="min-height:100vh; background:var(--more-bg); font-family:var(--more-font-body); color:var(--more-ink);">
@@ -663,16 +663,14 @@
       <!-- ===== 2. AI SEARCH BAR ===== -->
       <div id="how-it-works" class="m-clip m-sec2" style="position:relative; background:var(--more-bg); border-top:1px solid var(--more-border); overflow:hidden;">
         
-        <div class="m-grid1 m-pad" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 110px 64px 104px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); gap: 56px; align-items: start; padding-top: 40px; z-index: 3">
+        <div class="m-grid1 m-pad" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 110px 64px 104px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 56px; align-items: center; padding-top: 96px; z-index: 3">
 
           <div class="m-nosticky" style="position:sticky; top:112px;">
             
             
             
 
-            <div class="m-fluid" style="box-sizing:border-box; max-width:550px; padding-bottom:24px;"><div data-reveal="1" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #FFFFFF; border: 1px solid rgba(var(--more-blue-rgb),.2); border-radius:var(--more-radius-pill); opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .5s cubic-bezier(.2,.6,.2,1), transform .5s cubic-bezier(.2,.6,.2,1);">
-              <span style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--more-blue);">The AI search bar</span>
-            </div><h2 class="m-h2" data-reveal="1" style="font-family:var(--more-font-display); font-size: 40px; line-height: 1.08; letter-spacing: -1.2px; font-weight: 600; color: var(--more-heading); margin: 20px 0 14px; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .6s cubic-bezier(.2,.6,.2,1) .08s, transform .6s cubic-bezier(.2,.6,.2,1) .08s;">No filters. No dropdowns. Just say what you need.</h2><p data-reveal="1" style="font-family:var(--more-font-body); font-size: 16px; line-height: 1.65; color: var(--more-text-muted); margin: 0 0 28px; text-wrap: pretty; opacity: 0; transform: translateY(20px); transition: opacity .6s cubic-bezier(.2,.6,.2,1) .16s, transform .6s cubic-bezier(.2,.6,.2,1) .16s;">Pick a sentence and watch it get parsed into a search — payment ceiling, must-haves, neighborhood, and the financing you qualify for.</p></div>
+            <div class="m-fluid" style="box-sizing:border-box; max-width:550px; padding-bottom:24px;"><h2 class="m-h2" data-reveal="1" style="font-family:var(--more-font-display); font-size: 40px; line-height: 1.08; letter-spacing: -1.2px; font-weight: 600; color: var(--more-heading); margin: 0 0 14px; text-wrap: pretty; opacity: 0; transform: translateY(26px); transition: opacity .6s cubic-bezier(.2,.6,.2,1) .08s, transform .6s cubic-bezier(.2,.6,.2,1) .08s;">No filters. No dropdowns. Just say what you need.</h2><p data-reveal="1" style="font-family:var(--more-font-body); font-size: 16px; line-height: 1.65; color: var(--more-text-muted); margin: 0 0 28px; text-wrap: pretty; opacity: 0; transform: translateY(20px); transition: opacity .6s cubic-bezier(.2,.6,.2,1) .16s, transform .6s cubic-bezier(.2,.6,.2,1) .16s;">Pick a sentence and watch it get parsed into a search — payment ceiling, must-haves, neighborhood, and the financing you qualify for.</p></div>
             
             
 
@@ -694,10 +692,6 @@
               </sc-for>
             </div>
 
-            <div data-reveal="1" class="m-stepnote" style="margin-top:20px; display:flex; gap:12px; align-items:flex-start; padding:16px 18px; background:#FFFFFF; border:1px solid rgba(var(--more-ink-rgb),0.05); border-radius:var(--more-radius-lg); opacity:0; transform:translateY(18px); transition:opacity .55s cubic-bezier(.2,.6,.2,1) .3s, transform .55s cubic-bezier(.2,.6,.2,1) .3s;">
-              <span class="ms" style="font-size:18px; color:var(--more-text-muted);">shield_question</span>
-              <div style="font-family:var(--more-font-body); font-size:12px; line-height:1.55; color:var(--more-text-muted);">Every figure traces back to MLS data and live lender rates — never invented. If we can't verify something, we say so instead of guessing.</div>
-            </div>
             <!-- Section CTA: runs the sentence picked in the steps -->
             <div style="margin-top:24px;"><button type="button" class="m-sectioncta" onClick="{{ ctaSentence }}" style="display:inline-flex; align-items:center; gap:8px; height:48px; padding:0 24px; border:none; background:var(--more-blue); color:#FFFFFF; border-radius:var(--more-radius-pill); font-family:var(--more-font-display); font-size:var(--more-btn-size); font-weight:600; cursor:pointer; transition:background .4s, color .4s;" style-hover="background:var(--more-blue-dark);">Search With This Sentence<span class="ms" style="font-size:20px;">arrow_forward</span></button></div>
           </div>
@@ -717,41 +711,20 @@
             <div style="position:relative; background:#FFFFFF; border:1px solid var(--more-border); border-radius:var(--more-radius-xl); box-shadow:0 1px 2px rgba(0,0,0,.10); overflow:hidden;">
               <div style="height:5px; background:linear-gradient(90deg,var(--more-grad-start) 0%,var(--more-grad-end) 100%);"></div>
 
-              <div class="m-panelhead" style="position: relative; padding: 22px 30px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--more-border); height: 4px; padding-top: 20px; padding-bottom: 20px; padding-left: 24px; padding-right: 24px">
-                <div style="display:flex; gap:7px;">
-                  <div style="width:10px; height:10px; border-radius:999px; background:var(--more-gray-light);"></div>
-                  <div style="width:10px; height:10px; border-radius:999px; background:var(--more-gray-light);"></div>
-                  <div style="width:10px; height:10px; border-radius:999px; background:var(--more-gray-light);"></div>
-                </div>
+              <div class="m-panelhead" style="position:relative; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
                 <div style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--more-text-muted);">Natural language search</div>
-                <div class="m-eq" style="flex:1; display:flex; align-items:flex-end; gap:3px; height:18px; justify-content:center;">
-                  <sc-for list="{{ aiEq }}" as="b" hint-placeholder-count="9">
-                    <div style="{{ b.style }}"></div>
-                  </sc-for>
-                </div>
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <span style="font-family:var(--more-font-body); font-size:12px; font-weight:600; color:var(--more-text-muted);">Sample data · 6.75% example rate</span>
-                </div>
+                <div style="font-family:var(--more-font-body); font-size:12px; font-weight:700; color:var(--more-blue);">Sample data · 6.75% example rate</div>
               </div>
 
               <div class="m-panelbody" style="position: relative; padding: 32px 34px 36px; padding-right: 24px; padding-left: 24px; padding-top: 24px; padding-bottom: 24px">
                 <div class="m-fieldrow" style="display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 24px; background: #FFFFFF; border: 1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); box-shadow: none; padding-right: 8px; padding-left: 20px">
                   <div class="m-query" style="flex:1; min-width:0; font-family:var(--more-font-body); font-size:18px; color:var(--more-ink); white-space:nowrap; overflow:hidden;">{{ aiTyped }}<span style="{{ aiCaret }}"></span></div>
-                  <div class="m-send" style="width:46px; height:46px; flex:none; display:flex; align-items:center; justify-content:center; background:var(--more-blue); border-radius:var(--more-radius-lg);">
-                    <span class="ms" style="font-size:21px; color:#FFFFFF;">arrow_upward</span>
+                  <div class="m-send" style="width:46px; height:46px; flex:none; display:flex; align-items:center; justify-content:center; background:var(--more-blue); border-radius:999px;">
+                    <span class="ms" style="font-size:21px; color:#FFFFFF;">arrow_forward</span>
                   </div>
                 </div>
-                <div style="height:2px; margin:10px 4px 0; background:var(--more-border); border-radius:999px; overflow:hidden;"><div style="{{ aiProgress }}"></div></div>
 
-                <div class="m-hide" style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:6px;">
-                  <sc-for list="{{ aiConnectors }}" as="k" hint-placeholder-count="3">
-                    <div style="height: 20px; display: flex; justify-content: center">
-                      <div style="{{ k.style }}"></div>
-                    </div>
-                  </sc-for>
-                </div>
-
-                <div class="m-grid1" style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
+                <div class="m-grid1" style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px;">
                   <sc-for list="{{ aiChips }}" as="c" hint-placeholder-count="3">
                     <div style="{{ c.style }}">
                       <div style="display:flex; align-items:center; gap:9px;">
@@ -779,65 +752,27 @@
                   <div style="font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted);">{{ aiResultNote }}</div>
                 </div>
 
-                <div class="m-dots" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:22px;">
-                  <sc-for list="{{ aiDots }}" as="d" hint-placeholder-count="3">
-                    <div style="{{ d.style }}"></div>
+                <div class="m-carousel" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px;">
+                  <sc-for list="{{ aiListings }}" as="l" hint-placeholder-count="3">
+                    <div style="{{ l.cardStyle }}">
+                      <div style="{{ l.photoStyle }}"></div>
+                      <div style="padding:10px 12px 12px; display:flex; flex-direction:column; gap:4px;">
+                        <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
+                          <span style="font-family:var(--more-font-display); font-size:15px; font-weight:600; color:var(--more-heading);">{{ l.price }}</span>
+                          <span style="font-family:var(--more-font-body); font-size:12px; font-weight:700; color:var(--more-blue);">{{ l.pay }}/mo</span>
+                        </div>
+                        <div style="font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted);">{{ l.specsDot }}</div>
+                        <div style="font-family:var(--more-font-body); font-size:12px; font-weight:600; color:var(--more-blue); margin-top:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ l.tag }}</div>
+                      </div>
+                    </div>
                   </sc-for>
                 </div>
-
-                <div class="m-row2" style="display:flex; align-items:center; gap:10px; margin:30px 0 0;">
-                  <span class="ms" style="font-size:18px; color:var(--more-text-muted);">info</span>
-                  <div style="font-family:var(--more-font-body); font-size:13px; line-height:1.5; color:var(--more-text-muted);">Sample homes shown to illustrate how our search works. Live MLS listings, with full broker attribution, appear once you start a search.</div>
-                </div>
-                <div class="m-row2" style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:22px 0 16px; padding-top:26px; border-top:1px solid var(--more-border);">
-                  <div>
-                    <div style="font-family:var(--more-font-display); font-size:20px; font-weight:600; letter-spacing:-0.4px; color:var(--more-heading);">{{ aiListTitle }}</div>
-                    <div style="font-family:var(--more-font-body); font-size:13px; color:var(--more-text-muted); margin-top:3px;">{{ aiListSub }}</div>
-                  </div>
-                  <div style="display:flex; align-items:center; gap:7px; flex:none; padding:8px 14px; background:rgba(var(--more-blue-rgb),.12); border:1px solid rgba(var(--more-blue-rgb),.3); border-radius:var(--more-radius-pill); font-family:var(--more-font-body); font-size:12px; font-weight:700; color:var(--more-blue);">
-                    Re-ranked live
-                  </div>
-                </div>
-
-                <div class="m-carousel" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(236px,1fr)); gap:16px;">
-              <sc-for list="{{ aiListings }}" as="l" hint-placeholder-count="3">
-                <div style="{{ l.cardStyle }}">
-                  <div style="{{ l.photoStyle }}">
-                    <div style="position:absolute; top:12px; left:12px; height:26px; padding:0 11px; display:flex; align-items:center; background:rgba(var(--more-navy-rgb),.78); backdrop-filter:blur(12px); border-radius:var(--more-radius-sm); font-family:var(--more-font-body); font-size:12px; font-weight:700; color:#FFFFFF;">{{ l.photos }} photos</div>
-                    <div style="position:absolute; top:10px; right:10px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.9); border-radius:999px;">
-                      <span class="ms" style="font-size:19px; color:var(--more-ink);">favorite_border</span>
-                    </div>
-                    </div><div style="padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px;">
-                    <div style="display:flex; align-items:baseline; gap:10px;">
-                      <div style="font-family:var(--more-font-display); font-size:22px; font-weight:600; letter-spacing:-0.6px; color:var(--more-heading);">{{ l.price }}</div>
-                      <div style="font-family:var(--more-font-display); font-size:15px; font-weight:600; color:var(--more-blue);">{{ l.pay }}/mo</div>
-                    </div>
-                    <div style="display:flex; gap:8px;">
-                      <div style="{{ l.pillStyle }}">{{ l.pill }}</div>
-                    </div>
-                    <div style="font-family:var(--more-font-body); font-size:13px; font-weight:700; color:var(--more-ink);">{{ l.specs }} <span style="color:var(--more-success-dark);">For Sale</span></div>
-                    <div style="font-family:var(--more-font-body); font-size:13px; color:var(--more-text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ l.address }}</div>
-                    <div style="display:flex; flex-direction:column; gap:1px; font-family:var(--more-font-body); font-size:13px; line-height:1.45; color:var(--more-text);">
-                      
-                      <div style="color:var(--more-text-muted);">Example listing · not live MLS data</div>
-                    </div>
-                    <div style="display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; background: var(--more-bg); border-radius:var(--more-radius-md); margin-top: 2px">
-                      <div style="font-family:var(--more-font-body); font-size:12px; line-height:1.5; color:var(--more-text);">{{ l.reason }}</div>
-                    </div>
-                    <div style="padding: 9px 11px; background: rgba(var(--more-blue-rgb),.06); border: 1px dashed rgba(var(--more-blue-rgb),.28); border-radius:var(--more-radius-sm); font-family:var(--more-font-body); font-size: 11px; line-height: 1.45; color: var(--more-text); display: none"><span style="font-weight:700; color:var(--more-blue);">Estimate —</span> payment figures use a 30-year fixed national average rate. Actual rates vary.</div>
-                  </div>
-                  
-                </div>
-              </sc-for>
-                </div>
+                <div style="margin-top:16px; font-family:var(--more-font-body); font-size:12px; line-height:1.5; color:var(--more-text-muted);">Sample homes shown to illustrate how our search works. Live MLS listings, with full broker attribution, appear once you start a search. Payments at 6.75% · 30-year fixed · 10% down.</div>
               </div>
-
-              <div class="m-row2 m-panelbody" style="position:relative; padding:16px 34px; background:var(--more-bg); border-top:1px solid var(--more-border); display:flex; align-items:center; justify-content:space-between; gap:14px;">
-                <div style="font-family:var(--more-font-body); font-size:12px; font-weight:600; color:var(--more-text-muted);">{{ aiSourceNote }} · IDX data courtesy of {{ mlsName }} · last refreshed {{ lastRefreshed }} · we never edit listing content</div>
-                <div style="display:flex; align-items:center; gap:8px; font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--more-blue);">
-                  <span class="ms" style="font-size:16px;">bolt</span>{{ aiSourceTag }}
-                </div>
-              </div>
+            </div>
+            <div data-reveal="1" class="m-stepnote" style="margin-top:20px; display:flex; gap:12px; align-items:flex-start; padding:16px 18px; background:#FFFFFF; border:1px solid rgba(var(--more-ink-rgb),0.05); border-radius:var(--more-radius-lg); opacity:0; transform:translateY(18px); transition:opacity .55s cubic-bezier(.2,.6,.2,1) .3s, transform .55s cubic-bezier(.2,.6,.2,1) .3s;">
+              <span class="ms" style="font-size:18px; color:var(--more-text-muted);">shield_question</span>
+              <div style="font-family:var(--more-font-body); font-size:12px; line-height:1.55; color:var(--more-text-muted);">Every figure traces back to MLS data and live lender rates — never invented. If we can't verify something, we say so instead of guessing.</div>
             </div>
           </div>
         </div>
@@ -922,7 +857,6 @@
           <div data-reveal="1" class="m-tall" style="position:relative; min-height:540px; border-radius:var(--more-radius-xl); overflow:hidden; background:var(--more-border-cool) url('assets/more/team.jpg') center/cover no-repeat; box-shadow:0 12px 32px rgba(0,0,0,.18); opacity:0; transform:translateY(24px); transition:opacity .65s cubic-bezier(.2,.6,.2,1), transform .65s cubic-bezier(.2,.6,.2,1);">
             <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(var(--more-navy-rgb),.7) 100%);"></div>
             <div style="position:absolute; left:24px; right:24px; bottom:24px; display:flex; align-items:center; gap:12px; padding:16px 18px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-radius:var(--more-radius-lg);">
-              <home-ai size="26" state="idle" variant="line" style="color:var(--more-blue);"></home-ai>
               <div style="font-family:var(--more-font-body); font-size:14px; line-height:1.5; color:var(--more-ink);"><b>Our A.I. makes the introduction</b> — only when you say you're ready. Until then, it's just you and the homes.</div>
             </div>
           </div>
@@ -4558,9 +4492,10 @@ class Component extends DCLogic {
           brokerLic: brokerInfo(l.attribution).lic, mlsId: mlsIdOf(l.attribution), mlsName: this.mls(),
           status: STATUS[l.id] || 'Active',
           statusDot: 'width:8px; height:8px; border-radius:999px; background:' + (STATUS_COLOR[STATUS[l.id]] || 'var(--more-success)') + ';',
-          photoStyle:'position:relative; height:172px; background:var(--more-border-cool) url(' + PHOTOS[id] + ') center/cover no-repeat;',
+          photoStyle:'height:96px; background:var(--more-border-cool) url(' + PHOTOS[id] + ') center/cover no-repeat;',
+          specsDot: specsSq(l.specs, this.props.showOnlyRangeLivingSquare ?? false).split(' · ').slice(0, 3).join(' · '), tag: l.why[0].split(' — ')[0].replace(/ in [A-Z][A-Za-z ]+$/, ' nearby'),
           pill, pillStyle:'padding:4px 10px; border-radius:var(--more-radius-pill); font-family:var(--more-font-body); font-size:11px; font-weight:700; background:' + (i === 0 ? 'var(--more-blue)' : 'rgba(var(--more-blue-rgb),.1)') + '; color:' + (i === 0 ? '#FFFFFF' : 'var(--more-blue-dark)') + ';',
-          cardStyle:'background:#FFFFFF; border:1px solid var(--more-border); border-radius:var(--more-radius-lg); box-shadow:0 1px 2px rgba(0,0,0,.10); overflow:hidden; animation:listIn' + (s.aiI % 2 ? 'A' : 'B') + ' .55s cubic-bezier(.2,.6,.2,1) ' + (i * 0.5).toFixed(2) + 's both;' };
+          cardStyle:'background:#FFFFFF; border:1px solid var(--more-border); border-radius:var(--more-radius-md); overflow:hidden; animation:listIn' + (s.aiI % 2 ? 'A' : 'B') + ' .55s cubic-bezier(.2,.6,.2,1) ' + (i * 0.5).toFixed(2) + 's both;' };
       }),
       programs: PROGRAMS.map((p, i) => ({ ...p,
         cardStyle: rv(i % 3, 26, 'position:relative; overflow:hidden; padding:30px 20px 20px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-xl); display:flex; flex-direction:column; gap:8px;') })),

@@ -20,6 +20,8 @@
   --more-blue:            #105FA8;  /* Blue — call to action: links, buttons */
   --more-blue-rgb:        16, 95, 168;
   --more-blue-dark:       #003A70;  /* BlueDark — corporate blue, hover */
+  --more-aibar:           #344E98;  /* AI search bar border + glow, matched to the home search bar */
+  --more-aibar-rgb:       52, 78, 152;
   --more-blue-dark-rgb:   0, 58, 112;
   --more-blue-active:     #002B53;  /* toolkit :active */
   --more-teal:            #03746E;  /* TealDark — accent, H3/H5 color */
@@ -182,13 +184,16 @@ a:hover { color: var(--more-blue-dark); }
   border-bottom: 1px solid var(--more-border);
   box-shadow: 0 10px 16px 3px hsla(0,0%,62%,.06), 0 6px 6px -2px hsla(0,0%,62%,.21) !important;
 }
-.m-stickybar .m-field {
-  background: #FFFFFF !important;
-  border: 1px solid var(--more-gray-light) !important;
-  border-radius: var(--more-radius-pill) !important;
-  box-shadow: none !important;
+/* AI search bar: same look as the search bar in home search (pill, light gray fill,
+   indigo border, soft indigo glow). Used by the hero, sticky bar and AI section console. */
+.m-herofield, .m-stickybar .m-field, .m-fieldrow {
+  background: var(--more-bg) !important;
+  border: 1px solid var(--more-aibar) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 14px rgba(var(--more-aibar-rgb), .35) !important;
 }
-.m-stickybar .m-field:focus-within { border-color: var(--more-ink) !important; }
+.m-herofield:focus-within, .m-stickybar .m-field:focus-within { box-shadow: 0 0 18px rgba(var(--more-aibar-rgb), .5) !important; }
+.m-herofield .m-startbtn, .m-stickybar .m-startbtn { border-radius: 999px !important; }
 .m-stickybar input { color: var(--more-ink) !important; }
 .m-stickybar input::placeholder { color: var(--more-text-muted) !important; opacity: 1 !important; }
 .m-stickybar home-ai { color: var(--more-blue) !important; }
