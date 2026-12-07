@@ -176,6 +176,19 @@ a:hover { color: var(--more-blue-dark); }
 @media (min-width: 1301px) {
   .more-header .m-navlinks > span, .more-header .m-navlinks > a { font-size: 18px !important; }
 }
+/* Apply Now: outline button, blue stroke and text [MOO header] */
+.more-header .m-navlinks > a.m-applybtn {
+  height: 44px; margin-left: 16px; padding: 0 22px; box-sizing: border-box;
+  display: flex; align-items: center;
+  border: 1px solid var(--more-blue); border-radius: var(--more-radius-sm);
+  background: #FFFFFF; color: var(--more-blue) !important;
+  font-family: var(--more-font-display); font-size: var(--more-btn-size) !important; font-weight: 600 !important;
+  text-decoration: none; white-space: nowrap;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.more-header .m-navlinks > a.m-applybtn:hover { background: #F0F0F0; border-color: var(--more-blue-dark); color: var(--more-blue-dark) !important; }
+.more-header .m-navlinks > span { white-space: nowrap; }
+.more-header .m-navlinks > span .ms { color: var(--more-text-muted); }
 
 /* ---- Sticky bar: lowest nav level stays sticky, white [DS] --------------- */
 .m-stickybar {
