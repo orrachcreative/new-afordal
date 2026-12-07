@@ -20,6 +20,8 @@
   --more-blue:            #105FA8;  /* Blue — call to action: links, buttons */
   --more-blue-rgb:        16, 95, 168;
   --more-blue-dark:       #003A70;  /* BlueDark — corporate blue, hover */
+  --more-aibar:           #344E98;  /* AI search bar border + glow, matched to the home search bar */
+  --more-aibar-rgb:       52, 78, 152;
   --more-blue-dark-rgb:   0, 58, 112;
   --more-blue-active:     #002B53;  /* toolkit :active */
   --more-teal:            #03746E;  /* TealDark — accent, H3/H5 color */
@@ -151,7 +153,15 @@ a:hover { color: var(--more-blue-dark); }
   color: var(--more-text-muted) !important;
   font-size: 16px !important; font-weight: 600 !important;
 }
-.more-header .m-navlinks > span:hover { color: var(--more-blue-dark) !important; }
+/* Nav items run the full header height; hover fills GrayLighter with BlueDark text [DS Global Header] */
+.more-header .m-navlinks { align-self: stretch; gap: 0 !important; }
+.more-header .m-navlinks > span {
+  display: flex; align-items: center; align-self: stretch;
+  padding: 0 18px !important; border-bottom: 0 !important;
+  transition: background .2s, color .2s !important;
+}
+.more-header .m-navlinks > span:hover { background: var(--more-border); color: var(--more-blue-dark) !important; }
+.more-header .m-navlinks > div { margin-left: 16px; }
 .more-header .m-navlinks > a { color: var(--more-blue) !important; font-size: 16px !important; font-weight: 600 !important; }
 .more-header .m-navlinks > a:hover { color: var(--more-blue-dark) !important; }
 /* Sign In: outline button */
@@ -166,6 +176,19 @@ a:hover { color: var(--more-blue-dark); }
 @media (min-width: 1301px) {
   .more-header .m-navlinks > span, .more-header .m-navlinks > a { font-size: 18px !important; }
 }
+/* Apply Now: outline button, blue stroke and text [MOO header] */
+.more-header .m-navlinks > a.m-applybtn {
+  height: 44px; margin-left: 16px; padding: 0 22px; box-sizing: border-box;
+  display: flex; align-items: center;
+  border: 1px solid var(--more-blue); border-radius: var(--more-radius-sm);
+  background: #FFFFFF; color: var(--more-blue) !important;
+  font-family: var(--more-font-display); font-size: var(--more-btn-size) !important; font-weight: 600 !important;
+  text-decoration: none; white-space: nowrap;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.more-header .m-navlinks > a.m-applybtn:hover { background: #F0F0F0; border-color: var(--more-blue-dark); color: var(--more-blue-dark) !important; }
+.more-header .m-navlinks > span { white-space: nowrap; }
+.more-header .m-navlinks > span .ms { color: var(--more-text-muted); }
 
 /* ---- Sticky bar: lowest nav level stays sticky, white [DS] --------------- */
 .m-stickybar {
@@ -174,13 +197,16 @@ a:hover { color: var(--more-blue-dark); }
   border-bottom: 1px solid var(--more-border);
   box-shadow: 0 10px 16px 3px hsla(0,0%,62%,.06), 0 6px 6px -2px hsla(0,0%,62%,.21) !important;
 }
-.m-stickybar .m-field {
-  background: #FFFFFF !important;
-  border: 1px solid var(--more-gray-light) !important;
-  border-radius: var(--more-radius-pill) !important;
-  box-shadow: none !important;
+/* AI search bar: same look as the search bar in home search (pill, light gray fill,
+   indigo border, soft indigo glow). Used by the hero, sticky bar and AI section console. */
+.m-herofield, .m-stickybar .m-field, .m-fieldrow {
+  background: var(--more-bg) !important;
+  border: 1px solid var(--more-aibar) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 14px rgba(var(--more-aibar-rgb), .35) !important;
 }
-.m-stickybar .m-field:focus-within { border-color: var(--more-ink) !important; }
+.m-herofield:focus-within, .m-stickybar .m-field:focus-within { box-shadow: 0 0 18px rgba(var(--more-aibar-rgb), .5) !important; }
+.m-herofield .m-startbtn, .m-stickybar .m-startbtn { border-radius: 999px !important; }
 .m-stickybar input { color: var(--more-ink) !important; }
 .m-stickybar input::placeholder { color: var(--more-text-muted) !important; opacity: 1 !important; }
 .m-stickybar home-ai { color: var(--more-blue) !important; }
@@ -214,11 +240,18 @@ a:hover { color: var(--more-blue-dark); }
   border-top: 1px solid var(--more-border) !important;
 }
 .more-footer div { color: var(--more-text) !important; }
-.more-footer .m-footpad > div:last-child { font-size: 15px !important; line-height: 21px !important; }
+.more-footer .m-footpad > div:last-child { font-size: 12px !important; line-height: 18px !important; }
+.more-footer .more-legal a { font-size: 15px !important; line-height: 22px !important; }
 
 /* ---- Hero type [MO home hero 48/52 Bold; DS mobile H1 32/40] ------------- */
 @media (max-width: 766px) {
   .m-h1 { font-size: 32px !important; line-height: 40px !important; letter-spacing: normal !important; }
+}
+
+/* ---- Section H2 [DS 32/40 desktop, 24/32 below 767px; semibold] ---------- */
+.m-h2 { font-size: 32px !important; line-height: 40px !important; letter-spacing: normal !important; }
+@media (max-width: 766px) {
+  .m-h2 { font-size: 24px !important; line-height: 32px !important; }
 }
 
 /* ---- Composer glow: quiet blue, toolkit teal at the peak ----------------- */
@@ -229,4 +262,9 @@ a:hover { color: var(--more-blue-dark); }
 @keyframes micRing {
   0%   { box-shadow: 0 0 0 0 rgba(16,95,168,.34); }
   100% { box-shadow: 0 0 0 12px rgba(16,95,168,0); }
+}
+
+/* ---- Section CTAs: primary button, full width on phones [DS Buttons] ------ */
+@media (max-width: 766px) {
+  .m-sectioncta { width: 100%; max-width: 500px; justify-content: center; }
 }

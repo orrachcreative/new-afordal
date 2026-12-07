@@ -178,8 +178,8 @@ heights and margins sit on a **4px baseline grid**.
 | **Card headline** [MO] | — | 20 / 27 | 600 | #444 | 12 |
 | **Field label** | 16 / 24 | 16 / 24 | 600 | #5D5D5D | 4 → 6 |
 | **Helper / error** | 14 / 18 | 14 / 18 | 400 | #5D5D5D / #C12506 | — |
-| **Footer legal** [MO] | — | 15 / 21 | 400 | #444 | — |
-| **Footer links** [MO] | — | 17 / 24 | 400 | Blue | — |
+| **Footer legal** [MO] | — | 12 / 18 | 400 | #444 | — |
+| **Footer links** [MO] | — | 15 / 22 | 400 | Blue | — |
 | **Caption under CTA** [MM] | — | 14 / 20 *italic* | 400 | White (on photo) | — |
 | **Site name** [DS SiteNav] | 18 / 20 | 24 → **28** | **300** | BlueDark/Blue | — |
 | **Top nav item** [DS/MM] | — | 16 (981+), **18** (1301+) | 600 | #444 / #5D5D5D | — |
@@ -567,7 +567,7 @@ Gotchas when converting:
 - Hero: photo with neutral scrim, H1 48/52 Bold white, white search composer.
 - `.m-stickybar`: white sticky bar, 6px input with `#BABABA` border, outline chips.
 - `.more-drawer`: white mobile menu.
-- `.more-footer`: `#F7F7F7` band, primary logo, 15/21 legal text, NMLS ID.
+- `.more-footer`: `#F7F7F7` band, primary logo, 12/18 legal text, 15/22 links, NMLS ID.
 - Loader: `moo-lion-reversed.svg` on dark.
 
 ### Audit log — MORE Consumer Landing Page (Dec 2026)
