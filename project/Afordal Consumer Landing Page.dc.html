@@ -214,8 +214,8 @@
     .m-stickybar { top:auto !important; bottom:0 !important; box-shadow:0 -6px 16px rgba(0,0,0,.25) !important; }
     .m-stickybar .m-progress { order:-1 !important; }
     .m-footpad { padding-bottom:104px !important; }
-    .m-stickyrow .m-field { flex:1 1 auto !important; width:auto !important; min-width:0 !important; height:44px !important; }
-    .m-stickyrow .m-startbtn { width:auto !important; flex:none !important; height:44px !important; padding:0 14px !important; box-sizing:border-box !important; justify-content:center !important; }
+    .m-stickyrow .m-field { flex:1 1 auto !important; width:auto !important; min-width:0 !important; height:44px !important; padding-right:4px !important; }
+    .m-stickyrow .m-startbtn { width:36px !important; flex:none !important; height:36px !important; padding:0 !important; box-sizing:border-box !important; justify-content:center !important; }
     .m-startlabel { display:none !important; }
     .m-startbtn { flex:none !important; }
     .m-herofield { flex:1 1 auto !important; min-width:0 !important; }
@@ -684,9 +684,9 @@
                   </sc-for>
                 </div>
 
-                <div class="m-aflist" tabindex="0" aria-label="Sample homes that fit your payment" style="margin-top:22px; display:flex; flex-direction:column; gap:10px; max-height:312px; overflow-y:auto; overscroll-behavior:contain; padding:0 4px 2px 0;">
+                <div class="m-aflist" role="radiogroup" tabindex="0" aria-label="Sample homes that fit your payment. Select one to see its financing." style="margin-top:22px; display:flex; flex-direction:column; gap:10px; max-height:312px; overflow-y:auto; overscroll-behavior:contain; padding:0 4px 2px 0;">
                   <sc-for list="{{ afHomes }}" as="h" hint-placeholder-count="0">
-                    <div style="{{ h.rowStyle }}">
+                    <div role="radio" tabindex="0" aria-checked="{{ h.on }}" onClick="{{ h.pick }}" onKeyDown="{{ h.key }}" style="{{ h.rowStyle }}">
                       <div style="position:relative; overflow:hidden; width:52px; height:44px; flex:none; border-radius:8px; background:linear-gradient(140deg,var(--af-blue-ice),var(--af-off-white)); display:flex; align-items:center; justify-content:center;">
                         <span class="ms" aria-hidden="true" style="font-size:19px; color:rgba(7,68,140,.32);">home</span><div style="position:absolute; inset:0; background:center/cover no-repeat; background-image:{{ h.bg }};"></div>
                       </div>
@@ -705,6 +705,12 @@
                   <div style="padding:18px 16px; background:var(--af-off-white); border-radius:12px; font-family:'Nunito Sans'; font-size:13px; line-height:1.5; color:var(--af-gray-2); text-align:center;">{{ afNoneText }}</div>
                 </sc-if>
                 <div style="margin-top:16px; font-family:'Nunito Sans'; font-size:12px; color:var(--af-gray-2); text-align:center;">{{ afCount }}</div>
+                <sc-if value="{{ afSelNone }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top:6px; display:flex; align-items:center; justify-content:center; gap:6px; font-family:'Nunito Sans'; font-size:12px; font-weight:700; color:var(--af-brand-1);"><span class="ms" aria-hidden="true" style="font-size:16px;">touch_app</span>Select a home to see its financing options below.</div>
+                </sc-if>
+                <sc-if value="{{ afSelOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:6px; display:flex; justify-content:center;"><button type="button" onClick="{{ afSeeFin }}" style="display:inline-flex; align-items:center; gap:6px; max-width:100%; height:32px; padding:0 10px; border:none; background:none; cursor:pointer; font-family:'Nunito Sans'; font-size:13px; font-weight:700; color:var(--af-brand-1);"><span style="min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">See Financing for {{ afSelName }}</span><span class="ms" aria-hidden="true" style="font-size:18px;">arrow_downward</span></button></div>
+                </sc-if>
                 <div style="margin-top:4px; font-family:'Nunito Sans'; font-size:11px; color:var(--af-gray-3); text-align:center;">Payments include principal &amp; interest, taxes, insurance, HOA, and mortgage insurance.</div>
               </div>
             </div>
@@ -910,14 +916,17 @@
               <div style="margin-top:28px;"><button type="button" class="m-sectioncta" onClick="{{ ctaFinancing }}" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; height:52px; padding:0 24px; border:none; background:var(--af-brand-1); color:var(--af-white); border-radius:14px; font-family:'Poppins'; font-size:15px; font-weight:600; white-space:nowrap; cursor:pointer; transition:background .3s;" style-hover="background:var(--af-navy-plus);">See Homes I Qualify For<span class="ms" aria-hidden="true" style="font-size:20px;">arrow_forward</span></button></div>
             </div>
             <div class="m-fluid" data-reveal="1" style="position:relative; overflow:hidden; flex:none; width:340px; min-height:230px; border-radius:20px; display:flex; flex-direction:column; justify-content:flex-end; padding:22px 24px; box-sizing:border-box; background:linear-gradient(180deg, rgba(22,31,64,0) 25%, rgba(22,31,64,.88) 100%), url('https://media.istockphoto.com/id/1798297610/photo/happy-young-family-showing-keys-of-their-new-home.jpg') center 30%/cover no-repeat var(--af-navy-plus-plus); box-shadow:0 6px 16px rgba(0,0,0,.16); opacity:0.7; transform:translateY(22px) scale(.97); transition:opacity .6s cubic-bezier(.2,.6,.2,1) .24s, transform .6s cubic-bezier(.2,.6,.2,1) .24s;">
-              <div style="font-family:'Poppins'; font-size:34px; font-weight:600; letter-spacing:-1px; color:var(--af-white);">$0 down</div>
-              <div style="font-family:'Nunito Sans'; font-size:14px; line-height:1.5; color:rgba(255,255,255,.88); margin-top:4px;">is realistic on more homes near you than most buyers are ever told.</div>
+              <div aria-hidden="true" style="{{ finPhotoStyle }}"></div>
+              <div style="position:relative; font-family:'Poppins'; font-size:34px; font-weight:600; letter-spacing:-1px; color:var(--af-white);">{{ zeroDownBig }}</div>
+              <div style="position:relative; font-family:'Nunito Sans'; font-size:14px; line-height:1.5; color:rgba(255,255,255,.88); margin-top:4px;">{{ zeroDownSub }}</div>
             </div>
           </div>
 
           <div class="m-grid1" style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px;">
             <sc-for list="{{ programs }}" as="p" hint-placeholder-count="6">
               <div data-reveal="1" style="{{ p.cardStyle }}" style-hover="box-shadow:0 6px 16px rgba(0,0,0,.16);">
+                <div aria-hidden="true" style="{{ p.ringStyle }}"></div>
+                <div style="{{ p.badgeStyle }}"><span class="ms" aria-hidden="true" style="font-size:14px;">{{ p.badgeIcon }}</span>{{ p.badge }}</div>
                 <div style="display:flex; align-items:center; justify-content:space-between;">
                   <div style="width:44px; height:44px; border-radius:12px; background:rgba(0,99,233,0.06); display:flex; align-items:center; justify-content:center;">
                     <span class="ms" aria-hidden="true" style="font-size:22px; color:var(--af-brand-1);">{{ p.icon }}</span>
@@ -926,6 +935,15 @@
                 </div>
                 <div style="font-family:'Poppins'; font-size:19px; font-weight:600; letter-spacing:-0.3px; color:var(--af-navy-plus-plus);">{{ p.name }}</div>
                 <div style="font-family:'Nunito Sans'; font-size:14px; line-height:1.55; color:var(--af-gray-2);">{{ p.sub }}</div>
+                <sc-if value="{{ p.homeOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:auto; padding-top:14px; border-top:1px solid var(--af-gray-4);">
+                    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px;">
+                      <div style="font-family:'Poppins'; font-size:18px; font-weight:600; color:var(--af-navy-plus-plus);">{{ p.homeTop }}</div>
+                      <div style="{{ p.homeDeltaStyle }}">{{ p.homeDelta }}</div>
+                    </div>
+                    <div style="font-family:'Nunito Sans'; font-size:12px; color:var(--af-gray-2); margin-top:4px;">{{ p.homeNote }}</div>
+                  </div>
+                </sc-if>
               </div>
             </sc-for>
           </div>
@@ -3201,8 +3219,54 @@ const AF_HOMES = [
   { id:'l5', program:'Conventional · 10% down', tags:['beds'] },
   { id:'l6', program:'FHA approved condo', tags:[] },
   { id:'l7', program:'VA eligible · 0% down', tags:['va','beds'] },
-  { id:'l8', program:'Conventional · 20% down', tags:['beds'] }
+  { id:'l8', program:'Conventional · 20% down', tags:['beds'] },
+  // Card-only sample homes (not in LISTINGS, so search, maps and markets are unaffected).
+  { id:'s9',  address:'2918 Lomax St',          price:295000, pay:2360, photo:U('1572120360610-d971b9d7767c'), program:'VA eligible · 0% down',    tags:['va','beds'] },
+  { id:'s10', address:'7745 Normandy Blvd',     price:284900, pay:2290, photo:U('1480074568708-e7b720bb3f09'), program:'USDA · $0 down',           tags:['usda','beds'] },
+  { id:'s11', address:'15410 Pinehurst Dr',     price:299000, pay:2420, photo:U('1574259392081-dbe3c19cd15e'), program:'USDA · $0 down · 2 bd',    tags:['usda'] },
+  { id:'s12', address:'4120 Herschel St',       price:349000, pay:2540, photo:U('1618179452798-125f6706ba56'), program:'Assumable FHA · 3.5%',     tags:['assumable','beds'] },
+  { id:'s13', address:'1655 Talbot Ave',        price:365000, pay:2610, photo:U('1449844908441-8829872d2607'), program:'Assumable VA · 3.875%',    tags:['assumable','va','beds'] },
+  { id:'s14', address:'3348 Hendricks Ave #3',  price:279000, pay:2330, photo:U('1590354893781-90ed27ce7ce9'), program:'Conventional · 5% down · 2 bd', tags:[], noFha:true },
+  { id:'s15', address:'5527 Baymeadows Rd',     price:315000, pay:2690, photo:U('1722020287826-130aac89df7b'), program:'FHA · 3.5% down',          tags:['beds'] },
+  { id:'s16', address:'9017 Old Kings Rd',      price:352500, pay:2850, photo:U('1492889971304-ac16ab4a4a5a'), program:'Conventional · 10% down',  tags:['beds'] },
+  { id:'s17', address:'12871 Atlantic Blvd',    price:369900, pay:2960, photo:U('1568605114967-8130f3a36994'), program:'VA eligible · 0% down',    tags:['va','beds'] },
+  { id:'s18', address:'6203 Ricker Rd',         price:338000, pay:2720, photo:U('1600585154340-be6161a56a0c'), program:'USDA · $0 down',           tags:['usda','beds'] },
+  { id:'s19', address:'2207 Ortega Blvd',       price:449000, pay:3280, photo:U('1564013799919-ab600027ffc6'), program:'Conventional · 20% down',  tags:['beds'] },
+  { id:'s20', address:'10432 San Jose Blvd',    price:425000, pay:3450, photo:U('1512917774080-9991f1c4c750'), program:'Conventional · 10% down',  tags:['beds'] }
 ];
+// Fill the LISTINGS-backed sample homes so every entry reads the same way.
+AF_HOMES.forEach(h => { const l = LISTINGS[h.id]; if (l) Object.assign(h, { address:l.address.split(',')[0], price:l.price, pay:l.pay, photo:PHOTOS[h.id] }); });
+// Financing math for a selected sample home (illustrative estimates, not a quote).
+// Each home's listed payment = its listed loan + everything else (taxes, insurance, HOA).
+// Other programs swap the loan part and keep the rest, so the listed program always
+// matches the payment shown in Search by payment.
+const AF_PI = (loan, rate, n) => { const r = rate / 1200; return loan * r / (1 - Math.pow(1 + r, -(n || 360))); };
+const AF_LOAN = (h, kind) => {
+  const P = h.price;
+  if (kind === 'va') return AF_PI(P * 1.0215, 6.25);
+  if (kind === 'usda') return AF_PI(P * 1.01, 6.5) + P * 1.01 * 0.0035 / 12;
+  if (kind === 'fha') { const L = P * 0.965 * 1.0175; return AF_PI(L, 6.5) + L * 0.0055 / 12; }
+  if (kind === 'assume') return AF_PI(P * 0.7, h.assumeRate, 324) + AF_PI(P * 0.3, 7.5);
+  if (kind === 'buydown') { const L = P * 0.9; return AF_PI(L, 4.75) + L * 0.005 / 12; }
+  const d = kind === 'conv' ? h.down : 0.1, L = P * (1 - d);
+  return AF_PI(L, 6.75) + (d < 0.2 ? L * 0.005 / 12 : 0);
+};
+AF_HOMES.forEach(h => {
+  const a = h.program.match(/Assumable \w+ · ([\d.]+)%/), c = h.program.match(/Conventional · (\d+)% down/);
+  h.loan = a ? 'assume' : c ? 'conv' : /^VA/.test(h.program) ? 'va' : /^USDA/.test(h.program) ? 'usda' : 'fha';
+  if (a) h.assumeRate = parseFloat(a[1]);
+  h.down = c ? parseInt(c[1], 10) / 100 : 0.1;
+  h.other = h.pay - AF_LOAN(h, h.loan);
+});
+const AF_FIN = {
+  'VA loan':          { ok: h => h.tags.includes('va'),   kind:'va',      phrase: () => 'a VA loan' },
+  'USDA rural':       { ok: h => h.tags.includes('usda'), kind:'usda',    phrase: () => 'a USDA loan' },
+  'FHA':              { ok: h => !h.noFha,                kind:'fha',     phrase: () => 'an FHA loan' },
+  'Assumable notes':  { ok: h => h.loan === 'assume',     kind:'assume',  phrase: h => 'the assumable ' + h.assumeRate + '% note' },
+  'First-time buyer': { ok: h => !h.noFha && h.price <= 350000, kind:'fha', phrase: () => 'first-time buyer assistance' },
+  'Rate buydowns':    { ok: () => true,                   kind:'buydown', phrase: () => 'a 2-1 rate buydown' }
+};
+const AF_FIN_PAY = (h, kind) => kind === 'assume' ? h.pay : Math.round((AF_LOAN(h, kind) + h.other) / 10) * 10;
 const AF_FILTERS = [
   { key:'all', icon:'apps', label:'All homes' },
   { key:'va', icon:'military_tech', label:'VA · 0% down' }, { key:'usda', icon:'agriculture', label:'USDA eligible' },
@@ -3243,7 +3307,7 @@ class Component extends DCLogic {
     facts:{ rent:null, savings:null, area:null, wants:[], value:null },
     pq:{ open:false, step:0, income:null, credit:null, timeline:null, done:false, connected:false },
     tour:null,
-    stuck:false, scrollPct:0, afT:0, afTarget:2250, afTab:'all', aiI:0, aiLen:0, aiMode:'type', aiPinned:false,
+    stuck:false, scrollPct:0, afT:0, afTarget:2250, afTab:'all', afSel:null, aiI:0, aiLen:0, aiMode:'type', aiPinned:false,
     hpI:0, hpLen:0, hpMode:'type', hpHold:0, heroFocus:false,
     searchView:'grid', searchCat:'all', mapSel:null, mapSelFromPin:false, listening:false,
     role:null, signInOpen:false, signInStep:0, signInMode:'signin', signUpName:'', signInEmail:'', signInPw:'', signInLic:'',
@@ -4532,6 +4596,40 @@ class Component extends DCLogic {
     const s = this.state, t = s.afT;
     const rv = (i, dy, extra) => (extra || '') + ' opacity:0; transform:translateY(' + dy + 'px) scale(.985); transition:opacity .6s cubic-bezier(.2,.6,.2,1) ' + (i * 0.05).toFixed(2) + 's, transform .6s cubic-bezier(.2,.6,.2,1) ' + (i * 0.05).toFixed(2) + 's, box-shadow .2s cubic-bezier(.2,.6,.2,1);';
     const budget = s.afTarget;
+    // Special financing follows Search by payment (program tab) and, on MORE, the AI demo.
+    const FIN_TAB = { va:'VA loan', usda:'USDA rural', assumable:'Assumable notes' };
+    const mark = (badge, badgeIcon, on) => ({ badge, badgeIcon,
+      ringStyle:'position:absolute; inset:-1px; border:2px solid var(--af-brand-1); border-radius:16px; pointer-events:none; transition:opacity .25s cubic-bezier(.2,.6,.2,1); opacity:' + (on ? '1' : '0') + ';',
+      badgeStyle:'display:flex; align-items:center; gap:5px; align-self:flex-start; height:24px; padding:0 9px; margin-bottom:-2px; border-radius:8px; font-family:\'Nunito Sans\'; font-size:11px; font-weight:700; ' + (on ? 'background:rgba(0,99,233,.08); color:var(--af-brand-1);' : 'background:var(--af-off-white); color:var(--af-gray-2);') });
+    const finAll = h => PROGRAMS.map(p => { const f = AF_FIN[p.name]; return f && f.ok(h) ? { name:p.name, f, pay:AF_FIN_PAY(h, f.kind) } : { name:p.name, f:null }; });
+    // Lowest steady payment for a home: its listed loan or any program that beats it (buydowns are temporary, so left out).
+    const finLow = h => [{ name:'listed', pay:h.pay, f:{ phrase: () => h.loan === 'conv' ? 'its listed ' + Math.round(h.down * 100) + '%-down conventional loan' : AF_FIN[{ va:'VA loan', usda:'USDA rural', fha:'FHA', assume:'Assumable notes' }[h.loan]].phrase(h) } },
+      ...finAll(h).filter(x => x.f && x.f.kind !== 'buydown')].sort((a, b) => a.pay - b.pay)[0];
+    const homeMark = (p, h) => {
+      const me = finAll(h).find(x => x.name === p.name);
+      if (!me.f) return mark('Not available on this home', 'block', false);
+      const low = finLow(h), fits = me.pay <= budget, d = Math.abs(budget - me.pay);
+      const note = { va:'$0 down · no mortgage insurance', usda:'$0 down · 1% guarantee fee financed', assume:'Takes over a ' + h.assumeRate + '% note',
+        buydown:'Year 1 · about ' + money(AF_FIN_PAY(h, 'conv')) + '/mo from year 3',
+        fha: p.name === 'First-time buyer' ? 'About ' + money(Math.round(h.price * 0.035 / 100) * 100) + ' down payment covered' : '3.5% down · ' + money(Math.round(h.price * 0.035 / 100) * 100) }[me.f.kind];
+      const m = low && me.pay <= low.pay && me.f.kind !== 'buydown' && fits ? mark('Lowest payment for this home', 'savings', true)
+        : fits ? mark('Fits your ' + money(budget) + ' budget', 'check_circle', true) : mark('Over your budget', 'trending_up', false);
+      return { ...m, homeOn:true, homeTop:'About ' + money(me.pay) + '/mo', homeNote:note,
+        homeDelta: (fits ? money(d) + ' under' : money(d) + ' over'),
+        homeDeltaStyle:'font-family:\'Nunito Sans\'; font-size:12px; font-weight:700; white-space:nowrap; color:' + (fits ? '#3C8A46' : 'var(--af-gray-2)') + ';' };
+    };
+    const finMark = p => {
+      const sel = afFit.find(h => h.id === s.afSel);
+      if (sel) return homeMark(p, sel);
+      const filt = FIN_TAB[s.afTab] === p.name;
+      if (filt) return mark('Matches your filter', 'check_circle', true);
+      return { ...mark('', 'check_circle', false), badgeStyle:'display:none;' };
+    };
+    const zeroFit = AF_HOMES.filter(h => h.pay <= budget);
+    const zeroN = zeroFit.filter(h => h.tags.includes('va') || h.tags.includes('usda')).length;
+    const zeroDownSub = !zeroFit.length ? 'Slide your payment up in Search by payment to see homes with a $0-down loan.'
+      : zeroN ? 'is an option on ' + zeroN + ' of the ' + zeroFit.length + ' sample homes under ' + money(budget) + '/mo in Search by payment.'
+      : 'isn\u2019t on the sample homes under ' + money(budget) + '/mo yet. Slide your payment up in Search by payment to find one.';
     const filters = AF_FILTERS.map(f => {
       const on = s.afTab === f.key, pick = () => this.setState({ afTab: f.key });
       return { ...f, on: on ? 'true' : 'false', toggle: pick,
@@ -4540,11 +4638,14 @@ class Component extends DCLogic {
           (on ? 'var(--af-brand-1); background:var(--af-brand-1); color:var(--af-white);' : 'var(--af-gray-4); background:var(--af-white); color:var(--af-gray-1);') };
     });
     const afPool = AF_HOMES.filter(h => s.afTab === 'all' || h.tags.includes(s.afTab));
-    const afFit = afPool.filter(h => LISTINGS[h.id].pay <= budget).sort((x, y) => LISTINGS[y.id].pay - LISTINGS[x.id].pay);
+    const afFit = afPool.filter(h => h.pay <= budget).sort((x, y) => y.pay - x.pay);
     const afHomes = afFit.map((h, i) => {
-      const l = LISTINGS[h.id], gap = budget - l.pay;
-      return { bg: PHOTOS[h.id] ? 'url("' + PHOTOS[h.id] + '")' : 'none', address:l.address.split(',')[0], program:h.program + ' · ' + money(l.price), pay:money(l.pay),
-        rowStyle:'flex:none; display:flex; align-items:center; gap:14px; padding:12px 14px; background:var(--af-white); border:1px solid var(--af-gray-4); border-radius:12px; animation:listIn' + (i % 2 ? 'A' : 'B') + ' .45s cubic-bezier(.2,.6,.2,1) both;',
+      const gap = budget - h.pay;
+      return { bg: h.photo ? 'url("' + h.photo + '")' : 'none', address:h.address, program:h.program + ' · ' + money(h.price), pay:money(h.pay),
+        on: s.afSel === h.id ? 'true' : 'false',
+        pick: () => this.setState({ afSel: s.afSel === h.id ? null : h.id }),
+        key: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState({ afSel: s.afSel === h.id ? null : h.id }); } },
+        rowStyle:'flex:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:12px 14px; background:var(--af-white); border:1px solid var(--af-gray-4); border-radius:12px; animation:listIn' + (i % 2 ? 'A' : 'B') + ' .45s cubic-bezier(.2,.6,.2,1) both; transition:border-color .2s, box-shadow .2s, background .2s;' + (s.afSel === h.id ? ' border-color:var(--af-brand-1); box-shadow:inset 0 0 0 1px var(--af-brand-1); background:rgba(0,99,233,.04);' : ''),
         tag: gap < 50 ? 'At your payment' : money(gap) + ' under',
         tagStyle:'font-family:\'Nunito Sans\'; font-size:11px; font-weight:700; color:#3C8A46;' };
     });
@@ -4581,7 +4682,7 @@ class Component extends DCLogic {
         { name:'Keller Williams Realty', file:'keller-williams.svg', h:34 }, { name:'Century 21', file:'century-21.svg', h:14 },
         { name:'Watson Realty Corp', file:'watson-realty.svg', h:36 }
       ].map(b => ({ name:b.name, src:'assets/logos/brokerages/' + b.file, style:'height:' + b.h + 'px; width:auto; max-width:120px; flex:none; display:block; object-fit:contain;' })),
-      afRange: afFit.length ? money(LISTINGS[afFit[afFit.length - 1].id].pay) + (afFit.length > 1 ? ' – ' + money(LISTINGS[afFit[0].id].pay) : '') : 'Up to ' + money(budget),
+      afRange: afFit.length ? money(afFit[afFit.length - 1].pay) + (afFit.length > 1 ? ' – ' + money(afFit[0].pay) : '') : 'Up to ' + money(budget),
       afTarget: budget, afTargetLabel: money(budget) + '/mo',
       setAfTarget: e => this.setState({ afTarget: parseInt(e.target.value, 10) || 2250 }),
       afSliderStyle:'width:100%; margin:14px 0 6px; --af-fill:' + fillPct + '%;',
@@ -4638,9 +4739,23 @@ class Component extends DCLogic {
           pill, pillStyle:'padding:4px 10px; border-radius:999px; font-family:\'Nunito Sans\'; font-size:11px; font-weight:700; background:' + (i === 0 ? 'var(--af-brand-1)' : 'rgba(0,99,233,.1)') + '; color:' + (i === 0 ? 'var(--af-white)' : 'var(--af-navy-plus)') + ';',
           cardStyle:'background:var(--af-white); border:1px solid rgba(255,255,255,.12); border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.28); overflow:hidden; animation:listIn' + (s.aiI % 2 ? 'A' : 'B') + ' .55s cubic-bezier(.2,.6,.2,1) ' + (i * 0.5).toFixed(2) + 's both;' };
       }),
+      ...(() => {
+        const h = afFit.find(x => x.id === s.afSel), low = h && finLow(h);
+        if (!h || !low) return { zeroDownBig:'$0 down', zeroDownSub: zeroDownSub + ' Select a home there to see its financing.', finPhotoStyle:'position:absolute; inset:0; opacity:0; transition:opacity .35s cubic-bezier(.2,.6,.2,1);' };
+        const d = Math.abs(budget - low.pay);
+        return { zeroDownBig: money(low.pay) + '/mo',
+          zeroDownSub: 'Lowest payment on ' + h.address + ', with ' + low.f.phrase(h) + '. ' + money(d) + (low.pay <= budget ? ' under' : ' over') + ' your ' + money(budget) + ' budget.',
+          finPhotoStyle:'position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,31,64,0) 20%, rgba(22,31,64,.9) 100%), url(' + JSON.stringify(h.photo) + ') center/cover no-repeat; opacity:1; transition:opacity .35s cubic-bezier(.2,.6,.2,1);' };
+      })(),
+      afSelOn: !!afFit.find(x => x.id === s.afSel),
+      afSelNone: !afFit.find(x => x.id === s.afSel),
+      afSelName: (afFit.find(x => x.id === s.afSel) || {}).address || '',
+      afSeeFin: () => { const el = document.getElementById('financing'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); },
       programs: PROGRAMS.map((p, i) => ({ ...p,
         bar:'height:100%; width:' + p.pct + '%; background:linear-gradient(90deg,#1578FF,var(--af-brand-2)); border-radius:999px;',
-        cardStyle: rv(i % 3, 26, 'padding:26px; background:var(--af-white); border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); display:flex; flex-direction:column; gap:12px;') })),
+        cardStyle: rv(i % 3, 26, 'position:relative; padding:26px; background:var(--af-white); border:1px solid rgba(34,30,31,0.05); border-radius:16px; box-shadow:0 2px 6px rgba(0,0,0,.10); display:flex; flex-direction:column; gap:12px;') ,
+        homeOn:false, homeTop:'', homeNote:'', homeDelta:'', homeDeltaStyle:'',
+        ...finMark(p) })),
       audiences:[
         { who:'For renters', icon:'key', title:'Own for what rent already costs', sub:'Your rent is a mortgage payment with someone else\u2019s name on the deed. Start there.',
           bullets:['See the price range your current rent buys','Find $0-down programs before you save for years','Know the real closing cash, not a guess'],

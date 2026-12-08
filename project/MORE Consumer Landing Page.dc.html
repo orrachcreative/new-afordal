@@ -186,8 +186,8 @@
     .m-stickybar { top:auto !important; bottom:0 !important; box-shadow:0 -6px 16px rgba(0,0,0,.25) !important; }
     .m-stickybar .m-progress { order:-1 !important; }
     .m-footpad { padding-bottom:104px !important; }
-    .m-stickyrow .m-field { flex:1 1 auto !important; width:auto !important; min-width:0 !important; height:44px !important; }
-    .m-stickyrow .m-startbtn { width:auto !important; flex:none !important; height:44px !important; padding:0 14px !important; box-sizing:border-box !important; justify-content:center !important; }
+    .m-stickyrow .m-field { flex:1 1 auto !important; width:auto !important; min-width:0 !important; height:44px !important; padding-right:4px !important; }
+    .m-stickyrow .m-startbtn { width:36px !important; flex:none !important; height:36px !important; padding:0 !important; box-sizing:border-box !important; justify-content:center !important; }
     .m-startlabel { display:none !important; }
     .m-startbtn { flex:none !important; }
     .m-herofield { flex:1 1 auto !important; min-width:0 !important; }
@@ -344,7 +344,6 @@
     @keyframes deckInL { from { opacity:0; transform:translateX(-48px) rotate(-4deg) scale(.96); } to { opacity:1; transform:none; } }
     @keyframes deckHint { 0%,100% { transform:translateX(0); } 50% { transform:translateX(-5px); } }
   </style>
-  <script src="home-ai.js" data-replace-robot=""></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..900;1,300..900&amp;display=swap">
 <link rel="stylesheet" href="more-brand.css">
 </helmet>
@@ -461,7 +460,7 @@
                 <div style="font-family:var(--more-font-body); font-size:13px; font-weight:700; color:var(--more-ink); margin-top:6px;">3 bd · 2 ba · 1,410 sqft · $268,000</div>
                 <div style="font-family:var(--more-font-body); font-size:13px; color:var(--more-text-muted); margin-top:2px;">Sample listing</div>
                 <div style="display:flex; gap:8px; align-items:flex-start; margin-top:12px; padding:10px 12px; background:rgba(var(--more-blue-rgb),.06); border-radius:var(--more-radius-lg);">
-                  <home-ai size="17" state="idle" variant="line" style="color:var(--more-blue); margin-top:1px;"></home-ai>
+                  <span class="ms" aria-hidden="true" style="font-size:17px; color:var(--more-blue); margin-top:1px; flex:none;">auto_awesome</span>
                   <div style="font-family:var(--more-font-body); font-size:12px; line-height:1.5; color:var(--more-blue-dark);">About $110 more than your rent — with a fenced yard that's yours.</div>
                 </div>
               </div>
@@ -646,9 +645,9 @@
                   </sc-for>
                 </div>
 
-                <div class="m-aflist" tabindex="0" aria-label="Sample homes that fit your budget" style="margin-top:20px; display:flex; flex-direction:column; gap:8px; max-height:278px; overflow-y:auto; overscroll-behavior:contain; padding:0 4px 2px 0;">
+                <div class="m-aflist" role="radiogroup" tabindex="0" aria-label="Sample homes that fit your payment. Select one to see its financing." style="margin-top:20px; display:flex; flex-direction:column; gap:8px; max-height:278px; overflow-y:auto; overscroll-behavior:contain; padding:0 4px 2px 0;">
                   <sc-for list="{{ afHomes }}" as="h" hint-placeholder-count="0">
-                    <div style="{{ h.rowStyle }}">
+                    <div role="radio" tabindex="0" aria-checked="{{ h.on }}" onClick="{{ h.pick }}" onKeyDown="{{ h.key }}" style="{{ h.rowStyle }}">
                       <div style="position:relative; overflow:hidden; width:36px; height:36px; flex:none; border-radius:var(--more-radius-sm); background:rgba(var(--more-blue-rgb),0.06); display:flex; align-items:center; justify-content:center;">
                         <span class="ms" style="font-size:19px; color:rgba(var(--more-blue-dark-rgb),.32);">home</span><div style="position:absolute; inset:0; background:center/cover no-repeat; background-image:{{ h.bg }};"></div>
                       </div>
@@ -667,6 +666,12 @@
                   <div style="padding:16px; border:1px dashed var(--more-gray-light); border-radius:var(--more-radius-lg); font-family:var(--more-font-body); font-size:13px; color:var(--more-text-muted); text-align:center;">{{ afNoneText }}</div>
                 </sc-if>
                 <div style="margin-top:14px; font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted); text-align:center;">{{ afCount }}</div>
+                <sc-if value="{{ afSelNone }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top:6px; display:flex; align-items:center; justify-content:center; gap:6px; font-family:var(--more-font-body); font-size:12px; font-weight:700; color:var(--more-blue);"><span class="ms" aria-hidden="true" style="font-size:16px;">touch_app</span>Select a home to see its financing options below.</div>
+                </sc-if>
+                <sc-if value="{{ afSelOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:6px; display:flex; justify-content:center;"><button type="button" onClick="{{ afSeeFin }}" style="display:inline-flex; align-items:center; gap:6px; max-width:100%; height:32px; padding:0 10px; border:none; background:none; cursor:pointer; font-family:var(--more-font-body); font-size:13px; font-weight:700; color:var(--more-blue);"><span style="min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">See Financing for {{ afSelName }}</span><span class="ms" aria-hidden="true" style="font-size:18px;">arrow_downward</span></button></div>
+                </sc-if>
               </div>
             </div>
           </div>
@@ -818,14 +823,17 @@
               <p data-reveal="1" style="font-family:var(--more-font-body); font-size:17px; line-height:1.65; color:var(--more-text-muted); margin:0; max-width:600px; text-wrap:pretty; opacity:0; transform:translateY(20px); transition:opacity .6s cubic-bezier(.2,.6,.2,1) .16s, transform .6s cubic-bezier(.2,.6,.2,1) .16s;">VA, FHA, USDA, CRA, assumable notes, and first-time buyer incentives aren't blanket programs. Eligibility is property by property. We match our loan programs and state, federal, and city subsidies to every listing, so you see which homes carry the better loan.</p>
             </div>
             <div class="m-fluid" data-reveal="1" style="position:relative; overflow:hidden; flex:none; width:340px; min-height:230px; border-radius:var(--more-radius-xl); display:flex; flex-direction:column; justify-content:flex-end; padding:22px 24px; box-sizing:border-box; background:linear-gradient(180deg, rgba(var(--more-navy-rgb),0) 25%, rgba(var(--more-navy-rgb),.88) 100%), url('https://media.istockphoto.com/id/1798297610/photo/happy-young-family-showing-keys-of-their-new-home.jpg') center 30%/cover no-repeat var(--more-navy); box-shadow:0 6px 16px rgba(0,0,0,.16); opacity:0.7; transform:translateY(22px) scale(.97); transition:opacity .6s cubic-bezier(.2,.6,.2,1) .24s, transform .6s cubic-bezier(.2,.6,.2,1) .24s;">
-              <div style="font-family:var(--more-font-display); font-size:34px; font-weight:600; letter-spacing:-1px; color:#FFFFFF;">$0 down</div>
-              <div style="font-family:var(--more-font-body); font-size:14px; line-height:1.5; color:rgba(255,255,255,.88); margin-top:4px;">is realistic on more homes near you than most buyers are ever told.</div>
+              <div aria-hidden="true" style="{{ finPhotoStyle }}"></div>
+              <div style="position:relative; font-family:var(--more-font-display); font-size:34px; font-weight:600; letter-spacing:-1px; color:#FFFFFF;">{{ zeroDownBig }}</div>
+              <div style="position:relative; font-family:var(--more-font-body); font-size:14px; line-height:1.5; color:rgba(255,255,255,.88); margin-top:4px;">{{ zeroDownSub }}</div>
             </div>
           </div>
 
           <div class="m-grid1" style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px;">
             <sc-for list="{{ programs }}" as="p" hint-placeholder-count="6">
               <div data-reveal="1" style="{{ p.cardStyle }}" style-hover="box-shadow:none;">
+                <div aria-hidden="true" style="{{ p.ringStyle }}"></div>
+                <div style="{{ p.badgeStyle }}"><span class="ms" aria-hidden="true" style="font-size:14px;">{{ p.badgeIcon }}</span>{{ p.badge }}</div>
                 <div style="display:flex; align-items:center; justify-content:space-between;">
                   <div style="width:44px; height:44px; border-radius:var(--more-radius-lg); background:rgba(var(--more-blue-rgb),0.06); display:flex; align-items:center; justify-content:center;">
                     <span class="ms" style="font-size:22px; color:var(--more-blue);">{{ p.icon }}</span>
@@ -834,6 +842,15 @@
                 </div>
                 <div style="font-family:var(--more-font-display); font-size:19px; font-weight:600; letter-spacing:-0.3px; color:var(--more-heading);">{{ p.name }}</div>
                 <div style="font-family:var(--more-font-body); font-size:14px; line-height:1.55; color:var(--more-text-muted);">{{ p.sub }}</div>
+                <sc-if value="{{ p.homeOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:auto; padding-top:14px; border-top:1px solid var(--more-border);">
+                    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px;">
+                      <div style="font-family:var(--more-font-display); font-size:18px; font-weight:600; color:var(--more-heading);">{{ p.homeTop }}</div>
+                      <div style="{{ p.homeDeltaStyle }}">{{ p.homeDelta }}</div>
+                    </div>
+                    <div style="font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted); margin-top:4px;">{{ p.homeNote }}</div>
+                  </div>
+                </sc-if>
               </div>
             </sc-for>
           </div>
@@ -884,8 +901,8 @@
           <div data-reveal="1" class="m-tall" style="position:relative; min-height:540px; border-radius:var(--more-radius-xl); overflow:hidden; background:var(--more-border-cool) url('./assets/photos/mutual-of-omaha/financial-representatives.webp') center/cover no-repeat; box-shadow:none; opacity:0; transform:translateY(24px); transition:opacity .65s cubic-bezier(.2,.6,.2,1), transform .65s cubic-bezier(.2,.6,.2,1);">
             <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(var(--more-navy-rgb),.7) 100%);"></div>
             <div style="position:absolute; left:24px; right:24px; bottom:24px; display:flex; align-items:center; gap:12px; padding:16px 18px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-radius:var(--more-radius-lg);">
-              <home-ai size="26" state="idle" variant="line" style="color:var(--more-blue);"></home-ai>
-              <div style="font-family:var(--more-font-body); font-size:14px; line-height:1.5; color:var(--more-ink);"><b>HOMAi makes the introduction</b> — only when you say you're ready. Until then, it's just you and the homes.</div>
+              <span class="ms" aria-hidden="true" style="font-size:26px; color:var(--more-blue); flex:none;">auto_awesome</span>
+              <div style="font-family:var(--more-font-body); font-size:14px; line-height:1.5; color:var(--more-ink);"><b>Our A.I. Assistant makes the introduction</b> — only when you say you're ready. Until then, it's just you and the homes.</div>
             </div>
           </div>
           <div>
@@ -992,12 +1009,12 @@
         </div>
       </div>
     </div>
-    <!-- ===== HOMAi location ask (pinned bottom-left) ===== -->
+    <!-- ===== A.I. Assistant location ask (pinned bottom-left) ===== -->
     <sc-if value="{{ askOpen }}" hint-placeholder-val="{{ false }}">
       <div style="position:fixed; left:16px; bottom:16px; z-index:60; width:calc(100% - 32px); max-width:400px; background:#FFFFFF; border-radius:var(--more-radius-xl); box-shadow:none; overflow:hidden; font-family:var(--more-font-body);">
         <div style="display:flex; align-items:center; gap:10px; padding:14px 16px; background:var(--more-navy); color:#FFFFFF;">
-          <home-ai size="30" state="talking" style="flex:none;"></home-ai>
-          <div style="flex:1; min-width:0;"><div style="font-family:var(--more-font-display); font-size:15px; font-weight:600;">HOMAi</div><div style="font-size:12px; color:rgba(255,255,255,.7);">Your home search guide</div></div>
+          <span class="ms" aria-hidden="true" style="font-size:30px; flex:none; color:currentColor; flex:none;">auto_awesome</span>
+          <div style="flex:1; min-width:0;"><div style="font-family:var(--more-font-display); font-size:15px; font-weight:600;">Our A.I. Assistant</div><div style="font-size:12px; color:rgba(255,255,255,.7);">Your home search guide</div></div>
           <div onClick="{{ askClose }}" title="Close" style="width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:999px; cursor:pointer;" style-hover="background:rgba(255,255,255,.12);"><span class="ms" style="font-size:20px;">close</span></div>
         </div>
         <div style="display:flex; flex-direction:column; gap:10px; padding:16px; max-height:46vh; overflow:auto;">
@@ -1235,7 +1252,7 @@
                   <div style="flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:360px; padding:32px; text-align:center; background:#FFFFFF; border:1px solid rgba(var(--more-ink-rgb),0.05); border-radius:var(--more-radius-lg);">
                     <div style="width:52px; height:52px; display:flex; align-items:center; justify-content:center; border-radius:var(--more-radius-lg); background:rgba(var(--more-blue-rgb),.08);"><span class="ms" style="font-size:26px; color:var(--more-blue);">dashboard_customize</span></div>
                     <div style="font-family:var(--more-font-display); font-size:18px; font-weight:600; color:var(--more-heading);">Your workspace builds as you talk</div>
-                    <div style="max-width:380px; font-family:var(--more-font-body); font-size:14px; line-height:1.6; color:var(--more-text-muted); text-wrap:pretty;">Tell HOMAi about your rent, savings or must-haves. Homes, payment breakdowns and calculators show up here.</div>
+                    <div style="max-width:380px; font-family:var(--more-font-body); font-size:14px; line-height:1.6; color:var(--more-text-muted); text-wrap:pretty;">Tell our A.I. Assistant about your rent, savings or must-haves. Homes, payment breakdowns and calculators show up here.</div>
                   </div>
                 </sc-if>
                 <sc-for list="{{ sections }}" as="c" hint-placeholder-count="2">
@@ -1282,7 +1299,7 @@
                           <div style="font-family:var(--more-font-body); font-size:13px; color:var(--more-text-muted); margin-top:2px;">{{ c.count }}</div>
                         </div>
                         <div style="display:flex; align-items:center; gap:6px; font-family:var(--more-font-body); font-size:12px; font-weight:700; color:var(--more-blue-dark); padding:8px 14px; background:rgba(var(--more-blue-rgb),0.06); border-radius:var(--more-radius-pill);">
-                          <home-ai size="18" state="idle" variant="line" style="color:var(--more-blue);"></home-ai>Ranked for you
+                          <span class="ms" aria-hidden="true" style="font-size:18px; color:var(--more-blue); flex:none;">auto_awesome</span>Ranked for you
                         </div>
                       </div>
                       <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;">
@@ -1305,7 +1322,7 @@
                               <div style="font-family:var(--more-font-body); font-size:12px; font-weight:700; line-height:1.45; color:var(--more-ink);">{{ l.status }} · {{ l.mlsShort }}</div>
                               <div style="font-family:var(--more-font-body); font-size:12px; line-height:1.45; color:var(--more-text);">{{ l.attrib }}</div>
                               <div style="display:flex; gap:8px; align-items:flex-start; padding:10px 12px; background:var(--more-bg); border-radius:var(--more-radius-md); margin-top:2px;">
-                                <home-ai size="17" state="idle" variant="line" style="color:var(--more-blue); margin-top:1px;"></home-ai>
+                                <span class="ms" aria-hidden="true" style="font-size:17px; color:var(--more-blue); margin-top:1px; flex:none;">auto_awesome</span>
                                 <div style="font-family:var(--more-font-body); font-size:12px; line-height:1.5; color:var(--more-text); text-wrap:pretty;">{{ l.reason }}</div>
                               </div>
                               <div class="m-wrapfull" style="display:flex; gap:8px; margin-top:auto; padding-top:10px;">
@@ -1415,9 +1432,9 @@
 
               <div class="dz-chat" style="min-height:0; display:flex; flex-direction:column; background:#FFFFFF; border:1px solid rgba(var(--more-ink-rgb),0.05); border-radius:var(--more-radius-lg); box-shadow:0 2px 6px rgba(0,0,0,.10); overflow:hidden;">
                 <div style="flex:none; display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid var(--more-border);">
-                  <div style="width:32px; height:32px; border-radius:999px; background:linear-gradient(135deg,var(--more-grad-start),var(--more-grad-end)); display:flex; align-items:center; justify-content:center;"><home-ai size="21" state="idle" variant="line" style="color:#FFFFFF;"></home-ai></div>
+                  <div style="width:32px; height:32px; border-radius:999px; background:linear-gradient(135deg,var(--more-grad-start),var(--more-grad-end)); display:flex; align-items:center; justify-content:center;"><span class="ms" aria-hidden="true" style="font-size:21px; color:#FFFFFF; flex:none;">auto_awesome</span></div>
                   <div style="flex:1; min-width:0;">
-                    <div style="font-family:var(--more-font-display); font-size:14px; font-weight:600; color:var(--more-heading);">HOMAi</div>
+                    <div style="font-family:var(--more-font-display); font-size:14px; font-weight:600; color:var(--more-heading);">Our A.I. Assistant</div>
                     <div style="font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted);">Results appear on the left</div>
                   </div>
                 </div>
@@ -1427,7 +1444,7 @@
                   <sc-if value="{{ c.isSay }}" hint-placeholder-val="{{ false }}">
                     <div style="display:flex; gap:14px; align-items:flex-start; max-width:760px;">
                       <div style="width:36px; height:36px; flex:none; border-radius:999px; background:linear-gradient(135deg,var(--more-grad-start),var(--more-grad-end)); display:flex; align-items:center; justify-content:center;">
-                        <home-ai size="23" state="idle" variant="line" style="color:#FFFFFF;"></home-ai>
+                        <span class="ms" aria-hidden="true" style="font-size:23px; color:#FFFFFF; flex:none;">auto_awesome</span>
                       </div>
                       <div style="padding:14px 18px; background:#FFFFFF; border:1px solid rgba(var(--more-ink-rgb),0.05); border-radius:var(--more-radius-lg); box-shadow:0 1px 2px rgba(0,0,0,.10); font-family:var(--more-font-body); font-size:15px; line-height:1.6; color:var(--more-ink); text-wrap:pretty;">{{ c.text }}</div>
                     </div>
@@ -1475,7 +1492,7 @@
                 <div class="m-composer" style="background:#FFFFFF; border:1px solid var(--more-border-cool); border-radius:18px; box-shadow:0 1px 2px rgba(0,0,0,.10); padding:12px 12px;">
                 <div style="display:flex; align-items:center; gap:12px;">
                   <div style="width:38px; height:38px; flex:none; display:flex; align-items:center; justify-content:center; background:rgba(var(--more-blue-rgb),.08); border-radius:var(--more-radius-lg);">
-                    <home-ai size="24" state="idle" variant="line" style="color:var(--more-blue);"></home-ai>
+                    <span class="ms" aria-hidden="true" style="font-size:24px; color:var(--more-blue); flex:none;">auto_awesome</span>
                   </div>
                   <input value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="{{ micPlaceholderApp }}" style="flex:1; border:none; outline:none; font-family:var(--more-font-body); font-size:15px; color:var(--more-ink); background:transparent;">
                   <div onClick="{{ toggleMic }}" style="{{ micBtnStyle }}" style-hover="background:#F1F2F4;" title="Speak instead of typing">
@@ -2021,7 +2038,7 @@
                       <sc-if value="{{ w.isCustom }}" hint-placeholder-val="{{ false }}">
                         <div style="display:flex; flex-direction:column; gap:10px; min-height:100%;">
                           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;">
-                            <div style="display:inline-flex; align-items:center; gap:5px; height:24px; padding:0 10px; border-radius:var(--more-radius-pill); background:rgba(var(--more-blue-rgb),0.08); font-family:var(--more-font-body); font-size:11px; font-weight:700; color:var(--more-blue-dark);"><home-ai size="16" state="idle" variant="line" style="color:var(--more-blue);"></home-ai>Custom · from your chat</div>
+                            <div style="display:inline-flex; align-items:center; gap:5px; height:24px; padding:0 10px; border-radius:var(--more-radius-pill); background:rgba(var(--more-blue-rgb),0.08); font-family:var(--more-font-body); font-size:11px; font-weight:700; color:var(--more-blue-dark);"><span class="ms" aria-hidden="true" style="font-size:16px; color:var(--more-blue); flex:none;">auto_awesome</span>Custom · from your chat</div>
                             <sc-if value="{{ w.hasHomeCount }}" hint-placeholder-val="{{ false }}">
                               <span style="font-family:var(--more-font-body); font-size:12px; font-weight:600; color:var(--more-text-muted);">{{ w.homeCount }}</span>
                               <div onClick="{{ w.openMap }}" style="margin-left:auto; display:inline-flex; align-items:center; gap:4px; font-family:var(--more-font-body); font-size:12.5px; font-weight:700; color:var(--more-blue); cursor:pointer;" style-hover="color:var(--more-blue-dark);"><span class="ms" style="font-size:16px;">map</span>View on map</div>
@@ -2064,7 +2081,7 @@
                                       <div style="font-family:var(--more-font-body); font-size:11.5px; font-weight:700; color:var(--more-ink);">{{ hm.status }} · {{ hm.mlsShort }}</div>
                                       <div style="font-family:var(--more-font-body); font-size:11px; line-height:1.4; color:var(--more-text);">{{ hm.attrib }}</div>
                                       <div style="display:flex; gap:7px; align-items:flex-start; padding:8px 10px; background:var(--more-bg); border-radius:var(--more-radius-md); margin-top:3px;">
-                                        <home-ai size="16" state="idle" variant="line" style="color:var(--more-blue); margin-top:1px;"></home-ai>
+                                        <span class="ms" aria-hidden="true" style="font-size:16px; color:var(--more-blue); margin-top:1px; flex:none;">auto_awesome</span>
                                         <div style="font-family:var(--more-font-body); font-size:11.5px; line-height:1.45; color:var(--more-text); text-wrap:pretty;">{{ hm.reason }}</div>
                                       </div>
                                     </div>
@@ -2998,7 +3015,7 @@ const DOC_REQS = [
 
 const ROLES = [
   { key:'agent', label:'Real Estate Agent', icon:'real_estate_agent', sub:'Work your referred leads, publish listings, and track buyers through closing.',
-    perks:['Leads dashboard','Listing tools','Co-branded search'], joinSub:'Get matched with buyers and sellers in your market, with HOMAi and a CRM built in.', joinPerks:['AI assistant','Matched leads','CRM'], lic:'Real estate license number', licPh:'e.g. BK3241887', licNote:'We verify against your state board before your first lead.' },
+    perks:['Leads dashboard','Listing tools','Co-branded search'], joinSub:'Get matched with buyers and sellers in your market, with our A.I. Assistant and a CRM built in.', joinPerks:['AI assistant','Matched leads','CRM'], lic:'Real estate license number', licPh:'e.g. BK3241887', licNote:'We verify against your state board before your first lead.' },
   { key:'lo',    label:'Loan Officer',      icon:'account_balance',   sub:'Review pre-qualifications, request documents, and issue letters buyers can offer with.',
     perks:['Pre-qual queue','Document requests','Rate sheets'], joinSub:'Meet pre-qualified buyers early and work every file alongside their agent.', joinPerks:['Pre-qual leads','AI follow-up','Agent co-marketing'], lic:'NMLS ID', licPh:'e.g. 1884210', licNote:'Your NMLS ID appears on every letter you issue.' },
   { key:'buyer', label:'Buyer or Seller',   icon:'key',               sub:'Pick up your saved homes, payment ceiling, and path to closing where you left off.', joinSub:'Find homes by monthly payment and meet a local team when you’re ready.',
@@ -3110,8 +3127,54 @@ const AF_HOMES = [
   { id:'l5', program:'Conventional · 10% down', tags:['beds'] },
   { id:'l6', program:'FHA approved condo', tags:[] },
   { id:'l7', program:'VA eligible · 0% down', tags:['va','beds'] },
-  { id:'l8', program:'Conventional · 20% down', tags:['beds'] }
+  { id:'l8', program:'Conventional · 20% down', tags:['beds'] },
+  // Card-only sample homes (not in LISTINGS, so search, maps and markets are unaffected).
+  { id:'s9',  address:'2918 Lomax St',          price:295000, pay:2360, photo:U('1572120360610-d971b9d7767c'), program:'VA eligible · 0% down',    tags:['va','beds'] },
+  { id:'s10', address:'7745 Normandy Blvd',     price:284900, pay:2290, photo:U('1480074568708-e7b720bb3f09'), program:'USDA · $0 down',           tags:['usda','beds'] },
+  { id:'s11', address:'15410 Pinehurst Dr',     price:299000, pay:2420, photo:U('1574259392081-dbe3c19cd15e'), program:'USDA · $0 down · 2 bd',    tags:['usda'] },
+  { id:'s12', address:'4120 Herschel St',       price:349000, pay:2540, photo:U('1618179452798-125f6706ba56'), program:'Assumable FHA · 3.5%',     tags:['assumable','beds'] },
+  { id:'s13', address:'1655 Talbot Ave',        price:365000, pay:2610, photo:U('1449844908441-8829872d2607'), program:'Assumable VA · 3.875%',    tags:['assumable','va','beds'] },
+  { id:'s14', address:'3348 Hendricks Ave #3',  price:279000, pay:2330, photo:U('1590354893781-90ed27ce7ce9'), program:'Conventional · 5% down · 2 bd', tags:[], noFha:true },
+  { id:'s15', address:'5527 Baymeadows Rd',     price:315000, pay:2690, photo:U('1722020287826-130aac89df7b'), program:'FHA · 3.5% down',          tags:['beds'] },
+  { id:'s16', address:'9017 Old Kings Rd',      price:352500, pay:2850, photo:U('1492889971304-ac16ab4a4a5a'), program:'Conventional · 10% down',  tags:['beds'] },
+  { id:'s17', address:'12871 Atlantic Blvd',    price:369900, pay:2960, photo:U('1568605114967-8130f3a36994'), program:'VA eligible · 0% down',    tags:['va','beds'] },
+  { id:'s18', address:'6203 Ricker Rd',         price:338000, pay:2720, photo:U('1600585154340-be6161a56a0c'), program:'USDA · $0 down',           tags:['usda','beds'] },
+  { id:'s19', address:'2207 Ortega Blvd',       price:449000, pay:3280, photo:U('1564013799919-ab600027ffc6'), program:'Conventional · 20% down',  tags:['beds'] },
+  { id:'s20', address:'10432 San Jose Blvd',    price:425000, pay:3450, photo:U('1512917774080-9991f1c4c750'), program:'Conventional · 10% down',  tags:['beds'] }
 ];
+// Fill the LISTINGS-backed sample homes so every entry reads the same way.
+AF_HOMES.forEach(h => { const l = LISTINGS[h.id]; if (l) Object.assign(h, { address:l.address.split(',')[0], price:l.price, pay:l.pay, photo:PHOTOS[h.id] }); });
+// Financing math for a selected sample home (illustrative estimates, not a quote).
+// Each home's listed payment = its listed loan + everything else (taxes, insurance, HOA).
+// Other programs swap the loan part and keep the rest, so the listed program always
+// matches the payment shown in Search by payment.
+const AF_PI = (loan, rate, n) => { const r = rate / 1200; return loan * r / (1 - Math.pow(1 + r, -(n || 360))); };
+const AF_LOAN = (h, kind) => {
+  const P = h.price;
+  if (kind === 'va') return AF_PI(P * 1.0215, 6.25);
+  if (kind === 'usda') return AF_PI(P * 1.01, 6.5) + P * 1.01 * 0.0035 / 12;
+  if (kind === 'fha') { const L = P * 0.965 * 1.0175; return AF_PI(L, 6.5) + L * 0.0055 / 12; }
+  if (kind === 'assume') return AF_PI(P * 0.7, h.assumeRate, 324) + AF_PI(P * 0.3, 7.5);
+  if (kind === 'buydown') { const L = P * 0.9; return AF_PI(L, 4.75) + L * 0.005 / 12; }
+  const d = kind === 'conv' ? h.down : 0.1, L = P * (1 - d);
+  return AF_PI(L, 6.75) + (d < 0.2 ? L * 0.005 / 12 : 0);
+};
+AF_HOMES.forEach(h => {
+  const a = h.program.match(/Assumable \w+ · ([\d.]+)%/), c = h.program.match(/Conventional · (\d+)% down/);
+  h.loan = a ? 'assume' : c ? 'conv' : /^VA/.test(h.program) ? 'va' : /^USDA/.test(h.program) ? 'usda' : 'fha';
+  if (a) h.assumeRate = parseFloat(a[1]);
+  h.down = c ? parseInt(c[1], 10) / 100 : 0.1;
+  h.other = h.pay - AF_LOAN(h, h.loan);
+});
+const AF_FIN = {
+  'VA loan':          { ok: h => h.tags.includes('va'),   kind:'va',      phrase: () => 'a VA loan' },
+  'USDA rural':       { ok: h => h.tags.includes('usda'), kind:'usda',    phrase: () => 'a USDA loan' },
+  'FHA':              { ok: h => !h.noFha,                kind:'fha',     phrase: () => 'an FHA loan' },
+  'Assumable notes':  { ok: h => h.loan === 'assume',     kind:'assume',  phrase: h => 'the assumable ' + h.assumeRate + '% note' },
+  'First-time buyer': { ok: h => !h.noFha && h.price <= 350000, kind:'fha', phrase: () => 'first-time buyer assistance' },
+  'Rate buydowns':    { ok: () => true,                   kind:'buydown', phrase: () => 'a 2-1 rate buydown' }
+};
+const AF_FIN_PAY = (h, kind) => kind === 'assume' ? h.pay : Math.round((AF_LOAN(h, kind) + h.other) / 10) * 10;
 const AF_FILTERS = [
   { key:'all', icon:'apps', label:'All homes' },
   { key:'va', icon:'military_tech', label:'VA · 0% down' }, { key:'usda', icon:'agriculture', label:'USDA eligible' },
@@ -3152,7 +3215,7 @@ class Component extends DCLogic {
     facts:{ rent:null, savings:null, area:null, wants:[], value:null },
     pq:{ open:false, step:0, income:null, credit:null, timeline:null, done:false, connected:false },
     tour:null,
-    stuck:false, scrollPct:0, afT:0, afTarget:2250, afTab:'all', aiI:0, aiLen:0, aiMode:'type', aiPinned:false,
+    stuck:false, scrollPct:0, afT:0, afTarget:2250, afTab:'all', afSel:null, aiI:0, aiLen:0, aiMode:'type', aiPinned:false,
     hpI:0, hpLen:0, hpMode:'type', hpHold:0, heroFocus:false,
     searchView:'grid', searchCat:'all', mapSel:null, mapSelFromPin:false, listening:false,
     role:null, signInOpen:false, signInStep:0, signInMode:'signin', signUpName:'', signInEmail:'', signInPw:'', signInLic:'',
@@ -3291,8 +3354,8 @@ class Component extends DCLogic {
     if (s.cards.length > ps.cards.length) {
       const nw = s.cards.slice(ps.cards.length).filter(x => x.type === 'you' || x.type === 'say');
       if (nw.length) { const b = this.busRead(); const t = new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
-        this.busWrite({ chat:[...(b.chat || []), ...nw.map(x => ({ who: x.type === 'you' ? 'Jordan' : 'HOMAi', side: x.type === 'you' ? 'in' : 'ai', when:'Today ' + t, text:x.text }))].slice(-30) },
-          nw.some(x => x.type === 'you') ? { kind:'chat', icon:'smart_toy', tint:'#00A3C4', text:'Asked the assistant: \u201c' + nw.filter(x => x.type === 'you').slice(-1)[0].text.slice(0, 80) + '\u201d' } : null); }
+        this.busWrite({ chat:[...(b.chat || []), ...nw.map(x => ({ who: x.type === 'you' ? 'Jordan' : 'Our A.I. Assistant', side: x.type === 'you' ? 'in' : 'ai', when:'Today ' + t, text:x.text }))].slice(-30) },
+          nw.some(x => x.type === 'you') ? { kind:'chat', icon:'auto_awesome', tint:'#00A3C4', text:'Asked the assistant: \u201c' + nw.filter(x => x.type === 'you').slice(-1)[0].text.slice(0, 80) + '\u201d' } : null); }
     }
     const V = { discover:'Discover', search:'Search', saved:'Saved', plan:'Plan', dash:'Dashboard' };
     if (s.phase === 'app' && ps.phase !== 'app') this.busWrite({}, { kind:'session_start', text:'Opened the Buyer/Seller Experience', detail:(typeof navigator !== 'undefined' && /Mobi/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop web') + ' \u00b7 signed in as Jordan' });
@@ -3446,15 +3509,15 @@ class Component extends DCLogic {
       : 'display:flex; align-items:center; gap:8px; min-height:34px; padding:6px 10px; margin:0 -10px; border-radius:var(--more-radius-md); cursor:pointer; font-family:var(--more-font-body); font-size:13px; font-weight:600; color:var(--more-blue);' });
     const E = {
       searches: s.savedSearches.length ? null : { icon:'saved_search', title:'Watch a market', text:'Save a search and new homes that fit your payment land here the moment they list.',
-        tips:[T('travel_explore', 'Set your search in the header', () => this.setState({ searchOpen:true }), true), T('search', 'Browse homes in Search', go('search')), T('smart_toy', 'Ask: \u201cWhat fits under ' + money(s.criteria.ceiling) + '?\u201d', ask('What fits under ' + money(s.criteria.ceiling) + ' a month?'))] },
+        tips:[T('travel_explore', 'Set your search in the header', () => this.setState({ searchOpen:true }), true), T('search', 'Browse homes in Search', go('search')), T('auto_awesome', 'Ask: \u201cWhat fits under ' + money(s.criteria.ceiling) + '?\u201d', ask('What fits under ' + money(s.criteria.ceiling) + ' a month?'))] },
       savedhomes: s.saved.length ? null : { icon:'favorite', title:'Start a shortlist', text:'Heart homes you like. They collect here with their payment, so you can compare at a glance.',
-        tips:[T('explore', 'See your best matches in Discover', go('discover'), true), T('search', 'Browse every listing in Search', go('search')), T('smart_toy', 'Ask: \u201cShow me homes with a fenced yard\u201d', ask('Show me homes with a fenced yard'))] },
+        tips:[T('explore', 'See your best matches in Discover', go('discover'), true), T('search', 'Browse every listing in Search', go('search')), T('auto_awesome', 'Ask: \u201cShow me homes with a fenced yard\u201d', ask('Show me homes with a fenced yard'))] },
       tours: s.tour ? null : { icon:'event', title:'No tours booked yet', text:'Pick a saved home and Dana will set up a showing \u2014 usually within a day.',
         tips:[T(s.saved.length ? 'favorite' : 'explore', s.saved.length ? 'Book a tour from your saved homes' : 'Find a home to tour', go(s.saved.length ? 'saved' : 'discover'), true), T('chat', 'Message Dana about open houses', ask('Are there open houses this weekend that fit my search?'))] },
       docs: (s.pq.done || Object.keys(s.docFiles || {}).some(k => (s.docFiles[k] || []).length)) ? null : { icon:'folder_shared', title:'Nothing on file yet', text:'Your pre-approval letter and any documents your team asks for will live here.',
         tips:[T('verified', 'Get pre-qualified (no credit pull)', () => this.openPrequal(), true), T('upload_file', 'Upload pay stubs or ID', () => this.setState({ docsOpen:true }))] },
-      power: (s.pq.done || s.facts.rent || s.facts.value) ? null : { icon:'account_balance_wallet', title:'See what you can afford', text:'Tell HOMAi your rent and savings for a range in seconds, or pre-qualify for a real number.',
-        tips:[T('smart_toy', 'Tell HOMAi your rent', ask('I pay $2,300 in rent and have about $18,000 saved'), true), T('verified', 'Pre-qualify \u2014 no credit pull', () => this.openPrequal())] },
+      power: (s.pq.done || s.facts.rent || s.facts.value) ? null : { icon:'account_balance_wallet', title:'See what you can afford', text:'Tell our A.I. Assistant your rent and savings for a range in seconds, or pre-qualify for a real number.',
+        tips:[T('auto_awesome', 'Tell our A.I. Assistant your rent', ask('I pay $2,300 in rent and have about $18,000 saved'), true), T('verified', 'Pre-qualify \u2014 no credit pull', () => this.openPrequal())] },
       team: s.pq.connected ? null : null
     };
     const e = E[id];
@@ -3685,7 +3748,7 @@ class Component extends DCLogic {
     return { onbAgent: ag, onbLo: lo, teamPillOn: parts.length > 0, teamPillText: parts.join(' and ') };
   }
 
-  // ----- Landing HOMAi: ask for a location before going into search -----
+  // ----- Landing A.I. Assistant: ask for a location before going into search -----
   findPlace(t) {
     const zip = t.match(/\b\d{5}\b/);
     if (zip) return zip[0];
@@ -3747,7 +3810,7 @@ class Component extends DCLogic {
     if (this.props.aiEnabled !== false && window.claude && window.claude.complete) {
       try {
         const out = await window.claude.complete({ messages:[{ role:'user', content:
-          'You are a sharp, plain-spoken real estate advisor named HOMAi (pronounced like “homie”) inside a home search product in Jacksonville FL. The buyer just said: "' + t + '". Reply in 2 sentences: reflect what that means for their search, then name one concrete tradeoff or next step. No greetings, no bullet points, no listing ids.' }], max_tokens:200 });
+          'You are a sharp, plain-spoken real estate advisor called the A.I. Assistant inside a home search product in Jacksonville FL. The buyer just said: "' + t + '". Reply in 2 sentences: reflect what that means for their search, then name one concrete tradeoff or next step. No greetings, no bullet points, no listing ids.' }], max_tokens:200 });
         line = (out || '').trim();
       } catch (e) { line = null; }
     }
@@ -3984,7 +4047,7 @@ class Component extends DCLogic {
           h('img', { src:'assets/logos/moo-lion-reversed.svg', alt:'', style:{ position:'relative', width:50, height:'auto' } })
         ),
         h('div', null,
-          h('div', { style:{ display:'inline-flex', alignItems:'center', gap:6, fontFamily:'var(--more-font-body)', fontSize:11, fontWeight:700, letterSpacing:'.16em', textTransform:'uppercase', color:'var(--more-accent)' } }, icon('smart_toy', { fontSize:16 }), 'HOMAi'),
+          h('div', { style:{ display:'inline-flex', alignItems:'center', gap:6, fontFamily:'var(--more-font-body)', fontSize:11, fontWeight:700, letterSpacing:'.16em', textTransform:'uppercase', color:'var(--more-accent)' } }, icon('auto_awesome', { fontSize:16 }), 'Our A.I. Assistant'),
           h('div', { style:{ fontFamily:'var(--more-font-display)', fontSize:30, fontWeight:600, letterSpacing:'-0.6px', lineHeight:1.2, marginTop:10, maxWidth:560, color:'#FFFFFF' } },
             'Building your ',
             h('span', { className:'pl-anim', style:{ background:'linear-gradient(90deg,#FFFFFF,var(--more-accent),#8FD0FF,var(--more-accent),#FFFFFF)', backgroundSize:'200% 100%', WebkitBackgroundClip:'text', backgroundClip:'text', color:'transparent', animation:'shimmer 3.2s linear infinite' } }, phrase)
@@ -4434,17 +4497,58 @@ class Component extends DCLogic {
     const s = this.state, t = s.afT;
     const rv = (i, dy, extra) => (extra || '') + ' opacity:0; transform:translateY(' + dy + 'px) scale(.985); transition:opacity .6s cubic-bezier(.2,.6,.2,1) ' + (i * 0.1).toFixed(2) + 's, transform .6s cubic-bezier(.2,.6,.2,1) ' + (i * 0.1).toFixed(2) + 's, box-shadow .2s cubic-bezier(.2,.6,.2,1);';
     const budget = s.afTarget;
+    // Special financing follows Search by payment (program tab) and, on MORE, the AI demo.
+    const FIN_TAB = { va:'VA loan', usda:'USDA rural', assumable:'Assumable notes' };
+    const mark = (badge, badgeIcon, on) => ({ badge, badgeIcon,
+      ringStyle:'position:absolute; inset:-1px; border:2px solid var(--more-blue); border-radius:var(--more-radius-lg); pointer-events:none; transition:opacity .25s cubic-bezier(.2,.6,.2,1); opacity:' + (on ? '1' : '0') + ';',
+      badgeStyle:'display:flex; align-items:center; gap:5px; align-self:flex-start; height:24px; padding:0 9px; margin-bottom:-2px; border-radius:8px; font-family:var(--more-font-body); font-size:11px; font-weight:700; ' + (on ? 'background:rgba(var(--more-blue-rgb),.08); color:var(--more-blue);' : 'background:var(--more-bg); color:var(--more-text-muted);') });
+    const finAll = h => PROGRAMS.map(p => { const f = AF_FIN[p.name]; return f && f.ok(h) ? { name:p.name, f, pay:AF_FIN_PAY(h, f.kind) } : { name:p.name, f:null }; });
+    // Lowest steady payment for a home: its listed loan or any program that beats it (buydowns are temporary, so left out).
+    const finLow = h => [{ name:'listed', pay:h.pay, f:{ phrase: () => h.loan === 'conv' ? 'its listed ' + Math.round(h.down * 100) + '%-down conventional loan' : AF_FIN[{ va:'VA loan', usda:'USDA rural', fha:'FHA', assume:'Assumable notes' }[h.loan]].phrase(h) } },
+      ...finAll(h).filter(x => x.f && x.f.kind !== 'buydown')].sort((a, b) => a.pay - b.pay)[0];
+    const homeMark = (p, h) => {
+      const me = finAll(h).find(x => x.name === p.name);
+      if (!me.f) return mark('Not available on this home', 'block', false);
+      const low = finLow(h), fits = me.pay <= budget, d = Math.abs(budget - me.pay);
+      const note = { va:'$0 down · no mortgage insurance', usda:'$0 down · 1% guarantee fee financed', assume:'Takes over a ' + h.assumeRate + '% note',
+        buydown:'Year 1 · about ' + money(AF_FIN_PAY(h, 'conv')) + '/mo from year 3',
+        fha: p.name === 'First-time buyer' ? 'About ' + money(Math.round(h.price * 0.035 / 100) * 100) + ' down payment covered' : '3.5% down · ' + money(Math.round(h.price * 0.035 / 100) * 100) }[me.f.kind];
+      const m = low && me.pay <= low.pay && me.f.kind !== 'buydown' && fits ? mark('Lowest payment for this home', 'savings', true)
+        : fits ? mark('Fits your ' + money(budget) + ' budget', 'check_circle', true) : mark('Over your budget', 'trending_up', false);
+      return { ...m, homeOn:true, homeTop:'About ' + money(me.pay) + '/mo', homeNote:note,
+        homeDelta: (fits ? money(d) + ' under' : money(d) + ' over'),
+        homeDeltaStyle:'font-family:var(--more-font-body); font-size:12px; font-weight:700; white-space:nowrap; color:' + (fits ? 'var(--more-success-dark)' : 'var(--more-text-muted)') + ';' };
+    };
+    const finMark = p => {
+      const sel = afFit.find(h => h.id === s.afSel);
+      if (sel) return homeMark(p, sel);
+      const filt = FIN_TAB[s.afTab] === p.name;
+      if (filt) return mark('Matches your filter', 'check_circle', true);
+    // AI demo: only once the visitor picks a step themselves. Step 02 is the $8,000 / no-VA example.
+    const aiCash = s.aiPinned && s.aiI === 1;
+    if (aiCash && (p.name === 'FHA' || p.name === 'USDA rural')) return mark('Fits the $8,000 search', 'check_circle', true);
+    if (aiCash && p.name === 'VA loan' && !filt) return mark('Not a fit: no VA benefit', 'block', false);
+      return { ...mark('', 'check_circle', false), badgeStyle:'display:none;' };
+    };
+    const zeroFit = AF_HOMES.filter(h => h.pay <= budget);
+    const zeroN = zeroFit.filter(h => h.tags.includes('va') || h.tags.includes('usda')).length;
+    const zeroDownSub = !zeroFit.length ? 'Slide your payment up in Search by payment to see homes with a $0-down loan.'
+      : zeroN ? 'is an option on ' + zeroN + ' of the ' + zeroFit.length + ' sample homes under ' + money(budget) + '/mo in Search by payment.'
+      : 'isn\u2019t on the sample homes under ' + money(budget) + '/mo yet. Slide your payment up in Search by payment to find one.';
     const filters = AF_FILTERS.map(f => { const on = s.afTab === f.key; return { ...f, on: on ? 'true' : 'false',
       toggle: () => this.setState({ afTab: f.key }),
       style:'display:flex; align-items:center; gap:7px; height:38px; padding:0 15px; border-radius:8px; cursor:pointer; font-family:var(--more-font-body); font-size:13px; font-weight:600; transition:background .2s, color .2s, border-color .2s; ' +
         'border:1px solid ' + (on ? 'var(--more-blue)' : 'var(--more-gray-light)') + '; background:' + (on ? 'var(--more-blue)' : '#FFFFFF') + '; color:' + (on ? '#FFFFFF' : 'var(--more-ink)') + ';' }; });
     // Program tab narrows the 8 sample homes; the budget slider caps the payment. At the top of the slider every home fits.
     const afPool = AF_HOMES.filter(h => s.afTab === 'all' || h.tags.includes(s.afTab));
-    const afFit = afPool.filter(h => LISTINGS[h.id].pay <= budget).sort((x, y) => LISTINGS[y.id].pay - LISTINGS[x.id].pay);
+    const afFit = afPool.filter(h => h.pay <= budget).sort((x, y) => y.pay - x.pay);
     const afHomes = afFit.map((h, i) => {
-      const l = LISTINGS[h.id], gap = budget - l.pay;
-      return { photo: PHOTOS[h.id] || '', bg: PHOTOS[h.id] ? 'url("' + PHOTOS[h.id] + '")' : 'none', address:l.address.split(',')[0], program:h.program, pay:money(l.pay),
-        rowStyle:'flex:none; display:flex; align-items:center; gap:12px; padding:10px 14px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); animation:listIn' + (i % 2 ? 'A' : 'B') + ' .45s cubic-bezier(.2,.6,.2,1) both;',
+      const gap = budget - h.pay;
+      return { photo: h.photo || '', bg: h.photo ? 'url("' + h.photo + '")' : 'none', address:h.address, program:h.program, pay:money(h.pay),
+        on: s.afSel === h.id ? 'true' : 'false',
+        pick: () => this.setState({ afSel: s.afSel === h.id ? null : h.id }),
+        key: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState({ afSel: s.afSel === h.id ? null : h.id }); } },
+        rowStyle:'flex:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:10px 14px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); animation:listIn' + (i % 2 ? 'A' : 'B') + ' .45s cubic-bezier(.2,.6,.2,1) both; transition:border-color .2s, box-shadow .2s, background .2s;' + (s.afSel === h.id ? ' border-color:var(--more-blue); box-shadow:inset 0 0 0 1px var(--more-blue); background:rgba(var(--more-blue-rgb),.04);' : ''),
         tag: gap < 50 ? 'At your budget' : money(gap) + ' under',
         tagStyle:'font-family:var(--more-font-body); font-size:11px; font-weight:700; color:var(--more-success-dark);' };
     });
@@ -4473,7 +4577,7 @@ class Component extends DCLogic {
       stickyStyle:'position:fixed; top:0; left:0; right:0; z-index:50; background:linear-gradient(180deg,rgba(var(--more-navy-rgb),.97),rgba(11,26,58,.97)); backdrop-filter:blur(12px); box-shadow:0 6px 16px rgba(0,0,0,.25); transform:translateY(' + (s.stuck ? '0' : '-110%') + '); opacity:' + (s.stuck ? '1' : '0') + '; transition:transform .32s cubic-bezier(.2,.6,.2,1), opacity .2s;',
       scrollBar:'height:100%; width:' + s.scrollPct + '%; background:linear-gradient(90deg,var(--more-grad-start),var(--more-grad-end));',
       trustNames:['Redfin','RE/MAX','Keller Williams','Coldwell Banker','Century 21','Long & Foster','EXIT Realty'],
-      afRange: afFit.length ? money(LISTINGS[afFit[afFit.length - 1].id].pay) + (afFit.length > 1 ? ' – ' + money(LISTINGS[afFit[0].id].pay) : '') : 'Up to ' + money(budget),
+      afRange: afFit.length ? money(afFit[afFit.length - 1].pay) + (afFit.length > 1 ? ' – ' + money(afFit[0].pay) : '') : 'Up to ' + money(budget),
       afTarget: s.afTarget, afTargetLabel: money(budget) + '/mo',
       setAfTarget: e => this.setState({ afTarget: parseInt(e.target.value, 10) || 2250 }),
       afFilters:filters, afHomes, afNone: !afFit.length,
@@ -4537,9 +4641,23 @@ class Component extends DCLogic {
           pill, pillStyle:'padding:4px 10px; border-radius:999px; font-family:var(--more-font-body); font-size:11px; font-weight:700; background:' + (i === 0 ? 'var(--more-blue)' : 'rgba(var(--more-blue-rgb),.1)') + '; color:' + (i === 0 ? '#FFFFFF' : 'var(--more-blue-dark)') + ';',
           cardStyle:'background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-md); overflow:hidden; animation:listIn' + (s.aiI % 2 ? 'A' : 'B') + ' .55s cubic-bezier(.2,.6,.2,1) ' + (i * 0.5).toFixed(2) + 's both;' };
       }),
+      ...(() => {
+        const h = afFit.find(x => x.id === s.afSel), low = h && finLow(h);
+        if (!h || !low) return { zeroDownBig:'$0 down', zeroDownSub: zeroDownSub + ' Select a home there to see its financing.', finPhotoStyle:'position:absolute; inset:0; opacity:0; transition:opacity .35s cubic-bezier(.2,.6,.2,1);' };
+        const d = Math.abs(budget - low.pay);
+        return { zeroDownBig: money(low.pay) + '/mo',
+          zeroDownSub: 'Lowest payment on ' + h.address + ', with ' + low.f.phrase(h) + '. ' + money(d) + (low.pay <= budget ? ' under' : ' over') + ' your ' + money(budget) + ' budget.',
+          finPhotoStyle:'position:absolute; inset:0; background:linear-gradient(180deg, rgba(var(--more-navy-rgb),0) 20%, rgba(var(--more-navy-rgb),.9) 100%), url(' + JSON.stringify(h.photo) + ') center/cover no-repeat; opacity:1; transition:opacity .35s cubic-bezier(.2,.6,.2,1);' };
+      })(),
+      afSelOn: !!afFit.find(x => x.id === s.afSel),
+      afSelNone: !afFit.find(x => x.id === s.afSel),
+      afSelName: (afFit.find(x => x.id === s.afSel) || {}).address || '',
+      afSeeFin: () => { const el = document.getElementById('financing'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); },
       programs: PROGRAMS.map((p, i) => ({ ...p,
         bar:'height:100%; width:' + p.pct + '%; background:linear-gradient(90deg,var(--more-grad-start),var(--more-grad-end)); border-radius:999px;',
-        cardStyle: rv(i % 3, 26, 'padding:26px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); box-shadow:none; display:flex; flex-direction:column; gap:12px;') })),
+        cardStyle: rv(i % 3, 26, 'position:relative; padding:26px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); box-shadow:none; display:flex; flex-direction:column; gap:12px;') ,
+        homeOn:false, homeTop:'', homeNote:'', homeDelta:'', homeDeltaStyle:'',
+        ...finMark(p) })),
       audiences:[
         { who:'For renters', icon:'key', title:'Own for what rent already costs', sub:'Your rent is a mortgage payment with someone else\u2019s name on the deed. Start there.',
           bullets:['See the price range your current rent buys','Find $0-down programs before you save for years','Know the real closing cash, not a guess'],
@@ -4569,7 +4687,7 @@ class Component extends DCLogic {
       menuHomes: () => { this.setState({ navOpen:false }); this.renderVals().startBuyer(); },
       menuSignIn: () => { this.setState({ navOpen:false }); this.renderVals().signIn(); },
       menuSignUp: () => { this.setState({ navOpen:false }); this.renderVals().signIn(); },
-      // Section CTAs: each opens HOMAi with a sentence from its section
+      // Section CTAs: each opens the A.I. Assistant with a sentence from its section
       ctaAfford: () => this.openAsk('buyer', 'Show me homes at a monthly payment I can afford'),
       ctaSentence: () => this.openAsk('buyer', AI_QUERIES[this.state.aiI].q),
       ctaFinancing: () => this.openAsk('buyer', 'Which financing programs could I qualify for?'),
