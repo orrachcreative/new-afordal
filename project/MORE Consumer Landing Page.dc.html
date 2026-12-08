@@ -611,32 +611,31 @@
                   </div>
                 </div>
 
-                <div style="position:relative; height:56px; margin-top:26px;">
-                  <div style="position:absolute; left:0; right:0; top:25px; height:6px; background:var(--more-border); border-radius:999px;"></div>
-                  <div style="{{ afWindow }}"></div>
-                  <sc-for list="{{ afDots }}" as="d" hint-placeholder-count="8">
-                    <div style="{{ d.style }}"></div>
-                  </sc-for>
-                </div>
-                <div style="display:flex; justify-content:space-between; font-family:var(--more-font-body); font-size:12px; color:var(--more-gray-light);">
-                  <span>$1,500</span><span>$2,500</span><span>$3,500</span>
+                <!-- Interactive: the target slider moves the payment window; program chips filter (none on = all). -->
+                <div style="margin-top:24px;">
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px;">
+                    <label for="afTarget" style="font-family:var(--more-font-body); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--more-text-muted);">Most you want to pay</label>
+                    <div style="font-family:var(--more-font-display); font-size:18px; font-weight:600; color:var(--more-heading);">{{ afTargetLabel }}</div>
+                  </div>
+                  <input id="afTarget" type="range" min="1500" max="3500" step="50" value="{{ afTarget }}" onInput="{{ setAfTarget }}" onChange="{{ setAfTarget }}" style="width:100%; margin:12px 0 4px; accent-color:var(--more-blue);">
+                  <div style="display:flex; justify-content:space-between; font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted);"><span>$1,500</span><span>$2,500</span><span>$3,500</span></div>
                 </div>
 
-                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:24px;">
+                <div role="tablist" aria-label="Filter sample homes by program" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:20px;">
                   <sc-for list="{{ afFilters }}" as="f" hint-placeholder-count="4">
-                    <div style="{{ f.style }}"><span class="ms" style="font-size:15px;">{{ f.icon }}</span>{{ f.label }}</div>
+                    <div role="tab" tabindex="0" aria-selected="{{ f.on }}" onClick="{{ f.toggle }}" style="{{ f.style }}"><span class="ms" aria-hidden="true" style="font-size:15px;">{{ f.icon }}</span>{{ f.label }}</div>
                   </sc-for>
                 </div>
 
-                <div style="margin-top:24px; display:flex; flex-direction:column; gap:10px;">
+                <div class="m-aflist" tabindex="0" aria-label="Sample homes that fit your budget" style="margin-top:20px; display:flex; flex-direction:column; gap:8px; max-height:278px; overflow-y:auto; overscroll-behavior:contain; padding:0 4px 2px 0;">
                   <sc-for list="{{ afHomes }}" as="h" hint-placeholder-count="0">
                     <div style="{{ h.rowStyle }}">
-                      <div style="position:relative; overflow:hidden; width:52px; height:44px; flex:none; border-radius:var(--more-radius-sm); background:linear-gradient(140deg,var(--more-blue-tint),var(--more-bg)); display:flex; align-items:center; justify-content:center;">
+                      <div style="position:relative; overflow:hidden; width:36px; height:36px; flex:none; border-radius:var(--more-radius-sm); background:rgba(var(--more-blue-rgb),0.06); display:flex; align-items:center; justify-content:center;">
                         <span class="ms" style="font-size:19px; color:rgba(var(--more-blue-dark-rgb),.32);">home</span><div style="position:absolute; inset:0; background:center/cover no-repeat; background-image:{{ h.bg }};"></div>
                       </div>
                       <div style="flex:1; min-width:0;">
                         <div style="font-family:var(--more-font-body); font-size:13px; font-weight:700; color:var(--more-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ h.address }}</div>
-                        <div style="font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted);">{{ h.program }}</div>
+                        <div style="font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ h.program }}</div>
                       </div>
                       <div style="text-align:right; flex:none;">
                         <div style="font-family:var(--more-font-display); font-size:16px; font-weight:600; color:var(--more-heading);">{{ h.pay }}<span style="font-family:var(--more-font-body); font-size:11px; color:var(--more-text-muted);">/mo</span></div>
@@ -645,7 +644,10 @@
                     </div>
                   </sc-for>
                 </div>
-                <div style="margin-top:18px; font-family:var(--more-font-body); font-size:12px; color:var(--more-gray-light); text-align:center;">{{ afCount }}</div>
+                <sc-if value="{{ afNone }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:16px; border:1px dashed var(--more-gray-light); border-radius:var(--more-radius-lg); font-family:var(--more-font-body); font-size:13px; color:var(--more-text-muted); text-align:center;">{{ afNoneText }}</div>
+                </sc-if>
+                <div style="margin-top:14px; font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted); text-align:center;">{{ afCount }}</div>
               </div>
             </div>
           </div>
@@ -3092,9 +3094,19 @@ const matchSearch = c => ((MARKETS[c.market] || { ids:[] }).ids)
   .filter(l => l.pay <= c.ceiling && bedsOf(l) >= c.beds && bathsOf(l) >= (c.baths || 1) && c.musts.every(m => (MUST_TEST[m] || (() => true))(l)));
 
 const AF_HOMES = [
-  { id:'l1', program:'Conventional · 10% down' },
-  { id:'l3', program:'Assumable VA · 4.25%' },
-  { id:'l6', program:'FHA approved condo' }
+  { id:'l1', program:'Conventional · 10% down', tags:['beds'] },
+  { id:'l2', program:'Conventional · 10% down', tags:['beds'] },
+  { id:'l3', program:'Assumable VA · 4.25%', tags:['va','assumable','beds'] },
+  { id:'l4', program:'USDA · $0 down', tags:['usda','beds'] },
+  { id:'l5', program:'Conventional · 10% down', tags:['beds'] },
+  { id:'l6', program:'FHA approved condo', tags:[] },
+  { id:'l7', program:'VA eligible · 0% down', tags:['va','beds'] },
+  { id:'l8', program:'Conventional · 20% down', tags:['beds'] }
+];
+const AF_FILTERS = [
+  { key:'all', icon:'apps', label:'All homes' },
+  { key:'va', icon:'military_tech', label:'VA · 0% down' }, { key:'usda', icon:'agriculture', label:'USDA eligible' },
+  { key:'assumable', icon:'swap_horiz', label:'Assumable' }, { key:'beds', icon:'bed', label:'3+ beds' }
 ];
 
 class Component extends DCLogic {
@@ -3131,7 +3143,7 @@ class Component extends DCLogic {
     facts:{ rent:null, savings:null, area:null, wants:[], value:null },
     pq:{ open:false, step:0, income:null, credit:null, timeline:null, done:false, connected:false },
     tour:null,
-    stuck:false, scrollPct:0, afT:0, aiI:0, aiLen:0, aiMode:'type', aiPinned:false,
+    stuck:false, scrollPct:0, afT:0, afTarget:2250, afTab:'all', aiI:0, aiLen:0, aiMode:'type', aiPinned:false,
     hpI:0, hpLen:0, hpMode:'type', hpHold:0, heroFocus:false,
     searchView:'grid', searchCat:'all', mapSel:null, mapSelFromPin:false, listening:false,
     role:null, signInOpen:false, signInStep:0, signInMode:'signin', signUpName:'', signInEmail:'', signInPw:'', signInLic:'',
@@ -4412,31 +4424,20 @@ class Component extends DCLogic {
     this.ensureInit();
     const s = this.state, t = s.afT;
     const rv = (i, dy, extra) => (extra || '') + ' opacity:0; transform:translateY(' + dy + 'px) scale(.985); transition:opacity .6s cubic-bezier(.2,.6,.2,1) ' + (i * 0.1).toFixed(2) + 's, transform .6s cubic-bezier(.2,.6,.2,1) ' + (i * 0.1).toFixed(2) + 's, box-shadow .2s cubic-bezier(.2,.6,.2,1);';
-    const center = 2150 + 480 * Math.sin(t * 0.5);
-    const lo = center - 190, hi = center + 190;
-    const pos = p => Math.max(0, Math.min(100, (p - 1500) / 2000 * 100));
-
-    const dots = Object.keys(LISTINGS).map(k => LISTINGS[k]).map(l => {
-      const inR = l.pay >= lo && l.pay <= hi;
-      return { style:'position:absolute; top:' + (inR ? '19px' : '23px') + '; left:calc(' + pos(l.pay) + '% - ' + (inR ? 9 : 5) + 'px); width:' + (inR ? 18 : 10) + 'px; height:' + (inR ? 18 : 10) + 'px; border-radius:999px; background:' + (inR ? 'var(--more-blue)' : 'var(--more-border-cool)') + '; box-shadow:' + (inR ? '0 0 0 4px rgba(var(--more-blue-rgb),.16)' : 'none') + '; transition:all .3s cubic-bezier(.2,.6,.2,1);' };
-    });
-
-    const filters = [
-      { icon:'payments', label:'Monthly payment' }, { icon:'military_tech', label:'VA · 0% down' },
-      { icon:'agriculture', label:'USDA eligible' }, { icon:'swap_horiz', label:'Assumable' }, { icon:'bed', label:'3+ beds' }
-    ].map((f, i) => {
-      const on = i === Math.floor(t * 0.55) % 5;
-      return { ...f, style:'display:flex; align-items:center; gap:7px; height:38px; padding:0 15px; border-radius:999px; font-family:var(--more-font-body); font-size:13px; font-weight:600; transition:all .3s cubic-bezier(.2,.6,.2,1); ' +
-        (on ? 'background:var(--more-blue); color:#FFFFFF;' : 'background:var(--more-bg); color:var(--more-text-muted);') };
-    });
-
-    const inCount = Object.keys(LISTINGS).filter(k => LISTINGS[k].pay >= lo && LISTINGS[k].pay <= hi).length;
-    const afHomes = AF_HOMES.map(h => {
-      const l = LISTINGS[h.id], inR = l.pay >= lo && l.pay <= hi;
+    const budget = s.afTarget;
+    const filters = AF_FILTERS.map(f => { const on = s.afTab === f.key; return { ...f, on: on ? 'true' : 'false',
+      toggle: () => this.setState({ afTab: f.key }),
+      style:'display:flex; align-items:center; gap:7px; height:38px; padding:0 15px; border-radius:999px; cursor:pointer; font-family:var(--more-font-body); font-size:13px; font-weight:600; transition:background .2s, color .2s, border-color .2s; ' +
+        'border:1px solid ' + (on ? 'var(--more-blue)' : 'var(--more-gray-light)') + '; background:' + (on ? 'var(--more-blue)' : '#FFFFFF') + '; color:' + (on ? '#FFFFFF' : 'var(--more-ink)') + ';' }; });
+    // Program tab narrows the 8 sample homes; the budget slider caps the payment. At the top of the slider every home fits.
+    const afPool = AF_HOMES.filter(h => s.afTab === 'all' || h.tags.includes(s.afTab));
+    const afFit = afPool.filter(h => LISTINGS[h.id].pay <= budget).sort((x, y) => LISTINGS[y.id].pay - LISTINGS[x.id].pay);
+    const afHomes = afFit.map((h, i) => {
+      const l = LISTINGS[h.id], gap = budget - l.pay;
       return { photo: PHOTOS[h.id] || '', bg: PHOTOS[h.id] ? 'url("' + PHOTOS[h.id] + '")' : 'none', address:l.address.split(',')[0], program:h.program, pay:money(l.pay),
-        rowStyle:'display:flex; align-items:center; gap:14px; padding:12px 14px; border:1px solid ' + (inR ? 'rgba(var(--more-blue-rgb),.28)' : 'var(--more-border)') + '; border-radius:var(--more-radius-lg); background:' + (inR ? 'rgba(var(--more-blue-rgb),0.04)' : '#FFFFFF') + '; opacity:' + (inR ? '1' : '.55') + '; transition:all .3s cubic-bezier(.2,.6,.2,1);',
-        tag: inR ? 'In range' : l.pay > hi ? 'Above range' : 'Under range',
-        tagStyle:'font-family:var(--more-font-body); font-size:11px; font-weight:700; color:' + (inR ? 'var(--more-success-dark)' : 'var(--more-gray-light)') + ';' };
+        rowStyle:'flex:none; display:flex; align-items:center; gap:12px; padding:10px 14px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); animation:listIn' + (i % 2 ? 'A' : 'B') + ' .45s cubic-bezier(.2,.6,.2,1) both;',
+        tag: gap < 50 ? 'At your budget' : money(gap) + ' under',
+        tagStyle:'font-family:var(--more-font-body); font-size:11px; font-weight:700; color:var(--more-success-dark);' };
     });
 
     const q = AI_QUERIES[s.aiI], typed = q.q.slice(0, s.aiLen), full = s.aiLen >= q.q.length;
@@ -4463,10 +4464,12 @@ class Component extends DCLogic {
       stickyStyle:'position:fixed; top:0; left:0; right:0; z-index:50; background:linear-gradient(180deg,rgba(var(--more-navy-rgb),.97),rgba(11,26,58,.97)); backdrop-filter:blur(12px); box-shadow:0 6px 16px rgba(0,0,0,.25); transform:translateY(' + (s.stuck ? '0' : '-110%') + '); opacity:' + (s.stuck ? '1' : '0') + '; transition:transform .32s cubic-bezier(.2,.6,.2,1), opacity .2s;',
       scrollBar:'height:100%; width:' + s.scrollPct + '%; background:linear-gradient(90deg,var(--more-grad-start),var(--more-grad-end));',
       trustNames:['Redfin','RE/MAX','Keller Williams','Coldwell Banker','Century 21','Long & Foster','EXIT Realty'],
-      afRange: money(lo) + ' – ' + money(hi),
-      afWindow:'position:absolute; top:21px; left:' + pos(lo) + '%; width:' + (pos(hi) - pos(lo)) + '%; height:14px; margin-top:-4px; background:linear-gradient(90deg,rgba(var(--more-blue-bright-rgb),.18),rgba(var(--more-accent-rgb),.18)); border:1px solid rgba(var(--more-blue-rgb),.35); border-radius:999px; transition:all .12s linear;',
-      afDots:dots, afFilters:filters, afHomes,
-      afCount: inCount + ' of 8 sample homes fall inside this payment window',
+      afRange: afFit.length ? money(LISTINGS[afFit[afFit.length - 1].id].pay) + (afFit.length > 1 ? ' – ' + money(LISTINGS[afFit[0].id].pay) : '') : 'Up to ' + money(budget),
+      afTarget: s.afTarget, afTargetLabel: money(budget) + '/mo',
+      setAfTarget: e => this.setState({ afTarget: parseInt(e.target.value, 10) || 2250 }),
+      afFilters:filters, afHomes, afNone: !afFit.length,
+      afNoneText: 'No sample homes fit under ' + money(budget) + ' a month yet. Slide the budget up to see more.',
+      afCount: afFit.length + ' of ' + afPool.length + ' sample homes fit a ' + money(budget) + ' monthly payment',
       affordPoints:[
         { icon:'payments', title:'Set a payment, not a price', sub:'Every card leads with the full monthly cost — principal, interest, taxes, insurance, HOA, and mortgage insurance.' },
         { icon:'bolt', title:'Live rates, not last month\u2019s', sub:'Payments recalculate against today\u2019s rates from real lenders, so the number does not go stale while you shop.' },
