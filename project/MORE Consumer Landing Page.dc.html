@@ -176,6 +176,7 @@
     .m-hdr-v2 .m-appsearch > div:first-child { min-width:0 !important; overflow:hidden !important; }
     .m-hdr-v2 .m-critsum, .m-hdr-v2 .m-critdot { display:none !important; }
   }
+  .m-mobonly { display:none; }
   @media (max-width:1024px) {
     html, body { overflow-x:clip !important; }
     .m-grid1 { grid-template-columns:minmax(0,1fr) !important; }
@@ -228,12 +229,13 @@
     .m-sec2 .m-nosticky, .m-sec2 .m-fluid { position:static !important; }
     .m-sec2 .m-pad { padding-left:16px !important; padding-right:16px !important; }
     .m-sec2 .m-mobrail { margin-left:-16px !important; margin-right:-16px !important; padding-left:16px !important; padding-right:16px !important; }
-    .m-sec2 .m-grid1 > * { width:100% !important; max-width:100% !important; justify-self:stretch !important; }
+    .m-sec2 .m-grid1 > * { width:100% !important; max-width:100% !important; justify-self:stretch !important; box-sizing:border-box !important; }
     .m-sec2 .m-pad .m-pad { padding-left:0 !important; padding-right:0 !important; margin-left:0 !important; margin-right:0 !important; }
     .m-row2 { flex-direction:column !important; align-items:stretch !important; gap:12px !important; }
     .m-row2 > * { width:100% !important; max-width:100% !important; text-align:left !important; }
     .m-pad { padding-left:20px !important; padding-right:20px !important; padding-top:56px !important; padding-bottom:56px !important; gap:32px !important; }
     .m-hide { display:none !important; }
+    .m-mobonly { display:block !important; }
     .m-scroll { overflow-x:auto !important; padding-left:20px !important; padding-right:20px !important; gap:24px !important; }
     .m-nosticky { position:static !important; top:auto !important; }
     .m-h1 { font-size:34px !important; letter-spacing:-0.8px !important; }
@@ -691,7 +693,7 @@
             </div>
 
             <!-- Section CTA: runs the sentence picked in the steps -->
-            <div style="margin-top:20px;"><button type="button" class="m-sectioncta" onClick="{{ ctaSentence }}" style="display:inline-flex; align-items:center; gap:8px; height:48px; padding:0 24px; border:none; background:var(--more-blue); color:#FFFFFF; border-radius:var(--more-radius-sm); font-family:var(--more-font-display); font-size:var(--more-btn-size); font-weight:600; cursor:pointer; transition:background .4s, color .4s;" style-hover="background:var(--more-blue-dark);">Search With This Sentence<span class="ms" aria-hidden="true" style="font-size:20px;">arrow_forward</span></button></div>
+            <div class="m-hide" style="margin-top:20px;"><button type="button" class="m-sectioncta" onClick="{{ ctaSentence }}" style="display:inline-flex; align-items:center; gap:8px; height:48px; padding:0 24px; border:none; background:var(--more-blue); color:#FFFFFF; border-radius:var(--more-radius-sm); font-family:var(--more-font-display); font-size:var(--more-btn-size); font-weight:600; cursor:pointer; transition:background .4s, color .4s;" style-hover="background:var(--more-blue-dark);">Search With This Sentence<span class="ms" aria-hidden="true" style="font-size:20px;">arrow_forward</span></button></div>
           </div>
 
           <div data-reveal="1" style="opacity: 0; transform: translate(0px, 34px) scale(0.99); transition: opacity .7s cubic-bezier(.2,.6,.2,1) .1s, transform .7s cubic-bezier(.2,.6,.2,1) .1s">
@@ -790,6 +792,7 @@
               <span class="ms" style="font-size:18px; color:var(--more-text-muted);">shield_question</span>
               <div style="font-family:var(--more-font-body); font-size:12px; line-height:1.55; color:var(--more-text-muted);">Every figure traces back to MLS data and live lender rates — never invented. If we can't verify something, we say so instead of guessing.</div>
             </div>
+            <div class="m-mobonly" style="margin-top:20px;"><button type="button" class="m-sectioncta" onClick="{{ ctaSentence }}" style="display:inline-flex; align-items:center; gap:8px; height:48px; padding:0 24px; border:none; background:var(--more-blue); color:#FFFFFF; border-radius:var(--more-radius-sm); font-family:var(--more-font-display); font-size:var(--more-btn-size); font-weight:600; cursor:pointer; transition:background .4s, color .4s;" style-hover="background:var(--more-blue-dark);">Search With This Sentence<span class="ms" aria-hidden="true" style="font-size:20px;">arrow_forward</span></button></div>
           </div>
         </div>
       </div>
