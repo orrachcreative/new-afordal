@@ -206,6 +206,10 @@
     .m-hdr-v2 .m-appsearch > div:first-child { min-width:0 !important; overflow:hidden !important; }
     .m-hdr-v2 .m-critsum, .m-hdr-v2 .m-critdot { display:none !important; }
   }
+  @media (min-width:1025px) and (max-width:1399px) {
+    .m-trustrow { flex-direction:column !important; align-items:stretch !important; gap:18px !important; }
+    .m-trustrow > :first-child { text-align:center; }
+  }
   @media (max-width:1024px) {
     html, body { overflow-x:clip !important; }
     .m-grid1 { grid-template-columns:minmax(0,1fr) !important; }
@@ -551,7 +555,7 @@
 
       <!-- ===== trust strip ===== -->
       <div id="afordalTrustStrip" style="border-top: 1px solid var(--af-gray-4); border-bottom: 1px solid var(--af-gray-4); background-color: #CEE3FFC1">
-        <div class="m-scroll m-col" style="max-width:1400px; margin:0 auto; padding:26px 64px; display:flex; align-items:center; gap:32px; box-sizing:border-box;">
+        <div class="m-scroll m-col m-trustrow" style="max-width:1400px; margin:0 auto; padding:26px 64px; display:flex; align-items:center; gap:32px; box-sizing:border-box;">
           <div style="font-family: 'Nunito Sans'; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--af-navy-plus); flex: none">From the makers of RatePlug, used by agents at</div>
           <div class="m-namesrow" style="flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:12px;">
             <sc-for list="{{ trustNames }}" as="t" hint-placeholder-count="5">
