@@ -103,6 +103,18 @@
   @keyframes listInA { from { opacity:0; transform:translateY(18px) scale(.97); } to { opacity:1; transform:none; } }
   @keyframes listInB { from { opacity:0; transform:translateY(18px) scale(.97); } to { opacity:1; transform:none; } }
   @keyframes spin { to { transform:rotate(360deg); } }
+  @media (max-width:760px) { .m-chip { box-sizing:border-box; height:32px !important; padding:0 12px !important; font-size:12.5px !important; gap:0 !important; } .m-chipicon { display:none !important; } }
+  .m-afslider { -webkit-appearance:none; appearance:none; display:block; height:22px; background:transparent; cursor:pointer; }
+  .m-afslider::-webkit-slider-runnable-track { height:6px; border-radius:999px; background:linear-gradient(90deg, var(--af-brand-1) var(--af-fill,50%), var(--af-gray-4) var(--af-fill,50%)); }
+  .m-afslider::-moz-range-track { height:6px; border-radius:999px; background:var(--af-gray-4); }
+  .m-afslider::-moz-range-progress { height:6px; border-radius:999px; background:var(--af-brand-1); }
+  .m-afslider::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; margin-top:-8px; border-radius:999px; background:var(--af-white); border:2px solid var(--af-brand-1); box-shadow:0 2px 6px rgba(0,0,0,.10); transition:transform .12s cubic-bezier(.2,.6,.2,1); }
+  .m-afslider::-moz-range-thumb { width:18px; height:18px; border-radius:999px; background:var(--af-white); border:2px solid var(--af-brand-1); box-shadow:0 2px 6px rgba(0,0,0,.10); }
+  .m-afslider:active::-webkit-slider-thumb { transform:scale(1.1); }
+  .m-afslider:focus { outline:none; }
+  .m-afslider:focus-visible::-webkit-slider-thumb { box-shadow:0 0 0 4px rgba(0,99,233,.25); }
+  .m-afslider:focus-visible::-moz-range-thumb { box-shadow:0 0 0 4px rgba(0,99,233,.25); }
+  [role="tab"]:focus-visible, .m-aflist:focus-visible { outline:2px solid var(--af-brand-1); outline-offset:2px; }
   .dark-ph::placeholder { color:var(--af-white); opacity:.92; }
   /* ── Phone (≤760px) ────────────────────────────────────────────────────
      The five-item primary nav measured 587px inside a 383px header, set to
@@ -235,10 +247,26 @@
     .m-afrange { font-size:22px !important; }
     .m-carousel { display:flex !important; flex-wrap:nowrap !important; overflow-x:auto !important; scroll-snap-type:x mandatory !important; margin-left:-16px !important; margin-right:-16px !important; padding:0 16px 8px !important; gap:12px !important; }
     .m-carousel > * { flex:0 0 78% !important; scroll-snap-align:center !important; }
-    .m-mobrail { display:flex !important; position:sticky !important; top:0 !important; z-index:45 !important; flex-direction:row !important; flex-wrap:nowrap !important; overflow-x:auto !important; scroll-snap-type:x mandatory !important; gap:10px !important; margin:0 -20px !important; padding:12px 20px !important; background:rgba(248,248,248,.96) !important; backdrop-filter:blur(12px) !important; border-bottom:1px solid var(--af-gray-4) !important; }
-    .m-mobrail > * { flex:0 0 auto !important; scroll-snap-align:start !important; display:flex !important; align-items:center !important; gap:10px !important; padding:10px 16px !important; border-radius:999px !important; box-shadow:none !important; }
-    .m-mobrail > * > *:nth-child(2) { font-size:14px !important; margin-top:0 !important; white-space:nowrap !important; }
-    .m-mobrail > * > *:first-child > *:nth-child(2) { display:none !important; }
+    .m-mobrail { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:6px !important; position:sticky !important; top:0 !important; z-index:45 !important; margin:0 -20px 12px !important; padding:10px 20px !important; background:rgba(248,248,248,.96) !important; backdrop-filter:blur(12px) !important; border-bottom:1px solid var(--af-gray-4) !important; }
+    .m-aichips { gap:8px !important; margin-top:12px !important; }
+    .m-aichip { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:12px !important; padding:10px 14px !important; min-height:46px !important; box-sizing:border-box !important; transform:none !important; }
+    .m-aichip > *:first-child { flex:none !important; }
+    .m-aichip > sc-if { flex:1 1 auto !important; min-width:0 !important; display:flex !important; justify-content:flex-end !important; }
+    .m-aival { margin-top:0 !important; font-size:14px !important; text-align:right !important; }
+    .m-aiskel { margin-top:0 !important; width:55% !important; }
+    .m-aiskel > *:first-child { width:100% !important; }
+    .m-aiskel > *:nth-child(2) { display:none !important; }
+    .m-airesult { margin-top:8px !important; padding:10px 14px !important; }
+    .m-airesult > *:nth-child(2) { display:none !important; }
+    .m-listhead { margin:16px 0 12px !important; padding-top:16px !important; }
+    .m-cardphoto { height:124px !important; }
+    .m-cardstatus { top:auto !important; bottom:10px !important; }
+    .m-sec2 .m-fieldrow { flex-wrap:nowrap !important; }
+    .m-sec2 .m-fieldrow .m-query { flex:1 1 auto !important; width:auto !important; }
+    .m-headlabel { font-size:11px !important; letter-spacing:.06em !important; white-space:nowrap !important; }
+    .m-panelhead { flex-wrap:nowrap !important; justify-content:space-between !important; }
+    .m-listtitle { font-size:17px !important; }
+    .m-cardpill { display:none !important; }
 
     .m-stepnote { display:none !important; }
     .m-sec2 { width:100% !important; height:auto !important; }
@@ -640,25 +668,23 @@
                   </div>
                 </div>
 
-                <div style="position:relative; height:56px; margin-top:26px;">
-                  <div style="position:absolute; left:0; right:0; top:25px; height:6px; background:var(--af-gray-4); border-radius:999px;"></div>
-                  <div style="{{ afWindow }}"></div>
-                  <sc-for list="{{ afDots }}" as="d" hint-placeholder-count="8">
-                    <div style="{{ d.style }}"></div>
-                  </sc-for>
-                </div>
-                <div style="display:flex; justify-content:space-between; font-family:'Nunito Sans'; font-size:12px; color:var(--af-gray-3);">
-                  <span>$1,500</span><span>$2,500</span><span>$3,500</span>
+                <!-- Interactive: the slider sets the most you want to pay; one program tab at a time filters the list. -->
+                <div style="margin-top:26px;">
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px;">
+                    <label for="afTarget" style="font-family:'Nunito Sans'; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--af-gray-2);">Most you want to pay</label>
+                    <div style="font-family:'Poppins'; font-size:18px; font-weight:600; color:var(--af-navy-plus-plus);">{{ afTargetLabel }}</div>
+                  </div>
+                  <input id="afTarget" class="m-afslider" type="range" min="1500" max="3500" step="50" value="{{ afTarget }}" onInput="{{ setAfTarget }}" onChange="{{ setAfTarget }}" style="{{ afSliderStyle }}">
+                  <div style="display:flex; justify-content:space-between; font-family:'Nunito Sans'; font-size:12px; color:var(--af-gray-2);"><span>$1,500</span><span>$2,500</span><span>$3,500</span></div>
                 </div>
 
-                <div style="font-family:'Nunito Sans'; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--fg-3); margin-top:24px;">Every payment includes</div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-                  <sc-for list="{{ afFilters }}" as="f" hint-placeholder-count="4">
-                    <div style="{{ f.style }}"><span class="ms" aria-hidden="true" style="font-size:15px;">{{ f.icon }}</span>{{ f.label }}</div>
+                <div role="tablist" aria-label="Filter sample homes by program" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:22px;">
+                  <sc-for list="{{ afFilters }}" as="f" hint-placeholder-count="5">
+                    <div class="m-chip" role="tab" tabindex="0" aria-selected="{{ f.on }}" onClick="{{ f.toggle }}" onKeyDown="{{ f.key }}" style="{{ f.style }}"><span class="ms m-chipicon" aria-hidden="true" style="font-size:16px;">{{ f.icon }}</span>{{ f.label }}</div>
                   </sc-for>
                 </div>
 
-                <div style="margin-top:24px; display:flex; flex-direction:column; gap:10px;">
+                <div class="m-aflist" tabindex="0" aria-label="Sample homes that fit your payment" style="margin-top:22px; display:flex; flex-direction:column; gap:10px; max-height:312px; overflow-y:auto; overscroll-behavior:contain; padding:0 4px 2px 0;">
                   <sc-for list="{{ afHomes }}" as="h" hint-placeholder-count="0">
                     <div style="{{ h.rowStyle }}">
                       <div style="position:relative; overflow:hidden; width:52px; height:44px; flex:none; border-radius:8px; background:linear-gradient(140deg,var(--af-blue-ice),var(--af-off-white)); display:flex; align-items:center; justify-content:center;">
@@ -666,7 +692,7 @@
                       </div>
                       <div style="flex:1; min-width:0;">
                         <div style="font-family:'Nunito Sans'; font-size:13px; font-weight:700; color:var(--af-black); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ h.address }}</div>
-                        <div style="font-family:'Nunito Sans'; font-size:12px; color:var(--af-gray-2);">{{ h.program }}</div>
+                        <div style="font-family:'Nunito Sans'; font-size:12px; color:var(--af-gray-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ h.program }}</div>
                       </div>
                       <div style="text-align:right; flex:none;">
                         <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:var(--af-navy-plus-plus);">{{ h.pay }}<span style="font-family:'Nunito Sans'; font-size:11px; color:var(--af-gray-2);">/mo</span></div>
@@ -675,7 +701,11 @@
                     </div>
                   </sc-for>
                 </div>
-                <div style="margin-top:18px; font-family:'Nunito Sans'; font-size:12px; color:var(--af-gray-3); text-align:center;">{{ afCount }}</div>
+                <sc-if value="{{ afNone }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:18px 16px; background:var(--af-off-white); border-radius:12px; font-family:'Nunito Sans'; font-size:13px; line-height:1.5; color:var(--af-gray-2); text-align:center;">{{ afNoneText }}</div>
+                </sc-if>
+                <div style="margin-top:16px; font-family:'Nunito Sans'; font-size:12px; color:var(--af-gray-2); text-align:center;">{{ afCount }}</div>
+                <div style="margin-top:4px; font-family:'Nunito Sans'; font-size:11px; color:var(--af-gray-3); text-align:center;">Payments include principal &amp; interest, taxes, insurance, HOA, and mortgage insurance.</div>
               </div>
             </div>
           </div>
@@ -726,15 +756,9 @@
           </div>
 
           <div data-reveal="1" style="opacity: 0; transform: translate(0px, 34px) scale(0.99); transition: opacity .7s cubic-bezier(.2,.6,.2,1) .1s, transform .7s cubic-bezier(.2,.6,.2,1) .1s">
-            <div class="m-mobrail" style="display:none; flex-direction:row; gap:10px;">
+            <div class="m-mobrail" role="tablist" aria-label="Example searches" style="display:none;">
               <sc-for list="{{ aiSteps }}" as="st" hint-placeholder-count="3">
-                <div tabindex="0" role="button" onClick="{{ st.pick }}" style="{{ st.style }}">
-                  <div style="display:flex; align-items:center; gap:12px;">
-                    <div style="{{ st.numStyle }}">{{ st.num }}</div>
-                    <div style="{{ st.stepStyle }}">{{ st.step }}</div>
-                  </div>
-                  <div style="{{ st.titleStyle }}">{{ st.title }}</div>
-                </div>
+                <div role="tab" tabindex="0" aria-selected="{{ st.on }}" onClick="{{ st.pick }}" onKeyDown="{{ st.railKey }}" style="{{ st.railStyle }}"><span style="{{ st.railNumStyle }}">{{ st.num }}</span><span style="max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ st.short }}</span></div>
               </sc-for>
             </div>
             <div style="position:relative; background:var(--af-navy-plus-plus); border-radius:24px; box-shadow:0 12px 32px rgba(0,0,0,.25); overflow:hidden;">
@@ -742,12 +766,12 @@
               <div style="height:5px; background:var(--af-gradient-brand);"></div>
 
               <div class="m-panelhead" style="position: relative; padding: 22px 30px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid rgba(255,255,255,.1); height: 4px; padding-top: 20px; padding-bottom: 20px; padding-left: 24px; padding-right: 24px">
-                <div style="display:flex; gap:7px;">
+                <div class="m-hide" style="display:flex; gap:7px;">
                   <div style="width:10px; height:10px; border-radius:999px; background:rgba(255,255,255,.22);"></div>
                   <div style="width:10px; height:10px; border-radius:999px; background:rgba(255,255,255,.22);"></div>
                   <div style="width:10px; height:10px; border-radius:999px; background:rgba(255,255,255,.22);"></div>
                 </div>
-                <div style="font-family:'Nunito Sans'; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.5);">Natural language search</div>
+                <div class="m-headlabel" style="font-family:'Nunito Sans'; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.5);">Natural language search</div>
                 <div class="m-eq" style="flex:1; display:flex; align-items:flex-end; gap:3px; height:18px; justify-content:center;">
                   <sc-for list="{{ aiEq }}" as="b" hint-placeholder-count="9">
                     <div style="{{ b.style }}"></div>
@@ -767,7 +791,7 @@
                     <span class="ms" aria-hidden="true" style="font-size:21px; color:var(--af-white);">arrow_upward</span>
                   </div>
                 </div>
-                <div style="height:2px; margin:10px 4px 0; background:rgba(255,255,255,.1); border-radius:999px; overflow:hidden;"><div style="{{ aiProgress }}"></div></div>
+                <div class="m-hide" style="height:2px; margin:10px 4px 0; background:rgba(255,255,255,.1); border-radius:999px; overflow:hidden;"><div style="{{ aiProgress }}"></div></div>
 
                 <div class="m-hide" style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:6px;">
                   <sc-for list="{{ aiConnectors }}" as="k" hint-placeholder-count="3">
@@ -777,18 +801,18 @@
                   </sc-for>
                 </div>
 
-                <div class="m-grid1" style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
+                <div class="m-grid1 m-aichips" style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
                   <sc-for list="{{ aiChips }}" as="c" hint-placeholder-count="3">
-                    <div style="{{ c.style }}">
+                    <div class="m-aichip" style="{{ c.style }}">
                       <div style="display:flex; align-items:center; gap:9px;">
                         <span class="ms" aria-hidden="true" style="{{ c.iconStyle }}">{{ c.icon }}</span>
                         <div style="{{ c.labelStyle }}">{{ c.label }}</div>
                       </div>
                       <sc-if value="{{ c.ready }}" hint-placeholder-val="{{ true }}">
-                        <div style="font-family:'Poppins'; font-size:16px; font-weight:600; color:var(--af-white); margin-top:10px; line-height:1.35;">{{ c.value }}</div>
+                        <div class="m-aival" style="font-family:'Poppins'; font-size:16px; font-weight:600; color:var(--af-white); margin-top:10px; line-height:1.35;">{{ c.value }}</div>
                       </sc-if>
                       <sc-if value="{{ c.pending }}" hint-placeholder-val="{{ false }}">
-                        <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+                        <div class="m-aiskel" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
                           <div style="height:9px; width:78%; border-radius:999px; background:linear-gradient(90deg,rgba(255,255,255,.07) 0%,rgba(0,214,255,.22) 50%,rgba(255,255,255,.07) 100%); background-size:220px 100%; animation:shimmer 1.5s linear infinite;"></div>
                           <div style="height:9px; width:52%; border-radius:999px; background:linear-gradient(90deg,rgba(255,255,255,.07) 0%,rgba(0,214,255,.16) 50%,rgba(255,255,255,.07) 100%); background-size:220px 100%; animation:shimmer 1.5s .3s linear infinite;"></div>
                         </div>
@@ -797,7 +821,7 @@
                   </sc-for>
                 </div>
 
-                <div class="m-row2" style="{{ aiResultStyle }}">
+                <div class="m-row2 m-airesult" style="{{ aiResultStyle }}">
                   <div style="display:flex; align-items:center; gap:11px;">
                     <span class="ms" aria-hidden="true" style="{{ aiResultIconStyle }}">{{ aiResultIcon }}</span>
                     <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:var(--af-white);">{{ aiResult }}</div>
@@ -811,16 +835,16 @@
                   </sc-for>
                 </div>
 
-                <div class="m-row2" style="display:flex; align-items:center; gap:10px; margin:30px 0 0;">
+                <div class="m-row2 m-hide" style="display:flex; align-items:center; gap:10px; margin:30px 0 0;">
                   <span class="ms" aria-hidden="true" style="font-size:18px; color:rgba(255,255,255,.5);">info</span>
                   <div style="font-family:'Nunito Sans'; font-size:13px; line-height:1.5; color:rgba(255,255,255,.58);">Sample homes shown to illustrate how Afordal's search works. Live MLS listings, with full broker attribution, appear once you start a search.</div>
                 </div>
-                <div class="m-row2" style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:22px 0 16px; padding-top:26px; border-top:1px solid rgba(255,255,255,.1);">
+                <div class="m-row2 m-listhead" style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:22px 0 16px; padding-top:26px; border-top:1px solid rgba(255,255,255,.1);">
                   <div>
-                    <div style="font-family:'Poppins'; font-size:20px; font-weight:600; letter-spacing:-0.4px; color:var(--af-white);">{{ aiListTitle }}</div>
+                    <div class="m-listtitle" style="font-family:'Poppins'; font-size:20px; font-weight:600; letter-spacing:-0.4px; color:var(--af-white);">{{ aiListTitle }}</div>
                     <div style="font-family:'Nunito Sans'; font-size:13px; color:rgba(255,255,255,.6); margin-top:3px;">{{ aiListSub }}</div>
                   </div>
-                  <div style="display:flex; align-items:center; gap:7px; flex:none; padding:8px 14px; background:rgba(0,214,255,.12); border:1px solid rgba(0,214,255,.3); border-radius:999px; font-family:'Nunito Sans'; font-size:12px; font-weight:700; color:var(--af-brand-2);">
+                  <div class="m-hide" style="display:flex; align-items:center; gap:7px; flex:none; padding:8px 14px; background:rgba(0,214,255,.12); border:1px solid rgba(0,214,255,.3); border-radius:999px; font-family:'Nunito Sans'; font-size:12px; font-weight:700; color:var(--af-brand-2);">
                     <home-ai aria-hidden="true" size="17" state="idle" variant="line"></home-ai>Re-ranked live
                   </div>
                 </div>
@@ -828,13 +852,13 @@
                 <div class="m-carousel" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(236px,1fr)); gap:16px;">
               <sc-for list="{{ aiListings }}" as="l" hint-placeholder-count="3">
                 <div style="{{ l.cardStyle }}">
-                  <div style="{{ l.photoStyle }}">
+                  <div class="m-cardphoto" style="{{ l.photoStyle }}">
                     <div style="position:absolute; top:12px; left:12px; height:26px; padding:0 11px; display:flex; align-items:center; background:rgba(22,31,64,.78); backdrop-filter:blur(12px); border-radius:8px; font-family:'Nunito Sans'; font-size:12px; font-weight:700; color:var(--af-white);">{{ l.photos }} photos</div>
                     <div style="position:absolute; top:10px; right:10px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.9); border-radius:999px;">
                       <span class="ms" aria-hidden="true" style="font-size:19px; color:var(--af-black);">favorite_border</span>
                     </div>
                     
-                  <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 0px; font-size: 13px; font-family: &quot;Nunito Sans&quot;; position: absolute; left: 12px; top: 135px; background-color: var(--af-white); padding-top: 1px; padding-right: 10px; padding-bottom: 0px; padding-left: 8px; border-radius: 8px; height: 24px">
+                  <div class="m-cardstatus" style="display: flex; align-items: center; gap: 6px; margin-bottom: 0px; font-size: 13px; font-family: &quot;Nunito Sans&quot;; position: absolute; left: 12px; top: 135px; background-color: var(--af-white); padding-top: 1px; padding-right: 10px; padding-bottom: 0px; padding-left: 8px; border-radius: 8px; height: 24px">
                         <span style="{{ l.statusDot }}"></span>
                         <span style="font-weight:700; color:var(--af-black);">{{ l.status }}</span>
                       </div></div><div style="padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px;">
@@ -842,7 +866,7 @@
                       <div style="font-family:'Poppins'; font-size:22px; font-weight:600; letter-spacing:-0.6px; color:var(--af-navy-plus-plus);">{{ l.price }}</div>
                       <div style="font-family:'Poppins'; font-size:15px; font-weight:600; color:var(--af-brand-1);">{{ l.pay }}/mo</div>
                     </div>
-                    <div style="display:flex; gap:8px;">
+                    <div class="m-cardpill" style="display:flex; gap:8px;">
                       <div style="{{ l.pillStyle }}">{{ l.pill }}</div>
                     </div>
                     <div style="font-family:'Nunito Sans'; font-size:13px; font-weight:700; color:var(--af-black);">{{ l.specs }} <span style="color:var(--af-success);">For Sale</span></div>
@@ -3082,16 +3106,16 @@ const HERO_HINTS = [
 ];
 
 const AI_META = [
-  { num:'01', step:'Say it plainly', icon:'psychology', title:'Talk in payments and places',
+  { num:'01', short:'Payments', step:'Say it plainly', icon:'psychology', title:'Talk in payments and places',
     sub:'A monthly ceiling, a bedroom count, a neighborhood — Afordal turns the sentence into a live search.',
     ids:['l6','l1','l2'], listTitle:'Matches under $2,300 a month', listSub:'Your area and nearby · payment includes taxes and insurance',
     tag:'Live rate applied', note:'Payments computed at 6.75% · 30-year fixed · 10% down' },
-  { num:'02', step:'Describe your days', icon:'directions_walk', title:'Talk about how you live',
+  { num:'02', short:'How you live', step:'Describe your days', icon:'directions_walk', title:'Talk about how you live',
     sub:'A walk to coffee, a room for the home office, twenty minutes to work. Describe the day and it finds homes that fit it.',
     ids:['l6','l7','l2'], listTitle:'Homes that fit how you live', listSub:'Walkability and commute from public map data',
     reasons:{ l6:'Most walkable address in your search', l7:'Fourth bedroom works as a home office', l2:'14 minutes from downtown' },
     tag:'Matched to your day', note:'Walkability and commute times come from public map data, not the listing' },
-  { num:'03', step:'Trade what you don\u2019t need', icon:'swap_horiz', title:'Name the tradeoff out loud',
+  { num:'03', short:'Tradeoffs', step:'Trade what you don\u2019t need', icon:'swap_horiz', title:'Name the tradeoff out loud',
     sub:'Give up ten minutes of commute, gain a workshop. Say the trade and the ranking rebuilds around it.',
     ids:['l7','l2','l1'], listTitle:'Workshop homes near your rent', listSub:'Ranked by fit · commute up to 20 minutes',
     tag:'Re-ranked on tradeoff', note:'Ranking reflects your stated tradeoff, not list price' }
@@ -3170,9 +3194,19 @@ const matchSearch = c => ((MARKETS[c.market] || { ids:[] }).ids)
   .filter(l => l.pay <= c.ceiling && bedsOf(l) >= c.beds && bathsOf(l) >= (c.baths || 1) && c.musts.every(m => (MUST_TEST[m] || (() => true))(l)));
 
 const AF_HOMES = [
-  { id:'l1', program:'Conventional · 10% down' },
-  { id:'l3', program:'Assumable VA · 4.25%' },
-  { id:'l6', program:'FHA approved condo' }
+  { id:'l1', program:'Conventional · 10% down', tags:['beds'] },
+  { id:'l2', program:'Conventional · 10% down', tags:['beds'] },
+  { id:'l3', program:'Assumable VA · 4.25%', tags:['va','assumable','beds'] },
+  { id:'l4', program:'USDA · $0 down', tags:['usda','beds'] },
+  { id:'l5', program:'Conventional · 10% down', tags:['beds'] },
+  { id:'l6', program:'FHA approved condo', tags:[] },
+  { id:'l7', program:'VA eligible · 0% down', tags:['va','beds'] },
+  { id:'l8', program:'Conventional · 20% down', tags:['beds'] }
+];
+const AF_FILTERS = [
+  { key:'all', icon:'apps', label:'All homes' },
+  { key:'va', icon:'military_tech', label:'VA · 0% down' }, { key:'usda', icon:'agriculture', label:'USDA eligible' },
+  { key:'assumable', icon:'swap_horiz', label:'Assumable' }, { key:'beds', icon:'bed', label:'3+ beds' }
 ];
 
 class Component extends DCLogic {
@@ -3209,7 +3243,7 @@ class Component extends DCLogic {
     facts:{ rent:null, savings:null, area:null, wants:[], value:null },
     pq:{ open:false, step:0, income:null, credit:null, timeline:null, done:false, connected:false },
     tour:null,
-    stuck:false, scrollPct:0, afT:0, aiI:0, aiLen:0, aiMode:'type', aiPinned:false,
+    stuck:false, scrollPct:0, afT:0, afTarget:2250, afTab:'all', aiI:0, aiLen:0, aiMode:'type', aiPinned:false,
     hpI:0, hpLen:0, hpMode:'type', hpHold:0, heroFocus:false,
     searchView:'grid', searchCat:'all', mapSel:null, mapSelFromPin:false, listening:false,
     role:null, signInOpen:false, signInStep:0, signInMode:'signin', signUpName:'', signInEmail:'', signInPw:'', signInLic:'',
@@ -4497,32 +4531,24 @@ class Component extends DCLogic {
     this.ensureInit();
     const s = this.state, t = s.afT;
     const rv = (i, dy, extra) => (extra || '') + ' opacity:0; transform:translateY(' + dy + 'px) scale(.985); transition:opacity .6s cubic-bezier(.2,.6,.2,1) ' + (i * 0.05).toFixed(2) + 's, transform .6s cubic-bezier(.2,.6,.2,1) ' + (i * 0.05).toFixed(2) + 's, box-shadow .2s cubic-bezier(.2,.6,.2,1);';
-    const center = 2120 + 110 * Math.sin(t * 0.5);
-    const lo = center - 190, hi = center + 190;
-    const pos = p => Math.max(0, Math.min(100, (p - 1500) / 2000 * 100));
-
-    const dots = Object.keys(LISTINGS).map(k => LISTINGS[k]).map(l => {
-      const inR = l.pay >= lo && l.pay <= hi;
-      return { style:'position:absolute; top:' + (inR ? '19px' : '23px') + '; left:calc(' + pos(l.pay) + '% - ' + (inR ? 9 : 5) + 'px); width:' + (inR ? 18 : 10) + 'px; height:' + (inR ? 18 : 10) + 'px; border-radius:999px; background:' + (inR ? 'var(--af-brand-1)' : '#DDE3EC') + '; box-shadow:' + (inR ? '0 0 0 4px rgba(0,99,233,.16)' : 'none') + '; transition:all .3s cubic-bezier(.2,.6,.2,1);' };
+    const budget = s.afTarget;
+    const filters = AF_FILTERS.map(f => {
+      const on = s.afTab === f.key, pick = () => this.setState({ afTab: f.key });
+      return { ...f, on: on ? 'true' : 'false', toggle: pick,
+        key: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } },
+        style:'display:flex; align-items:center; gap:7px; height:38px; padding:0 15px; border-radius:999px; cursor:pointer; user-select:none; font-family:\'Nunito Sans\'; font-size:13px; font-weight:600; transition:all .2s cubic-bezier(.2,.6,.2,1); border:1px solid ' +
+          (on ? 'var(--af-brand-1); background:var(--af-brand-1); color:var(--af-white);' : 'var(--af-gray-4); background:var(--af-white); color:var(--af-gray-1);') };
     });
-
-    const filters = [
-      { icon:'account_balance', label:'Principal & interest' }, { icon:'receipt_long', label:'Taxes' },
-      { icon:'shield', label:'Insurance' }, { icon:'apartment', label:'HOA' }, { icon:'verified_user', label:'Mortgage insurance' }
-    ].map((f, i) => {
-      const on = i === Math.floor(t * 0.55) % 5;
-      return { ...f, style:'display:flex; align-items:center; gap:7px; height:38px; padding:0 15px; border-radius:999px; font-family:\'Nunito Sans\'; font-size:13px; font-weight:600; transition:all .3s cubic-bezier(.2,.6,.2,1); ' +
-        (on ? 'background:var(--af-brand-1); color:var(--af-white);' : 'background:var(--af-off-white); color:var(--af-gray-2);') };
+    const afPool = AF_HOMES.filter(h => s.afTab === 'all' || h.tags.includes(s.afTab));
+    const afFit = afPool.filter(h => LISTINGS[h.id].pay <= budget).sort((x, y) => LISTINGS[y.id].pay - LISTINGS[x.id].pay);
+    const afHomes = afFit.map((h, i) => {
+      const l = LISTINGS[h.id], gap = budget - l.pay;
+      return { bg: PHOTOS[h.id] ? 'url("' + PHOTOS[h.id] + '")' : 'none', address:l.address.split(',')[0], program:h.program + ' · ' + money(l.price), pay:money(l.pay),
+        rowStyle:'flex:none; display:flex; align-items:center; gap:14px; padding:12px 14px; background:var(--af-white); border:1px solid var(--af-gray-4); border-radius:12px; animation:listIn' + (i % 2 ? 'A' : 'B') + ' .45s cubic-bezier(.2,.6,.2,1) both;',
+        tag: gap < 50 ? 'At your payment' : money(gap) + ' under',
+        tagStyle:'font-family:\'Nunito Sans\'; font-size:11px; font-weight:700; color:#3C8A46;' };
     });
-
-    const inCount = Object.keys(LISTINGS).filter(k => LISTINGS[k].pay >= lo && LISTINGS[k].pay <= hi).length;
-    const afHomes = AF_HOMES.map(h => {
-      const l = LISTINGS[h.id], inR = l.pay >= lo && l.pay <= hi;
-      return { photo: PHOTOS[h.id] || '', bg: PHOTOS[h.id] ? 'url("' + PHOTOS[h.id] + '")' : 'none', address:l.address.split(',')[0], program:l.specs.split(' · ').slice(0, 2).join(' · ') + ' · ' + money(l.price), pay:money(l.pay),
-        rowStyle:'display:flex; align-items:center; gap:14px; padding:12px 14px; border:1px solid ' + (inR ? 'rgba(0,99,233,.28)' : 'var(--af-gray-4)') + '; border-radius:12px; background:' + (inR ? 'rgba(0,99,233,0.04)' : 'var(--af-white)') + '; opacity:' + (inR ? '1' : '.55') + '; transition:all .3s cubic-bezier(.2,.6,.2,1);',
-        tag: inR ? 'In range' : l.pay > hi ? 'Above range' : 'Under range',
-        tagStyle:'font-family:\'Nunito Sans\'; font-size:11px; font-weight:700; color:' + (inR ? '#3C8A46' : 'var(--af-gray-3)') + ';' };
-    });
+    const fillPct = ((budget - 1500) / 2000 * 100).toFixed(1);
 
     const q = AI_QUERIES[s.aiI], typed = q.q.slice(0, s.aiLen), full = s.aiLen >= q.q.length;
     const prog = s.aiLen / q.q.length;
@@ -4555,10 +4581,13 @@ class Component extends DCLogic {
         { name:'Keller Williams Realty', file:'keller-williams.svg', h:34 }, { name:'Century 21', file:'century-21.svg', h:14 },
         { name:'Watson Realty Corp', file:'watson-realty.svg', h:36 }
       ].map(b => ({ name:b.name, src:'assets/logos/brokerages/' + b.file, style:'height:' + b.h + 'px; width:auto; max-width:120px; flex:none; display:block; object-fit:contain;' })),
-      afRange: money(lo) + ' – ' + money(hi),
-      afWindow:'position:absolute; top:21px; left:' + pos(lo) + '%; width:' + (pos(hi) - pos(lo)) + '%; height:14px; margin-top:-4px; background:linear-gradient(90deg,rgba(21,120,255,.18),rgba(0,214,255,.18)); border:1px solid rgba(0,99,233,.35); border-radius:999px; transition:all .12s linear;',
-      afDots:dots, afFilters:filters, afHomes,
-      afCount: inCount + ' of 8 sample homes fall inside this payment window',
+      afRange: afFit.length ? money(LISTINGS[afFit[afFit.length - 1].id].pay) + (afFit.length > 1 ? ' – ' + money(LISTINGS[afFit[0].id].pay) : '') : 'Up to ' + money(budget),
+      afTarget: budget, afTargetLabel: money(budget) + '/mo',
+      setAfTarget: e => this.setState({ afTarget: parseInt(e.target.value, 10) || 2250 }),
+      afSliderStyle:'width:100%; margin:14px 0 6px; --af-fill:' + fillPct + '%;',
+      afFilters:filters, afHomes, afNone: !afFit.length,
+      afNoneText: 'No sample homes fit under ' + money(budget) + ' a month yet. Slide the payment up to see more.',
+      afCount: afFit.length + ' of ' + afPool.length + ' sample homes fit a ' + money(budget) + ' monthly payment',
       affordPoints:[
         { icon:'payments', title:'Set a payment, not a price', sub:'Every card leads with the full monthly cost — principal, interest, taxes, insurance, HOA, and mortgage insurance.' },
         { icon:'bolt', title:'Live rates, not last month\u2019s', sub:'Payments recalculate against today\u2019s rates from real lenders, so the number does not go stale while you shop.' },
@@ -4577,6 +4606,10 @@ class Component extends DCLogic {
         const on = i === s.aiI;
         return { num:m.num, step:m.step, icon:m.icon, title:m.title, sub:m.sub, quote:AI_QUERIES[i].q,
           pick: () => this.pickAiStep(i),
+          on: on ? 'true' : 'false', short:m.short,
+          railKey: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.pickAiStep(i); } },
+          railStyle:'display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-width:0; padding:7px 6px; border-radius:12px; cursor:pointer; text-align:center; font-family:\'Poppins\'; font-size:13px; font-weight:600; line-height:1.25; transition:background .2s cubic-bezier(.2,.6,.2,1), color .2s cubic-bezier(.2,.6,.2,1); ' + (on ? 'background:var(--af-navy-plus-plus); border:1px solid var(--af-navy-plus-plus); color:var(--af-white);' : 'background:var(--af-white); border:1px solid rgba(34,30,31,.1); color:var(--af-navy-plus-plus);'),
+          railNumStyle:'font-size:11px; font-weight:600; letter-spacing:.04em; color:' + (on ? 'var(--af-brand-2)' : 'var(--af-brand-1)') + ';',
           style:'padding:20px 22px; border-radius:16px; cursor:pointer; transition:all .32s cubic-bezier(.2,.6,.2,1); ' +
             (on ? 'background:var(--af-navy-plus-plus); border:1px solid rgba(0,214,255,.4); box-shadow:0 8px 24px rgba(108,154,208,.32);'
                 : 'background:var(--af-white); border:1px solid rgba(34,30,31,0.05); box-shadow:0 1px 2px rgba(0,0,0,.10);'),
