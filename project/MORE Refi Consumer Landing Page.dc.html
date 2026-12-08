@@ -92,6 +92,7 @@
      nowrap with visible overflow — "My plan" and "My Dashboard" were clipped
      off-screen and untappable. On phones it becomes a fixed bottom tab bar,
      which also puts navigation in the thumb zone. */
+  @media (max-width:760px) { .m-chip { box-sizing:border-box; height:32px !important; padding:0 12px !important; font-size:12.5px !important; gap:0 !important; } .m-chipicon { display:none !important; } }
   @media (max-width:760px) { .m-sectioncta { width:100%; max-width:500px; justify-content:center; } }
   @media (max-width:760px) {
     .m-appnav {
@@ -217,10 +218,24 @@
     .m-afrange { font-size:22px !important; }
     .m-carousel { display:flex !important; flex-wrap:nowrap !important; overflow-x:auto !important; scroll-snap-type:x mandatory !important; margin-left:-16px !important; margin-right:-16px !important; padding:0 16px 8px !important; gap:12px !important; }
     .m-carousel > * { flex:0 0 78% !important; scroll-snap-align:center !important; }
-    .m-mobrail { display:flex !important; position:sticky !important; top:0 !important; z-index:45 !important; flex-direction:row !important; flex-wrap:nowrap !important; overflow-x:auto !important; scroll-snap-type:x mandatory !important; gap:10px !important; margin:0 -20px !important; padding:12px 20px !important; background:rgba(248,248,248,.96) !important; backdrop-filter:blur(12px) !important; border-bottom:1px solid var(--more-border) !important; }
-    .m-mobrail > * { flex:0 0 auto !important; scroll-snap-align:start !important; display:flex !important; align-items:center !important; gap:10px !important; padding:10px 16px !important; border-radius:999px !important; box-shadow:none !important; }
-    .m-mobrail > * > *:nth-child(2) { font-size:14px !important; margin-top:0 !important; white-space:nowrap !important; }
-    .m-mobrail > * > *:first-child > *:nth-child(2) { display:none !important; }
+    .m-mobrail { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:6px !important; position:sticky !important; top:0 !important; z-index:45 !important; margin:0 -20px 12px !important; padding:10px 20px !important; background:rgba(248,248,248,.96) !important; backdrop-filter:blur(12px) !important; border-bottom:1px solid var(--more-border) !important; }
+    .m-aichips { gap:8px !important; }
+    .m-aichip { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:12px !important; padding:10px 14px !important; min-height:46px !important; box-sizing:border-box !important; transform:none !important; }
+    .m-aichip > *:first-child { flex:none !important; }
+    .m-aichip > sc-if { flex:1 1 auto !important; min-width:0 !important; display:flex !important; justify-content:flex-end !important; }
+    .m-aival { margin-top:0 !important; font-size:14px !important; text-align:right !important; }
+    .m-aiskel { margin-top:0 !important; width:55% !important; }
+    .m-aiskel > *:first-child { width:100% !important; }
+    .m-aiskel > *:nth-child(2) { display:none !important; }
+    .m-airesult { margin-top:8px !important; padding:10px 14px !important; }
+    .m-airesult > *:nth-child(2) { display:none !important; }
+    .m-listhead { margin:16px 0 12px !important; padding-top:16px !important; }
+    .m-cardphoto { height:124px !important; }
+    .m-cardstatus { top:auto !important; bottom:10px !important; }
+    .m-sec2 .m-fieldrow { flex-wrap:nowrap !important; }
+    .m-sec2 .m-fieldrow .m-query { flex:1 1 auto !important; width:auto !important; }
+    .m-headlabel { display:none !important; }
+    .m-panelhead { flex-wrap:nowrap !important; justify-content:space-between !important; }
 
     .m-stepnote { display:none !important; }
     .m-sec2 { width:100% !important; height:auto !important; }
@@ -228,7 +243,7 @@
     .m-sec2 .m-nosticky, .m-sec2 .m-fluid { position:static !important; }
     .m-sec2 .m-pad { padding-left:16px !important; padding-right:16px !important; }
     .m-sec2 .m-mobrail { margin-left:-16px !important; margin-right:-16px !important; padding-left:16px !important; padding-right:16px !important; }
-    .m-sec2 .m-grid1 > * { width:100% !important; max-width:100% !important; justify-self:stretch !important; }
+    .m-sec2 .m-grid1 > * { width:100% !important; max-width:100% !important; justify-self:stretch !important; box-sizing:border-box !important; }
     .m-sec2 .m-pad .m-pad { padding-left:0 !important; padding-right:0 !important; margin-left:0 !important; margin-right:0 !important; }
     .m-row2 { flex-direction:column !important; align-items:stretch !important; gap:12px !important; }
     .m-row2 > * { width:100% !important; max-width:100% !important; text-align:left !important; }
@@ -630,7 +645,7 @@
 
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:20px;">
                   <sc-for list="{{ rwChips }}" as="c" hint-placeholder-count="4">
-                    <div role="button" tabindex="0" aria-pressed="{{ c.on }}" onClick="{{ c.toggle }}" style="{{ c.style }}"><span class="ms" style="font-size:15px;">{{ c.icon }}</span>{{ c.label }}</div>
+                    <div class="m-chip" role="button" tabindex="0" aria-pressed="{{ c.on }}" onClick="{{ c.toggle }}" style="{{ c.style }}"><span class="ms m-chipicon" aria-hidden="true" style="font-size:15px;">{{ c.icon }}</span>{{ c.label }}</div>
                   </sc-for>
                 </div>
 
@@ -701,22 +716,16 @@
           </div>
 
           <div data-reveal="1" style="opacity: 0; transform: translate(0px, 34px) scale(0.99); transition: opacity .7s cubic-bezier(.2,.6,.2,1) .1s, transform .7s cubic-bezier(.2,.6,.2,1) .1s">
-            <div class="m-mobrail" style="display:none; flex-direction:row; gap:10px;">
+            <div class="m-mobrail" role="tablist" aria-label="Example searches" style="display:none;">
               <sc-for list="{{ aiSteps }}" as="st" hint-placeholder-count="3">
-                <div onClick="{{ st.pick }}" style="{{ st.style }}">
-                  <div style="display:flex; align-items:center; gap:12px;">
-                    <div style="{{ st.numStyle }}">{{ st.num }}</div>
-                    <div style="{{ st.stepStyle }}">{{ st.step }}</div>
-                  </div>
-                  <div style="{{ st.titleStyle }}">{{ st.title }}</div>
-                </div>
+                <div role="tab" tabindex="0" aria-selected="{{ st.on }}" onClick="{{ st.pick }}" onKeyDown="{{ st.railKey }}" style="{{ st.railStyle }}"><span style="{{ st.railNumStyle }}">{{ st.num }}</span><span style="max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ st.short }}</span></div>
               </sc-for>
             </div>
             <div style="position:relative; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-xl); box-shadow:none; overflow:hidden;">
               <div style="height:5px; background:linear-gradient(90deg,var(--more-grad-start) 0%,var(--more-grad-end) 100%);"></div>
 
               <div class="m-panelhead" style="position:relative; padding:14px 24px 0; display:flex; align-items:center; justify-content:space-between; gap:16px;">
-                <div style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--more-text-muted);">Natural language search</div>
+                <div class="m-headlabel" style="font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--more-text-muted);">Natural language search</div>
                 <div style="font-family:var(--more-font-body); font-size:12px; font-weight:700; color:var(--more-blue);">Sample data · 6.75% example rate</div>
               </div>
 
@@ -729,18 +738,18 @@
                   </div>
                 </div>
 
-                <div class="m-grid1" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px;">
+                <div class="m-grid1 m-aichips" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px;">
                   <sc-for list="{{ aiChips }}" as="c" hint-placeholder-count="3">
-                    <div style="{{ c.style }}">
+                    <div class="m-aichip" style="{{ c.style }}">
                       <div style="display:flex; align-items:center; gap:9px;">
                         <span class="ms" style="{{ c.iconStyle }}">{{ c.icon }}</span>
                         <div style="{{ c.labelStyle }}">{{ c.label }}</div>
                       </div>
                       <sc-if value="{{ c.ready }}" hint-placeholder-val="{{ true }}">
-                        <div style="font-family:var(--more-font-display); font-size:16px; font-weight:600; color:var(--more-heading); margin-top:6px; line-height:1.35;">{{ c.value }}</div>
+                        <div class="m-aival" style="font-family:var(--more-font-display); font-size:16px; font-weight:600; color:var(--more-heading); margin-top:6px; line-height:1.35;">{{ c.value }}</div>
                       </sc-if>
                       <sc-if value="{{ c.pending }}" hint-placeholder-val="{{ false }}">
-                        <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+                        <div class="m-aiskel" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
                           <div style="height:9px; width:78%; border-radius:999px; background:linear-gradient(90deg,rgba(var(--more-ink-rgb),.05) 0%,rgba(var(--more-blue-rgb),.22) 50%,rgba(var(--more-ink-rgb),.05) 100%); background-size:220px 100%; animation:shimmer 1.5s linear infinite;"></div>
                           <div style="height:9px; width:52%; border-radius:999px; background:linear-gradient(90deg,rgba(var(--more-ink-rgb),.05) 0%,rgba(var(--more-blue-rgb),.16) 50%,rgba(var(--more-ink-rgb),.05) 100%); background-size:220px 100%; animation:shimmer 1.5s .3s linear infinite;"></div>
                         </div>
@@ -749,7 +758,7 @@
                   </sc-for>
                 </div>
 
-                <div class="m-row2" style="{{ aiResultStyle }}">
+                <div class="m-row2 m-airesult" style="{{ aiResultStyle }}">
                   <div style="display:flex; align-items:center; gap:11px;">
                     <span class="ms" style="{{ aiResultIconStyle }}">{{ aiResultIcon }}</span>
                     <div style="font-family:var(--more-font-display); font-size:15px; font-weight:600; color:var(--more-heading);">{{ aiResult }}</div>
@@ -2998,15 +3007,15 @@ const HERO_HINTS = [
 ];
 
 const AI_META = [
-  { num:'01', step:'Say it plainly', icon:'psychology', title:'Talk in rates and payments',
+  { num:'01', short:'Rates', step:'Say it plainly', icon:'psychology', title:'Talk in rates and payments',
     sub:'Your rate, your balance, the payment you would switch for — we turn the sentence into a refinance check.',
     ids:['l6','l1','l2'], listTitle:'Homes near you at today’s rate', listSub:'Keep browsing · payment includes taxes and insurance',
     tag:'Live rate applied', note:'Estimate uses 6.75% · 30-year fixed · closing costs included' },
-  { num:'02', step:'Name your equity', icon:'savings', title:'Ask what your home can do',
+  { num:'02', short:'Your equity', step:'Name your equity', icon:'savings', title:'Ask what your home can do',
     sub:'A renovation, a payoff, or a down payment on the next place. Ask, and we size it against your equity.',
     ids:['l4','l6','l3'], listTitle:'Homes your equity could buy', listSub:'If you would rather move than renovate · sell-and-buy math included',
     tag:'Equity estimated', note:'Value from nearby sales · confirmed by appraisal before closing' },
-  { num:'03', step:'Say what would move you', icon:'swap_horiz', title:'Watch for the one worth leaving for',
+  { num:'03', short:'Rate watch', step:'Say what would move you', icon:'swap_horiz', title:'Watch for the one worth leaving for',
     sub:'Not ready to move? Name the home that would change your mind and we will watch for it.',
     ids:['l7','l2','l1'], listTitle:'Workshop homes near your payment', listSub:'Ranked by fit · saved to your watch list',
     tag:'Watching for you', note:'Ranking reflects your stated must-haves, not list price' }
@@ -4486,7 +4495,7 @@ class Component extends DCLogic {
       rwStay: s.rwStay,
       rwChips: REFI_GOALS.map(g => { const on = s.rwGoals.includes(g.key); return { ...g, on: on ? 'true' : 'false',
         toggle: () => this.setState(st => ({ rwGoals: st.rwGoals.includes(g.key) ? st.rwGoals.filter(k => k !== g.key) : st.rwGoals.concat(g.key) })),
-        style:'display:flex; align-items:center; gap:7px; height:38px; padding:0 15px; border-radius:999px; cursor:pointer; font-family:var(--more-font-body); font-size:13px; font-weight:600; transition:background .2s, color .2s, border-color .2s; border:1px solid ' + (on ? 'var(--more-blue)' : 'var(--more-gray-light)') + '; background:' + (on ? 'var(--more-blue)' : '#FFFFFF') + '; color:' + (on ? '#FFFFFF' : 'var(--more-ink)') + ';' }; }),
+        style:'display:flex; align-items:center; gap:7px; height:38px; padding:0 15px; border-radius:8px; cursor:pointer; font-family:var(--more-font-body); font-size:13px; font-weight:600; transition:background .2s, color .2s, border-color .2s; border:1px solid ' + (on ? 'var(--more-blue)' : 'var(--more-gray-light)') + '; background:' + (on ? 'var(--more-blue)' : '#FFFFFF') + '; color:' + (on ? '#FFFFFF' : 'var(--more-ink)') + ';' }; }),
       rwCards: (() => { const pick = REFI_OPTS.filter(o => !s.rwGoals.length || s.rwGoals.includes(o.goal));
         return pick.filter(o => o.back <= s.rwStay * 12).map((o, i) => ({ ...o, payText: money(o.pay),
           backText: o.note || (o.back === 0 ? 'Ahead from day one' : 'Pays back in ' + o.back + ' months'),
@@ -4514,6 +4523,10 @@ class Component extends DCLogic {
         const on = i === s.aiI;
         return { num:m.num, step:m.step, icon:m.icon, title:m.title, sub:m.sub, quote:AI_QUERIES[i].q,
           pick: () => this.pickAiStep(i),
+          on: on ? 'true' : 'false', short:m.short,
+          railKey: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.pickAiStep(i); } },
+          railStyle:'display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-width:0; padding:7px 6px; border-radius:8px; cursor:pointer; text-align:center; font-family:var(--more-font-display); font-size:13px; font-weight:600; line-height:1.25; transition:background .2s cubic-bezier(.2,.6,.2,1), color .2s cubic-bezier(.2,.6,.2,1); ' + (on ? 'background:var(--more-blue); border:1px solid var(--more-blue); color:#FFFFFF;' : 'background:#FFFFFF; border:1px solid var(--more-gray-light); color:var(--more-ink);'),
+          railNumStyle:'font-size:11px; font-weight:600; letter-spacing:.04em; color:' + (on ? 'rgba(255,255,255,.75)' : 'var(--more-blue)') + ';',
           open: on ? 'true' : 'false',
           rowStyle:'position:relative; padding:' + (on ? '14px 18px 16px' : '12px 18px') + '; cursor:pointer; transition:background .25s; ' + (i ? 'border-top:1px solid var(--more-border); ' : '') + 'background:' + (on ? 'rgba(var(--more-blue-rgb),.04)' : '#FFFFFF') + '; box-shadow:inset 3px 0 0 ' + (on ? 'var(--more-blue)' : 'transparent') + ';',
           rowNumStyle:'width:26px; height:26px; flex:none; border-radius:999px; display:flex; align-items:center; justify-content:center; font-family:var(--more-font-display); font-size:12px; font-weight:600; transition:all .25s; ' + (on ? 'background:var(--more-blue); color:#FFFFFF;' : 'background:rgba(var(--more-blue-rgb),.08); color:var(--more-blue);'),
