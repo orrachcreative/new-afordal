@@ -185,8 +185,8 @@
     .m-stickybar { top:auto !important; bottom:0 !important; box-shadow:0 -6px 16px rgba(0,0,0,.25) !important; }
     .m-stickybar .m-progress { order:-1 !important; }
     .m-footpad { padding-bottom:104px !important; }
-    .m-stickyrow .m-field { flex:1 1 auto !important; width:auto !important; min-width:0 !important; height:44px !important; }
-    .m-stickyrow .m-startbtn { width:auto !important; flex:none !important; height:44px !important; padding:0 14px !important; box-sizing:border-box !important; justify-content:center !important; }
+    .m-stickyrow .m-field { flex:1 1 auto !important; width:auto !important; min-width:0 !important; height:44px !important; padding-right:4px !important; }
+    .m-stickyrow .m-startbtn { width:36px !important; flex:none !important; height:36px !important; padding:0 !important; box-sizing:border-box !important; justify-content:center !important; }
     .m-startlabel { display:none !important; }
     .m-startbtn { flex:none !important; }
     .m-herofield { flex:1 1 auto !important; min-width:0 !important; }
@@ -668,7 +668,15 @@
                   <div style="margin-top:10px; padding:16px; border:1px dashed var(--more-gray-light); border-radius:var(--more-radius-lg); font-family:var(--more-font-body); font-size:13px; color:var(--more-text-muted); text-align:center;">Nothing comes out ahead that soon. Keeping your current loan wins for now.</div>
                 </sc-if>
                 <div style="margin-top:14px; font-family:var(--more-font-body); font-size:12px; color:var(--more-text-muted); text-align:center;">{{ rwCount }}</div>
-                <div style="margin-top:18px; font-family:var(--more-font-body); font-size:12px; color:var(--more-gray-light); text-align:center;">Sample loan: $224,000 balance on a $392,000 home, originated 2023 at 7.625%. Not a quote or commitment to lend.</div>
+                <div class="m-sampleloan" style="margin-top:18px; padding:16px 18px; background:rgba(var(--more-blue-rgb),.05); border:1px solid rgba(var(--more-blue-rgb),.2); border-radius:var(--more-radius-lg);">
+                  <div style="display:flex; align-items:center; gap:8px; font-family:var(--more-font-body); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--more-blue);"><span class="ms" aria-hidden="true" style="font-size:18px;">home</span>The sample loan behind every estimate</div>
+                  <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:12px;">
+                    <div><div style="font-family:var(--more-font-body); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--more-text-muted);">Balance</div><div style="font-family:var(--more-font-display); font-size:17px; font-weight:600; color:var(--more-heading); margin-top:2px;">$224,000</div></div>
+                    <div><div style="font-family:var(--more-font-body); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--more-text-muted);">Home value</div><div style="font-family:var(--more-font-display); font-size:17px; font-weight:600; color:var(--more-heading); margin-top:2px;">$392,000</div></div>
+                    <div><div style="font-family:var(--more-font-body); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--more-text-muted);">Rate · 2023</div><div style="font-family:var(--more-font-display); font-size:17px; font-weight:600; color:var(--more-heading); margin-top:2px;">7.625%</div></div>
+                  </div>
+                  <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(var(--more-blue-rgb),.15); font-family:var(--more-font-body); font-size:12px; line-height:1.5; color:var(--more-text-muted);">The options here and in Refinance options below are all figured from this loan. Not a quote or commitment to lend.</div>
+                </div>
               </div>
             </div>
           </div>
@@ -802,14 +810,16 @@
               <p data-reveal="1" style="font-family:var(--more-font-body); font-size:17px; line-height:1.65; color:var(--more-text-muted); margin:0; max-width:600px; text-wrap:pretty; opacity:0; transform:translateY(20px); transition:opacity .6s cubic-bezier(.2,.6,.2,1) .16s, transform .6s cubic-bezier(.2,.6,.2,1) .16s;">Lower payment, shorter term, cash for a project, or no more mortgage insurance — each one is a different loan with different math. We compare every option against the loan you already have, so you see which ones actually come out ahead.</p>
             </div>
             <div class="m-fluid" data-reveal="1" style="position:relative; overflow:hidden; flex:none; width:340px; min-height:230px; border-radius:var(--more-radius-xl); display:flex; flex-direction:column; justify-content:flex-end; padding:22px 24px; box-sizing:border-box; background:linear-gradient(180deg, rgba(var(--more-navy-rgb),0) 25%, rgba(var(--more-navy-rgb),.88) 100%), url('assets/more/refi-breakeven.jpg') center 30%/cover no-repeat var(--more-navy); box-shadow:none; opacity:0.7; transform:translateY(22px) scale(.97); transition:opacity .6s cubic-bezier(.2,.6,.2,1) .24s, transform .6s cubic-bezier(.2,.6,.2,1) .24s;">
-              <div style="font-family:var(--more-font-display); font-size:34px; font-weight:600; letter-spacing:-1px; color:#FFFFFF;">26 months</div>
-              <div style="font-family:var(--more-font-body); font-size:14px; line-height:1.5; color:rgba(255,255,255,.88); margin-top:4px;">to break even on the sample refinance above. After that, the savings are yours.</div>
+              <div style="font-family:var(--more-font-display); font-size:34px; font-weight:600; letter-spacing:-1px; color:#FFFFFF;">{{ beBig }}</div>
+              <div style="font-family:var(--more-font-body); font-size:14px; line-height:1.5; color:rgba(255,255,255,.88); margin-top:4px;">{{ beSub }}</div>
             </div>
           </div>
 
           <div class="m-grid1" style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px;">
             <sc-for list="{{ programs }}" as="p" hint-placeholder-count="6">
               <div data-reveal="1" style="{{ p.cardStyle }}" style-hover="box-shadow:none;">
+                <div aria-hidden="true" style="{{ p.ringStyle }}"></div>
+                <div style="{{ p.badgeStyle }}"><span class="ms" aria-hidden="true" style="font-size:14px;">check_circle</span>Matches your goal</div>
                 <div style="display:flex; align-items:center; justify-content:space-between;">
                   <div style="width:44px; height:44px; border-radius:var(--more-radius-lg); background:rgba(var(--more-blue-rgb),0.06); display:flex; align-items:center; justify-content:center;">
                     <span class="ms" style="font-size:22px; color:var(--more-blue);">{{ p.icon }}</span>
@@ -3040,12 +3050,12 @@ const AI_QUERIES = [
 ];
 
 const PROGRAMS = [
-  { icon:'trending_down', name:'Rate-and-term', down:'30-yr fixed', sub:'Same balance, lower rate. The simplest way to lower the payment you already make.', eligible:'Break-even in 26 months', save:'Saves ~$189/mo', pct:100 },
-  { icon:'event_available', name:'15- or 20-year', down:'shorter term', sub:'Keep your payment close to today’s and own your home years sooner.', eligible:'Paid off 7 years sooner', save:'Saves ~$135k interest', pct:86 },
-  { icon:'account_balance_wallet', name:'Cash-out refinance', down:'up to 80% LTV', sub:'Turn equity into cash for a renovation, tuition, or higher-rate debt — one loan, one payment.', eligible:'Up to $89,600 available', save:'Replaces card debt', pct:72 },
+  { icon:'trending_down', name:'Rate-and-term', goal:'lower', down:'30-yr fixed', sub:'Same balance, lower rate. The simplest way to lower the payment you already make.', eligible:'Break-even in 26 months', save:'Saves ~$189/mo', pct:100 },
+  { icon:'event_available', name:'15- or 20-year', goal:'term', down:'shorter term', sub:'Keep your payment close to today’s and own your home years sooner.', eligible:'Paid off 7 years sooner', save:'Saves ~$135k interest', pct:86 },
+  { icon:'account_balance_wallet', name:'Cash-out refinance', goal:'cash', down:'up to 80% LTV', sub:'Turn equity into cash for a renovation, tuition, or higher-rate debt — one loan, one payment.', eligible:'Up to $89,600 available', save:'Replaces card debt', pct:72 },
   { icon:'military_tech', name:'VA IRRRL', down:'streamline', sub:'Already have a VA loan? Lower your rate with less paperwork and, often, no appraisal.', eligible:'Current VA borrowers', save:'No appraisal in most cases', pct:90 },
   { icon:'foundation', name:'FHA Streamline', down:'streamline', sub:'Already have an FHA loan? A lower rate with reduced documentation and no new appraisal.', eligible:'Current FHA borrowers', save:'Less paperwork', pct:80 },
-  { icon:'block', name:'Drop mortgage insurance', down:'at 20% equity', sub:'If your home has gained value, a new loan or appraisal may end your mortgage insurance for good.', eligible:'Checked against today’s value', save:'Saves ~$98/mo', pct:76 }
+  { icon:'block', name:'Drop mortgage insurance', goal:'pmi', down:'at 20% equity', sub:'If your home has gained value, a new loan or appraisal may end your mortgage insurance for good.', eligible:'Checked against today’s value', save:'Saves ~$82/mo', pct:76 }
 ];
 
 // To add a search area, add one line here — the pill, the chips, and Saved
@@ -3102,12 +3112,12 @@ const REFI_GOALS = [
   { key:'pmi',   label:'Drop mortgage insurance', icon:'block' },
 ];
 const REFI_OPTS = [
-  { goal:'lower', icon:'trending_down',  title:'No-cost refinance',       sub:'7.0% · lender credit covers costs', pay:1490, tag:'Saves $152/mo',        good:true,  back:0 },
-  { goal:'pmi',   icon:'block',          title:'Remove mortgage insurance', sub:'New appraisal · about $450',      pay:1560, tag:'Saves $82/mo',         good:true,  back:6 },
-  { goal:'cash',  icon:'account_balance_wallet', title:'Cash-out refinance', sub:'6.875% · $40,000 for a new kitchen', pay:1734, tag:'+$92/mo',       good:false, back:24, note:'Worth it if you stay 2+ years' },
-  { goal:'lower', icon:'trending_down',  title:'30-year fixed refinance', sub:'6.75% · about $4,800 in costs',     pay:1453, tag:'Saves $189/mo',        good:true,  back:26 },
-  { goal:'term',  icon:'event_available',title:'20-year fixed refinance', sub:'6.375% · paid off 7 years sooner',  pay:1654, tag:'Saves ~$135k interest', good:true,  back:36 },
-  { goal:'term',  icon:'event_available',title:'15-year fixed refinance', sub:'6.125% · paid off 12 years sooner', pay:1906, tag:'Saves ~$190k interest', good:true,  back:48 },
+  { goal:'lower', icon:'trending_down',  title:'No-cost refinance', name:'no-cost refinance',       sub:'7.0% · lender credit covers costs', pay:1490, tag:'Saves $152/mo',        good:true,  back:0 },
+  { goal:'pmi',   icon:'block',          title:'Remove mortgage insurance', name:'mortgage insurance removal', sub:'New appraisal · about $450',      pay:1560, tag:'Saves $82/mo',         good:true,  back:6 },
+  { goal:'cash',  icon:'account_balance_wallet', title:'Cash-out refinance', name:'cash-out refinance', sub:'6.875% · $40,000 for a new kitchen', pay:1734, tag:'+$92/mo',       good:false, back:24, note:'Worth it if you stay 2+ years' },
+  { goal:'lower', icon:'trending_down',  title:'30-year fixed refinance', name:'30-year fixed refinance', sub:'6.75% · about $4,800 in costs',     pay:1453, tag:'Saves $189/mo',        good:true,  back:26 },
+  { goal:'term',  icon:'event_available',title:'20-year fixed refinance', name:'20-year fixed refinance', sub:'6.375% · paid off 7 years sooner',  pay:1654, tag:'Saves ~$135k interest', good:true,  back:36 },
+  { goal:'term',  icon:'event_available',title:'15-year fixed refinance', name:'15-year fixed refinance', sub:'6.125% · paid off 12 years sooner', pay:1906, tag:'Saves ~$190k interest', good:true,  back:48 },
 ];
 
 const AF_HOMES = [
@@ -4505,6 +4515,18 @@ class Component extends DCLogic {
         return n + ' of ' + pick.length + ' refinance options come out ahead if you stay ' + s.rwStay + (s.rwStay === 1 ? ' year' : ' years'); })(),
       rwNone: (() => { const pick = REFI_OPTS.filter(o => !s.rwGoals.length || s.rwGoals.includes(o.goal)); return !pick.some(o => o.back <= s.rwStay * 12); })(),
       setStay: e => this.setState({ rwStay: parseInt(e.target.value, 10) || 1 }),
+      ...(() => {
+        // Break-even card under Refinance options follows Rate Watch: the lowest-payment
+        // option the visitor can see there (their goals, their stay).
+        const yrs = s.rwStay + (s.rwStay === 1 ? ' year' : ' years');
+        const pick = REFI_OPTS.filter(o => !s.rwGoals.length || s.rwGoals.includes(o.goal));
+        const seen = pick.filter(o => o.back <= s.rwStay * 12);
+        const pool = seen.some(o => o.good) ? seen.filter(o => o.good) : seen;
+        const o = pool.slice().sort((a, b) => a.pay - b.pay)[0];
+        if (!o) return { beBig:'Over ' + yrs, beSub:'None of the options you picked in Rate Watch pay back in the ' + yrs + ' you plan to stay. Try a longer stay to see when they would.' };
+        if (o.back === 0) return { beBig:'Day one', beSub:'The ' + o.name + ' you\u2019re looking at in Rate Watch comes out ahead right away. A lender credit covers the closing costs.' };
+        return { beBig:o.back + ' months', beSub:'to break even on the ' + o.name + ' you\u2019re looking at in Rate Watch. ' + (o.good ? 'After that, the savings are yours.' : o.note + '.') };
+      })(),
       affordPoints:[
         { icon:'savings', title:'Savings after costs, not before', sub:'Every estimate subtracts closing costs and shows how many months it takes to break even.' },
         { icon:'bolt', title:'Live rates, checked against your loan', sub:'Your estimate recalculates against today\u2019s rates from real lenders, so the number never goes stale.' },
@@ -4565,7 +4587,9 @@ class Component extends DCLogic {
       }),
       programs: PROGRAMS.map((p, i) => ({ ...p,
         bar:'height:100%; width:' + p.pct + '%; background:linear-gradient(90deg,var(--more-grad-start),var(--more-grad-end)); border-radius:999px;',
-        cardStyle: rv(i % 3, 26, 'padding:26px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); box-shadow:none; display:flex; flex-direction:column; gap:12px;') })),
+        cardStyle: rv(i % 3, 26, 'position:relative; padding:26px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); box-shadow:none; display:flex; flex-direction:column; gap:12px;'),
+        ringStyle:'position:absolute; inset:-1px; border:2px solid var(--more-blue); border-radius:var(--more-radius-lg); pointer-events:none; transition:opacity .25s cubic-bezier(.2,.6,.2,1); opacity:' + (p.goal && s.rwGoals.includes(p.goal) ? '1' : '0') + ';',
+        badgeStyle:(p.goal && s.rwGoals.includes(p.goal) ? 'display:flex;' : 'display:none;') + ' align-items:center; gap:5px; align-self:flex-start; height:24px; padding:0 9px; margin-bottom:-2px; background:rgba(var(--more-blue-rgb),.08); border-radius:var(--more-radius-sm); font-family:var(--more-font-body); font-size:11px; font-weight:700; color:var(--more-blue);' })),
       audiences:[
         { who:'If your rate is high', icon:'trending_down', title:'Lower the payment you already make', sub:'If rates have dropped since you bought, the savings may already be sitting there. Start with your rate.',
           bullets:['Today’s payment next to yours','Closing costs and break-even shown up front','One alert when the math works'],
