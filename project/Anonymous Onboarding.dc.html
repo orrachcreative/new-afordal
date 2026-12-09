@@ -69,7 +69,7 @@
 
       <div style="font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#595657;">Desktop · step 3, payment comfort</div>
       <div style="width:1280px; height:800px; border-radius:16px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,.18); display:grid; grid-template-columns:560px minmax(0,1fr); background:#FFFFFF;">
-        <div style="position:relative; background:#DDE3EC url('https://media.istockphoto.com/id/2110510132/photo/young-family-enjoying-in-sunny-day.jpg') center/cover no-repeat;">
+        <div style="position:relative; background:#DDE3EC url('assets/photos/istock/istock-2110510132.webp') center/cover no-repeat;">
           <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,31,64,.55) 0%, transparent 30%, transparent 45%, rgba(22,31,64,.85) 100%);"></div>
           <img src="assets/logos/afordal-horizontal-v3.svg" alt="Afordal" style="position:absolute; top:28px; left:32px; height:26px;">
           <div style="position:absolute; left:32px; right:32px; bottom:32px; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-radius:16px; padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
@@ -117,7 +117,7 @@
 
       <div style="font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#595657;">Desktop · choose your agent (after account)</div>
       <div style="width:1280px; height:800px; border-radius:16px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,.18); display:grid; grid-template-columns:560px minmax(0,1fr); background:#FFFFFF;">
-        <div style="position:relative; background:#DDE3EC url('https://media.istockphoto.com/id/579409628/photo/american-craftsman-house-exterior-cozy-covered-porch-with-white-columns.jpg') center/cover no-repeat;">
+        <div style="position:relative; background:#DDE3EC url('assets/photos/istock/istock-579409628.webp') center/cover no-repeat;">
           <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,31,64,.55) 0%, transparent 30%, transparent 45%, rgba(22,31,64,.85) 100%);"></div>
           <img src="assets/logos/afordal-horizontal-v3.svg" alt="Afordal" style="position:absolute; top:28px; left:32px; height:26px;">
           <div style="position:absolute; left:32px; right:32px; bottom:32px; color:#FFFFFF; display:flex; flex-direction:column; gap:6px;">
@@ -158,7 +158,7 @@
       <div style="font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#595657;">Mobile · payment step and agent choice</div>
       <div style="display:flex; gap:32px; flex-wrap:wrap;">
         <div style="width:390px; height:844px; border-radius:44px; border:10px solid #161F40; overflow:hidden; background:#FFFFFF; display:flex; flex-direction:column; box-sizing:content-box; box-shadow:0 12px 32px rgba(0,0,0,.18);">
-          <div style="position:relative; height:200px; flex:none; background:#DDE3EC url('https://media.istockphoto.com/id/2110510132/photo/young-family-enjoying-in-sunny-day.jpg') center 35%/cover no-repeat;">
+          <div style="position:relative; height:200px; flex:none; background:#DDE3EC url('assets/photos/istock/istock-2110510132.webp') center 35%/cover no-repeat;">
             <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,31,64,.6), transparent 60%);"></div>
             <div style="position:absolute; top:52px; left:16px; right:16px; display:flex; align-items:center; justify-content:space-between;"><img src="assets/logos/afordal-horizontal-v3.svg" alt="Afordal" style="height:20px;"><span style="font-size:13px; font-weight:700; color:#FFFFFF;">Skip</span></div>
           </div>
@@ -245,7 +245,7 @@
             <sc-for list="{{ plan }}" as="p" hint-placeholder-count="7">
               <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:{{ p.fg }};"><span class="ms" style="font-size:20px; color:{{ p.ic }};">{{ p.icon }}</span><span style="flex:1;">{{ p.t }}</span><span style="font-weight:700; color:#161F40;">{{ p.v }}</span></div>
             </sc-for>
-            <div style="margin-top:auto; border-radius:14px; overflow:hidden; position:relative; height:180px; background:#DDE3EC url('https://media.istockphoto.com/id/1415886887/photo/freshly-painted-craftsman-bungalow-house.jpg') center/cover;">
+            <div style="margin-top:auto; border-radius:14px; overflow:hidden; position:relative; height:180px; background:#DDE3EC url('assets/photos/istock/istock-1415886887.webp') center/cover;">
               <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(22,31,64,.8), transparent 60%);"></div>
               <div style="position:absolute; left:14px; right:14px; bottom:12px; font-size:13px; font-weight:700; color:#FFFFFF;">214 homes fit so far</div>
             </div>
@@ -555,7 +555,8 @@
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   renderVals() {
-    const ist = (id, slug) => `url("https://media.istockphoto.com/id/${id}/photo/${slug}.jpg")`;
+    const IST_LICENSED = '1222625117,1415886887,1421422160,1449713294,174764619,174767378,1756140433,1798297610,2110510132,2139010213,2186896400,2187734607,579409628,856794670'.split(','); // licensed, served from assets/photos/istock
+    const ist = (id, slug) => IST_LICENSED.includes(String(id)) ? `url("assets/photos/istock/istock-${id}.webp")` : `url("https://media.istockphoto.com/id/${id}/photo/${slug}.jpg")`;
     const uns = id => `url("https://images.unsplash.com/photo-${id}?w=400&q=75&auto=format&fit=crop")`;
     const blue = '#0063E9', cyan = '#00D6FF', navy = '#161F40', green = '#66C770';
     const flow = [

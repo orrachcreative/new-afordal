@@ -211,7 +211,8 @@ const money = n => '$' + Math.round(n).toLocaleString('en-US');
 const kk = n => '$' + (n >= 1e6 ? (n / 1e6).toFixed(2).replace(/0$/, '') + 'M' : Math.round(n / 1000) + 'K');
 const pct = r => (Math.round(r * 1000) / 1000).toString().replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + '%';
 const pmt = (P, r, n) => { if (P <= 0 || n <= 0) return 0; const i = r / 100 / 12; return P * i / (1 - Math.pow(1 + i, -n)); };
-const ist = (id, slug) => 'https://media.istockphoto.com/id/' + id + '/photo/' + slug + '.jpg';
+const IST_LICENSED = '1222625117,1415886887,1421422160,1449713294,174764619,174767378,1756140433,1798297610,2110510132,2139010213,2186896400,2187734607,579409628,856794670'.split(','); // licensed, served from assets/photos/istock
+const ist = (id, slug) => IST_LICENSED.includes(String(id)) ? 'assets/photos/istock/istock-' + id + '.webp' : 'https://media.istockphoto.com/id/' + id + '/photo/' + slug + '.jpg';
 const uns = id => 'https://images.unsplash.com/photo-' + id + '?w=400&q=75&auto=format&fit=crop';
 const NOW = 2026;
 
