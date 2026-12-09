@@ -3,7 +3,7 @@
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
   const k = n => '$' + Math.round(n / 1000) + 'K';
   const uns = id => 'https://images.unsplash.com/photo-' + id + '?w=400&q=75&auto=format&fit=crop';
-  const IST_LICENSED = '1222625117,1415886887,1421422160,1449713294,174764619,174767378,1756140433,1798297610,2110510132,2139010213,2186896400,2187734607,579409628,856794670'.split(','); // licensed, served from assets/photos/istock
+  const IST_LICENSED = '1222625117,1415886887,1421422160,1449713294,174764619,174767378,1756140433,1798297610,2110510132,2139010213,2186896400,2187734607,579409628,856794670,2172316146,1367773801,1332179910'.split(','); // licensed, served from assets/photos/istock
   const ist = (id, slug) => IST_LICENSED.includes(String(id)) ? 'assets/photos/istock/istock-' + id + '.webp' : 'https://media.istockphoto.com/id/' + id + '/photo/' + slug + '.jpg';
   const ease = 'transition:background .2s cubic-bezier(.2,.6,.2,1), border-color .2s cubic-bezier(.2,.6,.2,1), color .2s cubic-bezier(.2,.6,.2,1);';
 
