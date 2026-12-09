@@ -22,6 +22,46 @@
   .ms { font-family:'Material Symbols Rounded'; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; direction:ltr; -webkit-font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; }
   @media (max-width: 1180px) { .p-navlinks { display:none !important; } }
   @media (max-width: 900px) { .p-hide { display:none !important; } .p-pad { padding-left:24px !important; padding-right:24px !important; } .p-h1 { font-size:42px !important; } .p-h2 { font-size:32px !important; } }
+
+  /* Listing catalog ad mockup (#ads). Drawn on a 640px square: 1em = 10px at full size, scaled with the container. */
+  .adx { width:100%; max-width:640px; justify-self:center; container-type:inline-size; }
+  .adx-stage { position:relative; aspect-ratio:1; font-size:calc(100cqw / 64); background:#FFFFFF; overflow:hidden; font-family:'Nunito Sans', system-ui, sans-serif; color:#1C1E21; }
+  .adx-photo { background:#DDE3EC center/cover no-repeat; }
+  .adx-mini { position:absolute; background:#FFFFFF; border-radius:.8em; overflow:hidden; box-shadow:0 .4em 1.6em rgba(22,31,64,.14); }
+  .adx-mini .adx-photo { height:79%; }
+  .adx-mini-foot { display:flex; align-items:center; justify-content:space-between; gap:.4em; height:21%; padding:0 .6em; }
+  .adx-mini-foot b { display:block; font-size:.85em; font-weight:800; line-height:1.2; }
+  .adx-mini-foot span { display:block; font-size:.72em; color:#65676B; }
+  .adx-mini-foot i, .adx-card-foot i { font-style:normal; font-weight:800; background:#D8DADF; border-radius:.3em; white-space:nowrap; }
+  .adx-mini-foot i { font-size:.78em; padding:.45em .7em; }
+  .adx-on { outline:.25em solid #0A66E0; outline-offset:-.25em; }
+  .adx-sold .adx-photo { filter:grayscale(1) brightness(.8); }
+  .adx-sold-tag { position:absolute; left:50%; top:39%; transform:translate(-50%,-50%) rotate(-18deg); font-family:'Poppins', sans-serif; font-weight:600; font-size:3.1em; letter-spacing:.06em; color:#FFFFFF; border-top:.1em solid #FFFFFF; border-bottom:.1em solid #FFFFFF; line-height:1.1; padding:0 .1em; }
+  .adx-post { position:absolute; left:19.5em; top:8em; width:42.2em; height:50.7em; background:#FFFFFF; border:.1em solid #D7DEEA; border-radius:.9em; box-shadow:0 .6em 2.4em rgba(0,99,233,.12); overflow:hidden; }
+  .adx-head { display:flex; align-items:center; gap:1.1em; padding:1.3em 1.3em 0; }
+  .adx-avatar { width:4.2em; height:4.2em; border-radius:50%; flex:none; background:#DDE3EC url('assets/photos/istock/istock-1449713294.webp') 88% 22% / 460% no-repeat; }
+  .adx-name { font-size:1.45em; font-weight:800; line-height:1.25; }
+  .adx-meta { font-size:1.3em; color:#65676B; display:flex; align-items:center; gap:.35em; }
+  .adx-meta .ms { font-size:1em; }
+  .adx-dots { margin-left:auto; align-self:flex-start; font-size:2.2em; line-height:.6; color:#1C1E21; }
+  .adx-copy { font-size:1.45em; line-height:1.3; margin:.7em .9em .6em; }
+  .adx-track { display:flex; gap:1.2em; padding-left:.5em; position:relative; }
+  .adx-card { flex:none; width:22.4em; height:28.4em; border-radius:.6em; overflow:hidden; background:#F0F2F5; }
+  .adx-card .adx-photo { height:22.6em; }
+  .adx-card-foot { display:flex; align-items:center; justify-content:space-between; padding:1em .9em; }
+  .adx-card-foot b { display:block; font-size:1.5em; font-weight:800; line-height:1.2; }
+  .adx-card-foot span { display:block; font-size:1.3em; color:#65676B; }
+  .adx-card-foot i { font-size:1.45em; padding:.55em .9em; }
+  .adx-arrow { position:absolute; top:10.2em; width:3.6em; height:3.6em; border-radius:50%; background:#FFFFFF; box-shadow:0 .2em .8em rgba(0,0,0,.2); display:flex; align-items:center; justify-content:center; }
+  .adx-arrow .ms { font-size:2.4em; color:#1C1E21; }
+  .adx-stats { display:flex; align-items:center; justify-content:space-between; font-size:1.45em; color:#65676B; padding:.75em .9em; border-bottom:.07em solid #DADDE1; margin:0 0 0; }
+  .adx-react { display:flex; align-items:center; gap:.4em; }
+  .adx-react em { width:1.3em; height:1.3em; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; border:.1em solid #FFFFFF; }
+  .adx-react em .ms { font-size:.8em; color:#FFFFFF; font-variation-settings:'FILL' 1; }
+  .adx-react em + em { margin-left:-.55em; }
+  .adx-actions { display:flex; justify-content:space-around; padding:1em 0; font-size:1.5em; color:#1C1E21; }
+  .adx-actions span { display:flex; align-items:center; gap:.45em; }
+  .adx-actions .ms { font-size:1.3em; }
 </style>
 </helmet>
 
@@ -390,7 +430,32 @@
           <div style="display:flex; align-items:center; gap:14px;"><div style="width:44px; height:44px; flex:none; border-radius:12px; background:rgba(0,214,255,.14); color:#00D6FF; display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:22px;">diversity_2</span></div><span style="font-family:'Nunito Sans'; font-size:16px; font-weight:600; color:#FFFFFF;">Co-op lead generation pairing agents and loan officers</span></div>
         </div>
       </div>
-      <img src="https://www.afordal.com/assets/images/Afordal-Listing_Catalog_Ads-1.webp" alt="Afordal listing catalog ads" style="width:100%; max-width:640px; justify-self:center; display:block;">
+      <div class="adx" role="img" aria-label="A listing catalog ad: a sponsored post from a real estate agent with a swipeable carousel of MLS listings, each with beds, baths, square footage and a See More button; listings update automatically and sold homes are marked.">
+        <div class="adx-stage" aria-hidden="true">
+          <div class="adx-mini adx-on" style="left:2.1em; top:5.1em; width:14.6em; height:18.5em;"><div class="adx-photo" style="background-image:url('assets/photos/istock/istock-1222625117.webp');"></div><div class="adx-mini-foot"><div><b>4 Bed | 3 Bath</b><span>1,957 Sqft.</span></div><i>See More</i></div></div>
+          <div class="adx-mini " style="left:4.3em; top:25.6em; width:12.2em; height:15.5em;"><div class="adx-photo" style="background-image:url('assets/photos/istock/istock-856794670.webp');"></div><div class="adx-mini-foot"><div><b>3 Bed | 2 Bath</b><span>1,388 Sqft.</span></div><i>See More</i></div></div>
+          <div class="adx-mini adx-sold" style="left:4.3em; top:43.2em; width:12.2em; height:15.3em;"><div class="adx-photo" style="background-image:url('assets/photos/istock/istock-174764619.webp');"></div><div class="adx-sold-tag">SOLD</div><div class="adx-mini-foot"><div><b>3 Bed | 3 Bath</b><span>1,773 Sqft.</span></div><i>See More</i></div></div>
+          <div class="adx-post">
+            <div class="adx-head">
+              <div class="adx-avatar"></div>
+              <div><div class="adx-name">Jamie Fuentes - Real Estate Agent</div><div class="adx-meta">Sponsored · <span class="ms">public</span></div></div>
+              <div class="adx-dots">···</div>
+            </div>
+            <div class="adx-copy">Take a look at these beautiful homes featured in Ponte Vedra and surrounding areas.</div>
+            <div class="adx-track">
+              <div class="adx-card adx-on"><div class="adx-photo" style="background-image:url('assets/photos/istock/istock-1222625117.webp');"></div><div class="adx-card-foot"><div><b>3 Bed | 3 Bath</b><span>1,957 Sqft.</span></div><i>See More</i></div></div>
+              <div class="adx-card"><div class="adx-photo" style="background-image:url('assets/photos/istock/istock-2186896400.webp');"></div><div class="adx-card-foot"><div><b>4 Bed | 3 Bath</b><span>2,080 Sqft.</span></div><i>See More</i></div></div>
+              <div class="adx-arrow" style="left:2.2em;"><span class="ms">chevron_left</span></div>
+              <div class="adx-arrow" style="left:37.4em;"><span class="ms">chevron_right</span></div>
+            </div>
+            <div class="adx-stats">
+              <div class="adx-react"><em style="background:#1877F2;"><span class="ms">thumb_up</span></em><em style="background:#F33E58;"><span class="ms">favorite</span></em><span style="margin-left:.3em;">34</span></div>
+              <div>12 Comments&nbsp;&nbsp;8 Shares</div>
+            </div>
+            <div class="adx-actions"><span><span class="ms">thumb_up</span>Like</span><span><span class="ms">chat_bubble</span>Comment</span><span><span class="ms">share</span>Share</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
