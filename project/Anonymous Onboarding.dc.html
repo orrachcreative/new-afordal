@@ -452,7 +452,7 @@
         </div>
         <div style="position:relative; width:390px; height:844px; border-radius:44px; border:10px solid #161F40; overflow:hidden; background:#F8F8F8; box-sizing:content-box; box-shadow:0 12px 32px rgba(0,0,0,.18);">
           <div style="padding:52px 16px 12px; background:#161F40; display:flex; align-items:center;"><img src="assets/logos/afordal-horizontal-v3.svg" alt="Afordal" style="height:20px;"></div>
-          <div style="padding:12px 16px;"><div style="height:200px; border-radius:16px; background:#DDE3EC url('https://media.istockphoto.com/id/1367773801/photo/beautiful-craftsman-bungalow-home-in-los-angeles-california.jpg') center/cover;"></div></div>
+          <div style="padding:12px 16px;"><div style="height:200px; border-radius:16px; background:#DDE3EC url('assets/photos/istock/istock-1367773801.webp') center/cover;"></div></div>
           <div style="position:absolute; inset:0; background:rgba(22,31,64,.45);"></div>
           <div style="position:absolute; left:0; right:0; bottom:0; background:#FFFFFF; border-radius:24px 24px 0 0; padding:10px 20px 32px; display:flex; flex-direction:column; gap:12px;">
             <div style="width:40px; height:5px; border-radius:999px; background:#BABABA; align-self:center;"></div>
@@ -530,7 +530,7 @@
       <div style="display:flex; flex-direction:column; gap:12px;">
         <div style="font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#595657;">Mobile · after a save: chat bubble</div>
         <div style="position:relative; width:390px; height:844px; border-radius:44px; border:10px solid #161F40; overflow:hidden; background:#F8F8F8; box-sizing:content-box; box-shadow:0 12px 32px rgba(0,0,0,.18);">
-          <div style="height:340px; background:#DDE3EC url('https://media.istockphoto.com/id/1332179910/photo/a-front-view-of-an-acadian-renovated-home-with-columns-sidewalks-and-a-colorful.jpg') center/cover; position:relative;">
+          <div style="height:340px; background:#DDE3EC url('assets/photos/istock/istock-1332179910.webp') center/cover; position:relative;">
             <div style="position:absolute; top:52px; right:16px; width:44px; height:44px; border-radius:999px; background:#FFFFFF; display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:22px; color:#E14664; font-variation-settings:'FILL' 1;">favorite</span></div>
             <div style="position:absolute; top:52px; left:16px; height:28px; padding:0 10px; display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.94); border-radius:999px; font-size:12px; font-weight:700;"><span style="width:7px; height:7px; border-radius:999px; background:#66C770;"></span>Active</div>
           </div>
@@ -555,7 +555,7 @@
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   renderVals() {
-    const IST_LICENSED = '1222625117,1415886887,1421422160,1449713294,174764619,174767378,1756140433,1798297610,2110510132,2139010213,2186896400,2187734607,579409628,856794670'.split(','); // licensed, served from assets/photos/istock
+    const IST_LICENSED = '1222625117,1415886887,1421422160,1449713294,174764619,174767378,1756140433,1798297610,2110510132,2139010213,2186896400,2187734607,579409628,856794670,2172316146,1367773801,1332179910'.split(','); // licensed, served from assets/photos/istock
     const ist = (id, slug) => IST_LICENSED.includes(String(id)) ? `url("assets/photos/istock/istock-${id}.webp")` : `url("https://media.istockphoto.com/id/${id}/photo/${slug}.jpg")`;
     const uns = id => `url("https://images.unsplash.com/photo-${id}?w=400&q=75&auto=format&fit=crop")`;
     const blue = '#0063E9', cyan = '#00D6FF', navy = '#161F40', green = '#66C770';
