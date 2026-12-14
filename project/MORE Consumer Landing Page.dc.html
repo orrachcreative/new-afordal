@@ -952,7 +952,7 @@
           <div class="m-grid1" style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
             <div data-reveal="1" style="opacity:0; transform:translateY(24px); transition:opacity .6s cubic-bezier(.2,.6,.2,1) 0.08s, transform .6s cubic-bezier(.2,.6,.2,1) 0.08s; padding:26px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); box-shadow:none;">
               <div style="font-family:var(--more-font-body); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--more-blue);">Licensed at the source</div>
-              <div style="font-family:var(--more-font-body); font-size:14px; line-height:1.65; color:var(--more-text); margin-top:10px; text-wrap:pretty;">Every IDX display runs under a participating broker’s license and says so — their firm, agent, phone, and license appear larger than our own mark. We’re the lender, not the broker, across agreements covering more than 94% of MLSs across the U.S. and several in Canada, each board's own disclaimer and copyright rendered verbatim. Price, photos, description, and status appear exactly as supplied. Our AI ranks and explains — it never rewrites a listing.</div>
+              <div style="font-family:var(--more-font-body); font-size:14px; line-height:1.65; color:var(--more-text); margin-top:10px; text-wrap:pretty;">Every IDX display runs under a participating broker’s license and says so — their firm, agent, phone, and license appear larger than our own mark. We’re the lender, not the broker, across agreements with 180 MLSs that cover 95% of active U.S. listings, plus several in Canada, each board's own disclaimer and copyright rendered verbatim. Price, photos, description, and status appear exactly as supplied. Our AI ranks and explains — it never rewrites a listing.</div>
             </div>
             <div data-reveal="1" style="opacity:0; transform:translateY(24px); transition:opacity .6s cubic-bezier(.2,.6,.2,1) 0.16s, transform .6s cubic-bezier(.2,.6,.2,1) 0.16s; padding:26px; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); box-shadow:none;">
               <div style="font-family:var(--more-font-body); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--more-blue);">Credit where it is due</div>
@@ -4670,7 +4670,7 @@ class Component extends DCLogic {
           cta:'Show me homes', pick: () => this.openAsk('buyer', 'I know what I want, show me homes') }
       ].map((a, i) => ({ ...a, photoStyle:'height:160px; flex:none; background:var(--more-border-cool) url(' + ['assets/photos/istock/istock-2110510132.webp','./assets/photos/mutual-of-omaha/couple-hugging-in-doorway.jpg','./assets/photos/mutual-of-omaha/couple-speaking-with-agent.jpg'][i] + ') ' + ['center','center 30%','center 18%'][i] + '/cover no-repeat;', cardStyle: rv(i, 28, 'overflow:hidden; background:#FFFFFF; border:1px solid var(--more-gray-light); border-radius:var(--more-radius-lg); cursor:pointer; display:flex; flex-direction:column; transition:border-color .2s;') })),
       ctaStats:[
-        { value:'200+ MLS', label:'Live listing and rate coverage nationwide' },
+        { value:'180 MLSs', label:'Live listing and rate coverage nationwide' },
         { value:'1 Business Day', label:'From application to your pre-approval letter' },
         { value:'No hard pull', label:'Pre-qualification never touches your credit score' }
       ].map((x, i) => ({ ...x, cardStyle: rv(i + 3, 22, 'padding:20px 22px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14); border-radius:var(--more-radius-lg); backdrop-filter:blur(12px);') })),
@@ -5305,7 +5305,7 @@ class Component extends DCLogic {
       setNewMarket: e => this.setState({ newMarket: e.target.value }),
       newMarketKey: e => { if (e.key === 'Enter') this.addMarket(); if (e.key === 'Escape') this.setState({ addMarketOpen:false, newMarket:'' }); },
       addMarket: () => this.addMarket(),
-      addMarketNote: 'Any city we have an MLS agreement with — that is 94% of the U.S. and parts of Canada.',
+      addMarketNote: 'Any city we have an MLS agreement with — that covers 95% of active U.S. listings, plus parts of Canada.',
       marketAsk: !!s.marketAsk, marketAskTo: s.marketAsk || '', marketAskFrom: c.market,
       marketAskNew: () => this.startSession(s.marketAsk, false), marketAskKeep: () => this.startSession(s.marketAsk, true),
       marketAskCancel: () => this.setState({ marketAsk:null }),
